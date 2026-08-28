@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Google_Sans } from "next/font/google";
+import { Google_Sans } from "next/font/google";
 import "./globals.css";
 
 const GoogleSans = Google_Sans({
