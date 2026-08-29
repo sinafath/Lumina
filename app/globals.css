@@ -8,10 +8,7 @@
   flex-direction: column;
 }
 
-@utility row {
-  display: flex;
-  flex-direction: row;
-}
+
 
 :root {
   --background: #ffffff;

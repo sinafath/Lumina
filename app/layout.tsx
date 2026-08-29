@@ -18,9 +18,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${googleSans.variable}  h-full antialiased`}
+      className={`${googleSans.variable}  h-full antialiased  `}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex flex-col ">
+        <div className="flex min-h-screen w-full flex-col bg-[#1A1A1A]
+            items-start gap-5 xl:gap-6 xl:py-[50px] xl:px-[90px] overflow-x-hidden px-4 py-6">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
