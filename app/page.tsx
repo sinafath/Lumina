@@ -9,8 +9,8 @@ import {
     SearchPanel,
     Testimonial,
     TrustFeature,
-    HeroSection,
 } from "./components/LuminaSections";
+import { HeroSection } from "./components/HeroSection";
 
 export default function Iphone161() {
     return (
