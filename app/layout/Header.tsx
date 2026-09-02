@@ -17,7 +17,7 @@ export function Header() {
             <Icon />
             <div className="flex items-center gap-4">
                 <div className=" hidden xl:flex items-center gap-3 ">
-                    {links.map((link) => (<p id={link} className="text-[#EBEBEA] font-googleSans text-lg">
+                    {links.map((link) => (<p key={link} className="text-[#EBEBEA] font-googleSans text-lg">
                         {link}
                     </p>))}
                 </div>

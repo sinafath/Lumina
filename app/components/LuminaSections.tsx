@@ -56,7 +56,7 @@ function ArrowButton({ children, className = "" }: ArrowButtonProps) {
 
 export function SearchPanel() {
     return (
-        <section className="border border-[#AAAAAA] bg-[#333] p-3 flex flex-col gap-3">
+        <section className="  md:border-e border-b border-t border-[#AAAAAA] w-full bg-[#333] p-3 flex flex-col gap-3">
             <div className="flex flex-col gap-2">
                 {["Where", "When", "Guests"].map((label) => (
                     <button key={label} className="border-b border-[#AAAAAA] pb-2 text-left text-lg text-[#EBEBEA]">

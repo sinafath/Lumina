@@ -6,18 +6,17 @@ import {
     Footer,
     Hero,
     HostForm,
-    SearchPanel,
     Testimonial,
     TrustFeature,
 } from "./components/LuminaSections";
 import { HeroSection } from "./components/HeroSection";
 
-export default function Iphone161() {
+export default function HomePage() {
     return (
         <>
             <div className="col w-full">
                 <Header />
-                <SearchPanel />
+                
                 <HeroSection />
                 <AsSeenInSection />
             </div>
