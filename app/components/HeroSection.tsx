@@ -27,7 +27,7 @@ export function HeroSection() {
             </div>
             <div className="relative   flex w-full flex-col items-center justify-center gap-2.5 border-t border-[#AAA] p-3">
                 <div className="h-36 md:h-full  w-full relative"><Image
-                    src="/Image3.png"
+                    src="/Image2.png"
             
                     fill
                     objectFit="cover"
