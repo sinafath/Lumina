@@ -8,7 +8,7 @@ import H2 from "./Titltes/H2";
 
 export function HeroSection() {
     return (
-        <div className="flex w-full md:flex-row flex-col items-start justify-center border border-[#AAA] border-t-0">
+        <div className="flex w-full md:flex-row flex-col  justify-center border border-[#AAA] border-t-0">
             <div className="w-full">
                 <SearchPanel />
                 <div className="flex w-full flex-col items-start gap-3 p-3">
@@ -25,12 +25,15 @@ export function HeroSection() {
                     </ArrowButtonBig>
                 </div>
             </div>
-            <div className="relative md:h-[500px] flex w-full flex-col items-center justify-center gap-2.5 border-t border-[#AAA] p-3">
-                <Image
-                    src="./Image3.png"
-                    className="h-36 md:h-full w-full object-cover "
+            <div className="relative   flex w-full flex-col items-center justify-center gap-2.5 border-t border-[#AAA] p-3">
+                <div className="h-36 md:h-full  w-full relative"><Image
+                    src="/Image3.png"
+            
+                    fill
+                    objectFit="cover"
                     alt="image 3"
                 />
+                </div>
                 <div className="absolute left-6 top-6 h-[25px] w-[25px] flex items-center justify-center">
                     <div className="rounded-[25px] border border-[#EBEBEA] flex items-center justify-center w-full h-full">
                         <Polygon />

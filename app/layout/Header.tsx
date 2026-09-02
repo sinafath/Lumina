@@ -22,7 +22,7 @@ export function Header() {
                     </p>))}
                 </div>
                 <button aria-label="Open menu" className="flex w-6 flex-col gap-1.5">
-                    {[1, 2, 3].map(() => (<span className="h-0.5 w-full bg-white" />))}
+                    {[1, 2, 3].map((id) => (<span key={id} className="h-0.5 w-full bg-white" />))}
                 </button>
             </div>
         </header>
