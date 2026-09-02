@@ -1,7 +1,9 @@
+import Polygon from "./Icons/Polygon";
+
 
 export function HeroSection() {
     return (
-        <div className="flex w-full flex-col items-start justify-center border border-[#AAA]">
+        <div className="flex w-full flex-col items-start justify-center border border-[#AAA] border-t-0">
             <div className="flex w-full flex-col items-start gap-3 p-3">
                 <p className="max-w-full text-3xl leading-tight text-white sm:text-4xl">
                     Discover<br/>
@@ -30,13 +32,15 @@ export function HeroSection() {
             </div>
             <div className="relative flex w-full flex-col items-center justify-center gap-2.5 border-t border-[#AAA] p-3">
                 <img
-                    src="/Image3.png"
+                    src="./Image3.png"
                     className="h-36 w-full object-cover sm:h-44"
                     alt="image 3"
                 />
-                <div className="absolute left-6 top-6 h-[25px] w-[25px]">
-                    <div className="rounded-[25px] border border-[#EBEBEA] w-[25px] h-[25px] absolute left-0 top-0"></div>
-                    <div className="w-3.5 h-3.5 absolute left-5 top-1.5"></div>
+                <div className="absolute left-6 top-6 h-[25px] w-[25px] flex items-center justify-center">
+                         <div className="rounded-[25px] border border-[#EBEBEA] flex items-center justify-center w-full h-full">
+                            <Polygon/>
+                         </div>
+ 
                 </div>
             </div>
         </div>
