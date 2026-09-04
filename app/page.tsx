@@ -8,8 +8,8 @@ import {
     HostForm,
     Testimonial,
     TrustFeature,
-} from "./components/LuminaSections";
-import { HeroSection } from "./PageComponents/Home/HeroSection";
+} from "./PageComponents/Home/LuminaSections";
+import  HeroSection  from "./PageComponents/Home/HeroSection";
 
 export default function HomePage() {
     return (
