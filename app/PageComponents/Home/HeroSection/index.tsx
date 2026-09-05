@@ -1,28 +1,13 @@
-import Image from "next/image";
-import ArrowButtonBig from "../../../components/Buttons/ArrowButtonBig";
-import Polygon from "../../../components/Icons/Polygon";
-import ParagraphBig from "../../../components/Paragraphs/ParagraphBig";
-import H2 from "../../../components/Titltes/H2";
+
 import { Container } from "./Container";
 import { ContentColumn } from "./ContentColumn";
 import { HeroTextContent } from "./HeroTextContent";
-import { ImageColumn } from "./ImageColumn";
-import { ImageFrame } from "./ImageFrame";
-import { ImageControl } from "./ImageControl";
-import { RoundButton } from "./RoundButton";
-
+import ParagraphBig from "@/app/components/Paragraphs/ParagraphBig";
+import ArrowButtonBig from "@/app/components/Buttons/ArrowButtonBig";
+import H2 from "@/app/components/Titltes/H2";
 
 export {
-  Image,
-  ArrowButtonBig,
-  Polygon,
-  ParagraphBig,
-  H2,
   Container,
   ContentColumn,
-  HeroTextContent,
-  ImageColumn,
-  ImageFrame,
-  ImageControl,
-  RoundButton,
+  HeroTextContent,H2,ArrowButtonBig,ParagraphBig
 };

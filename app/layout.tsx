@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import { Layout } from "./layout/Layout";
+import { Header } from "./layout/Header";
+import { Footer } from "./PageComponents/Home/LuminaSections";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -23,7 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex flex-col ">
         <Layout>
+          <Header />
           {children}
+          <Footer />
         </Layout>
       </body>
     </html>

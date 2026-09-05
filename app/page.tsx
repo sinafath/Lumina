@@ -1,22 +1,20 @@
-import { Header } from "./layout/Header";
 import {
     AsSeenInSection,
     CarouselDots,
     ExperienceCard,
-    Footer,
     HostForm,
     Testimonial,
     TrustFeature,
 } from "./PageComponents/Home/LuminaSections";
-import HeroSection from "./PageComponents/Home/HeroSection";
 import SearchPanel from "./PageComponents/Home/SearchPanel";
+import HeroSection from "./PageComponents/Home/HeroSection/HeroSection";
+import ImageHero from "./PageComponents/Home/ImageHero/ImageHero";
 
 export default function HomePage() {
     return (
-        <>
+        <main className="flex w-full flex-col items-center gap-5 mb-5  xl:gap-6 ">
             <div className="col w-full">
-                <Header />
-                <HeroSection>
+                <HeroSection image= {<ImageHero/>}>
                     <SearchPanel />
                 </HeroSection>
                 <AsSeenInSection />
@@ -44,7 +42,6 @@ export default function HomePage() {
             <Testimonial />
             <TrustFeature />
             <HostForm />
-            <Footer />
-        </>
+        </main>
     );
 }

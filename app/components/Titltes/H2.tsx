@@ -9,7 +9,7 @@ type H2Props = {
 
 function H2({ children, className = "" }: H2Props) {
     return (
-        <h2 className={`max-w-full text-3xl leading-tight text-white sm:text-4xl ${className}` }>
+        <h2 className={`text-3xl leading-tight text-white lg:text-[2.75rem] ${className}` }>
             {children}
         </h2>
     );

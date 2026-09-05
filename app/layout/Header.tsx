@@ -13,7 +13,7 @@ export function Icon() {
 const links = ["Journal", "Experiences", "Destinations"]
 export function Header() {
     return (
-        <header className="flex items-center justify-between border-x border-t border-[#AAA] bg-[#333] p-4 w-full">
+        <header className="flex items-center justify-between border border-[#AAA] bg-[#333] p-4 w-full">
             <Icon />
             <div className="flex items-center gap-4">
                 <div className=" hidden xl:flex items-center gap-3 ">
