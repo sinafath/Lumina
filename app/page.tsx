@@ -4,7 +4,6 @@ import {
     CarouselDots,
     ExperienceCard,
     Footer,
-    Hero,
     HostForm,
     Testimonial,
     TrustFeature,
