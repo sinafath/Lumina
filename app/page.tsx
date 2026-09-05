@@ -1,6 +1,5 @@
-import { HeroSection,ImageHero,SearchPanel } from "./PageComponents/Home";
+import { HeroSection,ImageHero,SearchPanel,AsSeenInSection } from "./PageComponents/Home";
 import {
-    AsSeenInSection,
     CarouselDots,
     ExperienceCard,
     HostForm,

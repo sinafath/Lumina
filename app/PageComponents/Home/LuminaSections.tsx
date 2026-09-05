@@ -3,34 +3,7 @@ type ArrowButtonProps = {
     className?: string;
 };
 
-export function AsSeenInSection() {
-    return (
-        <>
-            <div className="relative flex w-full flex-col items-start border border-[#AAA]">
-                <button className="flex h-[43px] w-full cursor-pointer items-center justify-center overflow-hidden px-3 text-center text-lg text-white">
-                    As seen in
-                </button>
-                <div className="flex h-[43px] w-full items-start">
-                    <div className="flex h-full w-full items-center justify-center rounded-sm bg-[#1A1A1A] px-4">
-                        <img
-                            src="/Image6.png"
-                            className="w-[94px] h-6 max-w-none"
-                            alt="image 6"
-                        />
-                    </div>
-                </div>
-                <div className="flex w-full items-center justify-center">
-                    <div className="flex justify-center gap-1 p-3">
-                        {[0, 1, 2, 3].map((dot) => <span key={dot} className="h-2.5 w-2.5 rounded-full border border-[#AAA]" />)}
-                    </div>
-                </div>
-            </div>
-            <div className="flex min-h-[43px] w-full items-center justify-center overflow-hidden border-x border-b border-[#AAA] px-3 py-2 text-center text-base">
-                Trusted by <span className="mx-1 text-[#F4B942]">12,000+</span> discerning travelers
-            </div>
-        </>
-    );
-}
+
 
 function ArrowButton({ children, className = "" }: ArrowButtonProps) {
     return (
