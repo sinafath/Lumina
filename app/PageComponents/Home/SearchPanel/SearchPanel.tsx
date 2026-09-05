@@ -1,5 +1,4 @@
-import ArrowButtonSmall from "@/app/components/Buttons/ArrowButtonSmall";
-import { SearchOption, SearchOptions, SearchPanelContainer } from "./SearchPanel/index";
+import { SearchOption, SearchOptions, SearchPanelContainer,ArrowButtonSmall } from "./";
 
 export function SearchPanel() {
     return (

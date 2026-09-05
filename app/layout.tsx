@@ -23,11 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${googleSans.variable}  h-full antialiased  `}
     >
-      <body className="flex flex-col ">
+      <body>
         <Layout>
-          <Header />
           {children}
-          <Footer />
         </Layout>
       </body>
     </html>

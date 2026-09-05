@@ -1,3 +1,4 @@
+import { HeroSection,ImageHero,SearchPanel } from "./PageComponents/Home";
 import {
     AsSeenInSection,
     CarouselDots,
@@ -6,9 +7,6 @@ import {
     Testimonial,
     TrustFeature,
 } from "./PageComponents/Home/LuminaSections";
-import SearchPanel from "./PageComponents/Home/SearchPanel";
-import HeroSection from "./PageComponents/Home/HeroSection/HeroSection";
-import ImageHero from "./PageComponents/Home/ImageHero/ImageHero";
 
 export default function HomePage() {
     return (
