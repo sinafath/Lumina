@@ -6,7 +6,7 @@ type ChildrenProps = {
 
 export function RoundButton({ children }: ChildrenProps) {
     return (
-        <div className="rounded-[25px] border border-[#EBEBEA]  flex items-center justify-center w-full h-full">
+        <div className="rounded-[1.5625rem] border border-[#EBEBEA]  flex items-center justify-center w-full h-full">
             {children}
         </div>
     );
