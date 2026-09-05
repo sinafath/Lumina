@@ -8,14 +8,17 @@ import {
     Testimonial,
     TrustFeature,
 } from "./PageComponents/Home/LuminaSections";
-import  HeroSection  from "./PageComponents/Home/HeroSection";
+import HeroSection from "./PageComponents/Home/HeroSection";
+import SearchPanel from "./PageComponents/Home/SearchPanel";
 
 export default function HomePage() {
     return (
         <>
             <div className="col w-full">
                 <Header />
-                <HeroSection />
+                <HeroSection>
+                    <SearchPanel />
+                </HeroSection>
                 <AsSeenInSection />
             </div>
             <section className="w-full">

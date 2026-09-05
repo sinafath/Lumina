@@ -1,7 +1,6 @@
 import Image from "next/image";
 import ArrowButtonBig from "../../components/Buttons/ArrowButtonBig";
 import Polygon from "../../components/Icons/Polygon";
-import { SearchPanel } from "./LuminaSections";
 import ParagraphBig from "../../components/Paragraphs/ParagraphBig";
 import H2 from "../../components/Titltes/H2";
 import {
@@ -14,11 +13,12 @@ import {
     RoundButton,
 } from "./HeroSection/index";
 
- function HeroSection() {
+ function HeroSection({children}: {children?: React.ReactNode}) {
     return (
         <Container>
             <ContentColumn>
-                <SearchPanel />
+                {children}
+                
                 <HeroTextContent>
                     <H2>
                         Discover<br />
