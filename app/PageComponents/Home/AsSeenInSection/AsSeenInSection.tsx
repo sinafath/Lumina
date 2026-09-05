@@ -1,28 +1,26 @@
 import CarouselDots from "@/app/components/CarouselDots/CarouselDots";
+import { ContainerAsSeenIn,Heading,Logo,LogoContainer,Message,Count } from "./";
 
  function AsSeenInSection() {
     return (
         <>
-            <div className="relative flex w-full flex-col items-start border border-[#AAA]">
-                <div className="flex h-[43px] w-full cursor-pointer items-center justify-center overflow-hidden px-3 text-center text-lg text-white">
+            <ContainerAsSeenIn>
+                <Heading>
                     As seen in
-                </div>
-                <div className="flex h-[43px] w-full items-start">
-                    <div className="flex h-full w-full items-center justify-center rounded-sm bg-[#1A1A1A] px-4">
-                        <img
+                </Heading>
+                <LogoContainer>
+                        <Logo
                             src="/Image 6.png"
-                            className="w-[94px] h-6 max-w-none"
                             alt="image 6"
                         />
-                    </div>
-                </div>
+                </LogoContainer>
                 <div className="flex w-full items-center justify-center">
                   <CarouselDots />
                 </div>
-            </div>
-            <div className="flex min-h-[43px] w-full items-center justify-center overflow-hidden border-x border-b border-[#AAA] px-3 py-2 text-center text-base">
-                Trusted by <span className="mx-1 text-[#F4B942]">12,000+</span> discerning travelers
-            </div>
+            </ContainerAsSeenIn>
+            <Message>
+                Trusted by <Count>12,000+</Count> discerning travelers
+            </Message>
         </>
     );
 }
