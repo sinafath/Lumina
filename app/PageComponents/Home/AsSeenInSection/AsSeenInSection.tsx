@@ -1,6 +1,6 @@
-import CarouselDots from "@/components/CarouselDots/CarouselDots";
-import { ContainerAsSeenIn, Heading, Logo, LogoContainer, Message, Count, CarouselDotsContainer } from "./";
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
+import CarouselPagination from "@/components/Carousel/CarouselPagination";
+import { ContainerAsSeenIn, Heading, Logo, LogoContainer, Message, Count, CarouselPaginationContainer } from "./";
+import { Carousel, CarouselContent, CarouselItem} from "@/components/ui/carousel";
 
 function AsSeenInSection() {
     return (
@@ -26,12 +26,10 @@ function AsSeenInSection() {
                             </CarouselItem>
                         ))}
                     </CarouselContent>
-                    <CarouselPrevious />
-                    <CarouselNext />
                 </Carousel>
-                <CarouselDotsContainer>
-                    <CarouselDots />
-                </CarouselDotsContainer>
+                <CarouselPaginationContainer>
+                    <CarouselPagination />
+                </CarouselPaginationContainer>
             </ContainerAsSeenIn>
             <Message>
                 Trusted by <Count>12,000+</Count> discerning travelers
