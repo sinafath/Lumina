@@ -1,19 +1,37 @@
 "use client";
-import { Carousel as CarouselComponent } from "@/components/ui/carousel";
+import { useCarouselContext } from "@/components/Carousel/CarouselContext";
+import { CarouselApi, Carousel as CarouselComponent } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import { useRef } from "react";
+import {useEffect, useRef, useState } from "react";
+
 
 function Carousel({ children }: { children: React.ReactNode }) {
-      const plugin = useRef(
-        Autoplay({ delay: 2000, stopOnInteraction: true })
+    const plugin = useRef(
+        Autoplay({ delay: 2000, stopOnInteraction: false, jump: false })
     )
+    const [api, setApi] = useState<CarouselApi>()
+    const { setCurrent, setCount } = useCarouselContext()
+    useEffect(() => {
+        if (!api) {
+            return
+        }
+        setCount(api.scrollSnapList().length)
+        setCurrent(api.selectedScrollSnap() + 1)
+        api.on("select", () => {
+            setCurrent(api.selectedScrollSnap() + 1)
+        })
+    }, [api])
     return (
-           <CarouselComponent
-                    plugins={[plugin.current]}
-                    onMouseEnter={plugin.current.stop}
-                    onMouseLeave={plugin.current.reset}>
+        <CarouselComponent
+            setApi={setApi}
+            className="w-full py-2.5"
+            opts={{ loop: true, duration: 60 }}
+            plugins={[plugin.current]}
+            onMouseEnter={plugin.current.stop}
+            onMouseLeave={plugin.current.reset}>
             {children}
         </CarouselComponent>
+
     );
 }
 

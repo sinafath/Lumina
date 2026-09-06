@@ -1,29 +1,22 @@
 import CarouselPagination from "@/components/Carousel/CarouselPagination";
-import { ContainerAsSeenIn, Heading, Logo, LogoContainer, CarouselPaginationContainer } from "./";
-import {  CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import Carousel from "./Carousel";
-import TravelerTrustMessage from "../TravelerTrust/TravelerTrust";
+import { ContainerAsSeenIn, Heading, Logo, Carousel } from "./";
+import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import CarouselPaginationContainer from "@/components/Carousel/CarouselPaginationContainer";
+import CarouselProvider from "@/components/Carousel/CarouselContext";
 
 
 
 function AsSeenInSection() {
-  
     return (
-        <>
-            <ContainerAsSeenIn>
-                <Heading>
-                    As seen in
-                </Heading>
-                <LogoContainer>
-                    <Logo
-                        src="/Image 6.png"
-                        alt="image 6"
-                    />
-                </LogoContainer>
+        <ContainerAsSeenIn>
+            <Heading>
+                As seen in
+            </Heading>
+            <CarouselProvider>
                 <Carousel>
                     <CarouselContent>
                         {[1, 2, 3, 4].map((item) => (
-                            <CarouselItem key={item}>
+                            <CarouselItem className=" lg:basis-1/4" key={item}>
                                 <Logo
                                     src="/Image 6.png"
                                     alt="image 6"
@@ -35,8 +28,8 @@ function AsSeenInSection() {
                 <CarouselPaginationContainer>
                     <CarouselPagination />
                 </CarouselPaginationContainer>
-            </ContainerAsSeenIn>
-        </>
+            </CarouselProvider>
+        </ContainerAsSeenIn>
     );
 }
 export default AsSeenInSection
