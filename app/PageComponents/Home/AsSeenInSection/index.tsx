@@ -5,3 +5,4 @@ export { default as Logo } from "./Logo";
 export { default as LogoContainer } from "./LogoContainer";
 export { default as Message } from "./Message";
 export { default as Count } from "./Count";
+export { default as CarouselDotsContainer } from "./CarouselDotsContainer";

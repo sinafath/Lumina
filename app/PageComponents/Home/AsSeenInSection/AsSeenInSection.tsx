@@ -1,5 +1,5 @@
 import CarouselDots from "@/app/components/CarouselDots/CarouselDots";
-import { ContainerAsSeenIn,Heading,Logo,LogoContainer,Message,Count } from "./";
+import { ContainerAsSeenIn,Heading,Logo,LogoContainer,Message,Count,CarouselDotsContainer } from "./";
 
  function AsSeenInSection() {
     return (
@@ -14,9 +14,9 @@ import { ContainerAsSeenIn,Heading,Logo,LogoContainer,Message,Count } from "./";
                             alt="image 6"
                         />
                 </LogoContainer>
-                <div className="flex w-full items-center justify-center">
+                <CarouselDotsContainer>
                   <CarouselDots />
-                </div>
+                </CarouselDotsContainer>
             </ContainerAsSeenIn>
             <Message>
                 Trusted by <Count>12,000+</Count> discerning travelers
