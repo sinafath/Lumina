@@ -1,8 +1,13 @@
 import CarouselPagination from "@/components/Carousel/CarouselPagination";
-import { ContainerAsSeenIn, Heading, Logo, LogoContainer, Message, Count, CarouselPaginationContainer } from "./";
-import { Carousel, CarouselContent, CarouselItem} from "@/components/ui/carousel";
+import { ContainerAsSeenIn, Heading, Logo, LogoContainer, CarouselPaginationContainer } from "./";
+import {  CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Carousel from "./Carousel";
+import TravelerTrustMessage from "../TravelerTrust/TravelerTrust";
+
+
 
 function AsSeenInSection() {
+  
     return (
         <>
             <ContainerAsSeenIn>
@@ -31,9 +36,6 @@ function AsSeenInSection() {
                     <CarouselPagination />
                 </CarouselPaginationContainer>
             </ContainerAsSeenIn>
-            <Message>
-                Trusted by <Count>12,000+</Count> discerning travelers
-            </Message>
         </>
     );
 }

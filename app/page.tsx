@@ -1,4 +1,4 @@
-import { HeroSection,ImageHero,SearchPanel,AsSeenInSection } from "./PageComponents/Home";
+import { HeroSection, ImageHero, SearchPanel, AsSeenInSection } from "./PageComponents/Home";
 import {
     CarouselDots,
     ExperienceCard,
@@ -6,15 +6,17 @@ import {
     Testimonial,
     TrustFeature,
 } from "./PageComponents/Home/LuminaSections";
+import TravelerTrustMessage from "./PageComponents/Home/TravelerTrust/TravelerTrust";
 
 export default function HomePage() {
     return (
         <main className="flex w-full flex-col items-center gap-5 mb-5  xl:gap-6 ">
             <div className="col w-full">
-                <HeroSection image= {<ImageHero/>}>
+                <HeroSection image={<ImageHero />}>
                     <SearchPanel />
                 </HeroSection>
                 <AsSeenInSection />
+                <TravelerTrustMessage />
             </div>
             <section className="w-full">
                 <div className="w-full">
