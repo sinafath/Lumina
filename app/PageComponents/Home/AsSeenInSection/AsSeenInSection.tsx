@@ -1,7 +1,8 @@
-import CarouselDots from "@/app/components/CarouselDots/CarouselDots";
-import { ContainerAsSeenIn,Heading,Logo,LogoContainer,Message,Count,CarouselDotsContainer } from "./";
+import CarouselDots from "@/components/CarouselDots/CarouselDots";
+import { ContainerAsSeenIn, Heading, Logo, LogoContainer, Message, Count, CarouselDotsContainer } from "./";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
- function AsSeenInSection() {
+function AsSeenInSection() {
     return (
         <>
             <ContainerAsSeenIn>
@@ -9,13 +10,27 @@ import { ContainerAsSeenIn,Heading,Logo,LogoContainer,Message,Count,CarouselDots
                     As seen in
                 </Heading>
                 <LogoContainer>
-                        <Logo
-                            src="/Image 6.png"
-                            alt="image 6"
-                        />
+                    <Logo
+                        src="/Image 6.png"
+                        alt="image 6"
+                    />
                 </LogoContainer>
+                <Carousel>
+                    <CarouselContent>
+                        {[1, 2, 3, 4].map((item) => (
+                            <CarouselItem key={item}>
+                                <Logo
+                                    src="/Image 6.png"
+                                    alt="image 6"
+                                />
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious />
+                    <CarouselNext />
+                </Carousel>
                 <CarouselDotsContainer>
-                  <CarouselDots />
+                    <CarouselDots />
                 </CarouselDotsContainer>
             </ContainerAsSeenIn>
             <Message>
