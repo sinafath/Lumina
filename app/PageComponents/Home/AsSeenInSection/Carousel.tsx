@@ -24,7 +24,7 @@ function Carousel({ children }: { children: React.ReactNode }) {
     return (
         <CarouselComponent
             setApi={setApi}
-            className="w-full py-2.5"
+            className="w-full "
             opts={{ loop: true, duration: 60 }}
             plugins={[plugin.current]}
             onMouseEnter={plugin.current.stop}
