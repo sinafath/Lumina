@@ -1,18 +1,13 @@
-import { ReactNode } from "react";
-import { SmallArrow } from "../Icons/Arrows";
+import { cn } from "@/lib/utils";
 
 type H2Props = {
-    children: ReactNode;
+    children: string;
     className?: string;
 };
 
-
-function H2({ children, className = "" }: H2Props) {
-    return (
-        <h2 className={`text-3xl leading-tight text-white lg:text-[2.75rem] ${className}` }>
-            {children}
-        </h2>
-    );
+function H2({ children, className }: H2Props) {
+    return <h2 className={cn("text-2xl text-white md:text-[1.75rem] ", className)}>{children}</h2>
 }
-export default H2
-export type { H2Props }
+
+export type {H2Props};
+export default H2;

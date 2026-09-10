@@ -1,4 +1,5 @@
-import { Container,HeroTextContent,ContentColumn,H2,ParagraphBig ,ArrowButtonBig} from "./";
+import { H1 } from "@/components/Titltes";
+import { Container,HeroTextContent,ContentColumn,ParagraphBig ,ArrowButtonBig} from "./";
 
  function HeroSection({children,image}: {children?: React.ReactNode,image?: React.ReactNode}) {
     return (
@@ -6,11 +7,11 @@ import { Container,HeroTextContent,ContentColumn,H2,ParagraphBig ,ArrowButtonBig
             <ContentColumn>
                 {children}
                 <HeroTextContent>
-                    <H2>
+                    <H1>
                         Discover<br />
                         Extraordinary <br />
                         Moments
-                    </H2>
+                    </H1>
                     <ParagraphBig>
                         Experiences crafted for <br /> those who seek more
                     </ParagraphBig>

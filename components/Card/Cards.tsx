@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 type CardsProps = {
     children: ReactNode;
+    className?: string;
 };
 
-function Cards({ children }: CardsProps) {
-    return <div className="border border-[#AAA] lg:border-0">{children}</div>;
+function Cards({ children, className }: CardsProps) {
+    return <div className={cn("border border-[#AAA] lg:border-0", className)}>{children}</div>;
 }
 
 export default Cards;

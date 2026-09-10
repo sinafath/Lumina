@@ -5,7 +5,8 @@ import {
     CarouselProvider,
 } from "@/components/Carousel";
 import { CarouselContent } from "@/components/ui/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating, Title } from "@/components/Card";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/components/Card";
+import {H3} from "@/components/Titltes/index"
 
 const experiences = [
     {
@@ -43,7 +44,7 @@ function FeaturedExperienceSection() {
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard key={key}>
                                         <CardDetails>
-                                            <Title>{title}</Title>
+                                            <H3>{title}</H3>
                                             <DetailsRow>
                                                 <Metadata>{details}</Metadata>
                                                 {rating && <Rating>{rating}</Rating>}

@@ -1,9 +1,9 @@
-import type { HTMLAttributes } from "react";
+import  { H2Props,H2 } from "@/components/Titltes";
 
-export function Heading({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
+export function Heading({ className = "", ...props }: H2Props) {
     return (
-        <div
-            className={`flex h-[43px] w-full cursor-pointer items-center justify-center overflow-hidden px-3 text-center text-lg text-white ${className}`}
+        <H2
+            className={`flex h-[43px] lg:h-[60px] w-full items-center justify-center px-3 ${className}`}
             {...props}
         />
     );
