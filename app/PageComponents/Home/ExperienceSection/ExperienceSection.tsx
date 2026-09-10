@@ -1,19 +1,11 @@
-import CarouselPaginationContainer, { CarouselPaginationBordered } from "@/components/Carousel/CarouselPaginationContainer";
-import { CarouselPaginationBordered } from "@/components/Carousel/CarouselPaginationContainer";
-import CarouselPagination from "@/components/Carousel/CarouselPagination";
-import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import CarouselProvider from "@/components/Carousel/CarouselContext";
-import { cn } from "@/lib/utils";
-import Carousel from "@/components/Carousel/Carousel";
-import { ExperienceCard, ExperienceCardDetails, ExperienceCardImage } from "./index";
-
-type ExperienceSectionProps = {
-    title: string;
-    details: string;
-    image: string;
-    rating?: string;
-    action?: string;
-};
+import {
+    Carousel,
+    CarouselPagination,
+    CarouselPaginationBordered,
+    CarouselProvider,
+} from "@/components/Carousel";
+import { CarouselContent } from "@/components/ui/carousel";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating, Title } from "@/components/Card";
 
 const experiences = [
     {
@@ -43,28 +35,31 @@ const experiences = [
 
 function ExperienceSection() {
     return (
-        <section className="w-full">
+        <section>
             <CarouselProvider>
-                <div className="border border-[#AAA] lg:border-0">
+                <Cards>
                     <Carousel >
                         <CarouselContent className="lg:gap-5 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
-                                <CarouselItem key={key} className={cn("lg:basis-[calc((100%-3.75rem)/4)] lg:border lg:border-[#AAA]")}>
-                                    <ExperienceCard>
-                                        <ExperienceCardDetails title={title} details={details} rating={rating} />
-                                        <ExperienceCardImage src={image} alt={title} />
-                                    </ExperienceCard>
-                                </CarouselItem>
+                                <CarouselCard key={key}>
+                                        <CardDetails>
+                                            <Title>{title}</Title>
+                                            <DetailsRow>
+                                                <Metadata>{details}</Metadata>
+                                                {rating && <Rating>{rating}</Rating>}
+                                            </DetailsRow>
+                                        </CardDetails>
+                                        <CardImage src={image} alt={title} />
+                                </CarouselCard>
                             )
                             )}
                         </CarouselContent>
                     </Carousel>
-                </div>
+                </Cards>
                 <CarouselPaginationBordered>
                     <CarouselPagination />
                 </CarouselPaginationBordered>
             </CarouselProvider>
-
         </section>
     );
 }
