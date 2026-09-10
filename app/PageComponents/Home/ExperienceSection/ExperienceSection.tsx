@@ -1,9 +1,11 @@
 import CarouselPaginationContainer, { CarouselPaginationBordered } from "@/components/Carousel/CarouselPaginationContainer";
+import { CarouselPaginationBordered } from "@/components/Carousel/CarouselPaginationContainer";
 import CarouselPagination from "@/components/Carousel/CarouselPagination";
 import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import CarouselProvider from "@/components/Carousel/CarouselContext";
 import { cn } from "@/lib/utils";
 import Carousel from "@/components/Carousel/Carousel";
+import { ExperienceCard, ExperienceCardDetails, ExperienceCardImage } from "./index";
 
 type ExperienceSectionProps = {
     title: string;
@@ -42,25 +44,16 @@ const experiences = [
 function ExperienceSection() {
     return (
         <section className="w-full">
-
             <CarouselProvider>
-                <div className="border border-[#AAA] lg:border-0  ">
-
+                <div className="border border-[#AAA] lg:border-0">
                     <Carousel >
                         <CarouselContent className="lg:gap-5 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
-                                <CarouselItem key={key} className={cn(" lg:basis-1/4  lg:border  lg:border-[#AAA] ")}>
-                                    <div className="flex flex-col items-start justify-between gap-1  p-3">
-                                        <h2 className="text-lg text-white">{title}</h2>
-                                        <div className=" flex flex-row  justify-between items-start w-full">
-                                            <p className="text-base text-[#EBEBEA]">{details}</p>
-                                            <span className="text-base text-[#F4B942]">{rating}</span>
-
-                                        </div>
-                                    </div>
-                                    <div className="border-t border-[#AAA] p-3">
-                                        <img src={image} className="h-[283px] w-full object-cover" alt={title} />
-                                    </div>
+                                <CarouselItem key={key} className={cn("lg:basis-[calc((100%-3.75rem)/4)] lg:border lg:border-[#AAA]")}>
+                                    <ExperienceCard>
+                                        <ExperienceCardDetails title={title} details={details} rating={rating} />
+                                        <ExperienceCardImage src={image} alt={title} />
+                                    </ExperienceCard>
                                 </CarouselItem>
                             )
                             )}

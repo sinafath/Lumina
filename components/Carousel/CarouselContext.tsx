@@ -9,12 +9,13 @@ type CarouselContextValue = {
     setCurrent: SetState<number>
     setCount: SetState<number>
     setApi: SetState<CarouselApi | undefined>
+    api: CarouselApi
 }
 
 
-export const CarouselContext = createContext<CarouselContextValue | undefined>(undefined)
+ const CarouselContext = createContext<CarouselContextValue | undefined>(undefined)
 
-export function useCarouselContext() {
+ function useCarouselContext() {
 
     const context = useContext(CarouselContext)
 
@@ -40,10 +41,11 @@ function CarouselProvider({ children }: { children: React.ReactNode }) {
         })
     }, [api])
     return (
-        <CarouselContext.Provider value={{ current, count, setCount, setCurrent, setApi }}>
+        <CarouselContext.Provider value={{ current, count, setCount, setCurrent, setApi,api }}>
             {children}
         </CarouselContext.Provider>
     )
 }
 
+export { useCarouselContext ,CarouselContext}
 export default CarouselProvider

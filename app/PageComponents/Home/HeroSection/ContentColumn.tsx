@@ -5,5 +5,5 @@ type ChildrenProps = {
 };
 
 export function ContentColumn({ children }: ChildrenProps) {
-    return <div className="w-full">{children}</div>;
+    return <div className="md:basis-1/2">{children}</div>;
 }

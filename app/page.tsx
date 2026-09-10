@@ -18,16 +18,15 @@ export default function HomePage() {
                 <TravelerTrustMessage />
             </div>
             <ExperienceSection />
+            <ExperienceSection />
             <section className="w-full">
-                <div className="mt-5 w-full">
-                    <ExperienceCard
+                  <ExperienceCard
                         title="Exclusive Events"
                         details="The world's most sought-after moments."
                         action="more"
                         image="/Jedvillejo4sbyp8kiooeunsplash1.png"
                     />
                     <CarouselDots />
-                </div>
             </section>
             <Testimonial />
             <TrustFeature />
