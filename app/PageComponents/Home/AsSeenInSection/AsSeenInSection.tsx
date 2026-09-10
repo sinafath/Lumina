@@ -3,6 +3,7 @@ import { ContainerAsSeenIn, Heading, Logo, Carousel } from "./";
 import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import CarouselPaginationContainer from "@/components/Carousel/CarouselPaginationContainer";
 import CarouselProvider from "@/components/Carousel/CarouselContext";
+import { cn } from "cn";
 
 
 
@@ -16,7 +17,7 @@ function AsSeenInSection() {
                 <Carousel>
                     <CarouselContent>
                         {[1, 2, 3, 4].map((item) => (
-                            <CarouselItem className=" lg:basis-1/4" key={item}>
+                            <CarouselItem className={cn(item !== 4 && "lg:border-e"," lg:basis-1/4  lg:border-[#AAA] ")} key={item}>
                                 <Logo
                                     src="/Image 6.png"
                                     alt="image 6"
