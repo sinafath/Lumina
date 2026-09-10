@@ -1,4 +1,5 @@
 import { HeroSection, ImageHero, SearchPanel, AsSeenInSection } from "./PageComponents/Home";
+import ExperienceSection from "./PageComponents/Home/ExperienceSection/ExperienceSection";
 import {
     CarouselDots,
     ExperienceCard,
@@ -20,12 +21,8 @@ export default function HomePage() {
             </div>
             <section className="w-full">
                 <div className="w-full">
-                    <ExperienceCard
-                        title="Private Sunset Yacht"
-                        details="Dubai • 4 hours"
-                        rating="★ 4.98 (33)"
-                        image="/Ameinshareef77hlih5xlq_igunsplash1.png"
-                    />
+                    
+                    <ExperienceSection />
                     <CarouselDots />
                 </div>
                 <div className="mt-5 w-full">
