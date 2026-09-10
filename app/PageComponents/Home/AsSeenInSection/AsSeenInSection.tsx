@@ -1,9 +1,10 @@
 import CarouselPagination from "@/components/Carousel/CarouselPagination";
-import { ContainerAsSeenIn, Heading, Logo, Carousel } from "./";
+import { ContainerAsSeenIn, Heading, Logo,  } from "./";
 import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import CarouselPaginationContainer from "@/components/Carousel/CarouselPaginationContainer";
 import CarouselProvider from "@/components/Carousel/CarouselContext";
 import { cn } from "cn";
+import AutoplayCarousel from "@/components/Carousel/AutoplayCarousel";
 
 
 
@@ -14,7 +15,7 @@ function AsSeenInSection() {
                 As seen in
             </Heading>
             <CarouselProvider>
-                <Carousel>
+                <AutoplayCarousel>
                     <CarouselContent>
                         {[1, 2, 3, 4].map((item) => (
                             <CarouselItem className={cn(item !== 4 && "lg:border-e"," lg:basis-1/4  lg:border-[#AAA] ")} key={item}>
@@ -25,7 +26,7 @@ function AsSeenInSection() {
                             </CarouselItem>
                         ))}
                     </CarouselContent>
-                </Carousel>
+                </AutoplayCarousel>
                 <CarouselPaginationContainer>
                     <CarouselPagination />
                 </CarouselPaginationContainer>

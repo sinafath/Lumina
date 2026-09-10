@@ -1,5 +1,4 @@
-import { HeroSection, ImageHero, SearchPanel, AsSeenInSection } from "./PageComponents/Home";
-import ExperienceSection from "./PageComponents/Home/ExperienceSection/ExperienceSection";
+import { HeroSection, ImageHero, SearchPanel, AsSeenInSection, ExperienceSection, TravelerTrustMessage } from "./PageComponents/Home";
 import {
     CarouselDots,
     ExperienceCard,
@@ -7,7 +6,6 @@ import {
     Testimonial,
     TrustFeature,
 } from "./PageComponents/Home/LuminaSections";
-import TravelerTrustMessage from "./PageComponents/Home/TravelerTrust/TravelerTrust";
 
 export default function HomePage() {
     return (
@@ -19,12 +17,8 @@ export default function HomePage() {
                 <AsSeenInSection />
                 <TravelerTrustMessage />
             </div>
+            <ExperienceSection />
             <section className="w-full">
-                <div className="w-full">
-                    
-                    <ExperienceSection />
-                    <CarouselDots />
-                </div>
                 <div className="mt-5 w-full">
                     <ExperienceCard
                         title="Exclusive Events"
