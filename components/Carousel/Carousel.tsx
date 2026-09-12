@@ -9,7 +9,7 @@ function Carousel(props: ComponentProps<typeof CarouselComponent>) {
     return (
         <CarouselComponent
             setApi={setApi}
-            opts={{ loop: true, breakpoints: { "(min-width: 1024px)": { active: false } } }}
+            opts={{      breakpoints: { "(min-width: 1024px)": { active: false } } }}
             {...props} />
 
     );

@@ -10,6 +10,7 @@ type CarouselCardProps = {
 function CarouselCard({ children, className }: CarouselCardProps) {
     return (
         <CarouselItem
+            as="article"
             className={cn(
                 "lg:basis-[calc((100%-3.75rem)/4)] lg:border lg:border-[#AAA]",
                 className,

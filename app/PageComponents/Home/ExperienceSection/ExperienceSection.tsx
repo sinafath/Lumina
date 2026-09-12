@@ -6,7 +6,7 @@ import {
 } from "@/components/Carousel";
 import { CarouselContent } from "@/components/ui/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/components/Card";
-import { H4 } from "@/components/Titltes";
+import { H3 } from "@/components/Titltes";
 
 const experiences = [
     {
@@ -36,7 +36,7 @@ const experiences = [
 
 function ExperienceSection() {
     return (
-        <section>
+        <section className="w-full">
             <CarouselProvider>
                 <Cards>
                     <Carousel >
@@ -44,7 +44,7 @@ function ExperienceSection() {
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard key={key}>
                                         <CardDetails>
-                                            <H4>{title}</H4>
+                                            <H3>{title}</H3>
                                             <DetailsRow>
                                                 <Metadata>{details}</Metadata>
                                                 {rating && <Rating>{rating}</Rating>}

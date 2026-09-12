@@ -1,9 +1,9 @@
-import  { H2Props,H2 } from "@/components/Titltes";
+import ParagraphSmall, { ParagraphSmallProps } from "@/components/Paragraphs/ParagraphSmall";
 
-export function Heading({ className = "", ...props }: H2Props) {
+export function Heading({ className = "", ...props }: ParagraphSmallProps) {
     return (
-        <H2
-            className={`flex h-[43px] lg:h-[60px] w-full items-center justify-center px-3 ${className}`}
+        <ParagraphSmall
+            className={`flex py-2 lg:py-3    w-full items-center justify-center px-3 ${className}`}
             {...props}
         />
     );

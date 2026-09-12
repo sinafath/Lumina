@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { SmallArrow } from "../Icons/Arrows";
 
 type H1Props = {
     children: ReactNode;

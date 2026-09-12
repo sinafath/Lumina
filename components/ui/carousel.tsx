@@ -155,11 +155,21 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
+type CarouselItemProps<T extends React.ElementType = "div"> = {
+  as?: T
+  className?: string
+} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className">
+
+function CarouselItem<T extends React.ElementType = "div">({
+  as,
+  className,
+  ...props
+}: CarouselItemProps<T>) {
   const { orientation } = useCarousel()
+  const Component = as || "div"
 
   return (
-    <div
+    <Component
       role="group"
       aria-roledescription="slide"
       data-slot="carousel-item"
@@ -235,6 +245,7 @@ function CarouselNext({
 
 export {
   type CarouselApi,
+  type CarouselItemProps,
   Carousel,
   CarouselContent,
   CarouselItem,

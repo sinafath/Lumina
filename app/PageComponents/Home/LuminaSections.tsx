@@ -52,30 +52,6 @@ type ExperienceCardProps = {
     action?: string;
 };
 
-export function ExperienceCard({ title, details, image, rating, action }: ExperienceCardProps) {
-    return (
-        <section className="border border-[#AAA]">
-            <div className="flex items-start justify-between gap-3 p-3">
-                <h2 className="text-lg text-white">{title}</h2>
-                {action ? <span className="text-base text-[#E8C670]">{action} →</span> : rating ? <span className="text-base text-[#F4B942]">{rating}</span> : null}
-                <p className="absolute -z-10">{details}</p>
-            </div>
-            <div className="border-t border-[#AAA] p-3">
-                <p className="mb-2 text-base text-[#EBEBEA]">{details}</p>
-                <img src={image} className="h-[283px] w-full object-cover" alt={title} />
-            </div>
-        </section>
-    );
-}
-
-export function CarouselDots({ dashed = false }: { dashed?: boolean }) {
-    return (
-        <div className={`flex justify-center gap-1 border-x border-b p-3 ${dashed ? "border-dashed border-[#AAA]" : "border-[#AAA]"}`} aria-label="Carousel pagination">
-            {[0, 1, 2, 3].map((dot) => <span key={dot} className="h-2.5 w-2.5 rounded-full border border-[#AAA]" />)}
-        </div>
-    );
-}
-
 export function Testimonial() {
     return (
         <section>
@@ -89,7 +65,6 @@ export function Testimonial() {
                     <p className="text-base text-[#D5D5D5]">Tuscany, Italy — June 2025</p>
                 </div>
             </div>
-            <CarouselDots />
         </section>
     );
 }
@@ -102,7 +77,6 @@ export function TrustFeature() {
                 <h2 className="text-lg text-white">Flawless</h2>
                 <p className="text-base text-[#EBEBEA]">white-glove concierge service and seamless booking experience.</p>
             </div>
-            <CarouselDots dashed />
         </section>
     );
 }

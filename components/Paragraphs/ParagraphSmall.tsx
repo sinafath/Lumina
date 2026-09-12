@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { SmallArrow } from "../Icons/Arrows";
 import { cn } from "@/lib/utils";
 
 type ParagraphSmallProps = {

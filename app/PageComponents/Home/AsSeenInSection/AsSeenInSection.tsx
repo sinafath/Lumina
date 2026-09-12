@@ -12,7 +12,7 @@ function AsSeenInSection() {
     return (
         <ContainerAsSeenIn>
             <Heading>
-                As seen in
+                As seen in:
             </Heading>
             <CarouselProvider>
                 <AutoplayCarousel>

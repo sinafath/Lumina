@@ -6,7 +6,8 @@ import {
 } from "@/components/Carousel";
 import { CarouselContent } from "@/components/ui/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/components/Card";
-import {H3} from "@/components/Titltes/index"
+import { H3 } from "@/components/Titltes/index"
+import { MediumArrow } from "@/components/Icons/Arrows";
 
 const experiences = [
     {
@@ -36,21 +37,23 @@ const experiences = [
 
 function FeaturedExperienceSection() {
     return (
-        <section>
+        <section className="w-full">
             <CarouselProvider>
                 <Cards>
                     <Carousel >
-                        <CarouselContent className="lg:gap-5 lg:w-full">
+                        <CarouselContent className="lg:gap-5 ms-0 lg:w-full lg:flex-wrap">
                             {experiences.map(({ title, details, image, rating }, key) => (
-                                <CarouselCard key={key}>
-                                        <CardDetails>
+                                <CarouselCard className="lg:basis-[calc((100%-1.25rem)/2)]  p-3" key={key}>
+                                    <CardDetails className="p-0 pb-2">
+                                        <DetailsRow>
                                             <H3>{title}</H3>
-                                            <DetailsRow>
-                                                <Metadata>{details}</Metadata>
-                                                {rating && <Rating>{rating}</Rating>}
-                                            </DetailsRow>
-                                        </CardDetails>
-                                        <CardImage src={image} alt={title} />
+                                            <a className=" text-[#E8C670] flex gap-1 items-center">
+                                                <span>more</span>
+                                             <MediumArrow className={{ path: "fill-[#E8C670]" }} />
+                                             </a>
+                                        </DetailsRow>
+                                    </CardDetails>
+                                    <CardImage className="border-t-0 p-0" src={image} alt={title} />
                                 </CarouselCard>
                             )
                             )}
