@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { HomeLayout } from "@/layout/Layout";
+import { HomeLayout } from "@/Layout/Layout";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
