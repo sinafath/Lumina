@@ -1,4 +1,4 @@
-import { SearchPanelContainer } from "./";
+import { SearchPanelContainer } from ".";
 import { Input,Inputs } from "@/components/Input";
 import ArrowButtonSmall from "@/components/Buttons/ArrowButtonSmall";
 

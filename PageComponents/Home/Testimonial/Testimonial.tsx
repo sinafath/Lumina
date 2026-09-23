@@ -15,13 +15,11 @@ import {
     CarouselProvider,
     Next,
     Previous,
-
 } from "@/components/Carousel";
 import {
     CarouselContent,
 } from "@/components/ui/carousel";
 import { Cards } from "@/components/Card";
-
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -93,8 +91,6 @@ function Testimonial() {
                 
                 <Next/>
             </CarouselProvider>
-            
-
         </Section>
     );
 }
