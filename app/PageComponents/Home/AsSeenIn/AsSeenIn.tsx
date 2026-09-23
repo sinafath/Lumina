@@ -1,5 +1,5 @@
 import CarouselPagination from "@/components/Carousel/CarouselPagination";
-import { ContainerAsSeenIn, Heading, Logo,  } from "./";
+import { ContainerAsSeenIn, Heading, Logo,  } from ".";
 import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import CarouselPaginationContainer from "@/components/Carousel/CarouselPaginationContainer";
 import CarouselProvider from "@/components/Carousel/CarouselContext";
@@ -8,7 +8,7 @@ import AutoplayCarousel from "@/components/Carousel/AutoplayCarousel";
 
 
 
-function AsSeenInSection() {
+function AsSeenIn() {
     return (
         <ContainerAsSeenIn>
             <Heading>
@@ -34,4 +34,4 @@ function AsSeenInSection() {
         </ContainerAsSeenIn>
     );
 }
-export default AsSeenInSection
+export default AsSeenIn

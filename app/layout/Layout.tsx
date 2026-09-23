@@ -1,16 +1,30 @@
 import { ReactNode } from "react";
-import { Header } from "./Header";
-import { Footer } from "./Footer";
+import { HostForm } from "../PageComponents/Home";
+import { Main, Footer, Header, LayoutShell } from "./index";
+
 type Main = {
     children: ReactNode;
 };
-export function Layout({ children }: Main) {
+
+function Layout({ children }: Main) {
     return (
-        <div className="flex min-h-screen w-full flex-col
-            items-start  xl:py-12.5 xl:px-22.5 overflow-x-hidden px-4 py-6 bg-[#1A1A1A]">
+        <LayoutShell>
             <Header />
-            {children}
+            <Main>{children}</Main>
             <Footer />
-        </div>
+        </LayoutShell>
     );
 }
+
+function HomeLayout({ children }: Main) {
+    return (
+        <LayoutShell>
+            <Header />
+            <Main>{children}</Main>
+            <HostForm />
+            <Footer />
+        </LayoutShell>
+    );
+}
+
+export { Layout, HomeLayout };

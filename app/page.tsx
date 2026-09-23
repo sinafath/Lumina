@@ -1,16 +1,13 @@
-import { HeroSection, ImageHero, SearchPanel, AsSeenInSection, ExperienceSection, TravelerTrustMessage, Testimonial, FeaturedExperienceSection, TrustFeature } from "./PageComponents/Home";
-import {
-    HostForm,
-} from "./PageComponents/Home/HostSection/HostSection";
+import { Hero, ImageHero, SearchPanel, AsSeenIn, ExperienceSection, TravelerTrustMessage, Testimonial, FeaturedExperienceSection, TrustFeature } from "./PageComponents/Home";
 
 export default function HomePage() {
     return (
-        <main className="flex w-full flex-col items-center gap-5 mb-5  xl:gap-6 ">
+        <>
             <section className="col w-full">
-                <HeroSection image={<ImageHero />}>
+                <Hero image={<ImageHero />}>
                     <SearchPanel />
-                </HeroSection>
-                <AsSeenInSection />
+                </Hero>
+                <AsSeenIn />
                 <TravelerTrustMessage />
             </section>
             <ExperienceSection />
@@ -19,7 +16,6 @@ export default function HomePage() {
                 <Testimonial />
                 <TrustFeature />
             </div>
-            <HostForm />
-        </main>
+        </>
     );
 }

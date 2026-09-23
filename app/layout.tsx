@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import "./globals.css";
-import { Layout } from "./layout/Layout";
+import { HomeLayout } from "./layout/Layout";
 import { cn } from "@/lib/utils";
 
 const googleSans = Google_Sans({
@@ -23,9 +23,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full",  googleSans.variable,"antialiased")}
     >
       <body>
-        <Layout>
+        <HomeLayout>
           {children}
-        </Layout>
+        </HomeLayout>
       </body>
     </html>
   );

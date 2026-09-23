@@ -1,7 +1,7 @@
 import { H1 } from "@/components/Titltes";
-import { Container,HeroTextContent,ContentColumn,ParagraphBig ,ArrowButtonBig} from "./";
+import { Container,HeroTextContent,ContentColumn,ParagraphBig ,ArrowButtonBig} from ".";
 
- function HeroSection({children,image}: {children?: React.ReactNode,image?: React.ReactNode}) {
+ function Hero({children,image}: {children?: React.ReactNode,image?: React.ReactNode}) {
     return (
         <Container>
             <ContentColumn>
@@ -25,4 +25,4 @@ import { Container,HeroTextContent,ContentColumn,ParagraphBig ,ArrowButtonBig} f
     );
 }
 
-export default HeroSection;
+export default Hero;

@@ -1,13 +1,13 @@
-import { SearchOption, SearchOptions, SearchPanelContainer,ArrowButtonSmall } from "./";
+import { Input, Inputs, SearchPanelContainer,ArrowButtonSmall } from "./";
 
 export function SearchPanel() {
     return (
         <SearchPanelContainer>
-            <SearchOptions>
+            <Inputs>
                 {["Where", "When", "Guests"].map((label) => (
-                    <SearchOption key={label} placeholder={label}/>
+                    <Input key={label} placeholder={label}/>
                 ))}
-            </SearchOptions>
+            </Inputs>
             <ArrowButtonSmall className="self-end">search</ArrowButtonSmall>
         </SearchPanelContainer>
     );

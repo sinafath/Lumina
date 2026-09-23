@@ -1,4 +1,4 @@
-export function Icon() {
+ function IconLumia() {
     return (
         <svg xmlns="http://www.w3.org/2000/svg" width="111" height="26" viewBox="0 0 111 26" fill="none">
             <path d="M0.5 24.96V0.959999H3.77V23.13H12.92L12.68 24.96H0.5Z" fill="#F4B942" stroke="#F4B942" strokeMiterlimit="10" />
@@ -11,10 +11,11 @@ export function Icon() {
     );
 }
 const links = ["Journal", "Experiences", "Destinations"]
-export function Header() {
+
+ function Header() {
     return (
         <header className="flex items-center justify-between border border-[#AAA] bg-[#333] p-4 w-full">
-            <Icon />
+            <IconLumia />
             <div className="flex items-center gap-4">
                 <div className=" hidden xl:flex items-center gap-3 ">
                     {links.map((link) => (<p key={link} className="text-[#EBEBEA] font-googleSans text-lg">
@@ -28,3 +29,6 @@ export function Header() {
         </header>
     );
 }
+export {IconLumia}
+
+export default Header

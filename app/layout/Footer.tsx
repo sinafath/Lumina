@@ -5,7 +5,7 @@ const footerGroups = [
     ["Support", "Help Center", "Safety & Trust", "Privacy Policy", "Terms of Service"],
 ];
 
-export function Footer() {
+ function Footer() {
     return (
         <footer className="border border-[#AAA] p-3 w-full">
             <div className="mb-4">
@@ -30,3 +30,5 @@ export function Footer() {
         </footer>
     );
 }
+
+export default Footer
