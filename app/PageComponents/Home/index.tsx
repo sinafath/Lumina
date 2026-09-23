@@ -1,4 +1,3 @@
-export { default as HostForm }  from "../../layout/HostForm";
 export { default as ImageHero } from "./ImageHero/ImageHero";
 export { default as Hero } from "./Hero/Hero";
 export { default as SearchPanel } from "./SearchPanel/SearchPanel";

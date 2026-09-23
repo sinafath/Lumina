@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
-import { HostForm } from "../PageComponents/Home";
-import { Main, Footer, Header, LayoutShell } from "./index";
+import { Main, Footer, Header, LayoutShell, HostForm } from "./index";
 
 type Main = {
     children: ReactNode;
