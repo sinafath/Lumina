@@ -13,9 +13,14 @@ import {
     CarouselPagination,
     CarouselPaginationBordered,
     CarouselProvider,
+    Next,
+    Previous,
+
 } from "@/components/Carousel";
-import { CarouselContent } from "@/components/ui/carousel";
-import { Cards  } from "@/components/Card";
+import {
+    CarouselContent,
+} from "@/components/ui/carousel";
+import { Cards } from "@/components/Card";
 
 const testimonials = [
     {
@@ -49,9 +54,19 @@ function Testimonial() {
     return (
         <Section>
             <CarouselProvider>
-                <Cards>
-                    <Carousel >
-                        <CarouselContent className="-ms-0">
+                
+                <Previous/>
+                <Cards className=" lg:w-[calc(100%-7.8125rem)]">
+                    <Carousel opts={{ loop: true, align: "start", breakpoints: { "(min-width: 1024px)": { slidesToScroll: 2, loop: false }, } }}>
+                        <CarouselContent className="
+                                ms-0
+                                grid
+                                grid-flow-col
+                                grid-rows-1
+                                gap-3
+                                auto-cols-[100%]
+                                lg:grid-rows-2
+                            ">
                             {testimonials.map(({ name, role, quote, date }) => (
                                 <Card key={name}>
                                     <Content>
@@ -59,19 +74,27 @@ function Testimonial() {
                                             <ParagraphSmall>{name}</ParagraphSmall>
                                             <Role>{role}</Role>
                                         </Identity>
-                                        <Quote>{quote}</Quote>
-                                        <Date>{date}</Date>
+                                        <div className="flex flex-col gap-1">
+                                            <Quote>{quote}</Quote>
+                                            <Date>{date}</Date>
+                                        </div>
                                     </Content>
                                 </Card>
                             ))}
                         </CarouselContent>
                     </Carousel>
+                    <div>
+                    </div>
+
                 </Cards>
                 <CarouselPaginationBordered>
                     <CarouselPagination />
                 </CarouselPaginationBordered>
+                
+                <Next/>
             </CarouselProvider>
-         
+            
+
         </Section>
     );
 }

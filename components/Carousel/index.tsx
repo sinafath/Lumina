@@ -10,3 +10,5 @@ export {
     default as CarouselPaginationContainer,
     CarouselPaginationBordered,
 } from "./CarouselPaginationContainer";
+export { default as Next } from "./Next";
+export { default as Previous } from "./Previous";

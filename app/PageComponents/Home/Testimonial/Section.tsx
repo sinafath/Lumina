@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type { HTMLAttributes } from "react";
 
 function Section({ className = "", ...props }: HTMLAttributes<HTMLElement>) {
-    return <section className={cn("w-full",className)} {...props} />;
+    return <section className={cn("w-full lg:p-4 lg:gap-6 lg:border lg:flex lg:items-center  lg:border-[#AAA] lg:basis-1/2",className)} {...props} />;
 }
 
 export default Section;

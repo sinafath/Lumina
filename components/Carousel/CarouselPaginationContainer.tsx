@@ -8,7 +8,7 @@ type CarouselPaginationContainerProps = HTMLAttributes<HTMLDivElement> & {
 function CarouselPaginationContainer({ className = "", ...props }
     : CarouselPaginationContainerProps) {
     return <div
-        className={cn("flex w-full h-[2.125rem] items-center justify-center lg:hidden",
+        className={cn("flex w-full h-8.5 items-center justify-center lg:hidden",
             className)} {...props} />;
 }
 

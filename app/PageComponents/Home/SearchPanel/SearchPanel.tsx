@@ -5,9 +5,7 @@ export function SearchPanel() {
         <SearchPanelContainer>
             <SearchOptions>
                 {["Where", "When", "Guests"].map((label) => (
-                    <SearchOption key={label} type="button">
-                        {label}
-                    </SearchOption>
+                    <SearchOption key={label} placeholder={label}/>
                 ))}
             </SearchOptions>
             <ArrowButtonSmall className="self-end">search</ArrowButtonSmall>

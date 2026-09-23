@@ -1,8 +1,7 @@
-import { HeroSection, ImageHero, SearchPanel, AsSeenInSection, ExperienceSection, TravelerTrustMessage,Testimonial, FeaturedExperienceSection} from "./PageComponents/Home";
+import { HeroSection, ImageHero, SearchPanel, AsSeenInSection, ExperienceSection, TravelerTrustMessage, Testimonial, FeaturedExperienceSection, TrustFeature } from "./PageComponents/Home";
 import {
     HostForm,
-    TrustFeature,
-} from "./PageComponents/Home/LuminaSections";
+} from "./PageComponents/Home/HostSection/HostSection";
 
 export default function HomePage() {
     return (
@@ -16,8 +15,10 @@ export default function HomePage() {
             </section>
             <ExperienceSection />
             <FeaturedExperienceSection />
-            <Testimonial />
-            <TrustFeature />
+            <div className="w-full flex flex-col lg:flex-row gap-5">
+                <Testimonial />
+                <TrustFeature />
+            </div>
             <HostForm />
         </main>
     );

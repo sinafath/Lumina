@@ -6,7 +6,7 @@ type ChildrenProps = {
 
 export function ImageControl({ children }: ChildrenProps) {
     return (
-        <div className="absolute start-6 top-6 lg:start-[2.375rem] lg:top-auto lg:bottom-[2.5rem]  h-[1.5625rem] w-[1.5625rem] md:w-[2.5rem] md:h-[2.5rem] flex items-center justify-center">
+        <div className="absolute inset-s-6 top-6 lg:inset-s-9.5 lg:top-auto lg:bottom-10  h-6.25 w-6.25 md:w-10 md:h-10 flex items-center justify-center">
             {children}
         </div>
     );

@@ -15,7 +15,7 @@ function ImageHero(){
                 </ImageFrame>
                 <ImageControl>
                     <RoundButton>
-                        <Polygon className="mt-0.5 ms-0.5 md:w-[1.375rem] md:h-[1.375rem]" />
+                        <Polygon className="mt-0.5 ms-0.5 md:w-5.5 md:h-5.5" />
                     </RoundButton>
                 </ImageControl>
             </ImageColumn>

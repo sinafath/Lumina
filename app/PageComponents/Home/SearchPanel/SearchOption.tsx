@@ -1,9 +1,9 @@
-import type { ButtonHTMLAttributes } from "react";
+import type {InputHTMLAttributes } from "react";
 
-export function SearchOption({ className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+export function SearchOption({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
     return (
-        <button
-            className={`border-b border-[#AAAAAA] pb-2 w-full lg:h-[35px] text-left text-lg text-[#EBEBEA] ${className}`}
+        <input
+            className={`border-b border-[#AAAAAA] pb-2 w-full lg:h-8.75 text-left text-lg text-[#EBEBEA] placeholder:text-[#EBEBEA] ${className}`}
             {...props}
         />
     );

@@ -7,3 +7,4 @@ export { default as ExperienceSection } from "./ExperienceSection/ExperienceSect
 export { default as TravelerTrustMessage } from "./TravelerTrust/TravelerTrust";
 export { default as FeaturedExperienceSection } from "./FeaturedExperienceSection/FeaturedExperienceSection";
 export { default as Testimonial } from "./Testimonial/Testimonial";
+export { default as TrustFeature } from "./TrustFeature/TrustFeature";
