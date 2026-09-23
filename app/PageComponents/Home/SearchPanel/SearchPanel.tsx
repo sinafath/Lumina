@@ -1,4 +1,6 @@
-import { Input, Inputs, SearchPanelContainer,ArrowButtonSmall } from "./";
+import { SearchPanelContainer } from "./";
+import { Input,Inputs } from "@/components/Input";
+import ArrowButtonSmall from "@/components/Buttons/ArrowButtonSmall";
 
 export function SearchPanel() {
     return (
