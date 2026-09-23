@@ -5,3 +5,5 @@ export { default as SearchPanel } from "./SearchPanel/SearchPanel";
 export { default as AsSeenInSection } from "./AsSeenInSection/AsSeenInSection";
 export { default as ExperienceSection } from "./ExperienceSection/ExperienceSection";
 export { default as TravelerTrustMessage } from "./TravelerTrust/TravelerTrust";
+export { default as FeaturedExperienceSection } from "./FeaturedExperienceSection/FeaturedExperienceSection";
+export { default as Testimonial } from "./Testimonial/Testimonial";

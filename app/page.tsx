@@ -1,8 +1,6 @@
-import { HeroSection, ImageHero, SearchPanel, AsSeenInSection, ExperienceSection, TravelerTrustMessage } from "./PageComponents/Home";
-import FeaturedExperienceSection from "./PageComponents/Home/FeaturedExperienceSection/FeaturedExperienceSection";
+import { HeroSection, ImageHero, SearchPanel, AsSeenInSection, ExperienceSection, TravelerTrustMessage,Testimonial, FeaturedExperienceSection} from "./PageComponents/Home";
 import {
     HostForm,
-    Testimonial,
     TrustFeature,
 } from "./PageComponents/Home/LuminaSections";
 

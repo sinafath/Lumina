@@ -9,10 +9,10 @@ const ExperienceCard= ()=>(
                     </p>
                 </div>
                 <div className="flex justify-between items-start w-full">
-                  <p className="text-[#EBEBEA] font-googleSans text-base  h-full">
+                  <p className="text-[#EBEBEA] font-googleSans   h-full">
                     Lapland • 8 hours
                   </p>
-                  <p className="text-[#F4B942] font-googleSans text-base w-fit">
+                  <p className="text-[#F4B942] font-googleSans  w-fit">
                     ★ 4.38 &#40;12&#41;
                   </p>
                 </div>
@@ -133,7 +133,7 @@ export function Footer() {
           </svg>
         </div>
       </div>
-      <p className="text-[#FFF] font-googleSans text-base w-fit">
+      <p className="text-[#FFF] font-googleSans  w-fit">
         Extraordinary moments, impeccably curated.
       </p>
     </div>
@@ -141,11 +141,11 @@ export function Footer() {
         {footerGroups.map(([title, ...links]) => (
           <section key={title} className="flex py-3 px-3 flex-col items-start gap-3 border border-[#AAA] w-full h-full">
             <h2 className="text-white font-googleSans text-2xl w-fit">{title}</h2>
-            <div className="flex flex-col items-start gap-2 w-fit">{links.map((link) => <p key={link} className="text-[#D5D5D5] font-googleSans text-base w-fit">{link}</p>)}</div>
+            <div className="flex flex-col items-start gap-2 w-fit">{links.map((link) => <p key={link} className="text-[#D5D5D5] font-googleSans  w-fit">{link}</p>)}</div>
           </section>
         ))}
       </div>
-      <div className="mt-3 border-t border-[#AAA] pt-3 text-center text-base text-white">© 2026 Lumina Experiences. All rights reserved. Dubai</div>
+      <div className="mt-3 border-t border-[#AAA] pt-3 text-center  text-white">© 2026 Lumina Experiences. All rights reserved. Dubai</div>
     </footer>
   );
 }
@@ -463,18 +463,18 @@ export default function Frame32() {
                       <p className="text-[#FFF] font-googleSans text-xl w-full">
                         Sophia Laurent
                       </p>
-                      <p className="text-[#EBEBEA] font-googleSans text-base w-full">
+                      <p className="text-[#EBEBEA] font-googleSans  w-full">
                         CEO &amp; Founder, Lumière Paris{" "}
                       </p>
                     </div>
                   </div>
                   <div className="flex flex-col justify-center items-start gap-1 w-full">
-                    <p className="text-[#FFF] font-googleSans text-base w-full">
+                    <p className="text-[#FFF] font-googleSans  w-full">
                       Lumina didn’t just organize a trip — they created a memory
                       I’ll cherish forever. The private chef’s dinner in the
                       vineyards of Tuscany was flawless from start to finish.
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Tuscany, Italy — June 2025
                     </p>
                   </div>
@@ -486,19 +486,19 @@ export default function Frame32() {
                       <p className="text-[#FFF] font-googleSans text-xl w-full">
                         Alexander Chen
                       </p>
-                      <p className="text-[#D5D5D5] font-googleSans text-base w-full">
+                      <p className="text-[#D5D5D5] font-googleSans  w-full">
                         Managing Partner, Vertex Capital
                       </p>
                     </div>
                   </div>
                   <div className="flex flex-col justify-center items-start gap-1 w-full">
-                    <p className="text-[#FFF] font-googleSans text-base w-full">
+                    <p className="text-[#FFF] font-googleSans  w-full">
                       The private helicopter transfer to our overwater villa in
                       the Maldives was seamless. Everything was taken care of
                       with such attention to detail. I’ve never experienced
                       service like this.
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Maldives — March 2025
                     </p>
                   </div>
@@ -541,7 +541,7 @@ export default function Frame32() {
                           Memories That Last
                         </p>
                       </button>
-                      <p className="text-[#EBEBEA] font-googleSans text-base w-full text-center">
+                      <p className="text-[#EBEBEA] font-googleSans  w-full text-center">
                         We craft stories, not just trips. Every journey is
                         designed to be unforgettable.
                       </p>
@@ -592,7 +592,7 @@ export default function Frame32() {
                           Curated by Insiders
                         </p>
                       </button>
-                      <p className="text-[#EBEBEA] font-googleSans text-base w-full text-center">
+                      <p className="text-[#EBEBEA] font-googleSans  w-full text-center">
                         Every experience is personally vetted by our network of
                         local experts and tastemakers.
                       </p>
@@ -624,7 +624,7 @@ export default function Frame32() {
                           Flawless
                         </p>
                       </button>
-                      <p className="text-[#EBEBEA] font-googleSans text-base w-full text-center">
+                      <p className="text-[#EBEBEA] font-googleSans  w-full text-center">
                         white-glove concierge service and seaml-ess booking
                         experience.
                       </p>
@@ -654,7 +654,7 @@ export default function Frame32() {
                           Exclusivity Redefined
                         </p>
                       </button>
-                      <p className="text-[#EBEBEA] font-googleSans text-base w-full text-center">
+                      <p className="text-[#EBEBEA] font-googleSans  w-full text-center">
                         Private access to places and moments not available to
                         the public.
                       </p>
@@ -689,7 +689,7 @@ export default function Frame32() {
                     </p>
                   </div>
                   <div className="flex items-start border-b border-b-[#AAA] w-full h-[72px]">
-                    <p className="text-[#EBEBEA] font-googleSans text-base w-fit">
+                    <p className="text-[#EBEBEA] font-googleSans  w-fit">
                       Description
                     </p>
                   </div>
@@ -810,7 +810,7 @@ export default function Frame32() {
                     </svg>
                   </div>
                 </div>
-                <p className="text-[#FFF] font-googleSans text-base w-fit">
+                <p className="text-[#FFF] font-googleSans  w-fit">
                   Extraordinary moments, impeccably curated.
                 </p>
               </div>
@@ -821,16 +821,16 @@ export default function Frame32() {
                   </p>
                   <div className="flex items-center gap-3 w-fit">
                     <div className="flex flex-col items-start gap-2 w-fit">
-                      <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                      <p className="text-[#D5D5D5] font-googleSans  w-fit">
                         All Experiences
                       </p>
-                      <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                      <p className="text-[#D5D5D5] font-googleSans  w-fit">
                         Destinations
                       </p>
-                      <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                      <p className="text-[#D5D5D5] font-googleSans  w-fit">
                         Private Escapes
                       </p>
-                      <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                      <p className="text-[#D5D5D5] font-googleSans  w-fit">
                         Seasonal Journeys
                       </p>
                     </div>
@@ -841,16 +841,16 @@ export default function Frame32() {
                     Learn
                   </p>
                   <div className="flex flex-col items-start gap-2 w-fit">
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Journal  
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Travel Guides
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Our Curators
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Stories
                     </p>
                   </div>
@@ -860,16 +860,16 @@ export default function Frame32() {
                     Company
                   </p>
                   <div className="flex flex-col items-start gap-2 w-fit">
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       About Us
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Careers
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Press
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Contact
                     </p>
                   </div>
@@ -879,34 +879,34 @@ export default function Frame32() {
                     Support
                   </p>
                   <div className="flex flex-col items-start gap-2 w-fit">
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Help Center
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Safety &amp; Trust
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Privacy Policy
                     </p>
-                    <p className="text-[#D5D5D5] font-googleSans text-base w-fit">
+                    <p className="text-[#D5D5D5] font-googleSans  w-fit">
                       Terms of Service
                     </p>
                   </div>
                 </div>
               </div>
               <div className="flex pt-3 justify-between items-end border-t border-t-[#AAA] w-full">
-                <p className="text-[#FFF] font-googleSans text-base w-[471px]">
+                <p className="text-[#FFF] font-googleSans  w-[471px]">
                   © 2026 Lumina Experiences. All rights reserved. Dubai{" "}
                 </p>
                 <div className="flex justify-end items-center w-full">
-                  <p className="text-[#FFF] font-googleSans text-base w-fit">
+                  <p className="text-[#FFF] font-googleSans  w-fit">
                     {" "}
                     &#91;Instagram&#93;
                   </p>
-                  <p className="text-[#FFF] font-googleSans text-base w-fit">
+                  <p className="text-[#FFF] font-googleSans  w-fit">
                      &#91;Pinterest&#93;
                   </p>
-                  <p className="text-[#FFF] font-googleSans text-base w-fit">
+                  <p className="text-[#FFF] font-googleSans  w-fit">
                      &#91;LinkedIn&#93;
                   </p>
                 </div>

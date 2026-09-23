@@ -1,7 +1,7 @@
 "use client";
 import { useCarouselContext } from "@/components/Carousel/CarouselContext";
 import { Carousel as CarouselComponent } from "@/components/ui/carousel";
-import { ComponentProps} from "react";
+import { ComponentProps } from "react";
 
 
 function Carousel(props: ComponentProps<typeof CarouselComponent>) {
@@ -9,7 +9,7 @@ function Carousel(props: ComponentProps<typeof CarouselComponent>) {
     return (
         <CarouselComponent
             setApi={setApi}
-            opts={{      breakpoints: { "(min-width: 1024px)": { active: false } } }}
+            opts={{ loop: true, breakpoints: { "(min-width: 1024px)": { active: false } } }}
             {...props} />
 
     );

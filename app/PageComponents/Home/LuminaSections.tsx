@@ -29,20 +29,6 @@ function ArrowButton({ children, className = "" }: ArrowButtonProps) {
 
 
 
-export function Hero() {
-    return (
-        <section className="bg-linear-to-b from-[#333333] to-[#0c0c0c] p-3">
-            <div className="flex flex-col items-start gap-3">
-                <h1 className="text-4xl text-white">Discover Extraordinary Moments</h1>
-                <p className="text-xl text-[#EBEBEA]">Experiences crafted for those who seek more</p>
-                <ArrowButton>Explore Experiences</ArrowButton>
-            </div>
-            <div className="relative mt-3 border-t border-[#AAA] pt-3">
-                <img src="/Image3.png" className="h-36 w-full object-cover" alt="A curated Lumina experience" />
-            </div>
-        </section>
-    );
-}
 
 type ExperienceCardProps = {
     title: string;
@@ -59,10 +45,10 @@ export function Testimonial() {
                 <div className="flex flex-col gap-3 p-4">
                     <div>
                         <p className="text-lg text-white">Sophia Laurent</p>
-                        <p className="text-base text-[#EBEBEA]">CEO &amp; Founder, Lumière Paris</p>
+                        <p className="  text-[#EBEBEA]">CEO &amp; Founder, Lumière Paris</p>
                     </div>
-                    <p className="text-base text-white">Lumina didn&apos;t just organize a trip — they created a memory I&apos;ll cherish forever. The private chef&apos;s dinner in the vineyards of Tuscany was flawless from start to finish.</p>
-                    <p className="text-base text-[#D5D5D5]">Tuscany, Italy — June 2025</p>
+                    <p className="  text-white">Lumina didn&apos;t just organize a trip — they created a memory I&apos;ll cherish forever. The private chef&apos;s dinner in the vineyards of Tuscany was flawless from start to finish.</p>
+                    <p className="  text-[#D5D5D5]">Tuscany, Italy — June 2025</p>
                 </div>
             </div>
         </section>
@@ -75,7 +61,7 @@ export function TrustFeature() {
             <div className="flex w-full min-h-[141px] flex-col items-center justify-center gap-4 border border-dashed border-[#AAA] bg-[#1A1A1A] p-3 text-center">
                 <span className="text-3xl text-[#666]">✓</span>
                 <h2 className="text-lg text-white">Flawless</h2>
-                <p className="text-base text-[#EBEBEA]">white-glove concierge service and seamless booking experience.</p>
+                <p className="  text-[#EBEBEA]">white-glove concierge service and seamless booking experience.</p>
             </div>
         </section>
     );
@@ -87,9 +73,9 @@ export function HostForm() {
             <h2 className="text-2xl text-white">Become a Host</h2>
             <form className="mt-4 flex flex-col gap-5">
                 {["Name", "Type of Experience", "Email"].map((label) => (
-                    <label key={label} className="border-b border-[#AAA] pb-2 text-base text-[#EBEBEA]">{label}<input aria-label={label} className="block w-full bg-transparent outline-none" /></label>
+                    <label key={label} className="border-b border-[#AAA] pb-2  text-[#EBEBEA]">{label}<input aria-label={label} className="block w-full bg-transparent outline-none" /></label>
                 ))}
-                <label className="flex h-[72px] items-start border-b border-[#AAA] text-base text-[#EBEBEA]">Description<textarea aria-label="Description" className="block h-full w-full resize-none bg-transparent outline-none" /></label>
+                <label className="flex h-[72px] items-start border-b border-[#AAA]  text-[#EBEBEA]">Description<textarea aria-label="Description" className="block h-full w-full resize-none bg-transparent outline-none" /></label>
                 <ArrowButton>Submit</ArrowButton>
             </form>
         </section>
@@ -108,17 +94,17 @@ export function Footer() {
         <footer className="border border-[#AAA] p-3 w-full">
             <div className="mb-4">
                 <div className="text-xl font-bold text-[#F4B942]">Lumina</div>
-                <p className="mt-2 text-base text-white">Extraordinary moments, impeccably curated.</p>
+                <p className="mt-2  text-white">Extraordinary moments, impeccably curated.</p>
             </div>
             <div className="flex flex-col gap-2">
                 {footerGroups.map(([title, ...links]) => (
                     <section key={title} className="border border-[#AAA] p-2">
                         <h2 className="text-xl text-white">{title}</h2>
-                        <div className="mt-2 flex flex-col gap-2">{links.map((link) => <p key={link} className="text-base text-[#D5D5D5]">{link}</p>)}</div>
+                        <div className="mt-2 flex flex-col gap-2">{links.map((link) => <p key={link} className="  text-[#D5D5D5]">{link}</p>)}</div>
                     </section>
                 ))}
             </div>
-            <div className="mt-3 border-t border-[#AAA] pt-3 text-center text-base text-white">© 2026 Lumina Experiences. All rights reserved. Dubai</div>
+            <div className="mt-3 border-t border-[#AAA] pt-3 text-center  text-white">© 2026 Lumina Experiences. All rights reserved. Dubai</div>
         </footer>
     );
 }

@@ -6,7 +6,7 @@ type RatingProps = {
 };
 
 function Rating({ children, className }: RatingProps) {
-    return <span className={cn("text-base text-[#F4B942]", className)}>{children}</span>;
+    return <span className={cn("  text-[#F4B942]", className)}>{children}</span>;
 }
 
 export default Rating;

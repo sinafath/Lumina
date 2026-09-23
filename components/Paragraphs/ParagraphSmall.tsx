@@ -9,7 +9,7 @@ type ParagraphSmallProps = {
 
 function ParagraphSmall({ children, className = "" }: ParagraphSmallProps) {
     return (
-        <p className={cn("text-white text-base md:text-lg", className)}>
+        <p className={cn("text-white  md:text-lg", className)}>
             {children}
         </p>
     );
