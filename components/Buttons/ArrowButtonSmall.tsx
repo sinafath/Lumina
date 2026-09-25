@@ -8,7 +8,7 @@ type ArrowButtonSmallProps = {
 
 function ArrowButtonSmall({ children, className = "" }: ArrowButtonSmallProps) {
     return (
-        <button className={`cursor-pointer flex py-2 px-3 justify-center items-center gap-2 rounded-lg bg-[#E8C670] text-[#1A1A1A] text-lg ${className}`}>
+        <button className={`cursor-pointer w-fit flex py-2 px-3 justify-center items-center gap-2 rounded-sm bg-[#E8C670] text-[#1A1A1A] text-lg ${className}`}>
             {children}
             <PureSmallArrow/>
         </button>

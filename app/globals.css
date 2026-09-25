@@ -125,3 +125,51 @@
     @apply font-sans;
   }
 }
+@media (min-width: 1340px) {
+  html {
+    font-size: 100%;
+  }
+}
+
+@media (min-width: 1440px) {
+  html {
+    font-size: 108%;
+  }
+}
+
+@media (min-width: 1540px) {
+  html {
+    font-size: 118%;
+  }
+}
+@media (min-width: 1640px) {
+  html {
+    font-size: 128%;
+  }
+}
+@media (min-width: 1740px) {
+  html {
+    font-size: 138%;
+  }
+}
+@media (min-width: 1840px) {
+  html {
+    font-size: 148%;
+  }
+}
+@media (min-width: 1940px) {
+  html {
+    font-size: 158%;
+  }
+}
+@media (min-width: 2040px) {
+  html {
+    font-size: 168%;
+  }
+}
+@media (min-width: 2140px) {
+  html {
+    font-size: 178%;
+  }
+}
+

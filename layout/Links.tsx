@@ -1,3 +1,5 @@
+import Lumina from "@/components/Icons/Lumina";
+
 const linksGroups = [
     ["Shop", "All Experiences", "Destinations", "Private Escapes", "Seasonal Journeys"],
     ["Learn", "Journal", "Travel Guides", "Our Curators", "Stories"],
@@ -5,27 +7,38 @@ const linksGroups = [
     ["Support", "Help Center", "Safety & Trust", "Privacy Policy", "Terms of Service"],
 ];
 
- function Links() {
+function Links() {
     return (
-        <div className="border border-[#AAA] p-3 w-full">
+        <div className="border border-[#AAA] p-3 lg:p-4 w-full lg:flex-[2_1_0%] ">
             <div className="mb-4">
-                <div className="text-xl font-bold text-[#F4B942]">Lumina</div>
-                <p className="mt-2 text-white">Extraordinary moments, impeccably curated.</p>
+                <Lumina/>
+                <p className="mt-2 lg:mt-3 text-white">Extraordinary moments, impeccably curated.</p>
             </div>
-            <div className="flex flex-col gap-2 xl:flex-row">
+            <div className="flex flex-col gap-2 lg:gap-3 xl:flex-row">
                 {linksGroups.map(([title, ...links]) => (
-                    <section key={title} className="border xl:w-full border-[#AAA] p-2">
-                        <h2 className="text-xl text-white">{title}</h2>
-                        <div className="mt-2 flex flex-col gap-2">
+                    <section key={title} className="border flex flex-col gap-2 lg:gap-3 xl:w-full border-[#AAA] p-2 lg:p-3">
+                        <h2 className="text-xl lg:text-2xl text-white">{title}</h2>
+                        <div className="flex flex-col gap-2">
                             {links.map((link) => (
-                                <p key={link} className="text-[#D5D5D5]">{link}</p>
+                                <a key={link} className="text-[#D5D5D5]">{link}</a>
                             ))}
                         </div>
                     </section>
                 ))}
             </div>
-            <div className="mt-3 border-t border-[#AAA] pt-3 text-center text-white">
-                © 2026 Lumina Experiences. All rights reserved. Dubai
+            <div className="mt-3 border-t border-[#AAA] pt-3 text-center text-white   flex flex-col items-center lg:flex-row lg:justify-between">
+                <p>© 2026 Lumina Experiences. All rights reserved. Dubai</p>
+                <div className="flex gap-2">
+                    <p className="text-[#FFF] w-fit">
+                        &#91;Instagram&#93;
+                    </p>
+                    <p className="text-[#FFF]  w-fit">
+                        &#91;Pinterest&#93;
+                    </p>
+                    <p className="text-[#FFF] w-fit">
+                        &#91;LinkedIn&#93;
+                    </p>
+                </div>
             </div>
         </div>
     );

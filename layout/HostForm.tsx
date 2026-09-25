@@ -4,14 +4,16 @@ import { H2 } from "@/components/Titltes";
 
 
 
- function HostForm() {
+function HostForm() {
     return (
-        <section className="border border-[#AAA] p-3 w-full">
+        <section className="border border-[#AAA] p-3 w-full lg:flex-[1_1_0%] ">
             <H2>Become a Host</H2>
             <form className="mt-4 flex flex-col gap-5">
-                {["Name", "Type of Experience", "Email"].map((label) => (
-                    <Input key={label} placeholder={label} />
-                ))}
+                <div className="flex gap-5 xl:gap-2 flex-col xl:flex-row">
+                    <Input key={"Name"} placeholder={"Name"} />
+                    <Input key={"Type of Experience"} placeholder={"Type of Experience"} />
+                </div>
+                <Input key={"Email"} placeholder={"Email"} />
                 <textarea placeholder="Description" aria-label=" Description" className="text-white text-lg placeholder:text-[#EBEBEA] block  w-full resize-none bg-transparent outline-none  h-18 items-start border-b border-[#AAA] " />
                 <ArrowButtonSmall>Submit</ArrowButtonSmall>
             </form>
