@@ -12,7 +12,7 @@ import { H2 } from "@/components/Titltes";
                 {["Name", "Type of Experience", "Email"].map((label) => (
                     <Input key={label} placeholder={label} />
                 ))}
-                <textarea placeholder="Description" aria-label="text-[#EBEBEA] Description" className="placeholder:text-[#EBEBEA] block  w-full resize-none bg-transparent outline-none  h-18 items-start border-b border-[#AAA] " />
+                <textarea placeholder="Description" aria-label=" Description" className="text-white text-lg placeholder:text-[#EBEBEA] block  w-full resize-none bg-transparent outline-none  h-18 items-start border-b border-[#AAA] " />
                 <ArrowButtonSmall>Submit</ArrowButtonSmall>
             </form>
         </section>

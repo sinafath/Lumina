@@ -5,7 +5,7 @@ import {
     CarouselProvider,
 } from "@/components/Carousel";
 import { CarouselContent } from "@/components/ui/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/components/Card";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow } from "@/components/Card";
 import { H3 } from "@/components/Titltes/index"
 import { MediumArrow } from "@/components/Icons/Arrows";
 
