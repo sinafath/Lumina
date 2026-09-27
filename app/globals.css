@@ -125,7 +125,30 @@
     @apply font-sans;
   }
 }
-@media (min-width: 1340px) {
+
+@media (min-width: 393px) {
+  html {
+    font-size: 100%;
+  }
+}
+@media (min-width: 420px) {
+  html {
+    font-size: 107%;
+  }
+}
+@media (min-width: 440px) {
+  html {
+    font-size: 112%;
+  }
+}
+@media (min-width: 460px) {
+  html {
+    font-size: 117%;
+  }
+}
+
+
+@media (min-width: 640px) {
   html {
     font-size: 100%;
   }
@@ -133,43 +156,84 @@
 
 @media (min-width: 1440px) {
   html {
-    font-size: 108%;
+    font-size: 107%;
   }
 }
 
 @media (min-width: 1540px) {
   html {
-    font-size: 118%;
+    font-size: 115%;
   }
 }
 @media (min-width: 1640px) {
   html {
-    font-size: 128%;
+    font-size: 122%;
   }
 }
 @media (min-width: 1740px) {
   html {
-    font-size: 138%;
+    font-size: 130%;
   }
 }
 @media (min-width: 1840px) {
   html {
-    font-size: 148%;
+    font-size: 137%;
   }
 }
 @media (min-width: 1940px) {
   html {
-    font-size: 158%;
+    font-size: 145%;
   }
 }
 @media (min-width: 2040px) {
   html {
-    font-size: 168%;
+    font-size: 152%;
   }
 }
 @media (min-width: 2140px) {
   html {
-    font-size: 178%;
+    font-size: 160%;
+  }
+}
+@media (min-width: 2340px) {
+  html {
+    font-size: 175%;
+  }
+}
+@media (min-width: 2540px) {
+  html {
+    font-size: 190%;
+  }
+}
+@media (min-width: 2740px) {
+  html {
+    font-size: 204%;
+  }
+}
+@media (min-width: 3140px) {
+  html {
+    font-size: 234%;
+  }
+}
+
+@media (min-width: 3500px) {
+  html {
+    font-size: 261%;
+  }
+}
+@media (min-width: 4000px) {
+  html {
+    font-size: 299%;
+  }
+}
+@media (min-width: 5000px) {
+  html {
+    font-size: 373%;
+  }
+}
+@media (min-width: 6000px) {
+  html {
+    font-size: 448%;
   }
 }
 
