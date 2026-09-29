@@ -55,7 +55,10 @@ function Testimonial() {
                 
                 <Previous/>
                 <Cards className=" lg:w-[calc(100%-7.8125rem)]">
-                    <Carousel opts={{ loop: true, align: "start", breakpoints: { "(min-width: 1024px)": { slidesToScroll: 2, loop: false }, } }}>
+                    <Carousel
+                     opts={{ loop: true, align: "start",
+                      breakpoints: { "(min-width: 1024px)": 
+                      { slidesToScroll: 2, loop: false }, } }}>
                         <CarouselContent className="
                                 ms-0
                                 grid

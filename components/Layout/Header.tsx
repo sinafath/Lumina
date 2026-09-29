@@ -1,10 +1,10 @@
-import Lumina from "@/components/Icons/Lumina";
+import { Lumina } from "@/components/Icons";
 
 const links = ["Journal", "Experiences", "Destinations"]
 
  function Header() {
     return (
-        <header className="flex items-center justify-between border border-[#AAA] bg-[#333] p-4 w-full">
+        <header className="flex items-center justify-between border border-[#AAA] bg-[#333] p-3 lg:p-4 w-full">
             <Lumina />
             <div className="flex items-center gap-4">
                 <div className=" hidden xl:flex items-center gap-3 ">

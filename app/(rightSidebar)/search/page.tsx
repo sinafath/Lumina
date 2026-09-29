@@ -1,19 +1,8 @@
 
-import { CardDetails, CardImage,  DetailsRow, Rating } from "@/components/Card";
-import { PureSmallArrow } from "@/components/Icons/Arrows";
+import { CardDetails, CardImage, DetailsRow, Rating } from "@/components/Card";
 import { H3 } from "@/components/Titltes";
-import SearchButton from "@/pageComponents/search/SearchButton";
+import { OptionsButton, SearchButton } from "@/pageComponents/search";
 
-;
-function OptionsButton() {
-    return (
-        <button
-            className="flex justify-between p-3 items-center border w-full border-[#AAA] bg-[#E8C670] border-t-0 text-[#1A1A1A] text-lg ">
-            more options
-            <PureSmallArrow className={{ path: "fill-[#1A1A1A]" }} />
-        </button>
-    )
-}
 const experiences = [
     {
         title: "Private Sunset Yacht",
@@ -44,30 +33,36 @@ const experiences = [
     },
 ];
 
-export default function SaerchPage() {
+ function SaerchPage() {
     return (
         <>
-            <nav className="w-full">
+            <nav className="w-full xl:flex-[1_1_0%] 
+             md:flex md:flex-row xl:flex-col md:gap-4 md:mt-5 xl:mt-0">
                 <SearchButton />
                 <OptionsButton />
             </nav>
-            <main className="flex flex-col gap-4 w-full">
-                {experiences.map(({ title, details, price, image, rating }, key) => (<div className="border border-[#AAA] " key={key}>
-                    <CardDetails>
-                        <DetailsRow>
-                            <H3>{title}</H3>
-                            {rating && <Rating>{rating}</Rating>}
-                        </DetailsRow>
-                        <DetailsRow>
-                            <p className=" text-[#AAAAAA]">{details}</p>
-                            {price && <p className=" text-[#AAAAAA]">{price}</p>}
-                        </DetailsRow>
-                    </CardDetails>
-                    <CardImage src={image} alt={title} />
-                </div>
+            <main className="flex flex-col  w-full gap-4 md:flex-row 
+            md:flex-wrap xl:flex-[2_1_0%]">
+                {experiences.map(({ title, details, price, image, rating }, key) => (
+                    <div className="border w-full border-[#AAA] 
+                    md:basis-[calc((100%-1rem)/2)]" key={key}>
+                        <CardDetails>
+                            <DetailsRow>
+                                <H3>{title}</H3>
+                                {rating && <Rating>{rating}</Rating>}
+                            </DetailsRow>
+                            <DetailsRow>
+                                <p className=" text-[#AAAAAA]">{details}</p>
+                                {price && <p className=" text-[#AAAAAA]">{price}</p>}
+                            </DetailsRow>
+                        </CardDetails>
+                        <CardImage src={image} alt={title} />
+                    </div>
                 ))}
             </main>
 
         </>
     );
 }
+
+export default SaerchPage

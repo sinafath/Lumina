@@ -3,7 +3,7 @@ import { ImageColumn } from "./ImageColumn";
 import { ImageFrame } from "./ImageFrame";
 import { ImageControl } from "./ImageControl";
 import { RoundButton } from "./RoundButton";
-import Polygon from "@/components/Icons/Polygon";
+import { Polygon } from "@/components/Icons";
 
 export {
   ImageColumn,

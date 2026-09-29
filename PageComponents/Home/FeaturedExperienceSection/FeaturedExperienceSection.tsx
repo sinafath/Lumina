@@ -7,7 +7,7 @@ import {
 import { CarouselContent } from "@/components/ui/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow } from "@/components/Card";
 import { H3 } from "@/components/Titltes/index"
-import { MediumArrow } from "@/components/Icons/Arrows";
+import { MediumArrow } from "@/components/Icons";
 
 const experiences = [
     {
@@ -49,7 +49,7 @@ function FeaturedExperienceSection() {
                                             <H3>{title}</H3>
                                             <a className=" text-[#E8C670] flex gap-1 items-center lg:gap-2">
                                                 <span>more</span>
-                                             <MediumArrow className={{ path: "fill-[#E8C670]" }} />
+                                             <MediumArrow className={ "fill-[#E8C670]" } />
                                              </a>
                                         </DetailsRow>
                                     </CardDetails>
