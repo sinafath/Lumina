@@ -1,0 +1,18 @@
+import { CarouselContent } from "@/components/ui/carousel";
+import type { ComponentProps } from "react";
+
+function CarouselItems({
+    className = "",
+    wrapperClassName = "",
+    ...props
+}: ComponentProps<typeof CarouselContent>) {
+    return (
+        <CarouselContent
+            wrapperClassName={`lg:h-[stretch] ${wrapperClassName}`}
+            className={`lg:gap-3 lg:h-[stretch] lg:flex-wrap ${className}`}
+            {...props}
+        />
+    );
+}
+
+export default CarouselItems;
