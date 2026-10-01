@@ -15,8 +15,7 @@ type CarouselContextValue = {
     setCanScrollPrev: SetState<boolean>
     setCanScrollNext: SetState<boolean>
     scrollPrev: () => void
-    scrollNext: () => void
-    
+    scrollNext: () => void   
 }
 
 
@@ -36,7 +35,6 @@ function useCarouselContext() {
 function CarouselProvider({ children }: { children: React.ReactNode }) {
     const [current, setCurrent] = useState(0)
     const [count, setCount] = useState(0)
-
     const [canScrollPrev, setCanScrollPrev] = useState(false)
     const [canScrollNext, setCanScrollNext] = useState(false)
     const [api, setApi] = useState<CarouselApi>()
