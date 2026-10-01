@@ -35,7 +35,7 @@ const experiences = [
 
  function SaerchPage() {
     return (
-        <>
+        <div className=" flex w-full flex-col xl:py-5 items-center xl:items-start gap-5 xl:flex-row">
             <nav className="w-full xl:flex-[1_1_0%] 
              md:flex md:flex-row xl:flex-col md:gap-4 md:mt-5 xl:mt-0">
                 <SearchButton />
@@ -61,7 +61,7 @@ const experiences = [
                 ))}
             </main>
 
-        </>
+        </div>
     );
 }
 

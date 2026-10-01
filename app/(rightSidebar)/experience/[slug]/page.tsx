@@ -1,12 +1,15 @@
-import {  ImageHero,     TrustFeature } from "@/pageComponents/Home";
+import { ImageHero, TrustFeature } from "@/pageComponents/Home";
 import { Container } from "@/pageComponents/Home/Hero";
 
 export default function HomePage() {
     return (
-        <main className="flex flex-col">
-     
-            
+        <div className=" flex flex-col-reverse  w-full xl:py-5 items-center xl:items-start gap-5 xl:flex-row">
+            <nav className="w-full xl:flex-[1_1_0%] 
+             md:flex md:flex-row xl:flex-col md:gap-4 md:mt-5 xl:mt-0">
+            </nav>
+            <main className="flex flex-col">
                 <TrustFeature />
-        </main>
+            </main>
+        </div>
     );
 }
