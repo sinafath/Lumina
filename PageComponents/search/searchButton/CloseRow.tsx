@@ -8,7 +8,7 @@ type CloseRowProps = {
 
 function CloseRow({ className, children }: CloseRowProps) {
     return (
-        <div className={cn("flex w-full   flex-col items-end", className)}>
+        <div className={cn("flex w-full  md:hidden  flex-col items-end", className)}>
             {children}
         </div>
     );

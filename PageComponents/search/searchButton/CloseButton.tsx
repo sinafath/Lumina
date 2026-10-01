@@ -10,8 +10,6 @@ type CloseButtonProps = {
 function CloseButton({ className,IconClassName, setIsOpen }: CloseButtonProps) {
     return (
         <button
-            type="button"
-            aria-label="Close search options"
             onClick={() => setIsOpen(false)}
             className={cn("cursor-pointer", className)}
         >

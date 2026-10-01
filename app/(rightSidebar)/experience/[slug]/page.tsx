@@ -1,14 +1,12 @@
 import {  ImageHero,     TrustFeature } from "@/pageComponents/Home";
-import { Container } from "lucide-react";
+import { Container } from "@/pageComponents/Home/Hero";
 
 export default function HomePage() {
     return (
-        <>
-            <Container className="col w-full">
-                <ImageHero />
-            </Container>    
+        <main className="flex flex-col">
+     
             
                 <TrustFeature />
-        </>
+        </main>
     );
 }
