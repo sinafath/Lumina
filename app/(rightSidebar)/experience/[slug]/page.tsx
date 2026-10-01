@@ -1,6 +1,6 @@
 import { TrustFeature } from "@/pageComponents/Experience";
 
-export default function HomePage() {
+function ExperiencePage() {
     return (
         <div className=" flex flex-col-reverse  w-full py-5 items-center xl:items-start gap-5 xl:flex-row">
             <nav className="w-full xl:flex-[1_1_0%] 
@@ -13,3 +13,5 @@ export default function HomePage() {
         </div>
     );
 }
+
+export default ExperiencePage
