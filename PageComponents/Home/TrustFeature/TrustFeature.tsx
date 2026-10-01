@@ -50,8 +50,8 @@ function TrustFeature() {
                             {testimonials.map(({ name}) => (
                                 <FeatureCard key={name}>
                                     <CheckIcon />
-                                    <Heading />
-                                    <Description />
+                                    <Heading>Flawless</Heading>
+                                    <Description>white-glove concierge service and seamless booking experience.</Description>
                                 </FeatureCard>
                             ))}
                         </CarouselItems>

@@ -1,5 +1,7 @@
-function Description() {
-    return <p className="text-[#EBEBEA]">white-glove concierge service and seamless booking experience.</p>;
+import type { ReactNode } from "react";
+
+function Description({ children }: { children: ReactNode }) {
+    return <p className="text-[#EBEBEA]">{children}</p>;
 }
 
 export default Description;

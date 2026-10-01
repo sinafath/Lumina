@@ -1,1 +1,1 @@
-export { default as TrustFeature } from "./TrustFeature";
+export { default as TrustFeature } from "./TrustFeature/TrustFeature";
