@@ -1,13 +1,13 @@
-import { Links, HostForm, Main } from "@/components/Layout";
+import { Footer, Links, HostForm, Main } from "@/components/Layout";
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <>
       <Main>{children}</Main>
-      <footer className="flex flex-col gap-5 w-full xl:flex-row">
+      <Footer>
         <HostForm />
         <Links />
-      </footer>
+      </Footer>
     </>
   );
 }

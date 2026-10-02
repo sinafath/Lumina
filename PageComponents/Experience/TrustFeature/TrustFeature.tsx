@@ -45,7 +45,7 @@ function TrustFeature() {
                     <CarouselFrame>
                         <CarouselItems >
                             {testimonials.map(({ name}) => (
-                                <FeatureCard key={name}>
+                                <FeatureCard className="gap-4" key={name}>
                                     <CheckIcon />
                                     <Description>white-glove concierge service
                                          and seamless booking experience.</Description>

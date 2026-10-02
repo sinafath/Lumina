@@ -6,7 +6,7 @@ type ExperienceMainProps = {
 
 function ExperienceMain({ children }: ExperienceMainProps) {
     return (
-        <main className="flex flex-col w-full xl:flex-[2_1_0%]">
+        <main className="flex flex-col gap-5 w-full xl:flex-[2_1_0%]">
             {children}
         </main>
     );

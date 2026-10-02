@@ -1,4 +1,4 @@
-import ParagraphSmall from "@/components/Paragraphs/ParagraphSmall";
+import { ParagraphSmall } from "@/components/Paragraphs";
 import { Count, Message } from "./index";
 
 function TravelerTrustMessage() {

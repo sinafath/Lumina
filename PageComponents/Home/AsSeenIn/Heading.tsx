@@ -1,4 +1,4 @@
-import ParagraphSmall, { ParagraphSmallProps } from "@/components/Paragraphs/ParagraphSmall";
+import { ParagraphSmall, type ParagraphSmallProps } from "@/components/Paragraphs";
 
 export function Heading({ className = "", ...props }: ParagraphSmallProps) {
     return (

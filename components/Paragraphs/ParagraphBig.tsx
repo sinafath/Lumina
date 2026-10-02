@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 type ParagraphBigProps = {
     children: ReactNode;
@@ -8,7 +9,7 @@ type ParagraphBigProps = {
 
 function ParagraphBig({ children, className = "" }: ParagraphBigProps) {
     return (
-        <p className={`text-lg lg:text-2xl leading-tight text-[#EBEBEA]  ${className}` }>
+        <p className={cn("text-lg lg:text-2xl leading-tight text-[#EBEBEA]", className)}>
             {children}
         </p>
     );

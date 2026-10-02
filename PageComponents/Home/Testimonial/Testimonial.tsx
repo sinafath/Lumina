@@ -1,4 +1,4 @@
-import ParagraphSmall from "@/components/Paragraphs/ParagraphSmall";
+import { ParagraphSmall } from "@/components/Paragraphs";
 import {
     Card,
     Content,
