@@ -17,7 +17,8 @@ function Links() {
                 </div>
                 <div className="flex flex-col gap-2 lg:gap-3 md:flex-row md:flex-wrap lg:flex-nowrap">
                     {linksGroups.map(([title, ...links]) => (
-                        <section key={title} className="border md:w-[calc(50%-.4rem)] flex flex-col gap-2 lg:gap-3 xl:w-full border-[#AAA] p-2 lg:p-3">
+                        <section key={title} className="border md:w-[calc(50%-.4rem)] flex flex-col gap-2 lg:gap-3 
+                        xl:w-full border-[#AAA] p-2 lg:p-3">
                             <h2 className="text-xl lg:text-2xl text-white">{title}</h2>
                             <div className="flex flex-col gap-2">
                                 {links.map((link) => (
@@ -27,7 +28,8 @@ function Links() {
                         </section>
                     ))}
                 </div>
-                <div className="mt-3 border-t border-[#AAA] pt-3 text-center text-white   flex flex-col items-center lg:flex-row lg:justify-between">
+                <div className="mt-3 border-t border-[#AAA] pt-3 text-center text-white  
+                 flex flex-col items-center lg:flex-row lg:justify-between">
                     <p>© 2026 Lumina Experiences. All rights reserved. Dubai</p>
                     <div className="flex gap-2">
                         <p className="text-[#FFF] w-fit">

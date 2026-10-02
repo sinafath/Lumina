@@ -8,9 +8,9 @@ import {
     Description,
     FeatureCard,
     FeatureSection,
-    Heading,
     Pagination,
-} from "./index";
+} from "@/pageComponents/_share/Feature";
+import H3 from "@/components/Titltes/H3";
 
 const testimonials = [
     {
@@ -50,7 +50,7 @@ function TrustFeature() {
                             {testimonials.map(({ name}) => (
                                 <FeatureCard key={name}>
                                     <CheckIcon />
-                                    <Heading>Flawless</Heading>
+                                    <H3>Flawless</H3>
                                     <Description>white-glove concierge service and seamless booking experience.</Description>
                                 </FeatureCard>
                             ))}

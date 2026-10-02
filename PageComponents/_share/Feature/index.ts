@@ -5,5 +5,4 @@ export { default as CheckIcon } from "./CheckIcon";
 export { default as Description } from "./Description";
 export { default as FeatureCard } from "./FeatureCard";
 export { default as FeatureSection } from "./FeatureSection";
-export { default as Heading } from "./Heading";
 export { default as Pagination } from "./Pagination";

@@ -1,13 +1,13 @@
 
 import { CardDetails, CardImage, DetailsRow, Rating } from "@/components/Card";
 import {LeftSideBar} from "@/components/Layout";
+import { ParagraphGray } from "@/components/Paragraphs";
 import { H3 } from "@/components/Titltes";
 import {
-    LeftSideBarContainer,
-    LeftSideBarMain,
     OptionsButton,
     SearchButton,
 } from "@/pageComponents/Search";
+import { LeftSideBarContainer, LeftSideBarMain } from "@/pageComponents/Search/Layout";
 
 const experiences = [
     {
@@ -57,8 +57,8 @@ const experiences = [
                                 {rating && <Rating>{rating}</Rating>}
                             </DetailsRow>
                             <DetailsRow>
-                                <p className=" text-[#AAAAAA]">{details}</p>
-                                {price && <p className=" text-[#AAAAAA]">{price}</p>}
+                                <ParagraphGray>{details}</ParagraphGray>
+                                {price && <ParagraphGray>{price}</ParagraphGray>}
                             </DetailsRow>
                         </CardDetails>
                         <CardImage src={image} alt={title} />

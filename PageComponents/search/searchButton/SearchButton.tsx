@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { PureSmallArrow } from "@/components/Icons";
 import { Input } from "@/components/Input";
-import { CloseButton, CloseRow, ButtonForm, Inputs, SearchPanelContainer, MainButton } from ".";
+import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "../share";
+import ButtonForm from "./ButtonForm";
 function SearchButton() {
     const [isOpen, setIsOpen] = useState(false);
     return (
@@ -24,7 +25,9 @@ function SearchButton() {
                         <Input key={label} placeholder={label} />
                     ))}
                 </Inputs>
-                <ButtonForm />
+                <ButtonForm>
+                    search
+                    </ButtonForm>
             </SearchPanelContainer>
         </>
     );

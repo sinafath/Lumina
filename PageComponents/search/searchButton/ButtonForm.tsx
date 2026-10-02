@@ -1,7 +1,9 @@
 import ArrowButtonSmall from "@/components/Buttons/ArrowButtonSmall";
+import type { ArrowButtonSmallProps } from "@/components/Buttons/ArrowButtonSmall";
+import { cn } from "cn";
 
-function ButtonForm() {
-    return <ArrowButtonSmall className="self-end xl:self-start mt-3">search</ArrowButtonSmall>
+function ButtonForm({ className, children }: ArrowButtonSmallProps) {
+    return <ArrowButtonSmall className={cn("self-end xl:self-start mt-3",className)}>{children}</ArrowButtonSmall>
 
 }
 

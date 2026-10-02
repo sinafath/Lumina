@@ -1,12 +1,13 @@
-import { ExperienceContainer, ExperienceMain, TrustFeature } from "@/pageComponents/Experience";
+import { TrustFeature } from "@/pageComponents/Experience";
 import {LeftSideBar} from "@/components/Layout";
+import { ExperienceContainer, ExperienceMain } from "@/pageComponents/Experience/Layout";
 
 function ExperiencePage() {
     return (
         <ExperienceContainer>
             <LeftSideBar className=" mt-5">44</LeftSideBar>
             <ExperienceMain>
-                <TrustFeature />
+                <TrustFeature/>
             </ExperienceMain>
         </ExperienceContainer>
     );
