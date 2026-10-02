@@ -1,0 +1,15 @@
+import type { ReactNode } from "react";
+
+type ExperienceMainProps = {
+    children: ReactNode;
+};
+
+function ExperienceMain({ children }: ExperienceMainProps) {
+    return (
+        <main className="flex flex-col w-full xl:flex-[2_1_0%]">
+            {children}
+        </main>
+    );
+}
+
+export default ExperienceMain;

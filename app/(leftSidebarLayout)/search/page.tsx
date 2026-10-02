@@ -1,7 +1,13 @@
 
 import { CardDetails, CardImage, DetailsRow, Rating } from "@/components/Card";
+import {LeftSideBar} from "@/components/Layout";
 import { H3 } from "@/components/Titltes";
-import { OptionsButton, SearchButton } from "@/pageComponents/search";
+import {
+    LeftSideBarContainer,
+    LeftSideBarMain,
+    OptionsButton,
+    SearchButton,
+} from "@/pageComponents/search";
 
 const experiences = [
     {
@@ -33,16 +39,14 @@ const experiences = [
     },
 ];
 
- function SaerchPage() {
+ function SearchPage() {
     return (
-        <div className=" flex w-full flex-col xl:py-5 items-center xl:items-start gap-5 xl:flex-row">
-            <nav className="w-full xl:flex-[1_1_0%] 
-             md:flex md:flex-row xl:flex-col md:gap-4 md:mt-5 xl:mt-0">
+        <LeftSideBarContainer>
+            <LeftSideBar>
                 <SearchButton />
                 <OptionsButton />
-            </nav>
-            <main className="flex flex-col  w-full gap-4 md:flex-row 
-            md:flex-wrap xl:flex-[2_1_0%]">
+            </LeftSideBar>
+            <LeftSideBarMain>
                 {experiences.map(({ title, details, price, image, rating }, key) => (
                     <div className="border w-full border-[#AAA] 
                     md:basis-[calc((100%-1rem)/2)]" key={key}>
@@ -59,10 +63,9 @@ const experiences = [
                         <CardImage src={image} alt={title} />
                     </div>
                 ))}
-            </main>
-
-        </div>
+            </LeftSideBarMain>
+        </LeftSideBarContainer>
     );
 }
 
-export default SaerchPage
+export default SearchPage
