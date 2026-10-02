@@ -7,7 +7,7 @@ import {
     LeftSideBarMain,
     OptionsButton,
     SearchButton,
-} from "@/pageComponents/search";
+} from "@/pageComponents/Search";
 
 const experiences = [
     {
@@ -47,7 +47,8 @@ const experiences = [
                 <OptionsButton />
             </LeftSideBar>
             <LeftSideBarMain>
-                {experiences.map(({ title, details, price, image, rating }, key) => (
+                {experiences.map(({ title, details, price, image,
+                 rating }, key) => (
                     <div className="border w-full border-[#AAA] 
                     md:basis-[calc((100%-1rem)/2)]" key={key}>
                         <CardDetails>
