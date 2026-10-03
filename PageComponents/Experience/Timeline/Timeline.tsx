@@ -1,15 +1,14 @@
 import { CarouselProvider } from "@/components/Carousel";
-import {H3} from "@/components/Titltes/";
+import { H3 } from "@/components/Titltes/";
 import { CarouselContent } from "@/components/ui/carousel";
 
 import {
     CardsFrame,
     Description,
-    FeatureCard,
     FeatureSection,
-    Pagination,
 } from "@/pageComponents/_share/Feature";
-import {Carousel} from "./";
+import { Carousel, TimeLineCard } from "./";
+import Pagination from "../_share/Pagination";
 
 const testimonials = [
     {
@@ -42,14 +41,15 @@ function Timeline() {
     return (
         <FeatureSection>
             <CarouselProvider>
-                <CardsFrame>
+                <CardsFrame className="border-solid">
                     <Carousel>
                         <CarouselContent >
-                            {testimonials.map(({ name}) => (
-                                <FeatureCard className="gap-2 xl:text-start xl:flex-row min-h-auto xl:gap-3" key={name}>
+                            {testimonials.map(({ name }) => (
+                                <TimeLineCard key={name}>
                                     <H3>18:30</H3>
-                                    <Description >Private transfer from your hotel to the marina.</Description>
-                                </FeatureCard>
+                                    <Description >Private transfer from your
+                                        hotel to the marina.</Description>
+                                </TimeLineCard>
                             ))}
                         </CarouselContent>
                     </Carousel>

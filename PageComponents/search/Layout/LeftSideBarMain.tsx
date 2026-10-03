@@ -13,7 +13,7 @@ type LeftSideBarMainProps = {
 	return (
 		<main
 			className={cn(
-				"flex w-full flex-col gap-4 md:flex-row md:flex-wrap xl:flex-[2_1_0%]",		
+				"flex w-full flex-col gap-4 md:flex-row md:flex-wrap xl:flex-[2_1_0%] ",		
 				className,
 			)}
 		>

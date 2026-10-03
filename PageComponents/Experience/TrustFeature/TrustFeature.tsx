@@ -7,8 +7,8 @@ import {
     Description,
     FeatureCard,
     FeatureSection,
-    Pagination,
 } from "@/pageComponents/_share/Feature";
+import Pagination from "../_share/Pagination";
 
 const testimonials = [
     {
@@ -41,7 +41,7 @@ function TrustFeature() {
     return (
         <FeatureSection>
             <CarouselProvider>
-                <CardsFrame>
+                <CardsFrame className="border-solid">
                     <CarouselFrame>
                         <CarouselItems >
                             {testimonials.map(({ name}) => (
