@@ -1,8 +1,7 @@
 import { LeftSideBar } from "@/components/Layout";
-import { ExperienceContainer, ExperienceMain, ExperienceDescription, TrustFeature } from "@/pageComponents/Experience";
+import { ExperienceContainer, ExperienceMain, ExperienceDescription, TrustFeature, Timeline } from "@/pageComponents/Experience";
 import { H1 } from "@/components/Titltes";
 import { ParagraphSmall } from "@/components/Paragraphs";
-import { ImageColumn, ImageFrame } from "@/pageComponents/Home/ImageHero";
 import Image from "next/image";
 function ExperiencePage() {
     return (
@@ -25,13 +24,20 @@ function ExperiencePage() {
                             />
                         </div>
                     </div>
-                    <div className="flex   lg:px-4  w-full  md:border-[#AAA]  flex-col  gap-1 p-3">
+                    <div className="
+                    flex lg:px-4 w-full
+                  md:border-[#AAA]  
+                    flex-col gap-1 p-3">
                         <H1>Private Sunset Yacht</H1>
                         <ParagraphSmall>Dubai • 4 hours</ParagraphSmall>
-                        <ExperienceDescription />
+                        <ExperienceDescription
+                            preview="Discover the magic of the Mediterranean from a new perspective. Your private sunset yacht experience offers a secluded journey along the coast, away from crowded harbors and tourist boats"
+                            remainingDescription="Accompanied by an experienced captain and a professional crew, you will enjoy a three-hour cruise featuring premium open-bar service, a bespoke charcuterie and seafood platter, and comfortable lounging areas both on deck and in the salon. This is more than a boat ride — it is a private, tailored moment of tranquility and elegance designed for those who appreciate the finer things in life."
+                        />
                     </div>
                 </div>
                 <TrustFeature />
+                <Timeline />
             </ExperienceMain>
         </ExperienceContainer>
     );

@@ -1,7 +1,13 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-function Description({ children }: { children: ReactNode }) {
-    return <p className="text-[#EBEBEA]">{children}</p>;
+type DescriptionProps = {
+    children: ReactNode;
+    className?: string;
+};
+
+function Description({ children, className = "" }: DescriptionProps) {
+    return <p className={cn("text-[#EBEBEA]", className)}>{children}</p>;
 }
 
 export default Description;
