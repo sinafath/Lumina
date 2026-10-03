@@ -1,1 +1,1 @@
-export { default as CarouselItems } from "./CarouselItems";
+export { default as Carousel } from "./Carousel";
