@@ -12,9 +12,10 @@ import {
     CarouselPaginationBordered,
     CarouselProvider,
 } from "@/components/Carousel";
-import { Cards, DetailsRow } from "@/components/Card";
 import H3 from "@/components/Titltes/H3";
 import MoreLink from "@/components/Links/MoreLink";
+import DetailsRow from "./DetailsRow";
+import Cards from "./Cards";
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -35,8 +36,8 @@ function Comments() {
     return (
         <section>
             <CarouselProvider>
-                <Cards className="lg:border-0 lg:border-s lg:border-b">
-                    <DetailsRow className="p-4 pb-3 border-0 border-b lg:border lg:border-b-0 lg:border-s-0">
+                <Cards>
+                    <DetailsRow>
                         <H3 >Comments</H3>
                         <MoreLink href="/experience/private-sunset-yacht" />
                     </DetailsRow>
