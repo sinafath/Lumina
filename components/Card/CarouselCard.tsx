@@ -12,7 +12,7 @@ function CarouselCard({ children, className }: CarouselCardProps) {
         <CarouselItem
             as="article"
             className={cn(
-                "lg:basis-[calc((100%-3.75rem)/4)] lg:border lg:border-[#AAA]",
+                " lg:border lg:border-[#AAA]",
                 className,
             )}
         >

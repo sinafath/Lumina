@@ -1,13 +1,14 @@
 import { ParagraphSmall } from "@/components/Paragraphs";
 import {
     Card,
+    CarouselContent,
     Content,
     Date,
     Identity,
     Quote,
     Role,
     Section,
-} from "./index";
+} from "../../_share/Comment/index";
 import {
     Carousel,
     CarouselPagination,
@@ -16,9 +17,6 @@ import {
     Next,
     Previous,
 } from "@/components/Carousel";
-import {
-    CarouselContent,
-} from "@/components/ui/carousel";
 import { Cards } from "@/components/Card";
 const testimonials = [
     {
@@ -59,15 +57,7 @@ function Testimonial() {
                      opts={{ loop: true, align: "start",
                       breakpoints: { "(min-width: 1024px)": 
                       { slidesToScroll: 2, loop: false }, } }}>
-                        <CarouselContent className="
-                                ms-0
-                                grid
-                                grid-flow-col
-                                grid-rows-1
-                                gap-3
-                                auto-cols-[100%]
-                                lg:grid-rows-2
-                            ">
+                        <CarouselContent>
                             {testimonials.map(({ name, role, quote, date }) => (
                                 <Card key={name}>
                                     <Content>

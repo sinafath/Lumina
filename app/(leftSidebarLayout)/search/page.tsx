@@ -46,11 +46,10 @@ const experiences = [
                 <SearchButton />
                 <OptionsButton />
             </LeftSideBar>
-            <LeftSideBarMain>
+            <LeftSideBarMain className="md:grid md:grid-cols-2" >
                 {experiences.map(({ title, details, price, image,
                  rating }, key) => (
-                    <div className="border w-full border-[#AAA] 
-                    md:basis-[calc((100%-1rem)/2)]" key={key}>
+                    <article className="border w-full border-[#AAA]" key={key}>
                         <CardDetails>
                             <DetailsRow>
                                 <H3>{title}</H3>
@@ -62,7 +61,7 @@ const experiences = [
                             </DetailsRow>
                         </CardDetails>
                         <CardImage src={image} alt={title} />
-                    </div>
+                    </article>
                 ))}
             </LeftSideBarMain>
         </LeftSideBarContainer>

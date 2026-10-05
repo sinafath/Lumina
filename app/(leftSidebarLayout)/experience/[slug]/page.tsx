@@ -3,6 +3,8 @@ import { ExperienceContainer, ExperienceMain, ExperienceDescription, TrustFeatur
 import { H1 } from "@/components/Titltes";
 import { ParagraphSmall } from "@/components/Paragraphs";
 import Image from "next/image";
+import Testimonial from "@/pageComponents/Home/Testimonial/Testimonial";
+import Comments from "@/pageComponents/Experience/Comments/Comments";
 function ExperiencePage() {
     return (
         <ExperienceContainer>
@@ -37,6 +39,7 @@ function ExperiencePage() {
                     </div>
                 </div>
                 <TrustFeature />
+                <Comments/>
                 <Timeline />
             </ExperienceMain>
         </ExperienceContainer>

@@ -1,4 +1,4 @@
-import { CarouselProvider } from "@/components/Carousel";
+import { CarouselProvider, Next, Previous } from "@/components/Carousel";
 import { H3 } from "@/components/Titltes/";
 import { CarouselContent } from "@/components/ui/carousel";
 
@@ -40,10 +40,11 @@ const testimonials = [
 function Timeline() {
     return (
         <FeatureSection>
-            <CarouselProvider>
+            <CarouselProvider>     
+            <Previous className="rounded-none  h-[stetch]"/>
                 <CardsFrame className="border-solid">
                     <Carousel>
-                        <CarouselContent >
+                        <CarouselContent className="lg:-ms-1">
                             {testimonials.map(({ name }) => (
                                 <TimeLineCard key={name}>
                                     <H3>18:30</H3>
@@ -55,6 +56,8 @@ function Timeline() {
                     </Carousel>
                 </CardsFrame>
                 <Pagination />
+                
+            <Next className="rounded-none h-[stetch] "/>
             </CarouselProvider>
         </FeatureSection>
     );

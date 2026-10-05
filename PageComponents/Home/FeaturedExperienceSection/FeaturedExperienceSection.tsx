@@ -41,9 +41,9 @@ function FeaturedExperienceSection() {
             <CarouselProvider>
                 <Cards>
                     <Carousel >
-                        <CarouselContent className="lg:gap-5 ms-0 lg:w-full lg:flex-wrap">
+                        <CarouselContent className="lg:gap-5 ms-0 lg:w-full lg:grid lg:grid-cols-2">
                             {experiences.map(({ title, details, image, rating }, key) => (
-                                <CarouselCard className="lg:basis-[calc((100%-1.25rem)/2)]  p-3 lg:ps-4 lg:p-4" key={key}>
+                                <CarouselCard className="p-3 lg:ps-4 lg:p-4" key={key}>
                                     <CardDetails className="p-0 pb-2  lg:p-0 lg:pb-3">
                                         <DetailsRow>
                                             <H3>{title}</H3>

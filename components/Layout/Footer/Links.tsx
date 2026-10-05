@@ -15,9 +15,9 @@ function Links() {
                     <Lumina/>
                     <p className="mt-2 lg:mt-3 text-white">Extraordinary moments, impeccably curated.</p>
                 </div>
-                <div className="flex flex-col gap-2 lg:gap-3 md:flex-row md:flex-wrap lg:flex-nowrap">
+                <div className="flex flex-col gap-2 lg:gap-3 md:grid md:grid-cols-2 lg:flex lg:flex-row">
                     {linksGroups.map(([title, ...links]) => (
-                        <section key={title} className="border md:w-[calc(50%-.4rem)] flex flex-col gap-2 lg:gap-3 
+                        <article key={title} className="border flex flex-col lg:w-full gap-2 lg:gap-3 
                         xl:w-full border-[#AAA] p-2 lg:p-3">
                             <h2 className="text-xl lg:text-2xl text-white">{title}</h2>
                             <div className="flex flex-col gap-2">
@@ -25,7 +25,7 @@ function Links() {
                                     <a key={link} className="text-[#D5D5D5]">{link}</a>
                                 ))}
                             </div>
-                        </section>
+                        </article>
                     ))}
                 </div>
                 <div className="mt-3 border-t border-[#AAA] pt-3 text-center text-white  

@@ -9,7 +9,7 @@ function CarouselItems({
     return (
         <CarouselContent
             wrapperClassName={`lg:h-[stretch] ${wrapperClassName}`}
-            className={`lg:gap-3 lg:h-[stretch] lg:flex-wrap ${className}`}
+            className={`lg:gap-3 lg:h-[stretch] lg:grid lg:grid-cols-2 ${className}`}
             {...props}
         />
     );
