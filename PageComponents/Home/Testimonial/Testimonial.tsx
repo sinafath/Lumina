@@ -2,7 +2,6 @@ import { ParagraphSmall } from "@/components/Paragraphs";
 import {
     Card,
     CarouselContent,
-    Content,
     Date,
     Identity,
     Quote,
@@ -50,38 +49,38 @@ function Testimonial() {
     return (
         <Section>
             <CarouselProvider>
-                
-                <Previous/>
+
+                <Previous />
                 <Cards className=" lg:w-[calc(100%-7.8125rem)]">
                     <Carousel
-                     opts={{ loop: true, align: "start",
-                      breakpoints: { "(min-width: 1024px)": 
-                      { slidesToScroll: 2, loop: false }, } }}>
+                        opts={{
+                            loop: true, align: "start",
+                            breakpoints: {
+                                "(min-width: 1024px)":
+                                    { slidesToScroll: 2, loop: false },
+                            }
+                        }}>
                         <CarouselContent>
                             {testimonials.map(({ name, role, quote, date }) => (
                                 <Card key={name}>
-                                    <Content>
-                                        <Identity>
-                                            <ParagraphSmall>{name}</ParagraphSmall>
-                                            <Role>{role}</Role>
-                                        </Identity>
-                                        <div className="flex flex-col gap-1">
-                                            <Quote>{quote}</Quote>
-                                            <Date>{date}</Date>
-                                        </div>
-                                    </Content>
+                                    <Identity>
+                                        <ParagraphSmall>{name}</ParagraphSmall>
+                                        <Role>{role}</Role>
+                                    </Identity>
+                                    <div className="flex flex-col gap-1">
+                                        <Quote>{quote}</Quote>
+                                        <Date>{date}</Date>
+                                    </div>
                                 </Card>
                             ))}
                         </CarouselContent>
                     </Carousel>
-                 
-
                 </Cards>
                 <CarouselPaginationBordered>
                     <CarouselPagination />
                 </CarouselPaginationBordered>
-                
-                <Next/>
+
+                <Next />
             </CarouselProvider>
         </Section>
     );

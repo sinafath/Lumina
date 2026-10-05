@@ -2,12 +2,9 @@ import { ParagraphSmall } from "@/components/Paragraphs";
 import {
     Card,
     CarouselContent,
-    Content,
     Date,
     Identity,
     Quote,
-    Role,
-    Section,
 } from "../../_share/Comment/index";
 import {
     Carousel,
@@ -15,7 +12,9 @@ import {
     CarouselPaginationBordered,
     CarouselProvider,
 } from "@/components/Carousel";
-import { Cards } from "@/components/Card";
+import { Cards, DetailsRow } from "@/components/Card";
+import H3 from "@/components/Titltes/H3";
+import MoreLink from "@/components/Links/MoreLink";
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -36,24 +35,26 @@ function Comments() {
     return (
         <section>
             <CarouselProvider>
-                <Cards>
+                <Cards className="lg:border-0 lg:border-s lg:border-b">
+                    <DetailsRow className="p-4 pb-3 border-0 border-b lg:border lg:border-b-0 lg:border-s-0">
+                        <H3 >Comments</H3>
+                        <MoreLink href="/experience/private-sunset-yacht" />
+                    </DetailsRow>
                     <Carousel>
                         <CarouselContent className="
                         gap-0
                         lg:grid-rows-none
-                                lg:grid-cols-2
+                        lg:grid-cols-2
                             ">
                             {testimonials.map(({ name, role, quote, date }) => (
-                                <Card key={name} className="lg:mx-0">
-                                    <Content>
-                                        <Identity>
-                                            <ParagraphSmall>{name}</ParagraphSmall>
-                                        </Identity>
-                                        <div className="flex flex-col gap-1">
-                                            <Quote>{quote}</Quote>
-                                            <Date>{date}</Date>
-                                        </div>
-                                    </Content>
+                                <Card key={name} className="lg:mx-0 lg:border-s-0 lg:border-b-0 lg:border-e">
+                                    <Identity>
+                                        <ParagraphSmall>{name}</ParagraphSmall>
+                                    </Identity>
+                                    <div className="flex flex-col gap-1">
+                                        <Quote>{quote}</Quote>
+                                        <Date>{date}</Date>
+                                    </div>
                                 </Card>
                             ))}
                         </CarouselContent>
