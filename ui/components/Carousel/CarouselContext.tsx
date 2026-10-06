@@ -54,6 +54,7 @@ function CarouselProvider({ children }: { children: React.ReactNode }) {
         api.on("select", () => {
             setCurrent(api.selectedScrollSnap() + 1)
         })
+        return () => api.destroy()
     }, [api])
     return (
         <CarouselContext.Provider 
