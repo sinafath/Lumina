@@ -1,6 +1,5 @@
 import { ParagraphSmall } from "@/components/Paragraphs";
 import {
-    Card,
     CarouselContent,
     Date,
     Identity,
@@ -14,8 +13,7 @@ import {
 } from "@/components/Carousel";
 import H3 from "@/components/Titltes/H3";
 import MoreLink from "@/components/Links/MoreLink";
-import DetailsRow from "./DetailsRow";
-import Cards from "./Cards";
+import { Cards, Card, DetailsRow } from "./"
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -48,7 +46,7 @@ function Comments() {
                         lg:grid-cols-2
                             ">
                             {testimonials.map(({ name, role, quote, date }) => (
-                                <Card key={name} className="lg:mx-0 lg:border-s-0 lg:border-b-0 lg:border-e">
+                                <Card key={name} >
                                     <Identity>
                                         <ParagraphSmall>{name}</ParagraphSmall>
                                     </Identity>
