@@ -5,6 +5,7 @@ import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import Image from "next/image";
 import Testimonial from "@/ui/pages/Home/Testimonial/Testimonial";
 import Comments from "@/ui/pages/Experience/Comments/Comments";
+import ExperienceSection from "@/ui/pages/Experience/ExperienceSection/ExperienceSection";
 function ExperiencePage() {
     return (
         <ExperienceContainer>
@@ -41,6 +42,7 @@ function ExperiencePage() {
                 <TrustFeature />
                 <Comments/>
                 <Timeline />
+                <ExperienceSection/>
             </ExperienceMain>
         </ExperienceContainer>
     );
