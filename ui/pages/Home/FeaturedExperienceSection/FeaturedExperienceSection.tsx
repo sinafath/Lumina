@@ -50,7 +50,7 @@ function FeaturedExperienceSection() {
                                             <MoreLink href="/experience/private-sunset-yacht" />
                                         </DetailsRow>
                                     </CardDetails>
-                                    <CardImage className="border-t-0 p-0 lg:p-0" ImageClassName="lg:h-[28.9375rem] h-[17.6875rem]" src={image} alt={title} />
+                                    <CardImage className="border-t-0 p-0 lg:p-0" imageClassName="lg:h-[28.9375rem] h-[17.6875rem]" src={image} alt={title} />
                                 </CarouselCard>
                             )
                             )}

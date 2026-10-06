@@ -41,7 +41,7 @@ function ExperienceSection() {
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard className="lg:border-s-0" key={key}>
                                     
-                                    <CardImage className="border-t-0" ImageClassName="lg:h-90" src={image} alt={title} />
+                                    <CardImage className="border-t-0" imageClassName="lg:h-90" src={image} alt={title} />
                                     <CardDetails className="pt-0 lg:pt-0">
                                         <H3>{title}</H3>
                                         <DetailsRow>
