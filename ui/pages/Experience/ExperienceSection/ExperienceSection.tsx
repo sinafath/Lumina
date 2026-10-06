@@ -5,8 +5,11 @@ import {
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
+import { CardDetails, CardImage, Cards, CarouselCard,  DetailsRow , Metadata, Rating } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes";
+import MoreLink from "@/ui/components/Links/MoreLink";
+import { ParagraphSmall } from "@/ui/components/Paragraphs";
+import HeaderRow from "../../_share/HeaderRow/HeaderRow";
 
 const experiences = [
     {
@@ -28,19 +31,24 @@ function ExperienceSection() {
         <section className="w-full">
             <CarouselProvider>
                 <Cards>
+                    <HeaderRow className="lg:border-s">
+                        <ParagraphSmall >See more</ParagraphSmall>
+                        <MoreLink href="/experience/private-sunset-yacht" />
+                    </HeaderRow>
                     <Carousel >
                         <CarouselContent className=" lg:grid lg:border-s-[#AAA] 
                         lg:border-s lg:grid-cols-2 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard className="lg:border-s-0" key={key}>
-                                        <CardDetails>
-                                            <H3>{title}</H3>
-                                            <DetailsRow>
-                                                <Metadata>{details}</Metadata>
-                                                {rating && <Rating>{rating}</Rating>}
-                                            </DetailsRow>
-                                        </CardDetails>
-                                        <CardImage src={image} alt={title} />
+                                    
+                                    <CardImage className="border-t-0" ImageClassName="lg:h-90" src={image} alt={title} />
+                                    <CardDetails className="pt-0 lg:pt-0">
+                                        <H3>{title}</H3>
+                                        <DetailsRow>
+                                            <Metadata>{details}</Metadata>
+                                            {rating && <Rating className="text-white">{rating}</Rating>}
+                                        </DetailsRow>
+                                    </CardDetails>
                                 </CarouselCard>
                             )
                             )}

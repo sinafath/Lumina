@@ -13,7 +13,8 @@ import {
 } from "@/ui/components/Carousel";
 import H3 from "@/ui/components/Titltes/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
-import { Cards, Card, DetailsRow } from "./"
+import { Cards, Card } from "./"
+import HeaderRow from "../../_share/HeaderRow/HeaderRow";
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -35,10 +36,10 @@ function Comments() {
         <section>
             <CarouselProvider>
                 <Cards>
-                    <DetailsRow>
+                    <HeaderRow>
                         <H3 >Comments</H3>
                         <MoreLink href="/experience/private-sunset-yacht" />
-                    </DetailsRow>
+                    </HeaderRow>
                     <Carousel>
                         <CarouselContent className="
                         gap-0
