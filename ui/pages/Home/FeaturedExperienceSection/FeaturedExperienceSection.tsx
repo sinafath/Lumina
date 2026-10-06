@@ -3,11 +3,11 @@ import {
     CarouselPagination,
     CarouselPaginationBordered,
     CarouselProvider,
-} from "@/components/Carousel";
-import { CarouselContent } from "@/components/ui/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow } from "@/components/Card";
-import { H3 } from "@/components/Titltes/index"
-import { MoreLink } from "@/components/Links";
+} from "@/ui/components/Carousel";
+import { CarouselContent } from "@/ui/shadcn/carousel";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow } from "@/ui/components/Card";
+import { H3 } from "@/ui/components/Titltes/index"
+import { MoreLink } from "@/ui/components/Links";
 
 const experiences = [
     {

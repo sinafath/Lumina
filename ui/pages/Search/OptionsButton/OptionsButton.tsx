@@ -2,10 +2,10 @@
 "use client";
 
 import { useState } from "react";
-import { PureSmallArrow } from "@/components/Icons";
-import { Input  } from "@/components/Input";
+import { PureSmallArrow } from "@/ui/components/Icons";
+import { Input  } from "@/ui/components/Input";
 import { CloseButton, CloseRow ,Inputs,MainButton,SearchPanelContainer,} from "../share";
-import { H3 } from "@/components/Titltes";
+import { H3 } from "@/ui/components/Titltes";
 
 function OptionsButton() {
     const [isOpen, setIsOpen] = useState(false);

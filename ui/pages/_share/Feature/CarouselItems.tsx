@@ -1,4 +1,4 @@
-import { CarouselContent } from "@/components/ui/carousel";
+import { CarouselContent } from "@/ui/shadcn/carousel";
 import type { ComponentProps } from "react";
 
 function CarouselItems({

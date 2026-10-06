@@ -3,10 +3,10 @@ import {
     CarouselPagination,
     CarouselPaginationBordered,
     CarouselProvider,
-} from "@/components/Carousel";
-import { CarouselContent } from "@/components/ui/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/components/Card";
-import { H3 } from "@/components/Titltes";
+} from "@/ui/components/Carousel";
+import { CarouselContent } from "@/ui/shadcn/carousel";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
+import { H3 } from "@/ui/components/Titltes";
 
 const experiences = [
     {

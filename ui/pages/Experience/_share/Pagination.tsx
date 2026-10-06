@@ -1,7 +1,7 @@
 import {
     CarouselPagination,
     CarouselPaginationBordered,
-} from "@/components/Carousel";
+} from "@/ui/components/Carousel";
 
 function Pagination() {
     return (

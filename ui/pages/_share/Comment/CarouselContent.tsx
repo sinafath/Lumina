@@ -1,4 +1,4 @@
-import { CarouselContent as BaseCarouselContent } from "@/components/ui/carousel";
+import { CarouselContent as BaseCarouselContent } from "@/ui/shadcn/carousel";
 import { cn } from "@/lib/utils";
 import type { ComponentProps } from "react";
 

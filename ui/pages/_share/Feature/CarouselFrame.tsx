@@ -1,4 +1,4 @@
-import { Carousel } from "@/components/Carousel";
+import { Carousel } from "@/ui/components/Carousel";
 import type { ComponentProps } from "react";
 
 function CarouselFrame({ className = "", ...props }: ComponentProps<typeof Carousel>) {

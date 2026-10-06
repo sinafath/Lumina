@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DetailsRow as SharedDetailsRow } from "@/components/Card";
+import { DetailsRow as SharedDetailsRow } from "@/ui/components/Card";
 
 type DetailsRowProps = {
     children: ReactNode;

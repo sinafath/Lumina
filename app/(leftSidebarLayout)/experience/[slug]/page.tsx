@@ -1,10 +1,10 @@
-import { LeftSideBar } from "@/components/Layout";
-import { ExperienceContainer, ExperienceMain, ExperienceDescription, TrustFeature, Timeline } from "@/pageComponents/Experience";
-import { H1 } from "@/components/Titltes";
-import { ParagraphSmall } from "@/components/Paragraphs";
+import { LeftSideBar } from "@/ui/components/Layout";
+import { ExperienceContainer, ExperienceMain, ExperienceDescription, TrustFeature, Timeline } from "@/ui/pages/Experience";
+import { H1 } from "@/ui/components/Titltes";
+import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import Image from "next/image";
-import Testimonial from "@/pageComponents/Home/Testimonial/Testimonial";
-import Comments from "@/pageComponents/Experience/Comments/Comments";
+import Testimonial from "@/ui/pages/Home/Testimonial/Testimonial";
+import Comments from "@/ui/pages/Experience/Comments/Comments";
 function ExperiencePage() {
     return (
         <ExperienceContainer>

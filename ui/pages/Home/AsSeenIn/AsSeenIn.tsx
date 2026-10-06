@@ -1,10 +1,10 @@
-import CarouselPagination from "@/components/Carousel/CarouselPagination";
+import CarouselPagination from "@/ui/components/Carousel/CarouselPagination";
 import { ContainerAsSeenIn, Heading, Logo,  } from ".";
-import { CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import CarouselPaginationContainer from "@/components/Carousel/CarouselPaginationContainer";
-import CarouselProvider from "@/components/Carousel/CarouselContext";
+import { CarouselContent, CarouselItem } from "@/ui/shadcn/carousel";
+import CarouselPaginationContainer from "@/ui/components/Carousel/CarouselPaginationContainer";
+import CarouselProvider from "@/ui/components/Carousel/CarouselContext";
 import { cn } from "cn";
-import AutoplayCarousel from "@/components/Carousel/AutoplayCarousel";
+import AutoplayCarousel from "@/ui/components/Carousel/AutoplayCarousel";
 
 
 

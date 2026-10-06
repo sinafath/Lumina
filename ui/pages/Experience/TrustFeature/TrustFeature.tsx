@@ -1,4 +1,4 @@
-import { CarouselProvider } from "@/components/Carousel";
+import { CarouselProvider } from "@/ui/components/Carousel";
 import {
     CardsFrame,
     CarouselFrame,
@@ -7,7 +7,7 @@ import {
     Description,
     FeatureCard,
     FeatureSection,
-} from "@/pageComponents/_share/Feature";
+} from "@/ui/pages/_share/Feature";
 import Pagination from "../_share/Pagination";
 
 const testimonials = [

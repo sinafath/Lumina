@@ -1,4 +1,4 @@
-import { AsSeenIn, ExperienceSection, FeaturedExperienceSection, Hero, ImageHero, SearchPanel, Testimonial, TravelerTrustMessage, TrustFeature } from "@/pageComponents/Home";
+import { AsSeenIn, ExperienceSection, FeaturedExperienceSection, Hero, ImageHero, SearchPanel, Testimonial, TravelerTrustMessage, TrustFeature } from "@/ui/pages/Home";
 
 export default function HomePage() {
     return (

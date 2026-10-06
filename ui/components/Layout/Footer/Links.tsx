@@ -1,4 +1,4 @@
-import { Lumina } from "@/components/Icons";
+import { Lumina } from "@/ui/components/Icons";
 
 const linksGroups = [
     ["Shop", "All Experiences", "Destinations", "Private Escapes", "Seasonal Journeys"],

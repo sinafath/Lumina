@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { PureSmallArrow } from "@/components/Icons";
-import { Input } from "@/components/Input";
+import { PureSmallArrow } from "@/ui/components/Icons";
+import { Input } from "@/ui/components/Input";
 import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "../share";
 import ButtonForm from "./ButtonForm";
 function SearchButton() {

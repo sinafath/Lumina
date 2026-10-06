@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Cards as SharedCards } from "@/components/Card";
+import { Cards as SharedCards } from "@/ui/components/Card";
 
 type CardsProps = {
     children: ReactNode;

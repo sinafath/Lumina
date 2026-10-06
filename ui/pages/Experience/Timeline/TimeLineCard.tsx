@@ -1,4 +1,4 @@
-import { CarouselCard } from "@/components/Card";
+import { CarouselCard } from "@/ui/components/Card";
 import { cn } from "@/lib/utils";
 import type { ComponentProps } from "react";
 

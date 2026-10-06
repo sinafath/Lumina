@@ -1,4 +1,4 @@
-import { ParagraphSmall } from "@/components/Paragraphs";
+import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import {
     CarouselContent,
     Date,
@@ -10,9 +10,9 @@ import {
     CarouselPagination,
     CarouselPaginationBordered,
     CarouselProvider,
-} from "@/components/Carousel";
-import H3 from "@/components/Titltes/H3";
-import MoreLink from "@/components/Links/MoreLink";
+} from "@/ui/components/Carousel";
+import H3 from "@/ui/components/Titltes/H3";
+import MoreLink from "@/ui/components/Links/MoreLink";
 import { Cards, Card, DetailsRow } from "./"
 const testimonials = [
     {

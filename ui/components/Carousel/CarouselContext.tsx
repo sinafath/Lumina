@@ -1,7 +1,7 @@
 "use client";
 import type SetState from "@/lib/type";
+import { CarouselApi } from "@/ui/shadcn/carousel";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { CarouselApi } from "../ui/carousel";
 
 type CarouselContextValue = {
     current: number
@@ -9,7 +9,7 @@ type CarouselContextValue = {
     setCurrent: SetState<number>
     setCount: SetState<number>
     setApi: SetState<CarouselApi | undefined>
-    api: CarouselApi 
+    api: CarouselApi
     canScrollPrev: boolean
     canScrollNext: boolean
     setCanScrollPrev: SetState<boolean>

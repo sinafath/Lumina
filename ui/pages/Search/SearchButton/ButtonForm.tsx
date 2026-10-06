@@ -1,5 +1,5 @@
-import ArrowButtonSmall from "@/components/Buttons/ArrowButtonSmall";
-import type { ArrowButtonSmallProps } from "@/components/Buttons/ArrowButtonSmall";
+import ArrowButtonSmall from "@/ui/components/Buttons/ArrowButtonSmall";
+import type { ArrowButtonSmallProps } from "@/ui/components/Buttons/ArrowButtonSmall";
 import { cn } from "cn";
 
 function ButtonForm({ className, children }: ArrowButtonSmallProps) {

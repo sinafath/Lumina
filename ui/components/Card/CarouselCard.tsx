@@ -1,4 +1,4 @@
-import { CarouselItem } from "@/components/ui/carousel";
+import { CarouselItem } from "@/ui/shadcn/carousel";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 

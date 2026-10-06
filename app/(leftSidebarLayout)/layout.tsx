@@ -1,5 +1,5 @@
-import { Footer, Links } from "@/components/Layout";
-import  Empty  from "@/components/Empty";
+import { Footer, Links } from "@/ui/components/Layout";
+import  Empty  from "@/ui/components/Empty";
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (

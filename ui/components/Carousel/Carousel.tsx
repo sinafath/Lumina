@@ -1,6 +1,6 @@
 "use client";
-import { useCarouselContext } from "@/components/Carousel/CarouselContext";
-import { Carousel as CarouselComponent } from "@/components/ui/carousel";
+import { useCarouselContext } from "@/ui/components/Carousel/CarouselContext";
+import { Carousel as CarouselComponent } from "@/ui/shadcn/carousel";
 import { ComponentProps } from "react";
 
 

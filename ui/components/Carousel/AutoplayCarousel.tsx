@@ -1,8 +1,6 @@
 "use client";
-import { useCarouselContext } from "@/components/Carousel/CarouselContext";
-import {   CarouselApi,  } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import {useEffect, useRef, useState } from "react";
+import {useRef} from "react";
 import CarouselComponent from "./Carousel";
 
 

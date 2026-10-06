@@ -1,4 +1,4 @@
-import { ParagraphSmall } from "@/components/Paragraphs";
+import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import {
     Card,
     CarouselContent,
@@ -15,8 +15,8 @@ import {
     CarouselProvider,
     Next,
     Previous,
-} from "@/components/Carousel";
-import { Cards } from "@/components/Card";
+} from "@/ui/components/Carousel";
+import { Cards } from "@/ui/components/Card";
 const testimonials = [
     {
         name: "Sophia Laurent",

@@ -1,4 +1,4 @@
-import { Cards } from "@/components/Card";
+import { Cards } from "@/ui/components/Card";
 import { cn } from "@/lib/utils";
 import type { ComponentProps } from "react";
 

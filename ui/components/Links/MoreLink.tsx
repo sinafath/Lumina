@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MediumArrow } from "@/components/Icons";
+import { MediumArrow } from "@/ui/components/Icons";
 
 type MoreLinkProps = {
     href: string;

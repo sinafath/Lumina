@@ -1,4 +1,4 @@
-import { Footer, Links, HostForm, Main } from "@/components/Layout";
+import { Footer, Links, HostForm, Main } from "@/ui/components/Layout";
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (

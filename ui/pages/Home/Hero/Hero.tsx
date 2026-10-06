@@ -1,4 +1,4 @@
-import { H1 } from "@/components/Titltes";
+import { H1 } from "@/ui/components/Titltes";
 import { Container,HeroTextContent,ContentColumn,ParagraphBig ,ArrowButtonBig} from ".";
 
  function Hero({children,image}: {children?: React.ReactNode,image?: React.ReactNode}) {

@@ -1,4 +1,4 @@
-import { ParagraphBig } from "@/components/Paragraphs";
+import { ParagraphBig } from "@/ui/components/Paragraphs";
 
 type ExperienceDescriptionProps = {
     preview: string;

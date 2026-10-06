@@ -1,5 +1,5 @@
 
-import { CarouselProvider } from "@/components/Carousel";
+import { CarouselProvider } from "@/ui/components/Carousel";
 import {
     CardsFrame,
     CarouselFrame,
@@ -9,8 +9,8 @@ import {
     FeatureCard,
     FeatureSection,
     Pagination,
-} from "@/pageComponents/_share/Feature";
-import H3 from "@/components/Titltes/H3";
+} from "@/ui/pages/_share/Feature";
+import H3 from "@/ui/components/Titltes/H3";
 
 const testimonials = [
     {

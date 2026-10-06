@@ -1,13 +1,13 @@
 
-import { CardDetails, CardImage, DetailsRow, Rating } from "@/components/Card";
-import {LeftSideBar} from "@/components/Layout";
-import { ParagraphGray } from "@/components/Paragraphs";
-import { H3 } from "@/components/Titltes";
+import { CardDetails, CardImage, DetailsRow, Rating } from "@/ui/components/Card";
+import {LeftSideBar} from "@/ui/components/Layout";
+import { ParagraphGray } from "@/ui/components/Paragraphs";
+import { H3 } from "@/ui/components/Titltes";
 import {
     OptionsButton,
     SearchButton,
-} from "@/pageComponents/Search";
-import { LeftSideBarContainer, LeftSideBarMain } from "@/pageComponents/Search/Layout";
+} from "@/ui/pages/Search";
+import { LeftSideBarContainer, LeftSideBarMain } from "@/ui/pages/Search/Layout";
 
 const experiences = [
     {

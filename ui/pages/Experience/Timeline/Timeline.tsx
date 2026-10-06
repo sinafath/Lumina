@@ -1,12 +1,12 @@
-import { CarouselProvider, Next, Previous } from "@/components/Carousel";
-import { H3 } from "@/components/Titltes/";
-import { CarouselContent } from "@/components/ui/carousel";
+import { CarouselProvider, Next, Previous } from "@/ui/components/Carousel";
+import { H3 } from "@/ui/components/Titltes/";
+import { CarouselContent } from "@/ui/shadcn/carousel";
 
 import {
     CardsFrame,
     Description,
     FeatureSection,
-} from "@/pageComponents/_share/Feature";
+} from "@/ui/pages/_share/Feature";
 import { Carousel, TimeLineCard } from "./";
 import Pagination from "../_share/Pagination";
 

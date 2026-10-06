@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import type SetState from "@/lib/type";
-import { CloseIcon } from "@/components/Icons";
+import { CloseIcon } from "@/ui/components/Icons";
 
 type CloseButtonProps = {
     className?: string;

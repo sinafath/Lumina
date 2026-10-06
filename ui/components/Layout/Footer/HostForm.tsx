@@ -1,6 +1,6 @@
-import { Input } from "@/components/Input";;
-import ArrowButtonSmall from "@/components/Buttons/ArrowButtonSmall";
-import { H2 } from "@/components/Titltes";
+import { Input } from "@/ui/components/Input";;
+import ArrowButtonSmall from "@/ui/components/Buttons/ArrowButtonSmall";
+import { H2 } from "@/ui/components/Titltes";
 
 
 
