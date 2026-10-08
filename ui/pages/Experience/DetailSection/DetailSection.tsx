@@ -31,7 +31,7 @@ function DetailSection() {
                         </Carousel>
                     </div>
                     <CarouselPaginationContainer className="h-fit">
-                        <CarouselPagination className="p-2" />
+                        <CarouselPagination className="p-0" />
                     </CarouselPaginationContainer>
                 </CarouselProvider>
 
