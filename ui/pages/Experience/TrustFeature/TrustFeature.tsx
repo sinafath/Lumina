@@ -46,7 +46,7 @@ function TrustFeature() {
                         <CarouselItems >
                             {testimonials.map(({ name}) => (
                                 <FeatureCard className="gap-4 xl:text-start xl:flex-row min-h-auto xl:gap-3" key={name}>
-                                    <CheckIcon className=" lg:w-12 lg:h-12 shrink-0 " />
+                                    <CheckIcon className=" lg:w-12 lg:h-12 shrink-0 fill-none" />
                                     <Description >white-glove concierge service
                                          and seamless .</Description>
                                 </FeatureCard>

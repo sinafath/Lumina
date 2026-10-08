@@ -5,11 +5,12 @@ import {
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard,  DetailsRow , Metadata, Rating } from "@/ui/components/Card";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import HeaderRow from "../../_share/HeaderRow/HeaderRow";
+import Empty from "@/ui/components/Empty";
 
 const experiences = [
     {
@@ -28,9 +29,10 @@ const experiences = [
 
 function ExperienceSection() {
     return (
-        <section className="w-full">
+        <section className="w-full mt-5 lg:mt-0 gap-5 lg:mb-5 xl:flex">
+            <Empty />
             <CarouselProvider>
-                <Cards>
+                <Cards className="xl:flex-[2_1_0%]">
                     <HeaderRow className="lg:border-s">
                         <ParagraphSmall >See more</ParagraphSmall>
                         <MoreLink href="/experience/private-sunset-yacht" />
@@ -40,7 +42,7 @@ function ExperienceSection() {
                         lg:border-s lg:grid-cols-2 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard className="lg:border-s-0" key={key}>
-                                    
+
                                     <CardImage className="border-t-0" imageClassName="lg:h-90" src={image} alt={title} />
                                     <CardDetails className="pt-0 lg:pt-0">
                                         <H3>{title}</H3>

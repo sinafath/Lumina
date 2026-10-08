@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input } from "@/ui/components/Input";
-import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "../share";
 import ButtonForm from "./ButtonForm";
+import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "@/ui/pages/_share/Form";
+
 function SearchButton() {
     const [isOpen, setIsOpen] = useState(false);
     return (
