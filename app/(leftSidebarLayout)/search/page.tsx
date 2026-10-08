@@ -5,9 +5,8 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import {
     OptionsButton,
-    SearchButton,
+    SearchButton,LeftSideBarContainer, LeftSideBarMain
 } from "@/ui/pages/Search";
-import { LeftSideBarContainer, LeftSideBarMain } from "@/ui/pages/Search/Layout";
 
 const experiences = [
     {

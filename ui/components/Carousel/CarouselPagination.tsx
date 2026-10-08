@@ -1,11 +1,12 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { useCarouselContext } from "./CarouselContext";
 
-  function CarouselPagination() {
+  function CarouselPagination({className}: {className?: string}) {
    const {count,current}= useCarouselContext()
     return (
-        <div className={`flex justify-center gap-1  p-3`}>
+        <div className={cn(`flex justify-center gap-1  p-3`,className)}>
             {Array.from({ length: count }, (_, i) => i).map((dot) => (
                 <span
                     key={dot}
