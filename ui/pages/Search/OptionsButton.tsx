@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input  } from "@/ui/components/Input";
-import { CloseButton, CloseRow ,Inputs,MainButton,SearchPanelContainer,} from "@/ui/features/Form";
+import { CloseButton, CloseRow ,Inputs,MainButton,SearchPanelContainer,} from "@/ui/features/SearchForm";
 import { H3 } from "@/ui/components/Titltes";
 
 function OptionsButton() {

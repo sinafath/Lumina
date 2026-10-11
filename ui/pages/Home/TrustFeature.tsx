@@ -9,7 +9,7 @@ import {
     FeatureCard,
     FeatureSection,
     Pagination,
-} from "@/ui/features/TrustFeature";
+} from "@/ui/features/TrustFeatures";
 import H3 from "@/ui/components/Titltes/H3";
 
 const testimonials = [

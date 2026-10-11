@@ -1,6 +1,6 @@
 "use client";
 import { Input } from "@/ui/components/Input";
-import { Inputs, SearchPanelContainer } from "@/ui/features/Form"
+import { Inputs, SearchPanelContainer } from "@/ui/features/SearchForm"
 import { H2 } from "@/ui/components/Titltes";
 import ButtonForm from "../../styles/SearchButton";
 

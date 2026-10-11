@@ -4,7 +4,7 @@ import {
     Date,
     Identity,
     Quote,
-} from "../../features/Comment/index";
+} from "../../features/Comments/index";
 import {
     Carousel,
     CarouselPagination,

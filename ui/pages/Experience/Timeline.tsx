@@ -5,7 +5,7 @@ import {
     CardsFrame,
     Description,
     FeatureSection,
-} from "@/ui/features/TrustFeature";
+} from "@/ui/features/TrustFeatures";
 import {  TimeLineCard } from "@/ui/styles/Timeline";
 import Pagination from "./_share/Pagination";
 
