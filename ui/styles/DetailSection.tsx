@@ -66,42 +66,6 @@ function CarouselPagination({
     );
 }
 
-function DetailSectionContainer({
-    className = "",
-    ...props
-}: ComponentPropsWithoutRef<"section">) {
-    return (
-        <section
-            className={cn("flex w-full flex-col border border-[#AAA]", className)}
-            {...props}
-        />
-    );
-}
-
-function GalleryContainer({
-    className = "",
-    ...props
-}: ComponentPropsWithoutRef<"div">) {
-    return (
-        <div
-            className={cn(
-                "relative flex w-full flex-col items-center justify-center gap-2.5 border-b border-[#AAA] p-3",
-                className,
-            )}
-            {...props}
-        />
-    );
-}
-
-function CarouselFrame({
-    className = "",
-    ...props
-}: ComponentPropsWithoutRef<"div">) {
-    return (
-        <div className={cn("relative w-full", className)} {...props} />
-    );
-}
-
 function CarouselViewport({
     className = "",
     ...props
@@ -109,43 +73,11 @@ function CarouselViewport({
     return <div className={cn("w-full", className)} {...props} />;
 }
 
-function ImageFrame({
-    className = "",
-    ...props
-}: ComponentPropsWithoutRef<"div">) {
-    return (
-        <div
-            className={cn("relative h-84.75 w-full lg:h-118.25", className)}
-            {...props}
-        />
-    );
-}
-
-function DetailArticle({
-    className = "",
-    ...props
-}: ComponentPropsWithoutRef<"article">) {
-    return (
-        <article
-            className={cn(
-                "flex w-full flex-col gap-1 p-3 md:border-[#AAA] lg:px-4",
-                className,
-            )}
-            {...props}
-        />
-    );
-}
-
 export {
     CarouselContent,
-    CarouselFrame,
     CarouselPagination,
     CarouselPaginationContainer,
     CarouselViewport,
-    DetailArticle,
-    DetailSectionContainer,
-    GalleryContainer,
-    ImageFrame,
     Next,
     Previous,
 };

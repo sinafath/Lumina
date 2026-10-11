@@ -4,7 +4,7 @@ import Sidebar from "@/ui/pages/Experience/Sidebar";
 import {
     LeftSideBarMain
 } from "@/ui/pages/Search";
-import { CarouselFrame, DetailArticle, DetailSectionContainer, GalleryContainer, ImageFrame } from "@/ui/styles/DetailSection";
+import { CarouselFrame, DetailArticle, DetailSectionContainer, GalleryContainer, ImageFrame } from "@/ui/features/DetailSection";
 import Image from "next/image";
 
 function Frame34() {

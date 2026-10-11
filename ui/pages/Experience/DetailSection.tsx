@@ -5,15 +5,17 @@ import ExperienceDescription from "./ExperienceDescription";
 import { CarouselProvider, Carousel } from "@/ui/components/Carousel";
 import { CarouselItem } from "@/ui/shadcn/carousel";
 import {
-    CarouselContent,
     CarouselFrame,
-    CarouselPagination,
-    CarouselPaginationContainer,
-    CarouselViewport,
     DetailArticle,
     DetailSectionContainer,
     GalleryContainer,
     ImageFrame,
+} from "@/ui/features/DetailSection";
+import {
+    CarouselContent,
+    CarouselPagination,
+    CarouselPaginationContainer,
+    CarouselViewport,
     Next,
     Previous,
 } from "@/ui/styles/DetailSection";
