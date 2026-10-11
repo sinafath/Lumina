@@ -1,6 +1,6 @@
 import { Input } from "@/ui/components/Input";;
-import ArrowButtonSmall from "@/ui/components/Buttons/ArrowButtonSmall";
 import { H2 } from "@/ui/components/Titltes";
+import ArrowButton from "../../Buttons/ArrowButton";
 
 
 
@@ -16,7 +16,7 @@ function HostForm() {
                 </div>
                 <Input key={"Email"} placeholder={"Email"} />
                 <textarea placeholder="Description" aria-label=" Description" className="text-white text-lg placeholder:text-[#EBEBEA] block  w-full resize-none bg-transparent outline-none  h-18 items-start border-b border-[#AAA] " />
-                <ArrowButtonSmall>Submit</ArrowButtonSmall>
+                <ArrowButton>Submit</ArrowButton>
             </form>
             </div>
         </section>

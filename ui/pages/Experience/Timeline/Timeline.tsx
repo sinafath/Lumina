@@ -1,13 +1,12 @@
-import { CarouselProvider, Next, Previous } from "@/ui/components/Carousel";
+import { Carousel, CarouselProvider, Next, Previous } from "@/ui/components/Carousel";
 import { H3 } from "@/ui/components/Titltes/";
 import { CarouselContent } from "@/ui/shadcn/carousel";
-
 import {
     CardsFrame,
     Description,
     FeatureSection,
-} from "@/ui/pages/_share/Feature";
-import { Carousel, TimeLineCard } from "./";
+} from "@/ui/pages/_share/TrustFeature";
+import {  TimeLineCard } from "./Styles";
 import Pagination from "../_share/Pagination";
 
 const testimonials = [
@@ -43,7 +42,7 @@ function Timeline() {
             <CarouselProvider>     
             <Previous className="rounded-none  h-[stetch]"/>
                 <CardsFrame className="border-solid">
-                    <Carousel>
+                    <Carousel breakpoints={false} align={"start"}>
                         <CarouselContent className="lg:-ms-1">
                             {testimonials.map(({ name }) => (
                                 <TimeLineCard key={name}>

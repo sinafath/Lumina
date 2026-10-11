@@ -11,7 +11,7 @@ import {
 import {
     Carousel,
     CarouselPagination,
-    CarouselPaginationBordered,
+    CarouselPaginationContainer,
     CarouselProvider,
     Next,
     Previous,
@@ -76,9 +76,9 @@ function Testimonial() {
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <CarouselPaginationBordered>
+                <CarouselPaginationContainer bordered={true}>
                     <CarouselPagination />
-                </CarouselPaginationBordered>
+                </CarouselPaginationContainer>
 
                 <Next />
             </CarouselProvider>

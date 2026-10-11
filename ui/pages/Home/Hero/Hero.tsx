@@ -1,7 +1,6 @@
-import { H1 } from "@/ui/components/Titltes";
-import { Container,HeroTextContent,ContentColumn,ParagraphBig ,ArrowButtonBig} from ".";
+import { Container, HeroTextContent, ContentColumn, ParagraphBig, ArrowButton, H1 } from "./Styles";
 
- function Hero({children,image}: {children?: React.ReactNode,image?: React.ReactNode}) {
+function Hero({ children, image }: { children?: React.ReactNode, image?: React.ReactNode }) {
     return (
         <Container>
             <ContentColumn>
@@ -15,9 +14,9 @@ import { Container,HeroTextContent,ContentColumn,ParagraphBig ,ArrowButtonBig} f
                     <ParagraphBig>
                         Experiences crafted for <br /> those who seek more
                     </ParagraphBig>
-                    <ArrowButtonBig >
+                    <ArrowButton size="big" >
                         Explore Experiences
-                    </ArrowButtonBig>
+                    </ArrowButton>
                 </HeroTextContent>
             </ContentColumn>
             {image}

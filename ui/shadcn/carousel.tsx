@@ -243,6 +243,7 @@ function CarouselNext({
 export {
   type CarouselApi,
   type CarouselItemProps,
+  type CarouselOptions,
   Carousel,
   CarouselContent,
   CarouselItem,

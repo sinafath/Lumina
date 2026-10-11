@@ -19,7 +19,7 @@ function Previous({ className, onClick, ...props }: ComponentProps<"button">) {
             }}
             disabled={!canScrollPrev}
             className={cn(
-                "hidden lg:flex items-center cursor-pointer justify-center rounded-[3.125rem] border border-[#AAA] bg-[#1A1A1A] w-12.5 h-12.5",
+                "hidden lg:flex items-center cursor-pointer justify-center rounded-[3.125rem] border border-[#AAA] w-12.5 h-12.5",
                 className,
                 !canScrollPrev && " opacity-0"
             )}

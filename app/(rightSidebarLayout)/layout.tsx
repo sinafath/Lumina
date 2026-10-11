@@ -1,12 +1,13 @@
-import { Footer, Links, HostForm, Main } from "@/ui/components/Layout";
+import { Footer, Links } from "@/ui/components/Layout";
+import Empty from "@/ui/components/Empty";
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <Main>{children}</Main>
-      <Footer className="xl:gap-5">
-        <HostForm />
+      {children}
+      <Footer>        
         <Links />
+        <Empty />
       </Footer>
     </>
   );

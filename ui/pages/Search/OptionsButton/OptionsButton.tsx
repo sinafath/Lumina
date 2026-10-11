@@ -31,9 +31,7 @@ function OptionsButton() {
                     {["price",
                      "experience type"].map((label) => (
                         <Input           
-                          className={`border-[#4C4A4A] 
-                             text-[#1A1A1A]
-                             placeholder:text-[#333333]` }
+                          theme="dark"
                          key={label} placeholder={label} />
                     ))}
                 </Inputs>

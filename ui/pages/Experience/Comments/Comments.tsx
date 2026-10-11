@@ -8,13 +8,13 @@ import {
 import {
     Carousel,
     CarouselPagination,
-    CarouselPaginationBordered,
+    CarouselPaginationContainer,
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import H3 from "@/ui/components/Titltes/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
-import { Cards, Card } from "./"
-import HeaderRow from "../../_share/HeaderRow/HeaderRow";
+import { Cards, Card } from "./Styles"
+import HeaderRow from "../../_share/Header/HeaderRow";
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -46,7 +46,7 @@ function Comments() {
                         lg:grid-rows-none
                         lg:grid-cols-2
                             ">
-                            {testimonials.map(({ name, role, quote, date }) => (
+                            {testimonials.map(({ name, quote, date }) => (
                                 <Card key={name} >
                                     <Identity>
                                         <ParagraphSmall>{name}</ParagraphSmall>
@@ -60,9 +60,9 @@ function Comments() {
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <CarouselPaginationBordered>
+                <CarouselPaginationContainer bordered={true}>
                     <CarouselPagination />
-                </CarouselPaginationBordered>
+                </CarouselPaginationContainer>
             </CarouselProvider>
         </section>
     );

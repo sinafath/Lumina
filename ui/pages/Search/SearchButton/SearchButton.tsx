@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input } from "@/ui/components/Input";
-import ButtonForm from "./ButtonForm";
+import ButtonForm from "./Styles";
 import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "@/ui/pages/_share/Form";
 
 function SearchButton() {

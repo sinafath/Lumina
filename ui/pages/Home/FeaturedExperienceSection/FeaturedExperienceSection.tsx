@@ -1,7 +1,7 @@
 import {
     Carousel,
     CarouselPagination,
-    CarouselPaginationBordered,
+    CarouselPaginationContainer,
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
@@ -57,9 +57,9 @@ function FeaturedExperienceSection() {
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <CarouselPaginationBordered>
+                <CarouselPaginationContainer bordered={true}>
                     <CarouselPagination />
-                </CarouselPaginationBordered>
+                </CarouselPaginationContainer>
             </CarouselProvider>
         </section>
     );

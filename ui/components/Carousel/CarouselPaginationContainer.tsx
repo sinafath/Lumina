@@ -3,21 +3,15 @@ import type { HTMLAttributes } from "react";
 
 type CarouselPaginationContainerProps = HTMLAttributes<HTMLDivElement> & {
     className?: string;
+    bordered?: boolean
 };
 
-function CarouselPaginationContainer({ className = "", ...props }
+function CarouselPaginationContainer({ bordered = false, className = "", ...props }
     : CarouselPaginationContainerProps) {
     return <div
-        className={cn("flex w-full h-8.5 items-center justify-center lg:hidden",
+        className={cn(bordered && "border-x border-b border-[#AAA]",
+            "flex w-full h-8.5 items-center justify-center lg:hidden",
             className)} {...props} />;
 }
 
-function CarouselPaginationBordered({ className = "", ...props }
-    : CarouselPaginationContainerProps) {
-    return <CarouselPaginationContainer
-        className={cn("border-x border-b border-[#AAA]", className)}
-        {...props} />;
-}
-
-export { CarouselPaginationBordered }
 export default CarouselPaginationContainer;

@@ -1,13 +1,13 @@
 import {
     CarouselPagination,
-    CarouselPaginationBordered,
+    CarouselPaginationContainer,
 } from "@/ui/components/Carousel";
 
 function Pagination() {
     return (
-        <CarouselPaginationBordered className="border-solid">
+        <CarouselPaginationContainer bordered={true}>
             <CarouselPagination />
-        </CarouselPaginationBordered>
+        </CarouselPaginationContainer>
     );
 }
 

@@ -1,40 +1,43 @@
 import Image from "next/image";
-
-import { H1, H3 } from "@/ui/components/Titltes";
+import { H1 } from "@/ui/components/Titltes";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import ExperienceDescription from "../ExperienceDescription";
-import { CarouselPagination, CarouselPaginationContainer, CarouselProvider, Carousel } from "@/ui/components/Carousel";
-import { CarouselCard, Cards } from "@/ui/components/Card"
+import ExperienceDescription from "./ExperienceDescription";
+import { CarouselPagination, CarouselPaginationContainer, CarouselProvider, Carousel, Previous, Next } from "@/ui/components/Carousel";
 import { CarouselContent, CarouselItem } from "@/ui/shadcn/carousel";
+
 function DetailSection() {
     return (
         <section className="flex w-full flex-col border border-[#AAA]">
             <div className="relative flex w-full flex-col items-center justify-center gap-2.5 border-b border-[#AAA] p-3">
                 <CarouselProvider>
-                    <div  className="w-full">
-                        <Carousel  >
-                            <CarouselContent className="  lg:w-full">
-                                {[1, 2, 3].map(({ }, key) => (
-                                    <CarouselItem as="article" key={key}>
-                                        <div className="relative h-84.75 w-full lg:h-118.25">
-                                            <Image
-                                                src="/Image2.png"
-                                                fill
-                                                objectFit="cover"
-                                                alt="image 3"
-                                            />
-                                        </div>
-                                    </CarouselItem>
-                                )
-                                )}
-                            </CarouselContent>
-                        </Carousel>
+                    <div className="relative w-full">
+                        <Previous className="absolute inset-s-3 hover:border  top-1/2 z-10 hidden -translate-y-1/2 border-0 lg:flex" />
+                        <div className="w-full">
+                            <Carousel
+                                opts={{ loop: true, align: "start" }}>
+                                <CarouselContent className="lg:w-full">
+                                    {[1, 2, 3].map((_, key) => (
+                                        <CarouselItem as="article" key={key}>
+                                            <div className="relative h-84.75 w-full lg:h-118.25">
+                                                <Image
+                                                    src="/Image2.png"
+                                                    fill
+                                                    objectFit="cover"
+                                                    alt="image 3"
+                                                />
+                                            </div>
+                                        </CarouselItem>
+                                    ))}
+                                </CarouselContent>
+                            </Carousel>
+                        </div>
+                        <Next className="absolute inset-e-3 hover:border top-1/2 z-10 hidden -translate-y-1/2 border-0 lg:flex" />
                     </div>
+
                     <CarouselPaginationContainer className="h-fit">
                         <CarouselPagination className="p-0" />
                     </CarouselPaginationContainer>
                 </CarouselProvider>
-
             </div>
             <article className="flex w-full flex-col gap-1 p-3 md:border-[#AAA] lg:px-4">
                 <H1>Private Sunset Yacht</H1>

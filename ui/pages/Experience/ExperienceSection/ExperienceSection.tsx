@@ -1,7 +1,7 @@
 import {
     Carousel,
     CarouselPagination,
-    CarouselPaginationBordered,
+    CarouselPaginationContainer,
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
@@ -9,7 +9,7 @@ import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rati
 import { H3 } from "@/ui/components/Titltes";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import HeaderRow from "../../_share/HeaderRow/HeaderRow";
+import HeaderRow from "../../_share/Header/HeaderRow";
 import Empty from "@/ui/components/Empty";
 
 const experiences = [
@@ -57,9 +57,9 @@ function ExperienceSection() {
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <CarouselPaginationBordered>
+                <CarouselPaginationContainer bordered={true}>
                     <CarouselPagination />
-                </CarouselPaginationBordered>
+                </CarouselPaginationContainer>
             </CarouselProvider>
         </section>
     );

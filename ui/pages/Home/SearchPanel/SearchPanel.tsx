@@ -1,17 +1,17 @@
-import { SearchPanelContainer } from ".";
 import { Input,Inputs } from "@/ui/components/Input";
-import ArrowButtonSmall from "@/ui/components/Buttons/ArrowButtonSmall";
+import { SearchPanelContainerHome } from "../../_share/Form/SearchPanelContainer";
+import ArrowButton from "@/ui/components/Buttons/ArrowButton";
 
 export function SearchPanel() {
     return (
-        <SearchPanelContainer>
+        <SearchPanelContainerHome>
             <Inputs>
                 {["Where", "When", "Guests"].map((label) => (
                     <Input key={label} placeholder={label}/>
                 ))}
             </Inputs>
-            <ArrowButtonSmall className="self-end">search</ArrowButtonSmall>
-        </SearchPanelContainer>
+            <ArrowButton  className="self-end">search</ArrowButton>
+        </SearchPanelContainerHome>
     );
 }
 
