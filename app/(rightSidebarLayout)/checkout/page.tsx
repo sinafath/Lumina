@@ -4,6 +4,7 @@ import Sidebar from "@/ui/pages/Experience/Sidebar";
 import {
     LeftSideBarMain
 } from "@/ui/pages/Search";
+import { CarouselFrame, DetailArticle, DetailSectionContainer, GalleryContainer, ImageFrame } from "@/ui/styles/DetailSection";
 import Image from "next/image";
 
 function Frame34() {
@@ -88,25 +89,25 @@ function SearchPage() {
                 <Sidebar />
             </LeftSideBar>
             <LeftSideBarMain className="md:grid md:grid-cols-2">
-                <section className="flex w-full flex-col border border-[#AAA]">
-                    <div className="relative flex w-full flex-col items-center justify-center gap-2.5 border-b border-[#AAA] p-3">
-                        <div className="relative w-full">
+                <DetailSectionContainer >
+                    <GalleryContainer>
+                        <CarouselFrame>
                             <div className="w-full">
-                                <div className="relative h-84.75 w-full lg:h-118.25">
+                                <ImageFrame >
                                     <Image
                                         src="/Image2.png"
                                         fill
                                         objectFit="cover"
                                         alt="image 3"
                                     />
-                                </div>
+                                </ImageFrame>
                             </div>
-                        </div>
-                    </div>
-                    <article className="flex w-full flex-col gap-1 p-3 md:border-[#AAA] lg:px-4">
+                        </CarouselFrame>
+                    </GalleryContainer>
+                    <DetailArticle>
                         <Frame34 />
-                    </article>
-                </section>
+                    </DetailArticle>
+                </DetailSectionContainer>
             </LeftSideBarMain>
         </ExperienceContainer>
     );
