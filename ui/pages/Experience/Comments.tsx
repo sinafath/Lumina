@@ -4,7 +4,7 @@ import {
     Date,
     Identity,
     Quote,
-} from "../../_share/Comment/index";
+} from "../../features/Comment/index";
 import {
     Carousel,
     CarouselPagination,
@@ -13,8 +13,8 @@ import {
 } from "@/ui/components/Carousel";
 import H3 from "@/ui/components/Titltes/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
-import { Cards, Card } from "./Styles"
-import HeaderRow from "../../_share/Header/HeaderRow";
+import { Cards, Card } from "@/ui/styles/Comments"
+import HeaderRow from "@/ui/features/Header/HeaderRow";
 const testimonials = [
     {
         name: "Sophia Laurent",

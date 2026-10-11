@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ImageControl,ImageColumn, ImageFrame,RoundButton,Polygon } from "./Styles";
+import { ImageControl,ImageColumn, ImageFrame,RoundButton,Polygon } from "@/ui/styles/ImageHero";
 
 function ImageHero(){
     return(

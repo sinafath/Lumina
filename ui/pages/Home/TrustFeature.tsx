@@ -1,13 +1,16 @@
-import { Carousel, CarouselProvider, Next, Previous } from "@/ui/components/Carousel";
-import { H3 } from "@/ui/components/Titltes/";
-import { CarouselContent } from "@/ui/shadcn/carousel";
+
+import { CarouselProvider } from "@/ui/components/Carousel";
 import {
     CardsFrame,
+    CarouselFrame,
+    CarouselItems,
+    CheckIcon,
     Description,
+    FeatureCard,
     FeatureSection,
-} from "@/ui/pages/_share/TrustFeature";
-import {  TimeLineCard } from "./Styles";
-import Pagination from "../_share/Pagination";
+    Pagination,
+} from "@/ui/features/TrustFeature";
+import H3 from "@/ui/components/Titltes/H3";
 
 const testimonials = [
     {
@@ -36,27 +39,25 @@ const testimonials = [
     },
 ];
 
-function Timeline() {
+
+function TrustFeature() {
     return (
         <FeatureSection>
-            <CarouselProvider>     
-            <Previous className="rounded-none  h-[stetch]"/>
-                <CardsFrame className="border-solid">
-                    <Carousel breakpoints={false} align={"start"}>
-                        <CarouselContent className="lg:-ms-1">
-                            {testimonials.map(({ name }) => (
-                                <TimeLineCard key={name}>
-                                    <H3>18:30</H3>
-                                    <Description >Private transfer from your
-                                        hotel to the marina.</Description>
-                                </TimeLineCard>
+            <CarouselProvider>
+                <CardsFrame>
+                    <CarouselFrame>
+                        <CarouselItems>
+                            {testimonials.map(({ name}) => (
+                                <FeatureCard key={name}>
+                                    <CheckIcon />
+                                    <H3>Flawless</H3>
+                                    <Description>white-glove concierge service and seamless booking experience.</Description>
+                                </FeatureCard>
                             ))}
-                        </CarouselContent>
-                    </Carousel>
+                        </CarouselItems>
+                    </CarouselFrame>
                 </CardsFrame>
                 <Pagination />
-                
-            <Next className="rounded-none h-[stetch] "/>
             </CarouselProvider>
         </FeatureSection>
     );
@@ -64,4 +65,4 @@ function Timeline() {
 
 
 
-export default Timeline;
+export default TrustFeature;

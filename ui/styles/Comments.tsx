@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Cards as SharedCards } from "@/ui/components/Card";
-import { Card as SharedCommentCard } from "@/ui/pages/_share/Comment";
+import { Card as SharedCommentCard } from "@/ui/features/Comment";
 
 type CardProps = {
     children: ReactNode;

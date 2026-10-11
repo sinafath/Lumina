@@ -2,7 +2,8 @@ import Image from "next/image";
 import { H1 } from "@/ui/components/Titltes";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import ExperienceDescription from "./ExperienceDescription";
-import { CarouselPagination, CarouselPaginationContainer, CarouselProvider, Carousel, Previous, Next } from "@/ui/components/Carousel";
+import { CarouselPagination, CarouselPaginationContainer, CarouselProvider,
+     Carousel, Previous, Next } from "@/ui/components/Carousel";
 import { CarouselContent, CarouselItem } from "@/ui/shadcn/carousel";
 
 function DetailSection() {

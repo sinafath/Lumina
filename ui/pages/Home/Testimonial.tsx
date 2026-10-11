@@ -7,7 +7,7 @@ import {
     Quote,
     Role,
     Section,
-} from "../../_share/Comment/index";
+} from "../../features/Comment/index";
 import {
     Carousel,
     CarouselPagination,

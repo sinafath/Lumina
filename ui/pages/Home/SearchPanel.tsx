@@ -1,5 +1,5 @@
 import { Input,Inputs } from "@/ui/components/Input";
-import { SearchPanelContainerHome } from "../../_share/Form/SearchPanelContainer";
+import { SearchPanelContainerHome } from "../../features/Form/SearchPanelContainer";
 import ArrowButton from "@/ui/components/Buttons/ArrowButton";
 
 export function SearchPanel() {

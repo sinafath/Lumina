@@ -9,7 +9,7 @@ import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rati
 import { H3 } from "@/ui/components/Titltes";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import HeaderRow from "../../_share/Header/HeaderRow";
+import HeaderRow from "../../features/Header/HeaderRow";
 import Empty from "@/ui/components/Empty";
 
 const experiences = [

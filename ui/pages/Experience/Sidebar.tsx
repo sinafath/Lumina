@@ -1,8 +1,8 @@
 "use client";
 import { Input } from "@/ui/components/Input";
-import { Inputs, SearchPanelContainer } from "@/ui/pages/_share/Form"
+import { Inputs, SearchPanelContainer } from "@/ui/features/Form"
 import { H2 } from "@/ui/components/Titltes";
-import ButtonForm from "../../Search/SearchButton/Styles";
+import ButtonForm from "../../styles/SearchButton";
 
 function SideBar() {
     return (

@@ -1,4 +1,4 @@
-
-export { default as OptionsButton } from "./OptionsButton/OptionsButton";
-export { default as SearchButton } from "./SearchButton/SearchButton";
-export { LeftSideBarContainer, LeftSideBarMain } from "./Layout";
+export { default as LeftSideBarMain} from "./LeftSideBarMain";
+export { default as LeftSideBarContainer} from "./LeftSideBarContainer";
+export { default as OptionsButton } from "./OptionsButton";
+export { default as SearchButton } from "./SearchButton";

@@ -1,6 +1,6 @@
 import { LeftSideBar } from "@/ui/components/Layout";
-import ExperienceContainer from "@/ui/pages/Experience/Layout/ExperienceContainer";
-import Sidebar from "@/ui/pages/Experience/Layout/Sidebar";
+import ExperienceContainer from "@/ui/pages/Experience/ExperienceContainer";
+import Sidebar from "@/ui/pages/Experience/Sidebar";
 import {
     LeftSideBarMain
 } from "@/ui/pages/Search";

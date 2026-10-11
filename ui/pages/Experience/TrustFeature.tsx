@@ -1,4 +1,3 @@
-
 import { CarouselProvider } from "@/ui/components/Carousel";
 import {
     CardsFrame,
@@ -8,9 +7,8 @@ import {
     Description,
     FeatureCard,
     FeatureSection,
-    Pagination,
-} from "@/ui/pages/_share/TrustFeature";
-import H3 from "@/ui/components/Titltes/H3";
+} from "@/ui/features/TrustFeature";
+import Pagination from "./_share/Pagination";
 
 const testimonials = [
     {
@@ -39,19 +37,18 @@ const testimonials = [
     },
 ];
 
-
 function TrustFeature() {
     return (
         <FeatureSection>
             <CarouselProvider>
-                <CardsFrame>
+                <CardsFrame className="border-solid">
                     <CarouselFrame>
-                        <CarouselItems>
+                        <CarouselItems >
                             {testimonials.map(({ name}) => (
-                                <FeatureCard key={name}>
-                                    <CheckIcon />
-                                    <H3>Flawless</H3>
-                                    <Description>white-glove concierge service and seamless booking experience.</Description>
+                                <FeatureCard className="gap-4 xl:text-start xl:flex-row min-h-auto xl:gap-3" key={name}>
+                                    <CheckIcon className=" lg:w-12 lg:h-12 shrink-0 fill-none" />
+                                    <Description >white-glove concierge service
+                                         and seamless .</Description>
                                 </FeatureCard>
                             ))}
                         </CarouselItems>
