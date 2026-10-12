@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { DetailsRow } from "@/ui/components/Card";
 
-type HeaderRowProps = {
+type SectionHeaderProps = {
     children: ReactNode;
     className?: string;
 };
 
-function HeaderRow({ children, className }: HeaderRowProps) {
+function SectionHeader({ children, className }: SectionHeaderProps) {
     return (
         <DetailsRow className={cn(`p-3 lg:p-4 border-[#AAA] 
             lg:pb-3 border-0 border-b 
@@ -17,4 +17,4 @@ function HeaderRow({ children, className }: HeaderRowProps) {
     );
 }
 
-export default HeaderRow;
+export default SectionHeader;

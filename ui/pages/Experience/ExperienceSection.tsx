@@ -9,7 +9,7 @@ import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rati
 import { H3 } from "@/ui/components/Titltes";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import HeaderRow from "../../features/Header/HeaderRow";
+import SectionHeader from "../../features/SectionHeader/SectionHeader";
 import Empty from "@/ui/components/Empty";
 
 const experiences = [
@@ -33,10 +33,10 @@ function ExperienceSection() {
             <Empty />
             <CarouselProvider>
                 <Cards className="xl:flex-[2_1_0%]">
-                    <HeaderRow className="lg:border-s">
+                    <SectionHeader className="lg:border-s">
                         <ParagraphSmall >See more</ParagraphSmall>
                         <MoreLink href="/experience/private-sunset-yacht" />
-                    </HeaderRow>
+                    </SectionHeader>
                     <Carousel >
                         <CarouselContent className=" lg:grid lg:border-s-[#AAA] 
                         lg:border-s lg:grid-cols-2 lg:w-full">
