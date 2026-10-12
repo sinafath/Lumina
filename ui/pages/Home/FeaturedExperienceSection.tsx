@@ -44,7 +44,7 @@ function FeaturedExperienceSection() {
                         <CarouselContent className="lg:gap-5 ms-0 lg:w-full lg:grid lg:grid-cols-2">
                             {experiences.map(({ title, image }, key) => (
                                 <CarouselCard className="p-3 lg:ps-4 lg:p-4" key={key}>
-                                    <CardDetails className="p-0 pb-2  lg:p-0 lg:pb-3">
+                                    <CardDetails className="p-0 pb-2 lg:p-0 lg:pb-3">
                                         <DetailsRow>
                                             <H3>{title}</H3>
                                             <MoreLink href="/experience/private-sunset-yacht" />
