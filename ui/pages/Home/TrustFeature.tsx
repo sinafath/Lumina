@@ -8,9 +8,9 @@ import {
     Description,
     FeatureCard,
     FeatureSection,
-    Pagination,
 } from "@/ui/features/TrustFeatures";
 import H3 from "@/ui/components/Titltes/H3";
+import Pagination from "@/ui/features/Pagination/Pagination";
 
 const testimonials = [
     {
@@ -57,7 +57,7 @@ function TrustFeature() {
                         </CarouselItems>
                     </CarouselFrame>
                 </CardsFrame>
-                <Pagination />
+                <Pagination dashed/>
             </CarouselProvider>
         </FeatureSection>
     );

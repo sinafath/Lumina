@@ -8,7 +8,7 @@ import {
     FeatureCard,
     FeatureSection,
 } from "@/ui/features/TrustFeatures";
-import Pagination from "./_share/Pagination";
+import Pagination from "../../features/Pagination/Pagination";
 
 const testimonials = [
     {

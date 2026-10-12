@@ -1,13 +1,12 @@
 import {
     Carousel,
-    CarouselPagination,
-    CarouselPaginationContainer,
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes/index"
 import { MoreLink } from "@/ui/components/Links";
+import Pagination from "@/ui/features/Pagination/Pagination";
 
 const experiences = [
     {
@@ -57,9 +56,7 @@ function FeaturedExperienceSection() {
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <CarouselPaginationContainer bordered={true}>
-                    <CarouselPagination />
-                </CarouselPaginationContainer>
+                <Pagination/>
             </CarouselProvider>
         </section>
     );

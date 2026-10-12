@@ -5,6 +5,7 @@ import { H2 } from "@/ui/components/Titltes";
 import ButtonForm from "../../styles/SearchButton";
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import ParagraphGray from "@/ui/components/Paragraphs/ParagraphGray";
+import ArrowButton from "@/ui/components/Buttons/ArrowButton";
 
 function SideBar() {
     return (
@@ -22,9 +23,9 @@ function SideBar() {
                     <Input key={label} placeholder={label} name={label} />
                 ))}
             </Inputs>
-            <ButtonForm className="xl:w-full lg:self-start mt-0 ">
+            <ArrowButton className="self-end xl:self-start xl:w-full lg:self-start mt-0 ">
                 Book This Experience
-            </ButtonForm>
+            </ArrowButton>
         </SearchPanelContainer>
     );
 }

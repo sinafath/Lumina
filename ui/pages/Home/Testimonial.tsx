@@ -17,6 +17,7 @@ import {
     Previous,
 } from "@/ui/components/Carousel";
 import { Cards } from "@/ui/components/Card";
+import Pagination from "@/ui/features/Pagination/Pagination";
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -76,9 +77,7 @@ function Testimonial() {
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <CarouselPaginationContainer bordered={true}>
-                    <CarouselPagination />
-                </CarouselPaginationContainer>
+               <Pagination/>
 
                 <Next />
             </CarouselProvider>

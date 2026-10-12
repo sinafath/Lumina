@@ -3,9 +3,9 @@ import {
     CarouselPaginationContainer,
 } from "@/ui/components/Carousel";
 
-function Pagination() {
+function Pagination({dashed = false}: {dashed?: boolean}) {
     return (
-        <CarouselPaginationContainer bordered={true}>
+        <CarouselPaginationContainer bordered={true} className={dashed ? "border-dashed" : ""} >
             <CarouselPagination />
         </CarouselPaginationContainer>
     );
