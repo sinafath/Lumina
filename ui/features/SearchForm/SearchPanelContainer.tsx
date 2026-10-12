@@ -7,7 +7,6 @@ type SearchPanelContainer = ComponentProps<typeof SearchPanelContainerHome> & {
 }
 
  function SearchPanelContainerHome({ className = "", ...props }: HTMLAttributes<HTMLElement> ) {
-
     return (
         <section
             className={cn(`md:border-e border-b border-[#AAAAAA]

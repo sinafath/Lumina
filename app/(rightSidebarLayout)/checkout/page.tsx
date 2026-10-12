@@ -6,80 +6,42 @@ import {
 } from "@/ui/pages/Search";
 import { CarouselFrame, DetailArticle, DetailSectionContainer, GalleryContainer, ImageFrame } from "@/ui/features/DetailSection";
 import Image from "next/image";
+const summaryRows = [
+    { label: "Location:", value: "Chianti, Tuscany, Italy" },
+    { label: "Selected date:", value: "18 October 2026" },
+    { label: "Duration:", value: "4 hours" },
+    { label: "Number of guests::", value: "2", },
+    { label: "Price per person:", value: "€2,850" },
+    { label: "Subtotal:", value: "€5,700" },
+    { label: "Subtotal:", value: "€5,700" },
+    { label: "Taxes:", value: "Included" },
+];
 
-function Frame34() {
+function Table() {
     return (
-        <div className="flex flex-col items-start gap-2 ">
-            <div className="flex flex-col items-start gap-2 w-full">
-                <div className="flex pb-2 items-start border-b border-b-[#898989] w-full">
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-fit">Location:</p>
-                    </div>
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-fit">Chianti, Tuscany, Italy</p>
-                    </div>
-                </div>
-                <div className="flex pb-2 items-start border-b border-b-[#898989] w-full">
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-fit">Selected date:</p>
-                    </div>
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-fit">18 October 2026</p>
-                    </div>
-                </div>
-                <div className="flex pb-2 items-start border-b border-b-[#898989] w-full">
-                    <div className="flex items-start w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-fit">Duration:</p>
-                    </div>
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-fit">4 hours</p>
-                    </div>
-                </div>
-                <div className="flex pb-2 items-start border-b border-b-[#898989] w-full">
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-full">Number of guests::</p>
-                    </div>
-                    <div className="flex justify-center items-start w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-full">2</p>
-                    </div>
-                </div>
-                <div className="flex pb-2 items-start border-b border-b-[#898989] w-full">
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-fit">Price per person:</p>
-                    </div>
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-fit">€2,850</p>
-                    </div>
-                </div>
-                <div className="flex pb-2 items-start border-b border-b-[#898989] w-full">
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-fit">
-                            Subtotal:
-                        </p>
-                    </div>
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-fit">€5,700</p>
-                    </div>
-                </div>
-                <div className="flex pb-2 items-start border-b border-b-[#898989] w-full">
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-fit">Subtotal:</p>
-                    </div>
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-fit">€5,700</p>
-                    </div>
-                </div><div className="flex items-start w-full">
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#EBEBEA] w-fit">Taxes:</p>
-                    </div>
-                    <div className="flex items-center w-full overflow-hidden">
-                        <p className="text-[#D5D5D5] w-fit">Included</p>
-                    </div>
-                </div>
-            </div></div>
+        <table className="flex flex-col items-start gap-2 ">
+            <tbody className="flex flex-col items-start gap-2 w-full">
+                {summaryRows.map((row, index) => (
+                    <tr
+                        key={`${row.label}-${index}`}
+                        className={"flex pb-2 items-start border-b border-b-[#898989] w-full"}
+                    >
+                        <td className={`flex   w-full overflow-hidden`}>
+                            <p className={`text-[#EBEBEA] w-fit`}>
+                                {row.label}
+                            </p>
+                        </td>
+                        <td className={`flex w-full overflow-hidden`}>
+                            <p className={`text-[#D5D5D5]`}>
+                                {row.value}
+                            </p>
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
     );
 }
-;
 
 
 function SearchPage() {
@@ -88,7 +50,7 @@ function SearchPage() {
             <LeftSideBar className="  md:mt-0">
                 <Sidebar />
             </LeftSideBar>
-            <LeftSideBarMain className="md:grid md:grid-cols-2">
+            <LeftSideBarMain >
                 <DetailSectionContainer >
                     <GalleryContainer>
                         <CarouselFrame>
@@ -105,7 +67,7 @@ function SearchPage() {
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle>
-                        <Frame34 />
+                        <Table />
                     </DetailArticle>
                 </DetailSectionContainer>
             </LeftSideBarMain>
