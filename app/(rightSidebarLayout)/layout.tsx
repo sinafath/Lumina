@@ -9,8 +9,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
     <>
       <ProgressSteps steps={checkoutSteps} currentStep={1} />
       {children}
-      <Footer>    
-            
+      <Footer>
         <Links />
         <Empty />
       </Footer>

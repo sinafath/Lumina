@@ -6,7 +6,7 @@ import {
     Description,
     FeatureSection,
 } from "@/ui/features/TrustFeatures";
-import {  TimeLineCard } from "@/ui/styles/Timeline";
+import {  TimeLineCard } from "@/ui/styles/Experience/Timeline";
 import Pagination from "../../features/Pagination/Pagination";
 
 const testimonials = [

@@ -1,16 +1,8 @@
-import type { ReactNode } from "react";
 import { Cards as SharedCards } from "@/ui/components/Card";
 import { Card as SharedCommentCard } from "@/ui/features/Comments";
+import { hasChildren } from "@/lib/type";
 
-type CardProps = {
-    children: ReactNode;
-};
-
-type CardsProps = {
-    children: ReactNode;
-};
-
-function Card({ children }: CardProps) {
+function Card({ children }: hasChildren) {
     return (
         <SharedCommentCard className="lg:mx-0 lg:border-s-0 lg:border-b-0 lg:border-e">
             {children}
@@ -18,8 +10,7 @@ function Card({ children }: CardProps) {
     );
 }
 
-
-function Cards({ children }: CardsProps) {
+function Cards({ children }: hasChildren) {
     return (
         <SharedCards className="border  border-[#AAA] lg:border-0 lg:border-s lg:border-b">
             {children}

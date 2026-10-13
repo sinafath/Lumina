@@ -1,5 +1,5 @@
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import { Count, Message } from "../../styles/TravelerTrust";
+import { Count, Message } from "../../styles/Home/TravelerTrust";
 
 function TravelerTrustMessage() {
     return (

@@ -1,16 +1,8 @@
 import { cn } from "@/lib/utils";
 import ArrowButton from "@/ui/components/Buttons/ArrowButton";
-import { DetailsRow } from "@/ui/components/Card";
-import { LeftSideBar } from "@/ui/components/Layout";
-import H2 from "@/ui/components/Titltes/H2";
-import DetailArticle from "@/ui/features/DetailSection/DetailArticle";
-import DetailSectionContainer from "@/ui/features/DetailSection/DetailSectionContainer";
-import GalleryContainer from "@/ui/features/DetailSection/GalleryContainer";
-import CarouselFrame from "@/ui/features/DetailSection/CarouselFrame";
-import ImageFrame from "@/ui/features/DetailSection/ImageFrame";
+import { SideBar } from "@/ui/components/Layout";
 import SearchPanelContainer from "@/ui/features/SearchForm/SearchPanelContainer";
-import ExperienceContainer from "@/ui/pages/Experience/ExperienceContainer";
-import { LeftSideBarMain } from "@/ui/pages/Search";
+import {ExperienceContainer} from "@/ui/styles/Experience/Experinece";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 
 function CheckoutExperience({
@@ -28,8 +20,8 @@ function CheckoutExperience({
 function CheckoutSidebar({
     className = "",
     ...props
-}: ComponentProps<typeof LeftSideBar>) {
-    return <LeftSideBar className={cn("md:mt-0", className)} {...props} />;
+}: ComponentProps<typeof SideBar>) {
+    return <SideBar className={cn("md:mt-0", className)} {...props} />;
 }
 
 function CheckoutSidebarPanel({
@@ -47,11 +39,11 @@ function CheckoutSidebarPanel({
     );
 }
 
-function CheckoutTotalRow({
+function CheckoutTotalWrapper({
     className = "",
     ...props
-}: ComponentProps<typeof DetailsRow>) {
-    return <DetailsRow className={cn("", className)} {...props} />;
+}: ComponentPropsWithoutRef<"div">) {
+    return <div className={cn("flex flex-col", className)} {...props} />;
 }
 
 function CheckoutTotalLabelContainer({
@@ -115,32 +107,6 @@ function CheckoutBookingButton({
     return <ArrowButton className={cn("w-full", className)} {...props} />;
 }
 
-function CheckoutMain({
-    className = "",
-    ...props
-}: ComponentProps<typeof LeftSideBarMain>) {
-    return <LeftSideBarMain className={cn("", className)} {...props} />;
-}
-
-function CheckoutGallery({
-    className = "",
-    ...props
-}: ComponentProps<typeof GalleryContainer>) {
-    return (
-        <GalleryContainer
-            className={cn("", className)}
-            {...props}
-            borderBottom={false}
-        />
-    );
-}
-
-function CheckoutCarouselFrame({
-    className = "",
-    ...props
-}: ComponentProps<typeof CarouselFrame>) {
-    return <CarouselFrame className={cn("", className)} {...props} />;
-}
 
 function CheckoutImageViewport({
     className = "",
@@ -149,61 +115,16 @@ function CheckoutImageViewport({
     return <div className={cn("w-full", className)} {...props} />;
 }
 
-function CheckoutImageFrame({
-    className = "",
-    ...props
-}: ComponentProps<typeof ImageFrame>) {
-    return <ImageFrame className={cn("", className)} {...props} />;
-}
-
-function CheckoutArticle({
-    className = "",
-    ...props
-}: ComponentProps<typeof DetailArticle>) {
-    return (
-        <DetailArticle
-            className={cn("", className)}
-            {...props}
-            gap={3}
-        />
-    );
-}
-
-function CheckoutHeading({
-    className = "",
-    ...props
-}: ComponentProps<typeof H2>) {
-    return <H2 className={cn("", className)} {...props} />;
-}
-
-function CheckoutSection({
-    className = "",
-    ...props
-}: ComponentProps<typeof DetailSectionContainer>) {
-    return (
-        <DetailSectionContainer
-            className={cn("", className)}
-            {...props}
-        />
-    );
-}
 
 export {
-    CheckoutArticle,
     CheckoutBookingButton,
-    CheckoutCarouselFrame,
     CheckoutExperience,
-    CheckoutGallery,
-    CheckoutHeading,
-    CheckoutImageFrame,
     CheckoutImageViewport,
-    CheckoutMain,
-    CheckoutSection,
     CheckoutSidebar,
     CheckoutSidebarPanel,
     CheckoutTotalLabel,
     CheckoutTotalLabelContainer,
-    CheckoutTotalRow,
     CheckoutTotalValue,
     CheckoutTotalValueContainer,
+    CheckoutTotalWrapper,
 };

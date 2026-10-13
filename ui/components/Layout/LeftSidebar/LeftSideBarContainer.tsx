@@ -1,25 +1,26 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type LeftSideBarMainProps = {
+type SideBarContainerProps = {
 	children?: ReactNode;
 	className?: string;
 };
 
- function LeftSideBarMain({
+ function SideBarContainer({
 	children,
 	className,
-}: LeftSideBarMainProps) {
+}: SideBarContainerProps) {
 	return (
-		<main
+		<div
 			className={cn(
-				"flex w-full flex-col gap-4 xl:flex-[2_1_0%]",
+				"flex w-full flex-col items-center gap-5 xl:flex-row xl:items-start xl:py-5",
 				className,
 			)}
 		>
 			{children}
-		</main>
+		</div>
 	);
 }
 
-export default LeftSideBarMain
+
+export default SideBarContainer

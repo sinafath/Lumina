@@ -1,12 +1,12 @@
-import { ExperienceContainer, ExperienceMain,LeftSideBar, TrustFeature, Timeline, DetailSection, Comments, ExperienceSection, Sidebar } from "@/ui/pages/Experience";
+import { ExperienceContainer, ExperienceMain,SidebarWrapper, TrustFeature, Timeline, DetailSection, Comments, ExperienceSection, Sidebar } from "@/ui/pages/Experience";
 
 function ExperiencePage() {
     return (
         <div className="w-full">
             <ExperienceContainer>
-                <LeftSideBar className="  md:mt-0">
+                <SidebarWrapper className="  md:mt-0">
                     <Sidebar />
-                </LeftSideBar>
+                </SidebarWrapper>
                 <ExperienceMain>
                     <DetailSection />
                     <TrustFeature />

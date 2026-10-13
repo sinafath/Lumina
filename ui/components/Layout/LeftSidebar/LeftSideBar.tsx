@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type LeftSideBarProps = {
+type SideBarProps = {
 	children?: ReactNode;
 	className?: string;
 };
 
- function LeftSideBar({ children, className }: LeftSideBarProps) {
+ function SideBar({ children, className }: SideBarProps) {
 	return (
 		<nav
 			className={cn(
@@ -22,4 +22,4 @@ type LeftSideBarProps = {
 	);
 }
 
-export default LeftSideBar
+export default SideBar

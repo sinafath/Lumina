@@ -7,13 +7,11 @@ import {
 } from "../../features/Comments/index";
 import {
     Carousel,
-    CarouselPagination,
-    CarouselPaginationContainer,
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import H3 from "@/ui/components/Titltes/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
-import { Cards, Card } from "@/ui/styles/Comments"
+import { Cards, Card } from "@/ui/styles/Experience/Comments"
 import SectionHeader from "@/ui/features/SectionHeader/SectionHeader";
 import Pagination from "@/ui/features/Pagination/Pagination";
 const testimonials = [

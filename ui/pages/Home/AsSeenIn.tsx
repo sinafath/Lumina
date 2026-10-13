@@ -1,5 +1,5 @@
 import CarouselPagination from "@/ui/components/Carousel/CarouselPagination";
-import { ContainerAsSeenIn, Heading, Logo, } from "../../styles/AsSeenIn";
+import { ContainerAsSeenIn, Heading, Logo, } from "../../styles/Home/AsSeenIn";
 import { CarouselContent, CarouselItem } from "@/ui/shadcn/carousel";
 import { cn } from "cn";
 import { Carousel, CarouselPaginationContainer, CarouselProvider } from "@/ui/components/Carousel";

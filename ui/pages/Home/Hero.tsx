@@ -1,4 +1,4 @@
-import { Container, HeroTextContent, ContentColumn, ParagraphBig, ArrowButton, H1 } from "../../styles/Hero";
+import { Container, HeroTextContent, ContentColumn, ParagraphBig, ArrowButton, H1 } from "../../styles/Home/Hero";
 
 function Hero({ children, image }: { children?: React.ReactNode, image?: React.ReactNode }) {
     return (
