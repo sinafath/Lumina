@@ -1,6 +1,6 @@
 import { ArrowButton } from "@/ui/styles/Home/Hero";
 
-function CheckoutContinueCard() {
+function ContinueCard() {
   return (
     <div className="flex w-full flex-col items-start gap-3 bg-[#E8C670] p-4">
       <div className="flex w-33 items-center">
@@ -25,4 +25,4 @@ function CheckoutContinueCard() {
   );
 }
 
-export default CheckoutContinueCard;
+export default ContinueCard;

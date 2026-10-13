@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { DetailsRow } from "@/ui/components/Card";
 import H2 from "@/ui/components/Titltes/H2";
 import {
     CarouselFrame,
@@ -8,43 +7,22 @@ import {
     GalleryContainer,
     ImageFrame,
 } from "@/ui/features/DetailSection";
-import { LeftSideBarMain } from "@/ui/pages/Search";
-import CheckoutSummaryTable from "@/ui/pages/Checkout/CheckoutSummaryTable";
 import {
-    CheckoutBookingButton,
+    CheckoutSidebar,
+    CheckoutSummaryTable,
+    CheckoutContinueCard,
+} from "@/ui/pages/Checkout";
+import {
     CheckoutExperience,
     CheckoutImageViewport,
-    CheckoutSidebar,
-    CheckoutSidebarPanel,
-    CheckoutTotalLabel,
-    CheckoutTotalLabelContainer,
-    CheckoutTotalValue,
-    CheckoutTotalValueContainer,
-    CheckoutTotalWrapper,
 } from "@/ui/styles/Checkout/Checkout";
-import { CheckoutContinueCard } from "@/ui/pages/Checkout";
+import SideBarMain from "@/ui/components/Layout/Main/SideBarMain";
 
 function SearchPage() {
     return (
         <CheckoutExperience>
-            <CheckoutSidebar>
-                <CheckoutSidebarPanel isOpen={true}>
-                    <CheckoutTotalWrapper>
-                        <DetailsRow>
-                            <CheckoutTotalLabelContainer>
-                                <CheckoutTotalLabel>Total:</CheckoutTotalLabel>
-                            </CheckoutTotalLabelContainer>
-                            <CheckoutTotalValueContainer>
-                                <CheckoutTotalValue>€5,700</CheckoutTotalValue>
-                            </CheckoutTotalValueContainer>
-                        </DetailsRow>
-                    </CheckoutTotalWrapper>
-                    <CheckoutBookingButton fullWidth>
-                        Book This Experience
-                    </CheckoutBookingButton>
-                </CheckoutSidebarPanel>
-            </CheckoutSidebar>
-            <LeftSideBarMain className="lg:gap-0">
+            <CheckoutSidebar />
+            <SideBarMain className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false} >
                         <CarouselFrame>
@@ -64,10 +42,9 @@ function SearchPage() {
                         <H2>Private Sunset Yacht</H2>
                         <CheckoutSummaryTable />
                     </DetailArticle>
-                    
                 </DetailSectionContainer>
                 <CheckoutContinueCard />
-            </LeftSideBarMain>
+            </SideBarMain>
         </CheckoutExperience>
     );
 }

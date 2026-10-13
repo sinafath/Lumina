@@ -1,6 +1,6 @@
 
 import { CardDetails, CardImage, DetailsRow, Rating } from "@/ui/components/Card";
-import {LeftSideBar} from "@/ui/components/Layout";
+import {SideBar} from "@/ui/components/Layout";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import {
@@ -41,10 +41,10 @@ const experiences = [
  function SearchPage() {
     return (
         <LeftSideBarContainer>
-            <LeftSideBar>
+            <SideBar>
                 <SearchButton />
                 <OptionsButton />
-            </LeftSideBar>
+            </SideBar>
             <LeftSideBarMain className="md:grid md:grid-cols-2" >
                 {experiences.map(({ title, details, price, image,
                  rating }, key) => (

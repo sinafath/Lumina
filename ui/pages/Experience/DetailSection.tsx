@@ -18,7 +18,7 @@ import {
     CarouselViewport,
     Next,
     Previous,
-} from "@/ui/styles/DetailSection";
+} from "@/ui/styles/Experience/DetailSection";
 
 function DetailSection() {
     return (
