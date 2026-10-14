@@ -1,22 +1,17 @@
-import Image from "next/image";
-import H2 from "@/ui/components/Titltes/H2";
 import {
+    CheckoutSidebar,
+    CheckoutSummaryTable,
+    CheckoutContinueCard,
     CarouselFrame,
     DetailArticle,
     DetailSectionContainer,
     GalleryContainer,
     ImageFrame,
-} from "@/ui/features/DetailSection";
-import {
-    CheckoutSidebar,
-    CheckoutSummaryTable,
-    CheckoutContinueCard,
-} from "@/ui/pages/Checkout";
-import {
+    H2,
+    Image,
     CheckoutExperience,
-    CheckoutImageViewport,
-} from "@/ui/styles/Checkout/Checkout";
-import SideBarMain from "@/ui/components/Layout/Main/SideBarMain";
+    CheckoutImageViewport,SideBarMain
+} from "@/ui/pages/Checkout";
 
 function SearchPage() {
     return (

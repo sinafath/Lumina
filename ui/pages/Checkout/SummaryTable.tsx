@@ -11,6 +11,7 @@ const summaryRows = [
 
 export default function CheckoutSummaryTable() {
   return (
+    
     <table className="flex flex-col items-start gap-2">
       <tbody className="flex flex-col items-start gap-2 w-full">
         {summaryRows.map((row, index) => (

@@ -15,8 +15,6 @@ function CheckoutExperience({
 }
 
 
-
-
 function CheckoutImageViewport({
     className = "",
     ...props
@@ -27,6 +25,5 @@ function CheckoutImageViewport({
 
 export {
     CheckoutExperience,
-    CheckoutImageViewport,
-   
+    CheckoutImageViewport,   
 };
