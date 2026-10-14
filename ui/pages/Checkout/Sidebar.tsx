@@ -14,6 +14,7 @@ function CheckoutSidebar() {
     <CheckoutSidebarContainer>
       <CheckoutSidebarPanel isOpen>
         <CheckoutTotalWrapper>
+          
           <DetailsRow>
             <CheckoutTotalLabelContainer>
               <CheckoutTotalLabel>Total:</CheckoutTotalLabel>

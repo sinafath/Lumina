@@ -1,4 +1,4 @@
-import { Input } from "@/ui/components/Input";;
+import { Input, Textarea } from "@/ui/components/Input";
 import { H2 } from "@/ui/components/Titltes";
 import ArrowButton from "../../Buttons/ArrowButton";
 
@@ -15,7 +15,7 @@ function HostForm() {
                     <Input key={"Type of Experience"} placeholder={"Type of Experience"} />
                 </div>
                 <Input key={"Email"} placeholder={"Email"} />
-                <textarea placeholder="Description" aria-label=" Description" className="text-white text-lg placeholder:text-[#EBEBEA] block  w-full resize-none bg-transparent outline-none  h-18 items-start border-b border-[#AAA] " />
+                <Textarea placeholder="Description" aria-label=" Description" />
                 <ArrowButton>Submit</ArrowButton>
             </form>
             </div>
@@ -24,4 +24,3 @@ function HostForm() {
 }
 
 export default HostForm
-

@@ -1,3 +1,13 @@
+import {
+  Body,
+  Label,
+  LabelCell,
+  Row,
+  Table,
+  Value,
+  Cell,
+} from "@/ui/styles/Checkout/SummaryTable";
+
 const summaryRows = [
   { label: "Location:", value: "Chianti, Tuscany, Italy" },
   { label: "Selected date:", value: "18 October 2026" },
@@ -9,29 +19,29 @@ const summaryRows = [
   { label: "Taxes:", value: "Included" },
 ];
 
-export default function CheckoutSummaryTable() {
+function CheckoutSummaryTable() {
   return (
-    
-    <table className="flex flex-col items-start gap-2">
-      <tbody className="flex flex-col items-start gap-2 w-full">
+    <Table>
+      <Body>
         {summaryRows.map((row, index) => (
-          <tr
+          <Row
             key={`${row.label}-${index}`}
-            className={`flex pb-2 items-start w-full ${
+            className={
               index < summaryRows.length - 1
                 ? "border-b border-b-[#898989]"
                 : ""
-            }`}
+            }
           >
-            <td className="flex w-full overflow-hidden lg:w-[200px] lg:shrink-0">
-              <p className="text-[#EBEBEA] w-fit ">{row.label}</p>
-            </td>
-            <td className="flex w-full overflow-hidden">
-              <p className="text-[#D5D5D5]">{row.value}</p>
-            </td>
-          </tr>
+            <LabelCell>
+              <Label>{row.label}</Label>
+            </LabelCell>
+            <Cell>
+              <Value>{row.value}</Value>
+            </Cell>
+          </Row>
         ))}
-      </tbody>
-    </table>
+      </Body>
+    </Table>
   );
 }
+export default CheckoutSummaryTable;
