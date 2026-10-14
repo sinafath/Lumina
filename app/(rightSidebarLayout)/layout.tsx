@@ -1,13 +1,13 @@
 import { Footer, Links } from "@/ui/components/Layout";
 import Empty from "@/ui/components/Empty";
-import ProgressSteps from "@/ui/components/ProgressSteps/ProgressSteps";
+import CheckoutProgressSteps from "@/ui/pages/Checkout/CheckoutProgressSteps";
 
 const checkoutSteps = ["Review", "Details", "Payment"];
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <ProgressSteps steps={checkoutSteps} currentStep={1} />
+      <CheckoutProgressSteps steps={checkoutSteps} />
       {children}
       <Footer>
         <Links />

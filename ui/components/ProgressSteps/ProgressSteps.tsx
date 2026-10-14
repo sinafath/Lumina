@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 type ProgressStepsProps = {
   steps: string[];
   currentStep: number;
@@ -39,14 +41,14 @@ function ProgressSteps({
       </div>
       <div className="flex w-full items-center lg:w-fit">
         {steps.map((step, index) => (
-          <>
+          <Fragment key={`${step}-${index}`}>
             <div className="flex w-7.5 shrink-0 justify-center lg:w-10 ">
               <p className="w-max text-sm text-[#D5D5D5] lg:text-lg">{step}</p>
             </div>
             {index < steps.length - 1 && (
               <div className="flex-1 lg:w-41.25  lg:flex-none" />
             )}
-          </>
+          </Fragment>
         ))}
       </div>
     </div>
