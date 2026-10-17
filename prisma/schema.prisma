@@ -7,10 +7,184 @@ datasource db {
   provider = "postgresql"
 }
 
+// -- Backend schema for Lumina travel experiences app
+// Models: User, Profile, Experience, Image, Location, Booking, Review,
+// Category, Tag, Price, Availability, Payment
+
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id            Int        @id @default(autoincrement())
+  email         String     @unique
+  passwordHash  String?    // optional if using OAuth
+  role          Role       @default(USER)
+  profile       Profile?
+  experiences   Experience[] @relation("owner_experiences")
+  bookings      Booking[]
+  reviews       Review[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
 }
+
+model Profile {
+  id        Int     @id @default(autoincrement())
+  user      User    @relation(fields: [userId], references: [id])
+  userId    Int     @unique
+  name      String?
+  bio       String?
+  avatarId  Int?    @unique
+  avatar    Image?  @relation("ProfileAvatar", fields: [avatarId], references: [id])
+}
+
+model Experience {
+  id           Int         @id @default(autoincrement())
+  slug         String      @unique
+  title        String
+  description  String      @db.Text
+  owner        User        @relation("owner_experiences", fields: [ownerId], references: [id])
+  ownerId      Int
+  location     Location?   @relation(fields: [locationId], references: [id])
+  locationId   Int?
+  images       Image[]
+  categories   Category[]  @relation("ExperienceCategories")
+  tags         Tag[]       @relation("ExperienceTags")
+  // price is defined on the Price model (one-to-one)
+  price        Price?
+  availability Availability[]
+  reviews      Review[]
+  bookings     Booking[]
+  published    Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([published, locationId, createdAt], name: "Experience_published_location_createdAt")
+}
+
+model Image {
+  id           Int       @id @default(autoincrement())
+  url          String
+  alt          String?
+  width        Int?
+  height       Int?
+  createdAt    DateTime  @default(now())
+  // optional profile avatar relation (one-to-one)
+  profileAvatar Profile? @relation("ProfileAvatar")
+  // polymorphic relation to Experience
+  experience   Experience? @relation(fields: [experienceId], references: [id])
+  experienceId Int?
+}
+
+model Location {
+  id          Int      @id @default(autoincrement())
+  name        String
+  city        String?
+  country     String?
+  lat         Float?
+  lng         Float?
+  experiences Experience[]
+}
+
+model Booking {
+  id           Int       @id @default(autoincrement())
+  user         User      @relation(fields: [userId], references: [id])
+  userId       Int
+  experience   Experience @relation(fields: [experienceId], references: [id])
+  experienceId Int
+  startDate    DateTime
+  endDate      DateTime
+  guests       Int       @default(1)
+  status       BookingStatus @default(PENDING)
+  totalCents   Int
+  currency     String    @default("USD")
+  // Payment relation is defined on Payment.bookingId
+  payment      Payment?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Review {
+  id           Int       @id @default(autoincrement())
+  user         User      @relation(fields: [userId], references: [id])
+  userId       Int
+  experience   Experience @relation(fields: [experienceId], references: [id])
+  experienceId Int
+  rating       Int       @default(5)
+  title        String?
+  body         String?   @db.Text
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Category {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  slug        String       @unique
+  experiences Experience[] @relation("ExperienceCategories")
+}
+
+model Tag {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  experiences Experience[] @relation("ExperienceTags")
+}
+
+model Price {
+  id           Int       @id @default(autoincrement())
+  amountCents  Int
+  currency     String    @default("USD")
+  period       PricePeriod @default(ONE_TIME)
+  experience   Experience @relation(fields: [experienceId], references: [id])
+  experienceId Int       @unique
+}
+
+model Availability {
+  id           Int      @id @default(autoincrement())
+  experience   Experience @relation(fields: [experienceId], references: [id])
+  experienceId Int
+  startDate    DateTime
+  endDate      DateTime
+  spotCount    Int
+}
+
+model Payment {
+  id           Int      @id @default(autoincrement())
+  provider     String   // e.g., stripe
+  providerId   String?  // provider charge id
+  amountCents  Int
+  currency     String   @default("USD")
+  status       PaymentStatus @default(PENDING)
+  createdAt    DateTime @default(now())
+  // Link back to booking (one-to-one)
+  booking      Booking? @relation(fields: [bookingId], references: [id])
+  bookingId    Int?    @unique
+}
+
+// Enums
+enum Role {
+  USER
+  ADMIN
+  HOST
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum PricePeriod {
+  ONE_TIME
+  PER_PERSON
+  PER_DAY
+}
+
+// Indexes and useful constraints
+
+// Example composite index: frequently query published experiences by location and createdAt
+
