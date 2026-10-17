@@ -2,10 +2,9 @@
 import { Input } from "@/ui/components/Input";
 import { Inputs, SearchPanelContainer } from "@/ui/features/SearchForm"
 import { H2 } from "@/ui/components/Titltes";
-import ButtonForm from "../../styles/Search/Search";
 import { DetailsRow, Rating } from "@/ui/components/Card";
-import ParagraphGray from "@/ui/components/Paragraphs/ParagraphGray";
-import ArrowButton from "@/ui/components/Buttons/ArrowButton";
+import {ParagraphGray} from "@/ui/components/Paragraphs";
+import ArrowButton from "@/ui/components/Buttons";
 
 function SideBar() {
     return (

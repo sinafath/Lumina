@@ -1,4 +1,4 @@
-import ArrowButton from "@/ui/components/Buttons/ArrowButton";
+import ArrowButton from "@/ui/components/Buttons";
 import {
   ActionContainer,
   CancellationText,

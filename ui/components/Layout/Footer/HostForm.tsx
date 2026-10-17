@@ -1,6 +1,6 @@
 import { Input, Textarea } from "@/ui/components/Input";
 import { H2 } from "@/ui/components/Titltes";
-import ArrowButton from "../../Buttons/ArrowButton";
+import ArrowButton from "../../Buttons";
 
 
 

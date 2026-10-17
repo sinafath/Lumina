@@ -1,7 +1,5 @@
 import {
     Carousel,
-    CarouselPagination,
-    CarouselPaginationContainer,
     CarouselProvider,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";

@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import ArrowButton from "@/ui/components/Buttons/ArrowButton";
+import ArrowButton from "@/ui/components/Buttons";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 
 function Card({
