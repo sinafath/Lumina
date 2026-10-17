@@ -16,5 +16,4 @@ const experiences = await listExperiences({ take: 10 });
 const one = await getExperienceById(1);
 
 Notes:
-- Functions intentionally keep inputs untyped (any) to remain flexible; add typed DTOs as needed.
 - All functions use the global Prisma client at lib/prisma.ts — catch and wrap errors in callers when used in API routes.
