@@ -1,13 +1,11 @@
 "use client";
 import type SetState from "@/lib/type";
 import { CarouselApi } from "@/ui/shadcn/carousel";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useState, useSyncExternalStore } from "react";
 
 type CarouselContextValue = {
     current: number
     count: number
-    setCurrent: SetState<number>
-    setCount: SetState<number>
     setApi: SetState<CarouselApi | undefined>
     api: CarouselApi
     canScrollPrev: boolean
@@ -33,8 +31,6 @@ function useCarouselContext() {
 }
 
 function CarouselProvider({ children }: { children: React.ReactNode }) {
-    const [current, setCurrent] = useState(0)
-    const [count, setCount] = useState(0)
     const [canScrollPrev, setCanScrollPrev] = useState(false)
     const [canScrollNext, setCanScrollNext] = useState(false)
     const [api, setApi] = useState<CarouselApi>()
@@ -45,21 +41,33 @@ function CarouselProvider({ children }: { children: React.ReactNode }) {
       const scrollNext = useCallback(() => {
         api?.scrollNext()
       }, [api])
-    useEffect(() => {
+    const subscribe = useCallback((onChange: () => void) => {
         if (!api) {
-            return
+            return () => {}
         }
-        setCount(api.scrollSnapList().length)
-        setCurrent(api.selectedScrollSnap() + 1)
-        api.on("select", () => {
-            setCurrent(api.selectedScrollSnap() + 1)
-        })
-        return () => api.destroy()
+
+        api.on("select", onChange)
+        api.on("reInit", onChange)
+
+        return () => {
+            api.off("select", onChange)
+            api.off("reInit", onChange)
+        }
     }, [api])
+    const current = useSyncExternalStore(
+        subscribe,
+        () => api ? api.selectedScrollSnap() + 1 : 0,
+        () => 0
+    )
+    const count = useSyncExternalStore(
+        subscribe,
+        () => api?.scrollSnapList().length ?? 0,
+        () => 0
+    )
     return (
         <CarouselContext.Provider 
         value={{ canScrollPrev, canScrollNext, setCanScrollPrev, setCanScrollNext, 
-        current, count, setCount, setCurrent, setApi, api,scrollPrev,scrollNext }}>
+        current, count, setApi, api,scrollPrev,scrollNext }}>
             {children}
         </CarouselContext.Provider>
     )
