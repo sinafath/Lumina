@@ -16,3 +16,14 @@ pnpm db:test
 
 Use `pnpm db:studio` to open Prisma Studio or `pnpm db:generate` to regenerate the
 client after schema changes.
+
+## Database integration tests
+
+The Prisma integration tests use a dedicated PostgreSQL database and never fall back
+to `DATABASE_URL`. Create a `.env.test` file with a `TEST_DATABASE_URL` pointing to
+that database; its database name must contain `test`. If `DATABASE_URL` is also set,
+the test runner rejects it when it points to the same database.
+
+Before the first run, point `DATABASE_URL` at the test database and run
+`pnpm exec prisma db push` to apply the schema. Then run `pnpm test:integration`.
+The tests create uniquely named records and remove them after each test.
