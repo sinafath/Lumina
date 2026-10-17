@@ -1,0 +1,36 @@
+import prisma from "../prisma";
+import type { Prisma } from "../../app/generated/prisma/client";
+
+export async function listExperiences({
+  take,
+  skip,
+  where,
+  orderBy,
+}: Pick<Prisma.ExperienceFindManyArgs, "take" | "skip" | "where" | "orderBy"> = {}) {
+  return prisma.experience.findMany({
+    take,
+    skip,
+    where,
+    orderBy,
+    include: { images: true, price: true, location: true, owner: true },
+  });
+}
+
+export async function getExperienceById(id: number) {
+  return prisma.experience.findUnique({
+    where: { id },
+    include: { images: true, price: true, location: true, owner: true, reviews: true },
+  });
+}
+
+export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]) {
+  return prisma.experience.create({ data });
+}
+
+export async function updateExperience(id: number, data: Prisma.ExperienceUpdateArgs["data"]) {
+  return prisma.experience.update({ where: { id }, data });
+}
+
+export async function deleteExperience(id: number) {
+  return prisma.experience.delete({ where: { id } });
+}
