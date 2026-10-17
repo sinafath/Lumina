@@ -9,7 +9,9 @@ type ArrowButtonProps = {
     size?: "big" | "small"
 };
 
-function ArrowButton({ children, theme = "solid", size = "small", className = "", fullWidth = false }: ArrowButtonProps) {
+function ArrowButton({ children, 
+     theme = "solid", size = "small",
+     className = "", fullWidth = false }: ArrowButtonProps) {
     const styleSize = size === "small" ?
         `w-fit py-2 px-3 gap-2 rounded-sm text-lg` :
         `gap-2 rounded-lg  px-2 py-3 lg:p-3 flex-wrap lg:gap-3`
