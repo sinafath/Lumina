@@ -1,4 +1,5 @@
-import { config } from "dotenv";
+import { existsSync, readFileSync } from "node:fs";
+import { config, parse } from "dotenv";
 
 config({ path: ".env.test" });
 
@@ -20,13 +21,9 @@ if (!["postgres:", "postgresql:"].includes(testDatabase.protocol)) {
   throw new Error("TEST_DATABASE_URL must use the PostgreSQL protocol.");
 }
 
-const testDatabaseName = decodeURIComponent(testDatabase.pathname.replace(/^\/+/, ""));
-
-if (!/test/i.test(testDatabaseName)) {
-  throw new Error("The TEST_DATABASE_URL database name must contain 'test'.");
-}
-
-const applicationDatabaseUrl = process.env.DATABASE_URL?.trim();
+const applicationDatabaseUrl =
+  process.env.DATABASE_URL?.trim() ??
+  (existsSync(".env") ? parse(readFileSync(".env")).DATABASE_URL?.trim() : undefined);
 
 if (applicationDatabaseUrl) {
   let applicationDatabase: URL;
@@ -43,6 +40,8 @@ if (applicationDatabaseUrl) {
   ) {
     throw new Error("TEST_DATABASE_URL must not point to the database configured by DATABASE_URL.");
   }
+} else if (!/test/i.test(decodeURIComponent(testDatabase.pathname.replace(/^\/+/, "")))) {
+  throw new Error("Without DATABASE_URL, the test database name must contain 'test'.");
 }
 
 process.env.DATABASE_URL = testDatabaseUrl;

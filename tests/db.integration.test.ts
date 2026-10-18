@@ -194,7 +194,7 @@ describe("Prisma database helpers", () => {
           description: "This create should fail.",
           owner: { connect: { id: -1 } },
         }),
-      ).rejects.toMatchObject({ code: "P2003" });
+      ).rejects.toMatchObject({ code: "P2025" });
 
       const owner = await makeOwner();
       await makeExperience(owner.id);
