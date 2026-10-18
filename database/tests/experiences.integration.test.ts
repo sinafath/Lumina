@@ -39,7 +39,7 @@ describe("experience database helpers", () => {
       data: { location: { connect: { id: location.id } } },
     });
 
-    const listed = await listExperiences({ where: { id: experience.id } });
+    const listed = await listExperiences({ language: "en", where: { id: experience.id } });
 
     expect(listed).toHaveLength(1);
     expect(listed[0]).toMatchObject({
@@ -54,8 +54,40 @@ describe("experience database helpers", () => {
   it("fetches an existing experience and returns null for an unknown ID", async () => {
     const owner = await makeOwner();
     const experience = await makeExperience(owner.id);
+    await prisma.experienceTranslation.create({
+      data: {
+        experienceId: experience.id,
+        language: "fa",
+        title: "تجربه آزمایشی",
+        description: "توضیحات تجربه آزمایشی.",
+      },
+    });
+    await prisma.experienceFeature.create({
+      data: {
+        experienceId: experience.id,
+        position: 0,
+        translations: {
+          create: [
+            { language: "en", description: "Private transfer" },
+            { language: "fa", description: "ترانسفر خصوصی" },
+          ],
+        },
+      },
+    });
+    await prisma.experienceTimeline.create({
+      data: {
+        experienceId: experience.id,
+        position: 0,
+        translations: {
+          create: [
+            { language: "en", time: "18:30", description: "Transfer to the marina." },
+            { language: "fa", time: "۱۸:۳۰", description: "حرکت به سمت اسکله." },
+          ],
+        },
+      },
+    });
 
-    await expect(getExperienceById(experience.id)).resolves.toMatchObject({
+    await expect(getExperienceById(experience.id, "en")).resolves.toMatchObject({
       id: experience.id,
       slug: `lumina-it-${getRunId()}-experience`,
       translations: [{
@@ -63,10 +95,45 @@ describe("experience database helpers", () => {
         title: "Test experience",
         description: "An experience created by a PostgreSQL integration test.",
       }],
+      features: [{ translations: [{ language: "en", description: "Private transfer" }] }],
+      timeline: [{
+        translations: [{
+          language: "en",
+          time: "18:30",
+          description: "Transfer to the marina.",
+        }],
+      }],
       owner: { id: owner.id },
       reviews: [],
     });
-    await expect(getExperienceById(-1)).resolves.toBeNull();
+    await expect(getExperienceById(experience.id, "fa")).resolves.toMatchObject({
+      translations: [{
+        language: "fa",
+        title: "تجربه آزمایشی",
+        description: "توضیحات تجربه آزمایشی.",
+      }],
+      features: [{ translations: [{ language: "fa", description: "ترانسفر خصوصی" }] }],
+      timeline: [{
+        translations: [{
+          language: "fa",
+          time: "۱۸:۳۰",
+          description: "حرکت به سمت اسکله.",
+        }],
+      }],
+    });
+    await expect(getExperienceById(-1, "en")).resolves.toBeNull();
+    await expect(listExperiences({
+      language: "fa",
+      where: { id: experience.id },
+    })).resolves.toMatchObject([{
+      translations: [{ language: "fa" }],
+      features: [{ translations: [{ language: "fa" }] }],
+      timeline: [{ translations: [{ language: "fa" }] }],
+    }]);
+    await expect(listExperiences({
+      language: "fa",
+      where: { translations: { none: { language: "fa" } } },
+    })).resolves.toEqual([]);
   });
 
   it("creates, updates, and deletes an experience", async () => {

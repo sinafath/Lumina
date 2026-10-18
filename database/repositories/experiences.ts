@@ -1,21 +1,51 @@
 import prisma from "../lib/prisma";
-import type { Prisma } from "@/database/generated/prisma/client";
+import type { Language, Prisma } from "@/database/generated/prisma/client";
 
+function getbyLanguage(language: Language) {
+  return {
+    where: { translations: { some: { language } } },
+    include: { translations: { where: { language } } }
+  }
+
+}
 export async function listExperiences({
+  language,
   take,
   skip,
   where,
   orderBy,
-}: Pick<Prisma.ExperienceFindManyArgs, "take" | "skip" | "where" | "orderBy"> = {}) {
+}: Pick<Prisma.ExperienceFindManyArgs, "take" | "skip" | "where" | "orderBy"> & {
+  language: Language;
+}) {
   return prisma.experience.findMany({
     take,
     skip,
-    where,
+    where: {
+      AND: [
+        where ?? {},
+        { translations: { some: { language } } },
+      ],
+    },
     orderBy,
     include: {
-      translations: true,
-      features: { include: { translations: true }, orderBy: { position: "asc" } },
-      timeline: { include: { translations: true }, orderBy: { position: "asc" } },
+      translations: { where: { language } },
+      features: {
+        ...getbyLanguage(language),
+        orderBy: { position: "asc" },
+      },
+      timeline: {
+        ...getbyLanguage(language),
+
+        orderBy: { position: "asc" },
+      },
+      categories: {
+        ...getbyLanguage(language),
+
+      },
+      tags: {
+        ...getbyLanguage(language),
+
+      },
       images: true,
       price: true,
       location: true,
@@ -24,18 +54,34 @@ export async function listExperiences({
   });
 }
 
-export async function getExperienceById(id: number) {
+export async function getExperienceById(id: number, language: Language) {
   return prisma.experience.findUnique({
-    where: { id },
+    where: { id, translations: { some: { language } } },
     include: {
-      translations: true,
-      features: { include: { translations: true }, orderBy: { position: "asc" } },
-      timeline: { include: { translations: true }, orderBy: { position: "asc" } },
+      translations: { where: { language } },
+      features: {
+        ...getbyLanguage(language),
+
+        orderBy: { position: "asc" },
+      },
+      timeline: {
+        ...getbyLanguage(language),
+
+        orderBy: { position: "asc" },
+      },
+      categories: {
+        ...getbyLanguage(language),
+
+      },
+      tags: {
+        ...getbyLanguage(language),
+
+      },
       images: true,
       price: true,
       location: true,
       owner: true,
-      reviews: true,
+      reviews: { where: { language } },
     },
   });
 }
