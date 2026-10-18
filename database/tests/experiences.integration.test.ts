@@ -89,6 +89,54 @@ describe("experience database helpers", () => {
             description: "The updated description.",
           },
         },
+        create: {
+          language: "fa",
+          title: "تجربه به‌روزشده",
+          description: "توضیحات به‌روزشده.",
+        },
+      },
+      features: {
+        create: [
+          {
+            position: 0,
+            icon: "car",
+            translations: {
+              create: [
+                { language: "en", description: "Private transfer" },
+                { language: "fa", description: "ترانسفر خصوصی" },
+              ],
+            },
+          },
+          {
+            position: 1,
+            icon: "drink",
+            translations: {
+              create: [
+                { language: "en", description: "Open-bar service" },
+                { language: "fa", description: "پذیرایی" },
+              ],
+            },
+          },
+        ],
+      },
+      timeline: {
+        create: [{
+          position: 0,
+          translations: {
+            create: [
+              {
+                language: "en",
+                time: "18:30",
+                description: "Transfer to the marina.",
+              },
+              {
+                language: "fa",
+                time: "۱۸:۳۰",
+                description: "حرکت به سمت اسکله.",
+              },
+            ],
+          },
+        }],
       },
       published: true,
     });
@@ -99,6 +147,43 @@ describe("experience database helpers", () => {
         language: "en",
         title: "Updated test experience",
         description: "The updated description.",
+      }, {
+        language: "fa",
+        title: "تجربه به‌روزشده",
+        description: "توضیحات به‌روزشده.",
+      }],
+      features: [
+        {
+          position: 0,
+          icon: "car",
+          translations: [
+            { language: "en", description: "Private transfer" },
+            { language: "fa", description: "ترانسفر خصوصی" },
+          ],
+        },
+        {
+          position: 1,
+          icon: "drink",
+          translations: [
+            { language: "en", description: "Open-bar service" },
+            { language: "fa", description: "پذیرایی" },
+          ],
+        },
+      ],
+      timeline: [{
+        position: 0,
+        translations: [
+          {
+            language: "en",
+            time: "18:30",
+            description: "Transfer to the marina.",
+          },
+          {
+            language: "fa",
+            time: "۱۸:۳۰",
+            description: "حرکت به سمت اسکله.",
+          },
+        ],
       }],
       published: true,
     });

@@ -38,6 +38,8 @@ model Experience {
   location     Location?               @relation(fields: [locationId], references: [id])
   locationId   Int?
   translations ExperienceTranslation[]
+  features     ExperienceFeature[]
+  timeline     ExperienceTimeline[]
   images       Image[]
   categories   Category[]              @relation("ExperienceCategories")
   tags         Tag[]                   @relation("ExperienceTags")
@@ -58,11 +60,52 @@ model ExperienceTranslation {
   language     Language
   title        String
   description  String     @db.Text
-  
   experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId Int
 
   @@unique([experienceId, language])
+}
+
+model ExperienceFeature {
+  id           Int                            @id @default(autoincrement())
+  icon         String?
+  position     Int
+  experience   Experience                     @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  experienceId Int
+  translations ExperienceFeatureTranslation[]
+
+  @@unique([experienceId, position])
+}
+
+model ExperienceFeatureTranslation {
+  id          Int               @id @default(autoincrement())
+  language    Language
+  description String            @db.Text
+  feature     ExperienceFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
+  featureId   Int
+
+  @@unique([featureId, language])
+}
+
+model ExperienceTimeline {
+  id           Int                             @id @default(autoincrement())
+  position     Int
+  experience   Experience                      @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  experienceId Int
+  translations ExperienceTimelineTranslation[]
+
+  @@unique([experienceId, position])
+}
+
+model ExperienceTimelineTranslation {
+  id          Int                @id @default(autoincrement())
+  language    Language
+  time        String
+  description String             @db.Text
+  timeline    ExperienceTimeline @relation(fields: [timelineId], references: [id], onDelete: Cascade)
+  timelineId  Int
+
+  @@unique([timelineId, language])
 }
 
 model Image {
@@ -144,10 +187,10 @@ model Tag {
 }
 
 model TagTranslation {
-  id       Int    @id @default(autoincrement())
+  id       Int      @id @default(autoincrement())
   language Language
   name     String
-  tag      Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  tag      Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
   tagId    Int
 
   @@unique([tagId, language])
