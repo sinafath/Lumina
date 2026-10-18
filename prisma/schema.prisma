@@ -7,10 +7,6 @@ datasource db {
   provider = "postgresql"
 }
 
-// -- Backend schema for Lumina travel experiences app
-// Models: User, Profile, Experience, Image, Location, Booking, Review,
-// Category, Tag, Price, Availability, Payment
-
 model User {
   id            Int        @id @default(autoincrement())
   email         String     @unique
@@ -183,8 +179,3 @@ enum PricePeriod {
   PER_PERSON
   PER_DAY
 }
-
-// Indexes and useful constraints
-
-// Example composite index: frequently query published experiences by location and createdAt
-
