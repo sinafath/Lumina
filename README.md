@@ -19,11 +19,8 @@ client after schema changes.
 
 ## Database integration tests
 
-The Prisma integration tests use a dedicated PostgreSQL database and never fall back
-to `DATABASE_URL`. Create a `.env.test` file with a `TEST_DATABASE_URL` pointing to
-that database. The test runner rejects the application database if the URL matches;
-when no application URL is available to compare, the test database name must contain
-`test`.
+The Prisma integration tests use `TEST_DATABASE_URL` from `.env.test`. Ensure it points to a dedicated
+PostgreSQL test database before running the suite.
 
 Before the first run, point `DATABASE_URL` at the test database and run
 `pnpm exec prisma db push` to apply the schema. Then run `pnpm test:integration`.

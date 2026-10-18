@@ -1,14 +1,19 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/database/generated/prisma/client";
 
-const connectionString = process.env.DATABASE_URL;
+const isTestEnvironment = process.env.NODE_ENV === "test";
+const connectionString = isTestEnvironment
+  ? process.env.TEST_DATABASE_URL
+  : process.env.DATABASE_URL;
 
 if (!connectionString) {
-  throw new Error("DATABASE_URL must be set before using Prisma.");
+  const variableName = isTestEnvironment ? "TEST_DATABASE_URL" : "DATABASE_URL";
+  throw new Error(`${variableName} must be set before using Prisma.`);
 }
 
 if (!/^postgres(?:ql)?:\/\//.test(connectionString)) {
-  throw new Error("DATABASE_URL must be a PostgreSQL TCP connection string.");
+  const variableName = isTestEnvironment ? "TEST_DATABASE_URL" : "DATABASE_URL";
+  throw new Error(`${variableName} must be a PostgreSQL TCP connection string.`);
 }
 
 const adapter = new PrismaPg({ connectionString });
