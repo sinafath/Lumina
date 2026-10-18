@@ -23,6 +23,7 @@ pnpm-lock.yaml
 # production
 /build
 /app/generated/prisma/
+/database/generated/prisma/
 
 # misc
 .DS_Store

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach } from "vitest";
-import type { Prisma } from "@/app/generated/prisma/client";
+import type { Prisma } from "@/database/generated/prisma/client";
 import prisma from "@/database/lib/prisma";
 import { createExperience } from "@/database/lib/db/experiences";
 import { createUser } from "@/database/lib/db/users";
