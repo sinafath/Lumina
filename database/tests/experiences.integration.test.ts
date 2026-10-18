@@ -58,8 +58,11 @@ describe("experience database helpers", () => {
     await expect(getExperienceById(experience.id)).resolves.toMatchObject({
       id: experience.id,
       slug: `lumina-it-${getRunId()}-experience`,
-      title: "Test experience",
-      description: "An experience created by a PostgreSQL integration test.",
+      translations: [{
+        language: "en",
+        title: "Test experience",
+        description: "An experience created by a PostgreSQL integration test.",
+      }],
       owner: { id: owner.id },
       reviews: [],
     });
@@ -71,15 +74,32 @@ describe("experience database helpers", () => {
     const experience = await makeExperience(owner.id);
 
     const updated = await updateExperience(experience.id, {
-      title: "Updated test experience",
-      description: "The updated description.",
+      translations: {
+        upsert: {
+          where: {
+            experienceId_language: { experienceId: experience.id, language: "en" },
+          },
+          create: {
+            language: "en",
+            title: "Updated test experience",
+            description: "The updated description.",
+          },
+          update: {
+            title: "Updated test experience",
+            description: "The updated description.",
+          },
+        },
+      },
       published: true,
     });
 
     expect(updated).toMatchObject({
       id: experience.id,
-      title: "Updated test experience",
-      description: "The updated description.",
+      translations: [{
+        language: "en",
+        title: "Updated test experience",
+        description: "The updated description.",
+      }],
       published: true,
     });
 
@@ -93,8 +113,13 @@ describe("experience database helpers", () => {
     await expect(
       createExperience({
         slug: `lumina-it-${runId}-invalid-owner`,
-        title: "Invalid owner",
-        description: "This create should fail.",
+        translations: {
+          create: {
+            language: "en",
+            title: "Invalid owner",
+            description: "This create should fail.",
+          },
+        },
         owner: { connect: { id: -1 } },
       }),
     ).rejects.toMatchObject({ code: "P2025" });

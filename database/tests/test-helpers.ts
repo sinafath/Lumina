@@ -36,8 +36,13 @@ export function useDatabaseTestContext() {
   function makeExperience(ownerId: number, slug = `lumina-it-${getRunId()}-experience`) {
     return createExperience({
       slug,
-      title: "Test experience",
-      description: "An experience created by a PostgreSQL integration test.",
+      translations: {
+        create: {
+          language: "en",
+          title: "Test experience",
+          description: "An experience created by a PostgreSQL integration test.",
+        },
+      },
       owner: { connect: { id: ownerId } },
     });
   }

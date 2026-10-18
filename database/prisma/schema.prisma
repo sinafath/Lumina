@@ -8,68 +8,79 @@ datasource db {
 }
 
 model User {
-  id            Int        @id @default(autoincrement())
-  email         String     @unique
-  passwordHash  String?    // optional if using OAuth
-  role          Role       @default(USER)
-  profile       Profile?
-  experiences   Experience[] @relation("owner_experiences")
-  bookings      Booking[]
-  reviews       Review[]
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
+  id           Int          @id @default(autoincrement())
+  email        String       @unique
+  passwordHash String? // optional if using OAuth
+  role         Role         @default(USER)
+  profile      Profile?
+  experiences  Experience[] @relation("owner_experiences")
+  bookings     Booking[]
+  reviews      Review[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
 }
 
 model Profile {
-  id        Int     @id @default(autoincrement())
-  user      User    @relation(fields: [userId], references: [id])
-  userId    Int     @unique
-  name      String?
-  bio       String?
-  avatarId  Int?    @unique
-  avatar    Image?  @relation("ProfileAvatar", fields: [avatarId], references: [id])
+  id       Int     @id @default(autoincrement())
+  user     User    @relation(fields: [userId], references: [id])
+  userId   Int     @unique
+  name     String?
+  bio      String?
+  avatarId Int?    @unique
+  avatar   Image?  @relation("ProfileAvatar", fields: [avatarId], references: [id])
 }
 
 model Experience {
-  id           Int         @id @default(autoincrement())
-  slug         String      @unique
-  title        String
-  description  String      @db.Text
-  owner        User        @relation("owner_experiences", fields: [ownerId], references: [id])
+  id           Int                     @id @default(autoincrement())
+  slug         String                  @unique
+  owner        User                    @relation("owner_experiences", fields: [ownerId], references: [id])
   ownerId      Int
-  location     Location?   @relation(fields: [locationId], references: [id])
+  location     Location?               @relation(fields: [locationId], references: [id])
   locationId   Int?
+  translations ExperienceTranslation[]
   images       Image[]
-  categories   Category[]  @relation("ExperienceCategories")
-  tags         Tag[]       @relation("ExperienceTags")
+  categories   Category[]              @relation("ExperienceCategories")
+  tags         Tag[]                   @relation("ExperienceTags")
   // price is defined on the Price model (one-to-one)
   price        Price?
   availability Availability[]
   reviews      Review[]
   bookings     Booking[]
-  published    Boolean     @default(false)
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
+  published    Boolean                 @default(false)
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
 
   @@index([published, locationId, createdAt], name: "Experience_published_location_createdAt")
 }
 
+model ExperienceTranslation {
+  id           Int        @id @default(autoincrement())
+  language     Language
+  title        String
+  description  String     @db.Text
+  
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  experienceId Int
+
+  @@unique([experienceId, language])
+}
+
 model Image {
-  id           Int       @id @default(autoincrement())
-  url          String
-  alt          String?
-  width        Int?
-  height       Int?
-  createdAt    DateTime  @default(now())
+  id            Int         @id @default(autoincrement())
+  url           String
+  alt           String?
+  width         Int?
+  height        Int?
+  createdAt     DateTime    @default(now())
   // optional profile avatar relation (one-to-one)
-  profileAvatar Profile? @relation("ProfileAvatar")
+  profileAvatar Profile?    @relation("ProfileAvatar")
   // polymorphic relation to Experience
-  experience   Experience? @relation(fields: [experienceId], references: [id])
-  experienceId Int?
+  experience    Experience? @relation(fields: [experienceId], references: [id])
+  experienceId  Int?
 }
 
 model Location {
-  id          Int      @id @default(autoincrement())
+  id          Int          @id @default(autoincrement())
   name        String
   city        String?
   country     String?
@@ -79,60 +90,80 @@ model Location {
 }
 
 model Booking {
-  id           Int       @id @default(autoincrement())
-  user         User      @relation(fields: [userId], references: [id])
+  id           Int           @id @default(autoincrement())
+  user         User          @relation(fields: [userId], references: [id])
   userId       Int
-  experience   Experience @relation(fields: [experienceId], references: [id])
+  experience   Experience    @relation(fields: [experienceId], references: [id])
   experienceId Int
   startDate    DateTime
   endDate      DateTime
-  guests       Int       @default(1)
+  guests       Int           @default(1)
   status       BookingStatus @default(PENDING)
   totalCents   Int
-  currency     String    @default("USD")
-  // Payment relation is defined on Payment.bookingId
+  currency     String        @default("USD")
   payment      Payment?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }
 
 model Review {
-  id           Int       @id @default(autoincrement())
-  user         User      @relation(fields: [userId], references: [id])
+  id           Int        @id @default(autoincrement())
+  user         User       @relation(fields: [userId], references: [id])
   userId       Int
   experience   Experience @relation(fields: [experienceId], references: [id])
   experienceId Int
-  rating       Int       @default(5)
+  language     Language   @default(en)
+  rating       Int        @default(5)
   title        String?
-  body         String?   @db.Text
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  body         String?    @db.Text
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 }
 
 model Category {
-  id          Int          @id @default(autoincrement())
-  name        String       @unique
-  slug        String       @unique
-  experiences Experience[] @relation("ExperienceCategories")
+  id           Int                   @id @default(autoincrement())
+  slug         String                @unique
+  translations CategoryTranslation[]
+  experiences  Experience[]          @relation("ExperienceCategories")
+}
+
+model CategoryTranslation {
+  id         Int      @id @default(autoincrement())
+  language   Language
+  name       String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId Int
+
+  @@unique([categoryId, language])
 }
 
 model Tag {
-  id          Int          @id @default(autoincrement())
-  name        String       @unique
-  experiences Experience[] @relation("ExperienceTags")
+  id           Int              @id @default(autoincrement())
+  translations TagTranslation[]
+  experiences  Experience[]     @relation("ExperienceTags")
+}
+
+model TagTranslation {
+  id       Int    @id @default(autoincrement())
+  language Language
+  name     String
+  tag      Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  tagId    Int
+
+  @@unique([tagId, language])
 }
 
 model Price {
-  id           Int       @id @default(autoincrement())
+  id           Int         @id @default(autoincrement())
   amountCents  Int
-  currency     String    @default("USD")
+  currency     String      @default("USD")
   period       PricePeriod @default(ONE_TIME)
-  experience   Experience @relation(fields: [experienceId], references: [id])
-  experienceId Int       @unique
+  experience   Experience  @relation(fields: [experienceId], references: [id])
+  experienceId Int         @unique
 }
 
 model Availability {
-  id           Int      @id @default(autoincrement())
+  id           Int        @id @default(autoincrement())
   experience   Experience @relation(fields: [experienceId], references: [id])
   experienceId Int
   startDate    DateTime
@@ -141,19 +172,24 @@ model Availability {
 }
 
 model Payment {
-  id           Int      @id @default(autoincrement())
-  provider     String   // e.g., stripe
-  providerId   String?  // provider charge id
-  amountCents  Int
-  currency     String   @default("USD")
-  status       PaymentStatus @default(PENDING)
-  createdAt    DateTime @default(now())
+  id          Int           @id @default(autoincrement())
+  provider    String // e.g., stripe
+  providerId  String? // provider charge id
+  amountCents Int
+  currency    String        @default("USD")
+  status      PaymentStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
   // Link back to booking (one-to-one)
-  booking      Booking? @relation(fields: [bookingId], references: [id])
-  bookingId    Int?    @unique
+  booking     Booking?      @relation(fields: [bookingId], references: [id])
+  bookingId   Int?          @unique
 }
 
 // Enums
+enum Language {
+  en
+  fa
+}
+
 enum Role {
   USER
   ADMIN
