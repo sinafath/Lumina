@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/ui/lib/utils";
 import type { ComponentPropsWithoutRef } from "react";
 
 type Gap = 1 | 2 | 3 | 4 | 5 | 6 

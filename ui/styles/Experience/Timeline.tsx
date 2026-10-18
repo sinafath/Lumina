@@ -1,5 +1,5 @@
 import { CarouselCard } from "@/ui/components/Card";
-import { cn } from "@/lib/utils";
+import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
 
 function TimeLineCard({ className = "", ...props }: ComponentProps<typeof CarouselCard>) {

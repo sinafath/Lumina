@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/ui/lib/utils";
 import CarouselPaginationBase from "@/ui/components/Carousel/CarouselPagination";
 import CarouselPaginationContainerBase from "@/ui/components/Carousel/CarouselPaginationContainer";
 import PreviousControl from "@/ui/components/Carousel/Previous";

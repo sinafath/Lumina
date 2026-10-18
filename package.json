@@ -1,5 +1,5 @@
 {
-  "name": "my-app",
+  "name": "Lumina",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,7 @@
     "lint": "eslint",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "db:test": "tsx scripts/test-database.ts",
+    "db:test": "tsx database/scripts/test-database.ts",
     "db:studio": "prisma studio",
     "test:integration": "vitest run --config vitest.config.mts"
   },

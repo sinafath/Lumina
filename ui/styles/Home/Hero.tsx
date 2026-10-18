@@ -3,7 +3,7 @@ import { ParagraphBig } from "@/ui/components/Paragraphs";
 import ArrowButton from "@/ui/components/Buttons";
 import H2 from "@/ui/components/Titltes/H2";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/ui/lib/utils";
 import { H1 } from "@/ui/components/Titltes";
 
 type ContainerProps = {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
-import { hasChildren } from "@/lib/type";
+import { cn } from "@/ui/lib/utils";
+import { hasChildren } from "@/ui/lib/type";
 
 type ExperienceContainerProps = hasChildren & {
     className?: string

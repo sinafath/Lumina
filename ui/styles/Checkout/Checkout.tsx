@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/ui/lib/utils";
 import {ExperienceContainer} from "@/ui/styles/Experience/Experinece";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 

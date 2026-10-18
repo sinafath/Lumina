@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils";
-import type SetState from "@/lib/type";
+import { cn } from "@/ui/lib/utils";
+import type SetState from "@/ui/lib/type";
 import { CloseIcon } from "@/ui/components/Icons";
 
 type CloseButtonProps = {

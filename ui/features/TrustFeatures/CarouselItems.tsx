@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/ui/lib/utils";
 import { CarouselContent } from "@/ui/shadcn/carousel";
 import type { ComponentProps } from "react";
 

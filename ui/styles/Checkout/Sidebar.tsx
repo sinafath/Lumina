@@ -1,7 +1,7 @@
 
 import { SideBar } from "@/ui/components/Layout";
 import SearchPanelContainer from "@/ui/features/SearchForm/SearchPanelContainer";
-import { cn } from "@/lib/utils";
+import { cn } from "@/ui/lib/utils";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 import ArrowButton from "@/ui/components/Buttons";
 

@@ -1,6 +1,6 @@
 import { Cards as SharedCards } from "@/ui/components/Card";
 import { Card as SharedCommentCard } from "@/ui/features/Comments";
-import { hasChildren } from "@/lib/type";
+import { hasChildren } from "@/ui/lib/type";
 
 function Card({ children }: hasChildren) {
     return (

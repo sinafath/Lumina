@@ -1,5 +1,5 @@
 import prisma from "../prisma";
-import type { Prisma } from "../../app/generated/prisma/client";
+import type { Prisma } from "@/app/generated/prisma/client";
 
 export async function listExperiences({
   take,

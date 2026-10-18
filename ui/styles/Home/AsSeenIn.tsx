@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils"
+import { cn } from "@/ui/lib/utils"
 import { ParagraphSmall, type ParagraphSmallProps } from "@/ui/components/Paragraphs";
 import type { ImgHTMLAttributes } from "react";
 import type { HTMLAttributes } from "react";

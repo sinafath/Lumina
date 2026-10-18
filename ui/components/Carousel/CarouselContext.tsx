@@ -1,5 +1,5 @@
 "use client";
-import type SetState from "@/lib/type";
+import type SetState from "@/ui/lib/type";
 import { CarouselApi } from "@/ui/shadcn/carousel";
 import { createContext, useCallback, useContext, useState, useSyncExternalStore } from "react";
 

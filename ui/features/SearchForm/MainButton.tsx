@@ -1,4 +1,4 @@
-import type SetState from "@/lib/type"
+import type SetState from "@/ui/lib/type"
 import { cn } from "cn"
 import type { ReactNode } from "react"
 
