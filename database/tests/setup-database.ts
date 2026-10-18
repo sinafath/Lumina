@@ -21,9 +21,14 @@ if (!["postgres:", "postgresql:"].includes(testDatabase.protocol)) {
   throw new Error("TEST_DATABASE_URL must use the PostgreSQL protocol.");
 }
 
+const environmentDatabaseUrl = process.env.DATABASE_URL?.trim();
+const fileDatabaseUrl = existsSync(".env")
+  ? parse(readFileSync(".env")).DATABASE_URL?.trim()
+  : undefined;
 const applicationDatabaseUrl =
-  process.env.DATABASE_URL?.trim() ??
-  (existsSync(".env") ? parse(readFileSync(".env")).DATABASE_URL?.trim() : undefined);
+  environmentDatabaseUrl && environmentDatabaseUrl !== testDatabaseUrl
+    ? environmentDatabaseUrl
+    : fileDatabaseUrl;
 
 if (applicationDatabaseUrl) {
   let applicationDatabase: URL;

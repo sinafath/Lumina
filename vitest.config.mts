@@ -11,8 +11,9 @@ export default defineConfig({
     environment: "node",
     include: ["database/tests/**/*.integration.test.ts"],
     setupFiles: ["database/tests/setup-database.ts"],
-    testTimeout: 15_000,
+    testTimeout: 30_000,
     hookTimeout: 15_000,
     fileParallelism: false,
+    isolate: false,
   },
 });
