@@ -66,6 +66,13 @@ async function cleanUpTestRecords(runId: string) {
   const experienceIds = experiences.map(({ id }) => id);
   const locationIds = experiences.flatMap(({ locationId }) => (locationId ? [locationId] : []));
   const bookingFilters: Prisma.BookingWhereInput[] = [];
+  const featureAssignments = experienceIds.length
+    ? await prisma.experienceFeatureAssignment.findMany({
+        where: { experienceId: { in: experienceIds } },
+        select: { featureId: true },
+      })
+    : [];
+  const featureIds = [...new Set(featureAssignments.map(({ featureId }) => featureId))];
 
   if (userIds.length) {
     bookingFilters.push({ userId: { in: userIds } });
@@ -95,12 +102,25 @@ async function cleanUpTestRecords(runId: string) {
     await prisma.experience.deleteMany({ where: { id: { in: experienceIds } } });
   }
 
+  if (featureIds.length) {
+    await prisma.experienceFeature.deleteMany({
+      where: {
+        id: { in: featureIds },
+        experiences: { none: {} },
+      },
+    });
+  }
+
   if (locationIds.length) {
     await prisma.location.deleteMany({ where: { id: { in: locationIds } } });
   }
 
   await prisma.location.deleteMany({
-    where: { name: { startsWith: `${prefix}location` } },
+    where: {
+      translations: {
+        some: { name: { startsWith: `${prefix}location` } },
+      },
+    },
   });
 
   if (userIds.length) {

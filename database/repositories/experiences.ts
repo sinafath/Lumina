@@ -30,7 +30,8 @@ export async function listExperiences({
     include: {
       translations: { where: { language } },
       features: {
-        ...getbyLanguage(language),
+        where: { feature: { is: { translations: { some: { language } } } } },
+        include: { feature: { include: { translations: { where: { language } } } } },
         orderBy: { position: "asc" },
       },
       timeline: {
@@ -48,7 +49,7 @@ export async function listExperiences({
       },
       images: true,
       price: true,
-      location: true,
+      location: { include: { translations: { where: { language } } } },
       owner: true,
     },
   });
@@ -60,8 +61,8 @@ export async function getExperienceById(id: number, language: Language) {
     include: {
       translations: { where: { language } },
       features: {
-        ...getbyLanguage(language),
-
+        where: { feature: { is: { translations: { some: { language } } } } },
+        include: { feature: { include: { translations: { where: { language } } } } },
         orderBy: { position: "asc" },
       },
       timeline: {
@@ -79,7 +80,7 @@ export async function getExperienceById(id: number, language: Language) {
       },
       images: true,
       price: true,
-      location: true,
+      location: { include: { translations: { where: { language } } } },
       owner: true,
       reviews: { where: { language } },
     },
@@ -91,7 +92,10 @@ export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]
     data,
     include: {
       translations: true,
-      features: { include: { translations: true }, orderBy: { position: "asc" } },
+      features: {
+        include: { feature: { include: { translations: true } } },
+        orderBy: { position: "asc" },
+      },
       timeline: { include: { translations: true }, orderBy: { position: "asc" } },
     },
   });
@@ -103,7 +107,10 @@ export async function updateExperience(id: number, data: Prisma.ExperienceUpdate
     data,
     include: {
       translations: true,
-      features: { include: { translations: true }, orderBy: { position: "asc" } },
+      features: {
+        include: { feature: { include: { translations: true } } },
+        orderBy: { position: "asc" },
+      },
       timeline: { include: { translations: true }, orderBy: { position: "asc" } },
     },
   });

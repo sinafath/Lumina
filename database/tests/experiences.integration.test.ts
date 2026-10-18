@@ -17,9 +17,14 @@ describe("experience database helpers", () => {
     const owner = await makeOwner();
     const location = await prisma.location.create({
       data: {
-        name: `lumina-it-${runId}-location`,
-        city: "Test city",
-        country: "Test country",
+        translations: {
+          create: {
+            language: "en",
+            name: `lumina-it-${runId}-location`,
+            city: "Test city",
+            country: "Test country",
+          },
+        },
       },
     });
     const experience = await makeExperience(owner.id);
@@ -47,7 +52,14 @@ describe("experience database helpers", () => {
       owner: { id: owner.id },
       images: [{ url: "https://example.test/experience.jpg", alt: "Test image" }],
       price: { amountCents: 12_500, currency: "USD" },
-      location: { id: location.id, city: "Test city", country: "Test country" },
+      location: {
+        id: location.id,
+        translations: [{
+          language: "en",
+          city: "Test city",
+          country: "Test country",
+        }],
+      },
     });
   });
 
@@ -62,10 +74,8 @@ describe("experience database helpers", () => {
         description: "توضیحات تجربه آزمایشی.",
       },
     });
-    await prisma.experienceFeature.create({
+    const feature = await prisma.experienceFeature.create({
       data: {
-        experienceId: experience.id,
-        position: 0,
         translations: {
           create: [
             { language: "en", description: "Private transfer" },
@@ -73,6 +83,9 @@ describe("experience database helpers", () => {
           ],
         },
       },
+    });
+    await prisma.experienceFeatureAssignment.create({
+      data: { experienceId: experience.id, featureId: feature.id, position: 0 },
     });
     await prisma.experienceTimeline.create({
       data: {
@@ -95,7 +108,9 @@ describe("experience database helpers", () => {
         title: "Test experience",
         description: "An experience created by a PostgreSQL integration test.",
       }],
-      features: [{ translations: [{ language: "en", description: "Private transfer" }] }],
+      features: [{
+        feature: { translations: [{ language: "en", description: "Private transfer" }] },
+      }],
       timeline: [{
         translations: [{
           language: "en",
@@ -112,7 +127,9 @@ describe("experience database helpers", () => {
         title: "تجربه آزمایشی",
         description: "توضیحات تجربه آزمایشی.",
       }],
-      features: [{ translations: [{ language: "fa", description: "ترانسفر خصوصی" }] }],
+      features: [{
+        feature: { translations: [{ language: "fa", description: "ترانسفر خصوصی" }] },
+      }],
       timeline: [{
         translations: [{
           language: "fa",
@@ -127,7 +144,7 @@ describe("experience database helpers", () => {
       where: { id: experience.id },
     })).resolves.toMatchObject([{
       translations: [{ language: "fa" }],
-      features: [{ translations: [{ language: "fa" }] }],
+      features: [{ feature: { translations: [{ language: "fa" }] } }],
       timeline: [{ translations: [{ language: "fa" }] }],
     }]);
     await expect(listExperiences({
@@ -166,22 +183,30 @@ describe("experience database helpers", () => {
         create: [
           {
             position: 0,
-            icon: "car",
-            translations: {
-              create: [
-                { language: "en", description: "Private transfer" },
-                { language: "fa", description: "ترانسفر خصوصی" },
-              ],
+            feature: {
+              create: {
+                icon: "car",
+                translations: {
+                  create: [
+                    { language: "en", description: "Private transfer" },
+                    { language: "fa", description: "ترانسفر خصوصی" },
+                  ],
+                },
+              },
             },
           },
           {
             position: 1,
-            icon: "drink",
-            translations: {
-              create: [
-                { language: "en", description: "Open-bar service" },
-                { language: "fa", description: "پذیرایی" },
-              ],
+            feature: {
+              create: {
+                icon: "drink",
+                translations: {
+                  create: [
+                    { language: "en", description: "Open-bar service" },
+                    { language: "fa", description: "پذیرایی" },
+                  ],
+                },
+              },
             },
           },
         ],
@@ -222,19 +247,23 @@ describe("experience database helpers", () => {
       features: [
         {
           position: 0,
-          icon: "car",
-          translations: [
-            { language: "en", description: "Private transfer" },
-            { language: "fa", description: "ترانسفر خصوصی" },
-          ],
+          feature: {
+            icon: "car",
+            translations: [
+              { language: "en", description: "Private transfer" },
+              { language: "fa", description: "ترانسفر خصوصی" },
+            ],
+          },
         },
         {
           position: 1,
-          icon: "drink",
-          translations: [
-            { language: "en", description: "Open-bar service" },
-            { language: "fa", description: "پذیرایی" },
-          ],
+          feature: {
+            icon: "drink",
+            translations: [
+              { language: "en", description: "Open-bar service" },
+              { language: "fa", description: "پذیرایی" },
+            ],
+          },
         },
       ],
       timeline: [{
@@ -253,6 +282,25 @@ describe("experience database helpers", () => {
         ],
       }],
       published: true,
+    });
+
+    const secondExperience = await makeExperience(
+      owner.id,
+      `lumina-it-${getRunId()}-second-experience`,
+    );
+    await prisma.experienceFeatureAssignment.create({
+      data: {
+        experienceId: secondExperience.id,
+        featureId: updated.features[0].featureId,
+        position: 0,
+      },
+    });
+
+    const secondExperienceWithFeature = await getExperienceById(secondExperience.id, "en");
+    expect(secondExperienceWithFeature?.features[0].feature).toMatchObject({
+      id: updated.features[0].featureId,
+      icon: "car",
+      translations: [{ language: "en", description: "Private transfer" }],
     });
 
     await expect(deleteExperience(experience.id)).resolves.toMatchObject({ id: experience.id });

@@ -31,26 +31,26 @@ model Profile {
 }
 
 model Experience {
-  id           Int                     @id @default(autoincrement())
-  slug         String                  @unique
-  owner        User                    @relation("owner_experiences", fields: [ownerId], references: [id])
+  id           Int                           @id @default(autoincrement())
+  slug         String                        @unique
+  owner        User                          @relation("owner_experiences", fields: [ownerId], references: [id])
   ownerId      Int
-  location     Location?               @relation(fields: [locationId], references: [id])
+  location     Location?                     @relation(fields: [locationId], references: [id])
   locationId   Int?
   translations ExperienceTranslation[]
-  features     ExperienceFeature[]
+  features     ExperienceFeatureAssignment[]
   timeline     ExperienceTimeline[]
   images       Image[]
-  categories   Category[]              @relation("ExperienceCategories")
-  tags         Tag[]                   @relation("ExperienceTags")
+  categories   Category[]                    @relation("ExperienceCategories")
+  tags         Tag[]                         @relation("ExperienceTags")
   // price is defined on the Price model (one-to-one)
   price        Price?
   availability Availability[]
   reviews      Review[]
   bookings     Booking[]
-  published    Boolean                 @default(false)
-  createdAt    DateTime                @default(now())
-  updatedAt    DateTime                @updatedAt
+  published    Boolean                       @default(false)
+  createdAt    DateTime                      @default(now())
+  updatedAt    DateTime                      @updatedAt
 
   @@index([published, locationId, createdAt], name: "Experience_published_location_createdAt")
 }
@@ -69,11 +69,19 @@ model ExperienceTranslation {
 model ExperienceFeature {
   id           Int                            @id @default(autoincrement())
   icon         String?
-  position     Int
-  experience   Experience                     @relation(fields: [experienceId], references: [id], onDelete: Cascade)
-  experienceId Int
   translations ExperienceFeatureTranslation[]
+  experiences  ExperienceFeatureAssignment[]
+}
 
+model ExperienceFeatureAssignment {
+  id           Int               @id @default(autoincrement())
+  position     Int
+  experience   Experience        @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  experienceId Int
+  feature      ExperienceFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
+  featureId    Int
+
+  @@unique([experienceId, featureId])
   @@unique([experienceId, position])
 }
 
@@ -123,13 +131,23 @@ model Image {
 }
 
 model Location {
-  id          Int          @id @default(autoincrement())
-  name        String
-  city        String?
-  country     String?
-  lat         Float?
-  lng         Float?
-  experiences Experience[]
+  id           Int                   @id @default(autoincrement())
+  lat          Float?
+  lng          Float?
+  translations LocationTranslation[]
+  experiences  Experience[]
+}
+
+model LocationTranslation {
+  id         Int      @id @default(autoincrement())
+  language   Language
+  name       String
+  city       String?
+  country    String?
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  locationId Int
+
+  @@unique([locationId, language])
 }
 
 model Booking {

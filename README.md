@@ -14,6 +14,13 @@ pnpm db:push
 pnpm db:test
 ```
 
+To sync the schema to the dedicated test database configured by `TEST_DATABASE_URL`
+in `.env.test`, run:
+
+```bash
+pnpm db:push:test
+```
+
 Use `pnpm db:studio` to open Prisma Studio or `pnpm db:generate` to regenerate the
 client after schema changes.
 
