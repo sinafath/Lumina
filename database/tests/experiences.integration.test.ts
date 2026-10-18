@@ -6,7 +6,7 @@ import {
   getExperienceById,
   listExperiences,
   updateExperience,
-} from "@/database/lib/db/experiences";
+} from "@/database/repositories/experiences";
 import { useDatabaseTestContext } from "./test-helpers";
 
 describe("experience database helpers", () => {

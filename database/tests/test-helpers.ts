@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach } from "vitest";
 import type { Prisma } from "@/database/generated/prisma/client";
 import prisma from "@/database/lib/prisma";
-import { createExperience } from "@/database/lib/db/experiences";
-import { createUser } from "@/database/lib/db/users";
+import { createExperience } from "@/database/repositories/experiences";
+import { createUser } from "@/database/repositories/users";
 
 export function useDatabaseTestContext() {
   let runId: string;

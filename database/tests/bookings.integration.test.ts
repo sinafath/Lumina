@@ -6,8 +6,8 @@ import {
   getBookingById,
   listBookings,
   updateBooking,
-} from "@/database/lib/db/bookings";
-import { createUser } from "@/database/lib/db/users";
+} from "@/database/repositories/bookings";
+import { createUser } from "@/database/repositories/users";
 import { useDatabaseTestContext } from "./test-helpers";
 
 describe("booking database helpers", () => {

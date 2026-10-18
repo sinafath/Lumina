@@ -5,7 +5,7 @@ import {
   getUserByEmail,
   getUserById,
   updateUser,
-} from "@/database/lib/db/users";
+} from "@/database/repositories/users";
 import { useDatabaseTestContext } from "./test-helpers";
 
 describe("user database helpers", () => {
