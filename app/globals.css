@@ -38,6 +38,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-primary-100: #F5E8C7;
+  --color-primary-200: #E8C670;
+  --color-primary-300: #F4B942;
+  --color-primary-400: #D4AF37;
+  --color-primary-500: #C9A227;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -236,4 +241,3 @@
     font-size: 448%;
   }
 }
-

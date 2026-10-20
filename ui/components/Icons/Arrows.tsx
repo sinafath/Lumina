@@ -32,8 +32,8 @@ function MediumArrow({ className }: ArrowProps) {
 
     return (
         <>
-            <PureMediumArrow className={ cn("fill-[#E8C670] hidden lg:block", className)} />
-            <PureSmallArrow className={ cn("fill-[#E8C670] lg:hidden", className)}  />
+            <PureMediumArrow className={ cn("fill-primary-200 hidden lg:block", className)} />
+            <PureSmallArrow className={ cn("fill-primary-200 lg:hidden", className)}  />
         </>
 
     );

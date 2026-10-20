@@ -9,7 +9,7 @@ function Card({
     return (
         <div
             className={cn(
-                "flex w-full flex-col items-start gap-3 bg-[#E8C670] p-4",
+                "flex w-full flex-col items-start gap-3 bg-primary-200 p-4",
                 className,
             )}
             {...props}

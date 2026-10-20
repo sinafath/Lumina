@@ -10,7 +10,7 @@ import type { HTMLAttributes } from "react";
     );
 }
 function Count({ className = "", ...props }: HTMLAttributes<HTMLSpanElement>) {
-    return <span className={cn(`mx-1 text-[#F4B942]`,className)} {...props} />;
+    return <span className={cn(`mx-1 text-primary-300`,className)} {...props} />;
 }
 
 

@@ -15,10 +15,10 @@ function ExperienceDescription({ preview, remainingDescription }: ExperienceDesc
                 />
                 {preview}
                 <span className="peer-checked:hidden xl:hidden">...</span>
-                <span className="peer-checked:hidden text-[#F4B942] xl:hidden"> more</span>
+                <span className="peer-checked:hidden text-primary-300 xl:hidden"> more</span>
                 <span className="hidden peer-checked:inline xl:inline">
                     {` ${remainingDescription} `}
-                    <span className="text-[#F4B942] xl:hidden">less</span>
+                    <span className="text-primary-300 xl:hidden">less</span>
                 </span>
             </label>
         </ParagraphBig>

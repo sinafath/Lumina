@@ -14,7 +14,7 @@ function SearchButton() {
                 setIsOpen={setIsOpen}
                 isOpen={isOpen}>
                 italy, 2 september, 2 guests
-                <PureSmallArrow className={"fill-[#E8C670]"} />
+                <PureSmallArrow className={"fill-primary-200"} />
             </MainButton>
             <SearchPanelContainer isOpen={isOpen}
                 className={"xl:flex-col"}>

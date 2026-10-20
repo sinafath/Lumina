@@ -15,12 +15,12 @@ function OptionsButton() {
             <MainButton
                 setIsOpen={setIsOpen}
                 isOpen={isOpen}
-                className={`border-[#AAA] bg-[#E8C670]
+                className={`border-[#AAA] bg-primary-200
                   text-[#1A1A1A] `}>
                 more options
                 <PureSmallArrow className={ "fill-[#1A1A1A]"} />
             </MainButton>
-            <SearchPanelContainer isOpen={isOpen} className={"py-3 bg-[#E8C670]"}>
+            <SearchPanelContainer isOpen={isOpen} className={"py-3 bg-primary-200"}>
                 <CloseRow className="justify-between mb-3 flex-row"  >
                     <H3 className="text-[#1A1A1A]">
                         more options
