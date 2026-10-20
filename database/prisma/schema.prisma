@@ -57,7 +57,7 @@ model Experience {
 
 model ExperienceTranslation {
   id           Int        @id @default(autoincrement())
-  language     Language
+  language     Language @default(en)
   title        String
   description  String     @db.Text
   experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
@@ -75,19 +75,17 @@ model ExperienceFeature {
 
 model ExperienceFeatureAssignment {
   id           Int               @id @default(autoincrement())
-  position     Int
   experience   Experience        @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId Int
   feature      ExperienceFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
   featureId    Int
 
   @@unique([experienceId, featureId])
-  @@unique([experienceId, position])
 }
 
 model ExperienceFeatureTranslation {
   id          Int               @id @default(autoincrement())
-  language    Language
+  language    Language @default(en)
   description String            @db.Text
   feature     ExperienceFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
   featureId   Int
@@ -101,13 +99,14 @@ model ExperienceTimeline {
   experience   Experience                      @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId Int
   translations ExperienceTimelineTranslation[]
-
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  locationId Int
   @@unique([experienceId, position])
 }
 
 model ExperienceTimelineTranslation {
   id          Int                @id @default(autoincrement())
-  language    Language
+  language    Language @default(en)
   time        String
   description String             @db.Text
   timeline    ExperienceTimeline @relation(fields: [timelineId], references: [id], onDelete: Cascade)
@@ -140,14 +139,10 @@ model Location {
 
 model LocationTranslation {
   id         Int      @id @default(autoincrement())
-  language   Language
+  language   Language @default(en)
   name       String
   city       String?
   country    String?
-  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
-  locationId Int
-
-  @@unique([locationId, language])
 }
 
 model Booking {
@@ -190,7 +185,7 @@ model Category {
 
 model CategoryTranslation {
   id         Int      @id @default(autoincrement())
-  language   Language
+  language   Language @default(en)
   name       String
   category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   categoryId Int
@@ -206,7 +201,7 @@ model Tag {
 
 model TagTranslation {
   id       Int      @id @default(autoincrement())
-  language Language
+  language Language @default(en)
   name     String
   tag      Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
   tagId    Int
@@ -219,7 +214,7 @@ model Price {
   amountCents  Int
   currency     String      @default("USD")
   period       PricePeriod @default(ONE_TIME)
-  experience   Experience  @relation(fields: [experienceId], references: [id])
+  experience   Experience  @relation(fields: [experienceId], references: [id] , onDelete: Cascade)
   experienceId Int         @unique
 }
 

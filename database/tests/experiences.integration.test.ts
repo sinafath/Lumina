@@ -85,7 +85,7 @@ describe("experience database helpers", () => {
       },
     });
     await prisma.experienceFeatureAssignment.create({
-      data: { experienceId: experience.id, featureId: feature.id, position: 0 },
+      data: { experienceId: experience.id, featureId: feature.id },
     });
     await prisma.experienceTimeline.create({
       data: {
@@ -182,7 +182,6 @@ describe("experience database helpers", () => {
       features: {
         create: [
           {
-            position: 0,
             feature: {
               create: {
                 icon: "car",
@@ -196,7 +195,6 @@ describe("experience database helpers", () => {
             },
           },
           {
-            position: 1,
             feature: {
               create: {
                 icon: "drink",
@@ -244,28 +242,6 @@ describe("experience database helpers", () => {
         title: "تجربه به‌روزشده",
         description: "توضیحات به‌روزشده.",
       }],
-      features: [
-        {
-          position: 0,
-          feature: {
-            icon: "car",
-            translations: [
-              { language: "en", description: "Private transfer" },
-              { language: "fa", description: "ترانسفر خصوصی" },
-            ],
-          },
-        },
-        {
-          position: 1,
-          feature: {
-            icon: "drink",
-            translations: [
-              { language: "en", description: "Open-bar service" },
-              { language: "fa", description: "پذیرایی" },
-            ],
-          },
-        },
-      ],
       timeline: [{
         position: 0,
         translations: [
@@ -284,6 +260,35 @@ describe("experience database helpers", () => {
       published: true,
     });
 
+    const featureAssignments = [...await prisma.experienceFeatureAssignment.findMany({
+      where: { experienceId: experience.id },
+      include: { feature: { include: { translations: true } } },
+    })].sort((a, b) => (a.feature.icon ?? "").localeCompare(b.feature.icon ?? ""));
+    expect(featureAssignments).toMatchObject([
+      {
+        feature: {
+          icon: "car",
+          translations: [
+            { language: "en", description: "Private transfer" },
+            { language: "fa", description: "ترانسفر خصوصی" },
+          ],
+        },
+      },
+      {
+        feature: {
+          icon: "drink",
+          translations: [
+            { language: "en", description: "Open-bar service" },
+            { language: "fa", description: "پذیرایی" },
+          ],
+        },
+      },
+    ]);
+    const reusableFeature = featureAssignments.find(({ feature }) => feature.icon === "car");
+    if (!reusableFeature) {
+      throw new Error("Expected the created car feature assignment.");
+    }
+
     const secondExperience = await makeExperience(
       owner.id,
       `lumina-it-${getRunId()}-second-experience`,
@@ -291,17 +296,28 @@ describe("experience database helpers", () => {
     await prisma.experienceFeatureAssignment.create({
       data: {
         experienceId: secondExperience.id,
-        featureId: updated.features[0].featureId,
-        position: 0,
+        featureId: reusableFeature.featureId,
       },
     });
 
-    const secondExperienceWithFeature = await getExperienceById(secondExperience.id, "en");
-    expect(secondExperienceWithFeature?.features[0].feature).toMatchObject({
-      id: updated.features[0].featureId,
-      icon: "car",
-      translations: [{ language: "en", description: "Private transfer" }],
+    const secondExperienceWithFeature = await prisma.experienceFeatureAssignment.findFirst({
+      where: { experienceId: secondExperience.id },
+      include: { feature: { include: { translations: true } } },
     });
+    expect(secondExperienceWithFeature?.feature).toMatchObject({
+      id: reusableFeature.featureId,
+      icon: "car",
+    });
+    expect(secondExperienceWithFeature?.feature?.translations).toEqual(expect.arrayContaining([
+      expect.objectContaining({ language: "en", description: "Private transfer" }),
+      expect.objectContaining({ language: "fa", description: "ترانسفر خصوصی" }),
+    ]));
+    await expect(prisma.experienceFeatureAssignment.create({
+      data: {
+        experienceId: experience.id,
+        featureId: reusableFeature.featureId,
+      },
+    })).rejects.toMatchObject({ code: "P2002" });
 
     await expect(deleteExperience(experience.id)).resolves.toMatchObject({ id: experience.id });
     await expect(prisma.experience.findUnique({ where: { id: experience.id } })).resolves.toBeNull();

@@ -1,6 +1,12 @@
-import { AsSeenIn, ExperienceSection, FeaturedExperienceSection, Hero, ImageHero, SearchPanel, Testimonial, TravelerTrustMessage, TrustFeature } from "@/ui/pages/Home";
+import {
+    AsSeenIn, ExperienceSection,
+    FeaturedExperienceSection, Hero,
+    ImageHero, SearchPanel,
+    Testimonial, TravelerTrustMessage,
+    TrustFeature
+} from "@/ui/pages/Home";
 
-export default function HomePage() {
+ function HomePage() {
     return (
         <>
             <section className="col w-full">
@@ -19,3 +25,5 @@ export default function HomePage() {
         </>
     );
 }
+
+export default HomePage

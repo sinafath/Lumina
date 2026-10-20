@@ -1,12 +1,16 @@
 import prisma from "../lib/prisma";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
 
-function getbyLanguage(language: Language) {
+function experienceInclude(language?: Language) {
   return {
-    where: { translations: { some: { language } } },
-    include: { translations: { where: { language } } }
-  }
+    include: {
+      translations: language ? { where: { language } } : true,
+      images: true,
+      price: true,
+      owner: true,
 
+    }
+  };
 }
 export async function listExperiences({
   language,
@@ -14,8 +18,9 @@ export async function listExperiences({
   skip,
   where,
   orderBy,
-}: Pick<Prisma.ExperienceFindManyArgs, "take" | "skip" | "where" | "orderBy"> & {
-  language: Language;
+}: Pick<Prisma.ExperienceFindManyArgs,
+ "take" | "skip" | "where" | "orderBy"> & {
+  language?: Language;
 }) {
   return prisma.experience.findMany({
     take,
@@ -27,45 +32,32 @@ export async function listExperiences({
       ],
     },
     orderBy,
-    include: {
-      translations: { where: { language } },
-      images: true,
-      price: true,
-      location: { include: { translations: { where: { language } } } },
-      owner: true,
-    },
+    ...experienceInclude(language)
   });
 }
 
 export async function getExperienceById(id: number, language: Language) {
   return prisma.experience.findUnique({
     where: { id, translations: { some: { language } } },
-    include: {
-      translations: { where: { language } },
-      images: true,
-      price: true,
-      location: { include: { translations: { where: { language } } } },
-      owner: true,
-   },
+    ...experienceInclude(language),
   });
 }
 
-export async function createExperience(data: Prisma.ExperienceCreateArgs["data"],language ?: Language ) {
+export async function createExperience(data:
+   Prisma.ExperienceCreateArgs["data"], language?: Language) {
   return prisma.experience.create({
     data,
-    include: {
-      translations: { where: { language } },
-     },
+    ...experienceInclude(language),
   });
 }
 
-export async function updateExperience(id: number, data: Prisma.ExperienceUpdateArgs["data"],language ?: Language ) {
+export async function updateExperience(id: number, 
+  data: Prisma.ExperienceUpdateArgs["data"],
+   language?: Language) {
   return prisma.experience.update({
     where: { id },
     data,
-      include: {
-      translations: { where:  { language } },
-     },
+    ...experienceInclude(language),
   });
 }
 
