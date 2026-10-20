@@ -7,7 +7,7 @@ type DescriptionProps = {
 };
 
 function Description({ children, className = "" }: DescriptionProps) {
-    return <p className={cn("text-[#EBEBEA]", className)}>{children}</p>;
+    return <p className={cn("text-gray-200", className)}>{children}</p>;
 }
 
 export default Description;

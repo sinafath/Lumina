@@ -12,7 +12,7 @@ function Card({ children }: hasChildren) {
 
 function Cards({ children }: hasChildren) {
     return (
-        <SharedCards className="border  border-[#AAA] lg:border-0 lg:border-s lg:border-b">
+        <SharedCards className="border  border-gray-400 lg:border-0 lg:border-s lg:border-b">
             {children}
         </SharedCards>
     );

@@ -14,7 +14,7 @@ function GalleryContainer({
         <div
             className={cn(
                 "relative flex w-full flex-col items-center justify-center gap-2.5 px-3 pt-3",
-                borderBottom && "border-b border-[#AAA] pb-3",
+                borderBottom && "border-b border-gray-400 pb-3",
                 !borderBottom && "pb-0",
                 className,
             )}

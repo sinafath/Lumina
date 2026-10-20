@@ -37,7 +37,7 @@ function ExperienceSection() {
                         <MoreLink href="/experience/private-sunset-yacht" />
                     </SectionHeader>
                     <Carousel >
-                        <CarouselContent className=" lg:grid lg:border-s-[#AAA] 
+                        <CarouselContent className=" lg:grid lg:border-s-gray-400 
                         lg:border-s lg:grid-cols-2 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard className="lg:border-s-0" key={key}>

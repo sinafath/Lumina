@@ -7,7 +7,7 @@ import ArrowButton from "../../Buttons";
 function HostForm() {
     return (
         <section className="w-full lg:flex-[1_1_0%] ">
-           <div className="border border-[#AAA] p-3 h-full ">
+           <div className="border border-gray-400 p-3 h-full ">
             <H2>Become a Host</H2>
             <form className="mt-4 flex flex-col gap-5">
                 <div className="flex gap-5 xl:gap-2 flex-col xl:flex-row">

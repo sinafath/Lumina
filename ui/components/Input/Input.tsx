@@ -5,9 +5,9 @@ type Input = InputHTMLAttributes<HTMLInputElement> & {
     theme?: "dark" | "light"
 }
 export function Input({ theme = "light", className = "", ...props }: Input) {
-    const themeClassName = theme === "light" ? ` border-[#AAAAAA] text-white placeholder:text-[#EBEBEA]` : `border-[#4C4A4A] 
-                             text-[#1A1A1A]
-                             placeholder:text-[#333333]`
+    const themeClassName = theme === "light" ? ` border-gray-400 text-white placeholder:text-gray-200` : `border-gray-800 
+                             text-black
+                             placeholder:text-gray-900`
 
     return (
         <input

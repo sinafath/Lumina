@@ -9,7 +9,7 @@ type CarouselPaginationContainerProps = HTMLAttributes<HTMLDivElement> & {
 function CarouselPaginationContainer({ bordered = false, className = "", ...props }
     : CarouselPaginationContainerProps) {
     return <div
-        className={cn(bordered && "border-x border-b border-[#AAA]",
+        className={cn(bordered && "border-x border-b border-gray-400",
             "flex w-full h-8.5 items-center justify-center lg:hidden",
             className)} {...props} />;
 }

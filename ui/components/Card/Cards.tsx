@@ -7,7 +7,7 @@ type CardsProps = {
 };
 
 function Cards({ children, className }: CardsProps) {
-    return <div className={cn("border  border-[#AAA]  lg:border-0", className)}>{children}</div>;
+    return <div className={cn("border  border-gray-400  lg:border-0", className)}>{children}</div>;
 }
 
 export default Cards;

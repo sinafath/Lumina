@@ -9,7 +9,7 @@ type ParagraphBigProps = {
 
 function ParagraphBig({ children, className = "" }: ParagraphBigProps) {
     return (
-        <p className={cn("text-lg lg:text-2xl leading-tight text-[#EBEBEA]", className)}>
+        <p className={cn("text-lg lg:text-2xl leading-tight text-gray-200", className)}>
             {children}
         </p>
     );

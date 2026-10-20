@@ -7,7 +7,7 @@ function DetailSectionContainer({
 }: ComponentPropsWithoutRef<"section">) {
     return (
         <section
-            className={cn("flex w-full flex-col border border-[#AAA]", className)}
+            className={cn("flex w-full flex-col border border-gray-400", className)}
             {...props}
         />
     );

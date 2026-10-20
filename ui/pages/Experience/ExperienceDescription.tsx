@@ -7,7 +7,7 @@ type ExperienceDescriptionProps = {
 
 function ExperienceDescription({ preview, remainingDescription }: ExperienceDescriptionProps) {
     return (
-        <ParagraphBig className="text-[#D5D5D5] lg:text-lg">
+        <ParagraphBig className="text-gray-300 lg:text-lg">
             <label className="cursor-pointer xl:cursor-default">
                 <input
                     type="checkbox"

@@ -48,7 +48,7 @@ const experiences = [
             <LeftSideBarMain className="md:grid md:grid-cols-2" >
                 {experiences.map(({ title, details, price, image,
                  rating }, key) => (
-                    <article className="border w-full border-[#AAA]" key={key}>
+                    <article className="border w-full border-gray-400" key={key}>
                         <CardDetails>
                             <DetailsRow>
                                 <H3>{title}</H3>

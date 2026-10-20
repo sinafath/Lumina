@@ -11,7 +11,7 @@ import { useCarouselContext } from "./CarouselContext";
                 <span
                     key={dot}
                     className={`h-2.5 w-2.5 rounded-full border ${
-                        dot === current - 1 ? "bg-[#AAA]" : "border-[#AAA]"
+                        dot === current - 1 ? "bg-gray-400" : "border-gray-400"
                     }`}
                 />
             ))}

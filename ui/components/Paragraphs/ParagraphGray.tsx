@@ -7,7 +7,7 @@ type ParagraphGrayProps = {
 };
 
 function ParagraphGray({ children, className = "" }: ParagraphGrayProps) {
-    return <p className={cn("text-[#AAAAAA]", className)}>{children}</p>;
+    return <p className={cn("text-gray-400", className)}>{children}</p>;
 }
 
 export default ParagraphGray

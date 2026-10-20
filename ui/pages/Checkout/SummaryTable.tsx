@@ -28,7 +28,7 @@ function CheckoutSummaryTable() {
             key={`${row.label}-${index}`}
             className={
               index < summaryRows.length - 1
-                ? "border-b border-b-[#898989]"
+                ? "border-b border-b-gray-600"
                 : ""
             }
           >

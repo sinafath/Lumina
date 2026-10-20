@@ -6,7 +6,7 @@ type MetadataProps = {
 };
 
 function Metadata({ children, className }: MetadataProps) {
-    return <p className={cn("  text-[#EBEBEA]", className)}>{children}</p>;
+    return <p className={cn("  text-gray-200", className)}>{children}</p>;
 }
 
 export default Metadata;

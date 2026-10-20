@@ -43,7 +43,7 @@ function TotalLabel({
     ...props
 }: ComponentPropsWithoutRef<"p">) {
     return (
-        <p className={cn("w-fit text-2xl text-[#333]", className)} {...props} />
+        <p className={cn("w-fit text-2xl text-gray-900", className)} {...props} />
     );
 }
 
@@ -67,7 +67,7 @@ function TotalValue({
     ...props
 }: ComponentPropsWithoutRef<"p">) {
     return (
-        <p className={cn("w-fit text-base text-[#333]", className)} {...props} />
+        <p className={cn("w-fit text-base text-gray-900", className)} {...props} />
     );
 }
 
@@ -89,7 +89,7 @@ function CancellationText({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("w-full text-base text-[#1A1A1A]", className)}
+            className={cn("w-full text-base text-black", className)}
             {...props}
         />
     );

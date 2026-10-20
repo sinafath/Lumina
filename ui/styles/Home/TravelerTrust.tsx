@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "react";
  function Message({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
     return (
         <div
-            className={cn(`flex  w-full items-center justify-center border-x border-b border-[#AAA] py-2 lg:py-4 `,className) }
+            className={cn(`flex  w-full items-center justify-center border-x border-b border-gray-400 py-2 lg:py-4 `,className) }
             {...props}
         />
     );

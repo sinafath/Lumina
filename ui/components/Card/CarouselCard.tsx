@@ -12,7 +12,7 @@ function CarouselCard({ children, className }: CarouselCardProps) {
         <CarouselItem
             as="article"
             className={cn(
-                " lg:border lg:border-[#AAA]",
+                " lg:border lg:border-gray-400",
                 className,
             )}
         >

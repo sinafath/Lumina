@@ -4,11 +4,11 @@ const links = ["Journal", "Experiences", "Destinations"]
 
  function Header() {
     return (
-        <header className="flex items-center justify-between border border-[#AAA] bg-[#333] p-3 lg:p-4 w-full">
+        <header className="flex items-center justify-between border border-gray-400 bg-gray-900 p-3 lg:p-4 w-full">
             <Lumina />
             <div className="flex items-center gap-4">
                 <div className=" hidden xl:flex items-center gap-3 ">
-                    {links.map((link) => (<p key={link} className="text-[#EBEBEA] font-googleSans text-lg">
+                    {links.map((link) => (<p key={link} className="text-gray-200 font-googleSans text-lg">
                         {link}
                     </p>))}
                 </div>

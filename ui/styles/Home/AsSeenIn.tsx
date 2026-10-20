@@ -15,7 +15,7 @@ function Heading({ className = "", ...props }: ParagraphSmallProps) {
 
 function ContainerAsSeenIn({ className = "", ...props }: HTMLAttributes<HTMLDivElement>) {
     return <div className={cn(`relative flex 
-        w-full flex-col items-start border border-[#AAA] `, className)} {...props} />;
+        w-full flex-col items-start border border-gray-400 `, className)} {...props} />;
 }
 
 

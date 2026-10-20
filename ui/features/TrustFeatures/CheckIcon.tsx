@@ -6,7 +6,7 @@ type CheckIconProps = {
 
 function CheckIcon({ className = "" }: CheckIconProps) {
     return (
-        <svg className={cn("h-7.5 w-7.5 lg:w-10 lg:h-10 fill-[#666666] stroke-white", className)} viewBox="0 0 31 31">
+        <svg className={cn("h-7.5 w-7.5 lg:w-10 lg:h-10 fill-gray-700 stroke-white", className)} viewBox="0 0 31 31">
             <path
                 strokeMiterlimit={10}
                 d="M1.15103 20.042L10.3506 29.5696C11.3768 30.6316 13.1831 30.9675 

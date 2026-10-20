@@ -15,17 +15,17 @@ function OptionsButton() {
             <MainButton
                 setIsOpen={setIsOpen}
                 isOpen={isOpen}
-                className={`border-[#AAA] bg-primary-200
-                  text-[#1A1A1A] `}>
+                className={`border-gray-400 bg-primary-200
+                  text-black `}>
                 more options
-                <PureSmallArrow className={ "fill-[#1A1A1A]"} />
+                <PureSmallArrow className={ "fill-black"} />
             </MainButton>
             <SearchPanelContainer isOpen={isOpen} className={"py-3 bg-primary-200"}>
                 <CloseRow className="justify-between mb-3 flex-row"  >
-                    <H3 className="text-[#1A1A1A]">
+                    <H3 className="text-black">
                         more options
                         </H3>
-                    <CloseButton setIsOpen={setIsOpen} IconClassName="stroke-[#1A1A1A]"/>
+                    <CloseButton setIsOpen={setIsOpen} IconClassName="stroke-black"/>
                 </CloseRow>
                 <Inputs>
                     {["price",

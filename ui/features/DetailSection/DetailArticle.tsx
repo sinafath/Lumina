@@ -24,7 +24,7 @@ function DetailArticle({
     return (
         <article
             className={cn(
-                "flex w-full flex-col p-3 md:border-[#AAA] lg:px-4",
+                "flex w-full flex-col p-3 md:border-gray-400 lg:px-4",
                 gapClasses[gap],
                 className,
             )}

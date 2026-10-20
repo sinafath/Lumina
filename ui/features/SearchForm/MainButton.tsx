@@ -17,8 +17,8 @@ function MainButton({ setIsOpen, isOpen, className, children }: MainButtonProps)
         className={cn(isOpen ? "hidden" : "flex",
             `md:hidden cursor-pointer justify-between
                  p-3 items-center border w-full
-                  border-t-0 text-lg border-[#AAA] bg-[#333]
-                  text-[#EBEBEA] `, className)}
+                  border-t-0 text-lg border-gray-400 bg-gray-900
+                  text-gray-200 `, className)}
     >{children}
     </button>
 }

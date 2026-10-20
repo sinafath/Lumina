@@ -19,7 +19,7 @@ function Next({ className, onClick, ...props }: ComponentProps<"button">) {
             }}
             disabled={!canScrollNext}
             className={cn(
-                "hidden lg:flex items-center cursor-pointer justify-center rounded-[3.125rem] border border-[#AAA]  w-12.5 h-12.5",
+                "hidden lg:flex items-center cursor-pointer justify-center rounded-[3.125rem] border border-gray-400  w-12.5 h-12.5",
                 className,
                 !canScrollNext && " opacity-0"
             )}

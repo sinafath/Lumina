@@ -66,7 +66,7 @@ function Label({
     ...props
 }: ComponentPropsWithoutRef<"p">) {
     return (
-        <p className={cn("w-fit text-[#EBEBEA]", className)} {...props} />
+        <p className={cn("w-fit text-gray-200", className)} {...props} />
     );
 }
 
@@ -74,7 +74,7 @@ function Value({
     className = "",
     ...props
 }: ComponentPropsWithoutRef<"p">) {
-    return <p className={cn("text-[#D5D5D5]", className)} {...props} />;
+    return <p className={cn("text-gray-300", className)} {...props} />;
 }
 
 export { Body, Cell, Label, LabelCell, Row, Table, Value };

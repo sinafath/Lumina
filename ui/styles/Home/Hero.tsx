@@ -18,7 +18,7 @@ type ChildrenProps = {
 function Container({ children, className = "" }: ContainerProps) {
   return (
     <div className={cn(`flex w-full md:flex-row flex-col justify-center border
-         border-[#AAA] border-t-0 border-b-0`, className)}>
+         border-gray-400 border-t-0 border-b-0`, className)}>
       {children}
     </div>
   );
@@ -28,7 +28,7 @@ function Container({ children, className = "" }: ContainerProps) {
 function HeroTextContent({ children }: ChildrenProps) {
   return (
     <div className="flex lg:py-0 lg:px-4 lg:h-103.75 lg:flex-col lg:justify-center 
-        lg:items-start lg:gap-4 w-full md:border-e md:border-[#AAA] flex-col items-start gap-3 p-3">
+        lg:items-start lg:gap-4 w-full md:border-e md:border-gray-400 flex-col items-start gap-3 p-3">
       {children}
     </div>
   );

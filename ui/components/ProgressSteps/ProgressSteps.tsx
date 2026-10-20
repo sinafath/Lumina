@@ -14,7 +14,7 @@ function ProgressSteps({
       <div className="flex w-full items-center lg:w-fit">
         {steps.map((step, index) => (
           <div className="contents" key={`${step}-${index}`}>
-            <div className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-md lg:rounded-lg bg-[#EBEBEA] lg:h-10 lg:w-10">
+            <div className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-md lg:rounded-lg bg-gray-200 lg:h-10 lg:w-10">
               {index < currentStep ? (
                 <svg
                   className="h-7.5 w-7.5 lg:h-10 lg:w-10"
@@ -30,7 +30,7 @@ function ProgressSteps({
                   />
                 </svg>
               ) : (
-                <p className="text-lg font-bold text-[#333]">{index + 1}</p>
+                <p className="text-lg font-bold text-gray-900">{index + 1}</p>
               )}
             </div>
             {index < steps.length - 1 && (
@@ -43,7 +43,7 @@ function ProgressSteps({
         {steps.map((step, index) => (
           <Fragment key={`${step}-${index}`}>
             <div className="flex w-7.5 shrink-0 justify-center lg:w-10 ">
-              <p className="w-max text-sm text-[#D5D5D5] lg:text-lg">{step}</p>
+              <p className="w-max text-sm text-gray-300 lg:text-lg">{step}</p>
             </div>
             {index < steps.length - 1 && (
               <div className="flex-1 lg:w-41.25  lg:flex-none" />
