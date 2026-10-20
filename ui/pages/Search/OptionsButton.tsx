@@ -5,9 +5,16 @@ import { useState } from "react";
 import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input  } from "@/ui/components/Input";
 import { CloseButton, CloseRow ,Inputs,MainButton,SearchPanelContainer,} from "@/ui/features/SearchForm";
-import { H3 } from "@/ui/components/Titltes";
 
-function OptionsButton() {
+type OptionsButtonProps = {
+    labels: {
+        moreOptions: string;
+        price: string;
+        experienceType: string;
+    };
+};
+
+function OptionsButton({ labels }: OptionsButtonProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -17,19 +24,16 @@ function OptionsButton() {
                 isOpen={isOpen}
                 className={`border-gray-400 bg-primary-200
                   text-black `}>
-                more options
+                {labels.moreOptions}
                 <PureSmallArrow className={ "fill-black"} />
             </MainButton>
             <SearchPanelContainer isOpen={isOpen} className={"py-3 bg-primary-200"}>
                 <CloseRow className="justify-between mb-3 flex-row"  >
-                    <H3 className="text-black">
-                        more options
-                        </H3>
+                    <h3 className="text-lg text-black md:text-xl">{labels.moreOptions}</h3>
                     <CloseButton setIsOpen={setIsOpen} IconClassName="stroke-black"/>
                 </CloseRow>
                 <Inputs>
-                    {["price",
-                     "experience type"].map((label) => (
+                    {[labels.price, labels.experienceType].map((label) => (
                         <Input           
                           theme="dark"
                          key={label} placeholder={label} />

@@ -6,14 +6,24 @@ import { Input } from "@/ui/components/Input";
 import ButtonForm from "../../styles/Search/Search";
 import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "@/ui/features/SearchForm";
 
-function SearchButton() {
+type SearchButtonProps = {
+    labels: {
+        summary: string;
+        where: string;
+        when: string;
+        guests: string;
+        search: string;
+    };
+};
+
+function SearchButton({ labels }: SearchButtonProps) {
     const [isOpen, setIsOpen] = useState(false);
     return (
         <>
             <MainButton
                 setIsOpen={setIsOpen}
                 isOpen={isOpen}>
-                italy, 2 september, 2 guests
+                {labels.summary}
                 <PureSmallArrow className={"fill-primary-200"} />
             </MainButton>
             <SearchPanelContainer isOpen={isOpen}
@@ -22,12 +32,12 @@ function SearchButton() {
                     <CloseButton setIsOpen={setIsOpen} />
                 </CloseRow>
                 <Inputs>
-                    {["Where", "When", "Guests"].map((label) => (
+                    {[labels.where, labels.when, labels.guests].map((label) => (
                         <Input key={label} placeholder={label} />
                     ))}
                 </Inputs>
                 <ButtonForm>
-                    search
+                    {labels.search}
                     </ButtonForm>
             </SearchPanelContainer>
         </>

@@ -21,7 +21,6 @@ function ProgressSteps({
                   viewBox="0 0 40 40"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  aria-label={`${step} completed`}
                 >
                   <path
                     d="M26.0868 13.2343L18.2256 24.8384L13.7336 20.7209"

@@ -66,7 +66,7 @@ function CheckoutTotalLabel({
                 className,
             )}
             {...props}
-        />
+        >{props.children}</p>
     );
 }
 
@@ -93,7 +93,7 @@ function CheckoutTotalValue({
         <p
             className={cn("w-fit text-base text-gray-300", className)}
             {...props}
-        />
+        >{props.children}</p>
     );
 }
 export {

@@ -10,13 +10,15 @@ import {
   TotalValue,
   TotalValueContainer,
 } from "@/ui/styles/Checkout/ContinueCard";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function ContinueCard() {
+async function ContinueCard() {
+  const { dictionary } = await getCurrentDictionary();
   return (
     <Card>
       <TotalRow>
         <TotalLabelContainer>
-          <TotalLabel>Total:</TotalLabel>
+          <TotalLabel>{dictionary["checkout.total"]}</TotalLabel>
         </TotalLabelContainer>
         <TotalValueContainer>
           <TotalValue>€5,700</TotalValue>
@@ -24,12 +26,12 @@ function ContinueCard() {
       </TotalRow>
       <Details>
         <CancellationText>
-          Free cancellation up to 14 days before the experience
+          {dictionary["checkout.cancellation"]}
         </CancellationText>
         <ActionContainer>
           <ArrowButton
             theme="outline"
-            fullWidth>Continue</ArrowButton>
+            fullWidth>{dictionary["checkout.continue"]}</ArrowButton>
         </ActionContainer>
       </Details>
     </Card>

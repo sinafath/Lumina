@@ -10,6 +10,7 @@ import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import SectionHeader from "../../features/SectionHeader/SectionHeader";
 import Empty from "@/ui/components/Empty";
 import Pagination from "@/ui/features/Pagination/Pagination";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
 const experiences = [
     {
@@ -26,14 +27,16 @@ const experiences = [
     },
 ];
 
-function ExperienceSection() {
+async function ExperienceSection() {
+        const { dictionary } = await getCurrentDictionary();
+
     return (
         <section className="w-full mt-5 lg:mt-0 gap-5 lg:mb-5 xl:flex">
             <Empty />
             <CarouselProvider>
                 <Cards className="xl:flex-[2_1_0%]">
                     <SectionHeader className="lg:border-s">
-                        <ParagraphSmall >See more</ParagraphSmall>
+                        <ParagraphSmall >{dictionary["experience.seeMore"]}</ParagraphSmall>
                         <MoreLink href="/experience/private-sunset-yacht" />
                     </SectionHeader>
                     <Carousel >

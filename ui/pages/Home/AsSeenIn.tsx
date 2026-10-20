@@ -3,12 +3,14 @@ import { ContainerAsSeenIn, Heading, Logo, } from "../../styles/Home/AsSeenIn";
 import { CarouselContent, CarouselItem } from "@/ui/shadcn/carousel";
 import { cn } from "cn";
 import { Carousel, CarouselPaginationContainer, CarouselProvider } from "@/ui/components/Carousel";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function AsSeenIn() {
+async function AsSeenIn() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <ContainerAsSeenIn>
             <Heading>
-                As seen in:
+                {dictionary["home.asSeenIn"]}
             </Heading>
             <CarouselProvider>
                 <Carousel autoPlay={true}>

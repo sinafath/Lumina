@@ -137,6 +137,9 @@
   body {
     @apply bg-background text-foreground;
   }
+  [dir="rtl"] body {
+    font-family: Tahoma, Arial, sans-serif;
+  }
   html {
     @apply font-sans;
   }

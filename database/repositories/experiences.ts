@@ -8,7 +8,6 @@ function experienceInclude(language?: Language) {
       images: true,
       price: true,
       owner: true,
-
     }
   };
 }

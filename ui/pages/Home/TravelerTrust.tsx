@@ -1,11 +1,14 @@
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import { Count, Message } from "../../styles/Home/TravelerTrust";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function TravelerTrustMessage() {
+async function TravelerTrustMessage() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <Message>
             <ParagraphSmall>
-                Trusted by <Count>12,000+</Count> discerning travelers
+                {dictionary["home.trustedBy"]} <Count>12,000+</Count>{" "}
+                {dictionary["home.travelers"]}
             </ParagraphSmall>
         </Message>
     );

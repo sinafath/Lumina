@@ -19,8 +19,10 @@ import {
     Next,
     Previous,
 } from "@/ui/styles/Experience/DetailSection";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function DetailSection() {
+async function DetailSection() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <DetailSectionContainer>
             <GalleryContainer>
@@ -37,7 +39,7 @@ function DetailSection() {
                                                     src="/Image2.png"
                                                     fill
                                                     objectFit="cover"
-                                                    alt="image 3"
+                                                    alt={dictionary["common.image3"]}
                                                 />
                                             </ImageFrame>
                                         </CarouselItem>
@@ -54,11 +56,15 @@ function DetailSection() {
                 </CarouselProvider>
             </GalleryContainer>
             <DetailArticle>
-                <H1>Private Sunset Yacht</H1>
-                <ParagraphSmall>Dubai • 4 hours</ParagraphSmall>
+                <H1>{dictionary["experience.title"]}</H1>
+                <ParagraphSmall>{dictionary["experience.locationDuration"]}</ParagraphSmall>
                 <ExperienceDescription
-                    preview="Discover the magic of the Mediterranean from a new perspective. Your private sunset yacht experience offers a secluded journey along the coast, away from crowded harbors and tourist boats"
-                    remainingDescription="Accompanied by an experienced captain and a professional crew, you will enjoy a three-hour cruise featuring premium open-bar service, a bespoke charcuterie and seafood platter, and comfortable lounging areas both on deck and in the salon. This is more than a boat ride — it is a private, tailored moment of tranquility and elegance designed for those who appreciate the finer things in life."
+                    preview={dictionary["experience.discoverCopy"]}
+                    remainingDescription={dictionary["experience.remainingCopy"]}
+                    labels={{
+                        more: dictionary["experience.more"],
+                        less: dictionary["experience.less"],
+                    }}
                 />
             </DetailArticle>
         </DetailSectionContainer>

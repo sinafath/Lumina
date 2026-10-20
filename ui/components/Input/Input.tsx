@@ -11,7 +11,7 @@ export function Input({ theme = "light", className = "", ...props }: Input) {
 
     return (
         <input
-            className={cn(themeClassName, `border-b  pb-2 w-full lg:h-8.75 text-left`, className)}
+            className={cn(themeClassName, `border-b pb-2 w-full lg:h-8.75 text-start`, className)}
             {...props}
         />
     );

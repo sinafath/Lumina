@@ -1,7 +1,8 @@
 import type { HTMLAttributes } from "react";
 
 function Quote({ className = "", ...props }: HTMLAttributes<HTMLParagraphElement>) {
-    return <p className={`text-white ${className}`} {...props} />;
+    const { children, ...attributes } = props;
+    return <p className={`text-white ${className}`} {...attributes}>{children}</p>;
 }
 
 export default Quote;

@@ -11,6 +11,7 @@ import {
 } from "@/ui/features/TrustFeatures";
 import H3 from "@/ui/components/Titltes/H3";
 import Pagination from "@/ui/features/Pagination/Pagination";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
 const testimonials = [
     {
@@ -40,7 +41,9 @@ const testimonials = [
 ];
 
 
-function TrustFeature() {
+async function TrustFeature() {
+        const { dictionary } = await getCurrentDictionary();
+    
     return (
         <FeatureSection>
             <CarouselProvider>
@@ -50,8 +53,8 @@ function TrustFeature() {
                             {testimonials.map(({ name}) => (
                                 <FeatureCard key={name}>
                                     <CheckIcon />
-                                    <H3>Flawless</H3>
-                                    <Description>white-glove concierge service and seamless booking experience.</Description>
+                                    <H3>{dictionary["home.flawless"]}</H3>
+                                    <Description>{dictionary["home.flawlessDescription"]}</Description>
                                 </FeatureCard>
                             ))}
                         </CarouselItems>

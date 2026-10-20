@@ -1,22 +1,23 @@
 import { Input, Textarea } from "@/ui/components/Input";
 import { H2 } from "@/ui/components/Titltes";
 import ArrowButton from "../../Buttons";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
 
-
-function HostForm() {
+async function HostForm() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <section className="w-full lg:flex-[1_1_0%] ">
            <div className="border border-gray-400 p-3 h-full ">
-            <H2>Become a Host</H2>
+            <H2>{dictionary["host.title"]}</H2>
             <form className="mt-4 flex flex-col gap-5">
                 <div className="flex gap-5 xl:gap-2 flex-col xl:flex-row">
-                    <Input key={"Name"} placeholder={"Name"} />
-                    <Input key={"Type of Experience"} placeholder={"Type of Experience"} />
+                    <Input placeholder={dictionary["host.name"]} />
+                    <Input placeholder={dictionary["host.type"]} />
                 </div>
-                <Input key={"Email"} placeholder={"Email"} />
-                <Textarea placeholder="Description" aria-label=" Description" />
-                <ArrowButton>Submit</ArrowButton>
+                <Input placeholder={dictionary["host.email"]} />
+                <Textarea placeholder={dictionary["host.description"]} aria-label={dictionary["host.description"]} />
+                <ArrowButton>{dictionary["common.submit"]}</ArrowButton>
             </form>
             </div>
         </section>

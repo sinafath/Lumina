@@ -1,5 +1,7 @@
-import { Input, Textarea } from "@/ui/components/Input";
 import {
+    CheckoutSidebar,
+    CheckoutSummaryTable,
+    CheckoutContinueCard,
     CarouselFrame,
     DetailArticle,
     DetailSectionContainer,
@@ -8,15 +10,15 @@ import {
     H2,
     Image,
     CheckoutExperience,
-    CheckoutImageViewport, SideBarMain
+    CheckoutImageViewport,SideBarMain
 } from "@/ui/pages/Checkout";
-import SidebarDetails from "@/ui/pages/Checkout/SidebarDetails";
-import { ArrowButton } from "@/ui/styles/Home/Hero";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function SearchPage() {
+async function SearchPage() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <CheckoutExperience>
-            <SidebarDetails />
+            <CheckoutSidebar />
             <SideBarMain className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false} >
@@ -27,23 +29,18 @@ function SearchPage() {
                                         src="/Image2.png"
                                         fill
                                         objectFit="cover"
-                                        alt="image 3"
+                                        alt={dictionary["common.image3"]}
                                     />
                                 </ImageFrame>
                             </CheckoutImageViewport>
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>Guest Information</H2>
-                        <form className="flex flex-col gap-5">
-                            {["First Name *", "Last Name *","Phone Number *"].map((label) => (
-                                <Input key={label} placeholder={label} />
-                            ))}
-                            <Textarea placeholder="Special Requests" />
-                            <ArrowButton>Submit</ArrowButton>
-                        </form>
+                        <H2>{dictionary["experience.title"]}</H2>
+                        <CheckoutSummaryTable />
                     </DetailArticle>
                 </DetailSectionContainer>
+                <CheckoutContinueCard />
             </SideBarMain>
         </CheckoutExperience>
     );

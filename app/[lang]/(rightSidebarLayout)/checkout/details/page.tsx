@@ -1,3 +1,4 @@
+import { Input, Textarea } from "@/ui/components/Input";
 import {
     CarouselFrame,
     DetailArticle,
@@ -11,8 +12,10 @@ import {
 } from "@/ui/pages/Checkout";
 import SidebarDetails from "@/ui/pages/Checkout/SidebarDetails";
 import { ArrowButton } from "@/ui/styles/Home/Hero";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function SearchPage() {
+async function SearchPage() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <CheckoutExperience>
             <SidebarDetails />
@@ -26,15 +29,25 @@ function SearchPage() {
                                         src="/Image2.png"
                                         fill
                                         objectFit="cover"
-                                        alt="image 3"
+                                        alt={dictionary["common.image3"]}
                                     />
                                 </ImageFrame>
                             </CheckoutImageViewport>
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>Payment Method</H2>
-                        <ArrowButton>Submit</ArrowButton>
+                        <H2>{dictionary["checkout.guestInformation"]}</H2>
+                        <form className="flex flex-col gap-5">
+                            {[
+                                dictionary["checkout.firstName"],
+                                dictionary["checkout.lastName"],
+                                dictionary["checkout.phoneNumber"],
+                            ].map((label) => (
+                                <Input key={label} placeholder={label} />
+                            ))}
+                            <Textarea placeholder={dictionary["checkout.specialRequests"]} />
+                            <ArrowButton>{dictionary["common.submit"]}</ArrowButton>
+                        </form>
                     </DetailArticle>
                 </DetailSectionContainer>
             </SideBarMain>

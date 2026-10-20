@@ -1,6 +1,4 @@
-"use client";
-
-import { usePathname } from "next/navigation";
+import { headers } from "next/headers";
 import ProgressSteps from "../../components/ProgressSteps/ProgressSteps";
 
 const stepByPath: Record<string, number> = {
@@ -13,9 +11,10 @@ type CheckoutProgressStepsProps = {
   steps: string[];
 };
 
-function CheckoutProgressSteps({ steps }: CheckoutProgressStepsProps) {
-  const pathname = usePathname();
-  const currentStep = stepByPath[pathname];
+async function CheckoutProgressSteps({ steps }: CheckoutProgressStepsProps) {
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get("x-pathname")?.split("?")[0] ?? "/";
+  const currentStep = stepByPath[pathname] ?? 0;
   return <ProgressSteps steps={steps} currentStep={currentStep} />;
 }
 

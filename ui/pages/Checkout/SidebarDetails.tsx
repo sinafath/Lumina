@@ -11,20 +11,22 @@ import {
   CheckoutTotalValueContainer,
   CheckoutTotalWrapper,
 } from "@/ui/styles/Checkout/Sidebar";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function SidebarDetails() {
+async function SidebarDetails() {
+  const { dictionary } = await getCurrentDictionary();
   return (
     <CheckoutSidebarContainer>
       <CheckoutSidebarPanel isOpen>
         <CheckoutTotalWrapper className="gap-4">
           <Inputs>
-            {["Selected date", "Number of guests "].map((label) => (
+            {[dictionary["checkout.selectedDateInput"], dictionary["checkout.guestsInput"]].map((label) => (
               <Input key={label} placeholder={label} />
             ))}
           </Inputs>
           <DetailsRow>
             <CheckoutTotalLabelContainer>
-              <CheckoutTotalLabel>Total:</CheckoutTotalLabel>
+              <CheckoutTotalLabel>{dictionary["checkout.total"]}</CheckoutTotalLabel>
             </CheckoutTotalLabelContainer>
             <CheckoutTotalValueContainer>
               <CheckoutTotalValue>€5,700</CheckoutTotalValue>
@@ -32,7 +34,7 @@ function SidebarDetails() {
           </DetailsRow>
         </CheckoutTotalWrapper>
         <CheckoutBookingButton fullWidth>
-          Book This Experience
+          {dictionary["experience.book"]}
         </CheckoutBookingButton>
       </CheckoutSidebarPanel>
     </CheckoutSidebarContainer>

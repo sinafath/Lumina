@@ -8,6 +8,7 @@ import {
 } from "@/ui/features/TrustFeatures";
 import {  TimeLineCard } from "@/ui/styles/Experience/Timeline";
 import Pagination from "../../features/Pagination/Pagination";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
 const testimonials = [
     {
@@ -36,7 +37,8 @@ const testimonials = [
     },
 ];
 
-function Timeline() {
+async function Timeline() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <FeatureSection>
             <CarouselProvider>     
@@ -47,8 +49,7 @@ function Timeline() {
                             {testimonials.map(({ name }) => (
                                 <TimeLineCard key={name}>
                                     <H3>18:30</H3>
-                                    <Description >Private transfer from your
-                                        hotel to the marina.</Description>
+                                    <Description>{dictionary["experience.transferDescription"]}</Description>
                                 </TimeLineCard>
                             ))}
                         </CarouselContent>

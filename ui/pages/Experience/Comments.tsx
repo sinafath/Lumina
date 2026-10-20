@@ -14,6 +14,7 @@ import MoreLink from "@/ui/components/Links/MoreLink";
 import { Cards, Card } from "@/ui/styles/Experience/Comments"
 import SectionHeader from "@/ui/features/SectionHeader/SectionHeader";
 import Pagination from "@/ui/features/Pagination/Pagination";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 const testimonials = [
     {
         name: "Sophia Laurent",
@@ -30,13 +31,15 @@ const testimonials = [
 ];
 
 
-function Comments() {
+async function Comments() {
+            const { dictionary } = await getCurrentDictionary();
+    
     return (
         <section>
             <CarouselProvider>
                 <Cards>
                     <SectionHeader>
-                        <H3 >Comments</H3>
+                        <H3 >{dictionary["experience.comments"]}</H3>
                         <MoreLink href="/experience/private-sunset-yacht" />
                     </SectionHeader>
                     <Carousel>

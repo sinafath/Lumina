@@ -3,13 +3,21 @@ import {
     Timeline, DetailSection,
     Comments, ExperienceSection, Sidebar
 } from "@/ui/pages/Experience";
+import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
-function ExperiencePage() {
+async function ExperiencePage() {
+    const { dictionary } = await getCurrentDictionary();
     return (
         <div className="w-full">
             <ExperienceContainer>
                 <SidebarWrapper className="md:mt-0">
-                    <Sidebar />
+                    <Sidebar labels={{
+                        title: dictionary["experience.title"],
+                        price: dictionary["experience.fromPrice"],
+                        when: dictionary["common.when"],
+                        guests: dictionary["common.guests"],
+                        book: dictionary["experience.book"],
+                    }} />
                 </SidebarWrapper>
                 <ExperienceMain>
                     <DetailSection />
