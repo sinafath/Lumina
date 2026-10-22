@@ -10,7 +10,7 @@ import {
 } from "@/ui/features/Comments";
 import {
     Carousel,
-    CarouselProvider,
+    CarouselProviderServer,
     Next,
     Previous,
 } from "@/ui/components/Carousel";
@@ -47,7 +47,7 @@ const testimonials = [
 function Testimonial() {
     return (
         <Section>
-            <CarouselProvider>
+            <CarouselProviderServer>
 
                 <Previous />
                 <Cards className=" lg:w-[calc(100%-7.8125rem)]">
@@ -78,7 +78,7 @@ function Testimonial() {
                <Pagination/>
 
                 <Next />
-            </CarouselProvider>
+            </CarouselProviderServer>
         </Section>
     );
 }

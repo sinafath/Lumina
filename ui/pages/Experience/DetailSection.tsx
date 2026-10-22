@@ -2,7 +2,7 @@ import Image from "next/image";
 import { H1 } from "@/ui/components/Titltes";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import ExperienceDescription from "./ExperienceDescription";
-import { CarouselProvider, Carousel } from "@/ui/components/Carousel";
+import { CarouselProviderServer, Carousel } from "@/ui/components/Carousel";
 import { CarouselItem } from "@/ui/shadcn/carousel";
 import {
     CarouselFrame,
@@ -26,7 +26,7 @@ async function DetailSection() {
     return (
         <DetailSectionContainer>
             <GalleryContainer>
-                <CarouselProvider>
+                <CarouselProviderServer>
                     <CarouselFrame>
                         <Previous />
                         <CarouselViewport>
@@ -53,7 +53,7 @@ async function DetailSection() {
                     <CarouselPaginationContainer>
                         <CarouselPagination />
                     </CarouselPaginationContainer>
-                </CarouselProvider>
+                </CarouselProviderServer>
             </GalleryContainer>
             <DetailArticle>
                 <H1>{dictionary["experience.title"]}</H1>

@@ -1,5 +1,5 @@
 
-import { CarouselProvider } from "@/ui/components/Carousel";
+import { CarouselProviderServer} from "@/ui/components/Carousel";
 import {
     CardsFrame,
     CarouselFrame,
@@ -26,7 +26,7 @@ async function TrustFeature() {
     
     return (
         <FeatureSection>
-            <CarouselProvider>
+            <CarouselProviderServer>
                 <CardsFrame>
                     <CarouselFrame>
                         <CarouselItems>
@@ -41,7 +41,7 @@ async function TrustFeature() {
                     </CarouselFrame>
                 </CardsFrame>
                 <Pagination dashed/>
-            </CarouselProvider>
+            </CarouselProviderServer>
         </FeatureSection>
     );
 }

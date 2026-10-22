@@ -1,4 +1,5 @@
 "use client";
+import { Locale } from "@/ui/i18n/types";
 import type SetState from "@/ui/lib/type";
 import { CarouselApi } from "@/ui/shadcn/carousel";
 import { createContext, useCallback, useContext, useState, useSyncExternalStore } from "react";
@@ -14,6 +15,7 @@ type CarouselContextValue = {
     setCanScrollNext: SetState<boolean>
     scrollPrev: () => void
     scrollNext: () => void   
+    locale?:Locale
 }
 
 
@@ -30,7 +32,7 @@ function useCarouselContext() {
     return context
 }
 
-function CarouselProvider({ children }: { children: React.ReactNode }) {
+function CarouselProvider({ children,locale }: { children: React.ReactNode,locale?:Locale }) {
     const [canScrollPrev, setCanScrollPrev] = useState(false)
     const [canScrollNext, setCanScrollNext] = useState(false)
     const [api, setApi] = useState<CarouselApi>()
@@ -67,7 +69,7 @@ function CarouselProvider({ children }: { children: React.ReactNode }) {
     return (
         <CarouselContext.Provider 
         value={{ canScrollPrev, canScrollNext, setCanScrollPrev, setCanScrollNext, 
-        current, count, setApi, api,scrollPrev,scrollNext }}>
+        current, count, setApi, api,scrollPrev,scrollNext,locale }}>
             {children}
         </CarouselContext.Provider>
     )

@@ -1,6 +1,6 @@
 import {
     Carousel,
-    CarouselProvider,
+    CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
@@ -33,7 +33,7 @@ async function ExperienceSection() {
     return (
         <section className="w-full mt-5 lg:mt-0 gap-5 lg:mb-5 xl:flex">
             <Empty />
-            <CarouselProvider>
+            <CarouselProviderServer>
                 <Cards className="xl:flex-[2_1_0%]">
                     <SectionHeader className="lg:border-s">
                         <ParagraphSmall >{dictionary["experience.seeMore"]}</ParagraphSmall>
@@ -60,7 +60,7 @@ async function ExperienceSection() {
                     </Carousel>
                 </Cards>
                 <Pagination/>
-            </CarouselProvider>
+            </CarouselProviderServer>
         </section>
     );
 }

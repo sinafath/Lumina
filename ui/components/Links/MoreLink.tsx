@@ -7,10 +7,7 @@ type MoreLinkProps = {
 };
 
 async function MoreLink({ href }: MoreLinkProps) {
-    const [{ dictionary }, locale] = await Promise.all([
-        getCurrentDictionary(),
-        getCurrentLocale(),
-    ]);
+    const { dictionary,locale } = await getCurrentDictionary()
     const localizedHref = href.startsWith("/") ? `/${locale}${href}` : href;
 
     return (

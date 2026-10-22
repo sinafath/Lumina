@@ -3,10 +3,8 @@ import {
     Timeline, DetailSection,
     Comments, ExperienceSection, Sidebar
 } from "@/ui/pages/Experience";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
 
 async function ExperiencePage() {
-    const { dictionary } = await getCurrentDictionary();
     return (
         <div className="w-full">
             <ExperienceContainer>

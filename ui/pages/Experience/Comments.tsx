@@ -7,7 +7,7 @@ import {
 } from "../../features/Comments/index";
 import {
     Carousel,
-    CarouselProvider,
+    CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import H3 from "@/ui/components/Titltes/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
@@ -36,7 +36,7 @@ async function Comments() {
     
     return (
         <section>
-            <CarouselProvider>
+            <CarouselProviderServer>
                 <Cards>
                     <SectionHeader>
                         <H3 >{dictionary["experience.comments"]}</H3>
@@ -63,7 +63,7 @@ async function Comments() {
                     </Carousel>
                 </Cards>
                 <Pagination/>
-            </CarouselProvider>
+            </CarouselProviderServer>
         </section>
     );
 }

@@ -12,7 +12,6 @@ function Next({ className, onClick, ...props }: ComponentProps<"button">) {
             {...props}
             onClick={(event) => {
                 onClick?.(event);
-
                 if (!event.defaultPrevented && canScrollNext) {
                     scrollNext();
                 }

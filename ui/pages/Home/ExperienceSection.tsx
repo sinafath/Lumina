@@ -1,6 +1,7 @@
 import {
     Carousel,
     CarouselProvider,
+    CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
@@ -36,7 +37,7 @@ const experiences = [
 function ExperienceSection() {
     return (
         <section className="w-full">
-            <CarouselProvider>
+            <CarouselProviderServer>
                 <Cards>
                     <Carousel >
                         <CarouselContent className="lg:gap-5 lg:grid lg:grid-cols-4 lg:w-full">
@@ -57,7 +58,7 @@ function ExperienceSection() {
                     </Carousel>
                 </Cards>
                <Pagination/>
-            </CarouselProvider>
+            </CarouselProviderServer>
         </section>
     );
 }

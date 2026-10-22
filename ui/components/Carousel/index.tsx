@@ -1,3 +1,5 @@
+export {default as CarouselProviderServer} from "./CarouselProviderServer";
+
 export { default as Carousel } from "./Carousel";
 export {
     default as CarouselProvider,

@@ -18,6 +18,7 @@ async function SwitchLink() {
   const [{ currentLocale, otherLocale }, requestHeaders] =
     await Promise.all([getCurrentLocale(), headers()]);
   const pathname = requestHeaders.get("x-pathname") ?? "/";
+  console.log(`path:${pathname}`)
   const newPath = pathname.replace(`/${currentLocale}`, `/${otherLocale}`)
   return (
     <CustomLink

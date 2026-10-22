@@ -1,14 +1,14 @@
-export const locales = ["en", "fa"] as const;
+import { Locale } from "./types";
 
-export type Locale = (typeof locales)[number];
+const locales = ["en", "fa"] as Locale[];
 
-export const defaultLocale: Locale = "en";
+const defaultLocale: Locale = "en";
 
-export function isLocale(value: string): value is Locale {
+function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-export function stripLocale(pathname: string): string {
+function stripLocale(pathname: string): string {
   const segments = pathname.split("/");
   const rest = isLocale(segments[1] ?? "")
     ? segments.slice(2)
@@ -16,3 +16,6 @@ export function stripLocale(pathname: string): string {
   const tail = rest.filter(Boolean).join("/");
   return tail ? `/${tail}` : "/";
 }
+
+export type { Locale }
+export { locales, defaultLocale, stripLocale, isLocale}

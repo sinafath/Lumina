@@ -1,4 +1,4 @@
-import { Carousel, CarouselProvider, Next, Previous } from "@/ui/components/Carousel";
+import { Carousel, CarouselProviderServer, Next, Previous } from "@/ui/components/Carousel";
 import { H3 } from "@/ui/components/Titltes/";
 import { CarouselContent } from "@/ui/shadcn/carousel";
 import {
@@ -41,7 +41,7 @@ async function Timeline() {
     const { dictionary } = await getCurrentDictionary();
     return (
         <FeatureSection>
-            <CarouselProvider>     
+            <CarouselProviderServer>     
             <Previous className="rounded-none  h-[stetch]"/>
                 <CardsFrame className="border-solid">
                     <Carousel breakpoints={false} align={"start"}>
@@ -58,7 +58,7 @@ async function Timeline() {
                 <Pagination />
                 
             <Next className="rounded-none h-[stetch] "/>
-            </CarouselProvider>
+            </CarouselProviderServer>
         </FeatureSection>
     );
 }

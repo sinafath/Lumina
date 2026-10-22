@@ -1,6 +1,6 @@
 import {
     Carousel,
-    CarouselProvider,
+    CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/shadcn/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow } from "@/ui/components/Card";
@@ -35,11 +35,12 @@ const experiences = [
 ];
 
 function FeaturedExperienceSection() {
+
     return (
         <section className="w-full">
-            <CarouselProvider>
+            <CarouselProviderServer>
                 <Cards>
-                    <Carousel >
+                    <Carousel>
                         <CarouselContent className="lg:gap-5 ms-0 lg:w-full lg:grid lg:grid-cols-2">
                             {experiences.map(({ title, image }, key) => (
                                 <CarouselCard className="p-3 lg:ps-4 lg:p-4" key={key}>
@@ -56,8 +57,8 @@ function FeaturedExperienceSection() {
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <Pagination/>
-            </CarouselProvider>
+                <Pagination />
+            </CarouselProviderServer>
         </section>
     );
 }
