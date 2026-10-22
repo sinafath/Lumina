@@ -1,21 +1,44 @@
-import Link from 'next/link'
-import { getCurrentLocale } from './dictionaries'
-import { headers } from 'next/headers';
+import Link from "next/link";
+import { ComponentProps, Suspense } from "react";
+import { getCurrentDictionary, getCurrentLocale } from "./dictionaries";
+import { headers } from "next/headers";
 
-export default async function ChangeLangButton() {
-  const [locale, requestHeaders] = await Promise.all([getCurrentLocale(), headers()]);
-  const pathname = requestHeaders.get("x-pathname") ?? "/";
-  const otherLocale = locale === 'en' ? 'fa' : 'en'
-  const label = otherLocale === 'fa' ? 'فارسی' : 'English'
 
-  const newPath = pathname.replace(`/${locale}`, `/${otherLocale}`)
-
-  return (
-    <Link
-      href={newPath}
-      className={`className="text-sm font-medium text-white underline underline-offset-4"`}
-    >
-      {label}
-    </Link>
-  )
+async function CustomLink(props: ComponentProps<typeof Link>) {
+  const { dictionary } = await getCurrentDictionary();
+  return <Link
+    className="text-sm font-medium text-white underline underline-offset-4"
+    {...props}
+  >
+    {dictionary["language.switch"]}
+  </Link>
 }
+
+async function SwitchLink() {
+  const [{ currentLocale, otherLocale }, requestHeaders] =
+    await Promise.all([getCurrentLocale(), headers()]);
+  const pathname = requestHeaders.get("x-pathname") ?? "/";
+  const newPath = pathname.replace(`/${currentLocale}`, `/${otherLocale}`)
+  return (
+    <CustomLink
+      href={newPath}
+    />
+  );
+}
+
+async function LanguageSwitcher() {
+  const { otherLocale } = await getCurrentLocale()
+  return (
+    <Suspense
+      fallback={
+        <CustomLink
+          href={`/${otherLocale}`}
+        />
+      }
+    >
+      <SwitchLink />
+    </Suspense>
+  );
+}
+
+export default LanguageSwitcher
