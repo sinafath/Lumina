@@ -12,6 +12,7 @@ function Carousel({ align ="center", autoPlay = false, breakpoints = true, ...pr
         () => Autoplay({ delay: 2000, stopOnInteraction: false, jump: false }),
         []
     )
+    
     const autoPlayProps = autoPlay ? {
         plugins: [plugin],
         onMouseEnter: plugin.stop,
@@ -25,6 +26,7 @@ function Carousel({ align ="center", autoPlay = false, breakpoints = true, ...pr
             opts={{
                 loop: true,
                 breakpoints: breakpoints ? { "(min-width: 1024px)": { active: false } } : {}
+                
                 , align: align
             }}
             

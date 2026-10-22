@@ -10,8 +10,6 @@ import {
 } from "@/ui/features/Comments";
 import {
     Carousel,
-    CarouselPagination,
-    CarouselPaginationContainer,
     CarouselProvider,
     Next,
     Previous,

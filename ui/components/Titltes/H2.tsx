@@ -6,7 +6,7 @@ type H2Props = {
 };
 
 function H2({ children, className }: H2Props) {
-    return <h2 className={cn("text-2xl text-white md:text-[1.75rem] ", className)}>{children}</h2>
+    return <h2 className={cn("text-2xl  text-white md:text-[1.75rem] ", className)}>{children}</h2>
 }
 
 export type {H2Props};

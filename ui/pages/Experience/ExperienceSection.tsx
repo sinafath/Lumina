@@ -47,7 +47,7 @@ async function ExperienceSection() {
 
                                     <CardImage className="border-t-0" imageClassName="lg:h-90" src={image} alt={title} />
                                     <CardDetails className="pt-0 lg:pt-0">
-                                        <H3>{title}</H3>
+                                        <H3>{dictionary["experience.title"]}</H3>
                                         <DetailsRow>
                                             <Metadata>{details}</Metadata>
                                             {rating && <Rating className="text-white">{rating}</Rating>}

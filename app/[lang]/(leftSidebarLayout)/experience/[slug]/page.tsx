@@ -11,13 +11,7 @@ async function ExperiencePage() {
         <div className="w-full">
             <ExperienceContainer>
                 <SidebarWrapper className="md:mt-0">
-                    <Sidebar labels={{
-                        title: dictionary["experience.title"],
-                        price: dictionary["experience.fromPrice"],
-                        when: dictionary["common.when"],
-                        guests: dictionary["common.guests"],
-                        book: dictionary["experience.book"],
-                    }} />
+                    <Sidebar/>
                 </SidebarWrapper>
                 <ExperienceMain>
                     <DetailSection />

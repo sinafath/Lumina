@@ -1,4 +1,5 @@
-export { BigArrow, MediumArrow, PureBigArrow, PureSmallArrow } from "./Arrows";
+export { BigArrow, MediumArrow, PureBigArrow, PureSmallArrow } from "./ArrowsIcon";
 export { default as CloseIcon } from "./CloseIcon";
-export { default as Lumina } from "./Lumina";
-export { default as Polygon } from "./Polygon";
+export { default as Lumina } from "./LuminaIcon";
+export { default as Polygon } from "./PolygonIcon";
+export { PiPinterestLogoThin,PiTwitterLogoThin,PiLinkedinLogoThin } from "./SocialMediaIcons";

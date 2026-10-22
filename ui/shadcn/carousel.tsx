@@ -9,6 +9,7 @@ import useEmblaCarousel, {
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useCarouselContext } from "../components/Carousel"
 import { Button } from "./button"
+import { useLocale} from "../hooks/useLocale"
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -52,10 +53,13 @@ function Carousel({
   children,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
+  const lang =useLocale()
+
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
       axis: orientation === "horizontal" ? "x" : "y",
+     direction: lang === "fa" ? "rtl" : "ltr"
     },
     plugins
   )
@@ -67,7 +71,6 @@ function Carousel({
     setCanScrollPrev(api.canScrollPrev())
     setCanScrollNext(api.canScrollNext())
   }, [])
-
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -101,6 +104,7 @@ function Carousel({
   return (
     <CarouselContext.Provider
       value={{
+        
         carouselRef,
         api: api,
         opts,

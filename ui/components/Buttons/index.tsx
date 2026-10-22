@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { BigArrow, PureSmallArrow } from "../Icons/Arrows";
+import { BigArrow, PureSmallArrow } from "../Icons/ArrowsIcon";
 
 type ArrowButtonProps = {
     children: string;

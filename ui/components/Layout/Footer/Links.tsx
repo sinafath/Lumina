@@ -1,4 +1,4 @@
-import { Lumina } from "@/ui/components/Icons";
+import { Lumina, PiPinterestLogoThin, PiLinkedinLogoThin, PiTwitterLogoThin } from "@/ui/components/Icons";
 import { getCurrentDictionary, type MessageKey } from "@/ui/i18n/dictionaries";
 
 const linksGroups: MessageKey[][] = [
@@ -32,9 +32,9 @@ async function Links() {
                 <div className="mt-3 border-t border-gray-400 pt-3 text-center text-white flex flex-col items-center lg:flex-row lg:justify-between">
                     <p>{dictionary["footer.copyright"]}</p>
                     <div className="flex gap-2">
-                        <p className="text-white w-fit">&#91;{dictionary["footer.instagram"]}&#93;</p>
-                        <p className="text-white w-fit">&#91;{dictionary["footer.pinterest"]}&#93;</p>
-                        <p className="text-white w-fit">&#91;{dictionary["footer.linkedin"]}&#93;</p>
+                        <PiPinterestLogoThin className="text-2xl"/>
+                        <PiLinkedinLogoThin className="text-2xl"/>
+                        <PiTwitterLogoThin className="text-2xl"/>
                     </div>
                 </div>
             </div>

@@ -1,23 +1,21 @@
-import { headers } from "next/headers";
-import { getCurrentLocale } from "./dictionaries";
+import Link from 'next/link'
+import { getCurrentLocale } from './dictionaries'
+import { headers } from 'next/headers';
 
-async function LanguageSwitcher() {
+export default async function ChangeLangButton() {
   const [locale, requestHeaders] = await Promise.all([getCurrentLocale(), headers()]);
   const pathname = requestHeaders.get("x-pathname") ?? "/";
-  const nextLocale = locale === "en" ? "fa" : "en";
-  const href = `/${nextLocale}${pathname}`;
-  const label = locale === "en" ? "فارسی" : "English";
+  const otherLocale = locale === 'en' ? 'fa' : 'en'
+  const label = otherLocale === 'fa' ? 'فارسی' : 'English'
+
+  const newPath = pathname.replace(`/${locale}`, `/${otherLocale}`)
 
   return (
-    <a
-      href={href}
-      lang={nextLocale}
-      hrefLang={nextLocale}
-      className="text-sm font-medium text-white underline underline-offset-4"
+    <Link
+      href={newPath}
+      className={`className="text-sm font-medium text-white underline underline-offset-4"`}
     >
       {label}
-    </a>
-  );
+    </Link>
+  )
 }
-
-export default LanguageSwitcher;

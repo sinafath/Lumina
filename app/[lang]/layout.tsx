@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
+import localFont from "next/font/local";
+
 import "../globals.css";
 import { cn } from "@/ui/lib/utils";
 import { Header, LayoutShell } from "@/ui/components/Layout";
@@ -10,7 +12,15 @@ const googleSans = Google_Sans({
   weight: ["400"],
   variable: "--font-google-sans",
 });
-
+const yekan = localFont({
+  src: [
+    {
+      path: "../../public/yekan.ttf",
+    },
+  ],
+  variable: "--font-yekan",
+  display: "swap",
+});
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -37,7 +47,7 @@ export default async function RootLayout({
     <html
       lang={lang}
       dir={lang === "fa" ? "rtl" : "ltr"}
-      className={cn("h-full", googleSans.variable, "antialiased")}
+      className={cn("h-full", lang === "fa" ? yekan.variable : googleSans.variable, "antialiased")}
     >
       <body>
         <LayoutShell>
