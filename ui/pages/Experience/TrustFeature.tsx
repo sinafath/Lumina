@@ -1,4 +1,4 @@
-import { CarouselProvider } from "@/ui/components/Carousel";
+import { CarouselProviderServer } from "@/ui/components/Carousel";
 import {
     CardsFrame,
     CarouselFrame,
@@ -9,7 +9,6 @@ import {
     FeatureSection,
 } from "@/ui/features/TrustFeatures";
 import Pagination from "../../features/Pagination/Pagination";
-import { getCurrentLocale } from "@/ui/i18n/dictionaries";
 
 const testimonials = [
     {
@@ -39,16 +38,18 @@ const testimonials = [
 ];
 
 async function TrustFeature() {
-    const { currentLocale } = await getCurrentLocale()
     return (
         <FeatureSection>
-            <CarouselProvider>
-                <CardsFrame className="border-solid">
-                    <CarouselFrame lang={currentLocale}>
+            <CarouselProviderServer>
+                <CardsFrame 
+                className="border-solid">
+                    <CarouselFrame >
                         <CarouselItems >
                             {testimonials.map(({ name }) => (
-                                <FeatureCard className="gap-4 xl:text-start xl:flex-row min-h-auto xl:gap-3" key={name}>
-                                    <CheckIcon className=" lg:w-12 lg:h-12 shrink-0 fill-none" />
+                                <FeatureCard 
+                                className="gap-4 xl:text-start xl:flex-row min-h-auto xl:gap-3" key={name}>
+                                    <CheckIcon 
+                                    className=" lg:w-12 lg:h-12 shrink-0 fill-none" />
                                     <Description >white-glove concierge service
                                         and seamless .</Description>
                                 </FeatureCard>
@@ -57,7 +58,7 @@ async function TrustFeature() {
                     </CarouselFrame>
                 </CardsFrame>
                 <Pagination />
-            </CarouselProvider>
+            </CarouselProviderServer>
         </FeatureSection>
     );
 }

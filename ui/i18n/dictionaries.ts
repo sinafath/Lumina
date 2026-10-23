@@ -36,12 +36,10 @@ export const getCurrentDictionary = async (): Promise<{
   };
 };
 
-export const getCurrentLocale = async (): Promise<{currentLocale:Locale,otherLocale:Locale}> => {
+export const getCurrentLocale = async (): Promise<Locale> => {
   const currentLocale = await lang();
   if (!hasLocale(currentLocale)) notFound();
-  return {
-    currentLocale,
-    otherLocale: currentLocale === "fa" ? "en" : "fa",};
+  return currentLocale;
 };
 
 export default dictionaries;
