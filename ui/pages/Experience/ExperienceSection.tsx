@@ -10,7 +10,7 @@ import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import SectionHeader from "../../features/SectionHeader/SectionHeader";
 import Empty from "@/ui/components/Empty";
 import Pagination from "@/ui/features/Pagination/Pagination";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 const experiences = [
     {

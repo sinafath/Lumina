@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import localFont from "next/font/local";
-
 import "../globals.css";
 import { cn } from "@/ui/lib/utils";
 import { Header, LayoutShell } from "@/ui/components/Layout";
-import { getDictionary, hasLocale } from "@/ui/i18n/dictionaries";
+import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
+
 const googleSans = Google_Sans({
   subsets: ["latin"],
   weight: ["400"],
@@ -49,11 +50,16 @@ export default async function RootLayout({
       dir={lang === "fa" ? "rtl" : "ltr"}
       className={cn("h-full", lang === "fa" ? yekan.variable : googleSans.variable, "antialiased")}
     >
+      
       <body>
+          <ThemeProvider
+          >
         <LayoutShell>
+          
           <Header />
           {children}
         </LayoutShell>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -19,7 +19,7 @@ import {
     Next,
     Previous,
 } from "@/ui/styles/Experience/DetailSection";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function DetailSection() {
     const { dictionary } = await getCurrentDictionary();

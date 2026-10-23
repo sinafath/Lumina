@@ -1,4 +1,4 @@
-import { getCurrentDictionary, MessageKey } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary, MessageKey } from "@/ui/lib/i18n/dictionaries";
 import {
   Body,
   Label,

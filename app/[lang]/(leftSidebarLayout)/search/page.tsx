@@ -7,7 +7,7 @@ import {
     OptionsButton,
     SearchButton,LeftSideBarContainer, LeftSideBarMain
 } from "@/ui/pages/Search";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 const experiences = [
     {

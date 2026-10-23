@@ -1,6 +1,6 @@
 import { cn } from "@/ui/lib/utils";
 import Image from "next/image";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 type CardImageProps = {
     src: string;

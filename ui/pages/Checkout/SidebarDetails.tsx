@@ -1,5 +1,5 @@
 import { DetailsRow } from "@/ui/components/Card";
-import { Input } from "@/ui/components/Input/Input";
+import { Input } from "@/ui/components/Form/Input";
 import Inputs from "@/ui/features/SearchForm/Inputs";
 import {
   CheckoutBookingButton,
@@ -11,7 +11,7 @@ import {
   CheckoutTotalValueContainer,
   CheckoutTotalWrapper,
 } from "@/ui/styles/Checkout/Sidebar";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function SidebarDetails() {
   const { dictionary } = await getCurrentDictionary();

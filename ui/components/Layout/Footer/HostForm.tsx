@@ -1,7 +1,7 @@
-import { Input, Textarea } from "@/ui/components/Input";
+import { Input, Textarea } from "@/ui/components/Form";
 import { H2 } from "@/ui/components/Titltes";
 import ArrowButton from "../../Buttons";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 
 async function HostForm() {

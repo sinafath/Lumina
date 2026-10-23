@@ -1,6 +1,6 @@
 import { Lumina } from "@/ui/components/Icons";
-import LanguageSwitcher from "@/ui/i18n/LanguageSwitcher";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import LanguageSwitcher from "@/ui/lib/i18n/LanguageSwitcher";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 const links = [
     "header.journal",

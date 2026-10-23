@@ -11,7 +11,7 @@ import {
 } from "@/ui/pages/Checkout";
 import SidebarDetails from "@/ui/pages/Checkout/SidebarDetails";
 import { ArrowButton } from "@/ui/styles/Home/Hero";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function SearchPage() {
     const { dictionary } = await getCurrentDictionary();

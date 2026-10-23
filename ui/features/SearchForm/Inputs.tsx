@@ -1,4 +1,4 @@
-import {Inputs as InputsCore} from "@/ui/components/Input";
+import {Inputs as InputsCore} from "@/ui/components/Form";
 import { cn } from "cn";
 import type { ComponentProps } from "react";
 

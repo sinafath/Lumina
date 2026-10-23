@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import ProgressSteps from "../../components/ProgressSteps/ProgressSteps";
-import { stripLocale } from "../../i18n/locales";
+import { stripLocale } from "../../lib/i18n/locales";
 
 const stepByPath: Record<string, number> = {
   "/checkout": 0,

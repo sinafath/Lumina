@@ -10,7 +10,7 @@ import {
   TotalValue,
   TotalValueContainer,
 } from "@/ui/styles/Checkout/ContinueCard";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function ContinueCard() {
   const { dictionary } = await getCurrentDictionary();

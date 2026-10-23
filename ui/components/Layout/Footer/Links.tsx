@@ -1,5 +1,6 @@
 import { Lumina, PiPinterestLogoThin, PiLinkedinLogoThin, PiTwitterLogoThin } from "@/ui/components/Icons";
-import { getCurrentDictionary, type MessageKey } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary, type MessageKey } from "@/ui/lib/i18n/dictionaries";
+import { ModeToggle } from "../../DarkMode/DarkMode";
 
 const linksGroups: MessageKey[][] = [
     ["footer.shop", "footer.allExperiences", "footer.destinations", "footer.privateEscapes", "footer.seasonalJourneys"],
@@ -32,6 +33,8 @@ async function Links() {
                 <div className="mt-3 border-t border-gray-400 pt-3 text-center text-white flex flex-col items-center lg:flex-row lg:justify-between">
                     <p>{dictionary["footer.copyright"]}</p>
                     <div className="flex gap-2">
+                        
+                        <ModeToggle/>
                         <PiPinterestLogoThin className="text-2xl"/>
                         <PiLinkedinLogoThin className="text-2xl"/>
                         <PiTwitterLogoThin className="text-2xl"/>

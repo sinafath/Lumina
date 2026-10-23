@@ -8,7 +8,7 @@ import {
 } from "@/ui/features/TrustFeatures";
 import {  TimeLineCard } from "@/ui/styles/Experience/Timeline";
 import Pagination from "../../features/Pagination/Pagination";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 const testimonials = [
     {

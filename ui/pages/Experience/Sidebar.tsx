@@ -1,8 +1,8 @@
-import { Input } from "@/ui/components/Input";
+import { Input } from "@/ui/components/Form";
 import { Inputs, SearchPanelContainer } from "@/ui/features/SearchForm"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import ArrowButton from "@/ui/components/Buttons";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 type SideBarProps = {
     labels: {

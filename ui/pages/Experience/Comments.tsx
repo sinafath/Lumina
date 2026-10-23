@@ -14,7 +14,7 @@ import MoreLink from "@/ui/components/Links/MoreLink";
 import { Cards, Card } from "@/ui/styles/Experience/Comments"
 import SectionHeader from "@/ui/features/SectionHeader/SectionHeader";
 import Pagination from "@/ui/features/Pagination/Pagination";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 const testimonials = [
     {
         name: "Sophia Laurent",

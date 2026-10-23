@@ -12,7 +12,7 @@ import {
     CheckoutExperience,
     CheckoutImageViewport,SideBarMain
 } from "@/ui/pages/Checkout";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function SearchPage() {
     const { dictionary } = await getCurrentDictionary();

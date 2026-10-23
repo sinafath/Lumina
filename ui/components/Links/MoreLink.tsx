@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MediumArrow } from "@/ui/components/Icons";
-import { getCurrentDictionary, getCurrentLocale } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary, getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 
 type MoreLinkProps = {
     href: string;

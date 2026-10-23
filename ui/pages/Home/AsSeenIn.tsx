@@ -3,7 +3,7 @@ import { ContainerAsSeenIn, Heading, Logo, } from "../../styles/Home/AsSeenIn";
 import { CarouselContent, CarouselItem } from "@/ui/shadcn/carousel";
 import { cn } from "cn";
 import { Carousel, CarouselPaginationContainer, CarouselProviderServer } from "@/ui/components/Carousel";
-import { getCurrentDictionary } from "@/ui/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function AsSeenIn() {
     const { dictionary } = await getCurrentDictionary();

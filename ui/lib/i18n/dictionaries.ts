@@ -2,7 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
 import { isLocale, type Locale } from "./locales";
-import type { messages } from "./dictionary-data.ts";
+import type { messages } from "./dictionary-data";
 
 const dictionaries = {
   en: () => import("./dictionary-data").then((module) => module.messages.en),
