@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ComboboxItem, ComboboxList as BaseComboboxList } from "@/ui/shadcn/combobox"
 
-export function ComboboxList({ items }: { items: readonly string[] }) {
+export function ComboboxList() {
   return (
     <BaseComboboxList>
       {(item: string) => (

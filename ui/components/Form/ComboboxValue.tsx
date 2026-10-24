@@ -3,15 +3,17 @@
 import * as React from "react"
 import { ComboboxChip, ComboboxChipsInput, ComboboxValue as BaseComboboxValue } from "@/ui/shadcn/combobox"
 
-export function ComboboxValue({ placeholder }: { placeholder: string }) {
+type ComboboxValueProps = { placeholder?: string }
+
+export function ComboboxValue({ placeholder }: ComboboxValueProps) {
   return (
-    <BaseComboboxValue placeholder={placeholder}>
+    <BaseComboboxValue>
       {(values: string[]) => (
         <React.Fragment>
           {values.map((value: string) => (
             <ComboboxChip key={value}>{value}</ComboboxChip>
           ))}
-          <ComboboxChipsInput />
+          <ComboboxChipsInput placeholder={values.length ? undefined : placeholder} />
         </React.Fragment>
       )}
     </BaseComboboxValue>
