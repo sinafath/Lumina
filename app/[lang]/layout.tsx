@@ -48,11 +48,11 @@ export default async function RootLayout({
     <html
       lang={lang}
       dir={lang === "fa" ? "rtl" : "ltr"}
-      suppressHydrationWarning
       className={cn("h-full", lang === "fa" ? yekan.variable : googleSans.variable, "antialiased")}
     >
 
-      <body>
+      <body       suppressHydrationWarning
+>
         <ThemeProvider>
           <LayoutShell>
             <Header />

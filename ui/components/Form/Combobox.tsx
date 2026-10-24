@@ -1,15 +1,12 @@
 import * as React from "react"
 import {
   Combobox,
-  ComboboxChip,
   ComboboxChips,
-  ComboboxChipsInput,
   ComboboxContent,
   ComboboxEmpty,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxValue,
 } from "@/ui/shadcn/combobox"
+import { ComboboxValue } from "./ComboboxValue"
+import { ComboboxList } from "./ComboboxList"
 import { themeType } from "./theme"
 import { cn } from "cn"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
@@ -39,26 +36,11 @@ export async function ComboboxMultiple({ placeholder, theme = "light" }: Combobo
           <ComboboxChips  className={cn(`border-0 border-b pb-2 w-full min-w-0 py-0  overflow-x-auto flex-nowrap no-scrollbar
         lg:h-8.75 text-start 
          `, themeClass)}>
-            <ComboboxValue placeholder={placeholder}>
-              {(values) => (
-                <React.Fragment>
-                  {values.map((value: string) => (
-                    <ComboboxChip key={value}>{value}</ComboboxChip>
-                  ))}
-                  <ComboboxChipsInput />
-                </React.Fragment>
-              )}
-            </ComboboxValue>
+            <ComboboxValue placeholder={placeholder}/>
           </ComboboxChips>
           <ComboboxContent >
             <ComboboxEmpty>{dictionary["combobox.noItemsFound"]}</ComboboxEmpty>
-            <ComboboxList>
-              {(item) => (
-                <ComboboxItem key={item} value={item}>
-                  {item}
-                </ComboboxItem>
-              )}
-            </ComboboxList>
+            <ComboboxList items={frameworks} />
           </ComboboxContent>
         </Combobox>
     </ComboboxProvider>
