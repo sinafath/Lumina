@@ -1,4 +1,4 @@
-import { Input, Textarea } from "@/ui/components/Form";
+import { Input, Textarea } from "@/ui/components/Input";
 import { H2 } from "@/ui/components/Titltes";
 import ArrowButton from "../../Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";

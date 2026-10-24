@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { PureSmallArrow } from "@/ui/components/Icons";
-import { Input  } from "@/ui/components/Form";
+import { Input  } from "@/ui/components/Input";
 import { CloseButton, CloseRow ,Inputs,MainButton,SearchPanelContainer,} from "@/ui/features/SearchForm";
 
 type OptionsButtonProps = {

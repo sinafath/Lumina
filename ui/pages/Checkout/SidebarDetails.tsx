@@ -1,5 +1,5 @@
 import { DetailsRow } from "@/ui/components/Card";
-import { Input } from "@/ui/components/Form/Input";
+import { Input } from "@/ui/components/Input/Input";
 import Inputs from "@/ui/features/SearchForm/Inputs";
 import {
   CheckoutBookingButton,

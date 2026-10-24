@@ -20,7 +20,8 @@ export function DatePickerWithRange() {
               {...props}
               id="date-picker-range"
               className={cn(`text-base border-b pb-2  lg:h-8.75 text-start border-gray-400
-                text-gray-200 placeholder:text-gray-200 whitespace-nowrap overflow-x-auto overflow-y-hidden no-scrollbar flex-none
+                text-gray-200 placeholder:text-gray-200 whitespace-nowrap overflow-x-auto 
+                overflow-y-hidden no-scrollbar
                
               `) } >
               {date?.from && date.to ? (

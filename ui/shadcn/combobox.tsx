@@ -12,7 +12,7 @@ import {
   InputGroupInput,
 } from "@/ui/shadcn/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
-import { useComboboxContext } from "../components/Form/ComboboxContext"
+import { useComboboxContext } from "@/ui/components/Combobox/ComboboxContext"
 
 const Combobox = ComboboxPrimitive.Root
 

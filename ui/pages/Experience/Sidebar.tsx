@@ -1,4 +1,4 @@
-import { Input } from "@/ui/components/Form";
+import { Input } from "@/ui/components/Input";
 import { Inputs, SearchPanelContainer } from "@/ui/features/SearchForm"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import ArrowButton from "@/ui/components/Buttons";

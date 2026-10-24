@@ -1,9 +1,8 @@
-import { Input, Inputs } from "@/ui/components/Form";
+import { Input, Inputs } from "@/ui/components/Input";
 import { SearchPanelContainerHome } from "@/ui/features/SearchForm/SearchPanelContainer";
 import ArrowButton from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { SelectGroups } from "@/ui/components/Form/Select";
-import { ComboboxMultiple } from "@/ui/components/Form/Combobox";
+import { ComboboxMultiple } from "@/ui/components/Combobox/Combobox";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 
 export async function SearchPanel() {

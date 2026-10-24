@@ -7,7 +7,7 @@ import {
 } from "@/ui/shadcn/combobox"
 import { ComboboxValue } from "./ComboboxValue"
 import { ComboboxList } from "./ComboboxList"
-import { themeType } from "./theme"
+import { themeType } from "../Input/theme"
 import { cn } from "cn"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 import { ComboboxProvider } from "./ComboboxContext"
