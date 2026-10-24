@@ -13,7 +13,7 @@ export function ComboboxValue({ placeholder }: ComboboxValueProps) {
           {values.map((value: string) => (
             <ComboboxChip key={value}>{value}</ComboboxChip>
           ))}
-          <ComboboxChipsInput placeholder={values.length ? undefined : placeholder} />
+          <ComboboxChipsInput placeholder={values.length ? undefined : placeholder} className={`placeholder:text-gray-200`} />
         </React.Fragment>
       )}
     </BaseComboboxValue>
