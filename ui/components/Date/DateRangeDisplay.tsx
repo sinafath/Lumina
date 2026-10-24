@@ -11,13 +11,14 @@ type DateRangeDisplayProps= {
 const locales = { fa: "fa-IR", en: "en-US" }
 
 export function DateRangeDisplay({children}:DateRangeDisplayProps) {
-  const { date ,locale} = useDate()
+  const { date ,locale,calendar} = useDate()
   if (!date?.start || !date.end) {
     return <span>{children}</span>
   }
   return (
     new Intl.DateTimeFormat(locales[locale], {
       dateStyle: "medium",
+      calendar
       
     }).formatRange(
       date.start.toDate(getLocalTimeZone()),

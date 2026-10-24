@@ -114,7 +114,9 @@ export const messages ={
     "checkout.reviewCompleted": "Review completed",
     "checkout.detailsCompleted": "Details completed",
     "checkout.paymentCompleted": "Payment completed",
-    "date.pickDate": "date"
+    "date.pickDate": "date",
+    "date.gregory": "gregory ",
+    "date.persian": " persian"
 
 }
 ,
@@ -234,5 +236,8 @@ fa:{
     "checkout.detailsCompleted": "جزئیات تکمیل شد",
     "checkout.paymentCompleted": "پرداخت تکمیل شد",
     "date.pickDate": "تاریخ",
+    "date.gregory": "میلادی ",
+    "date.persian": "شمسی ",
+
 }
 }

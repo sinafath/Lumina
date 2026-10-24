@@ -24,7 +24,7 @@ const locales = { fa: "fa-IR", en: "en-US" }
 PersianCalendar
 export function DateProvider({ children, locale }: DateProviderProps) {
   const [date, setDate] = useState<DateRange | undefined>()
-  const [calendar, setCalendar] = useState<calendar>(locale === "en" ?"gregory" : "persian")
+  const [calendar, setCalendar] = useState<calendar>(locale === "en" ? "gregory" : "persian")
   const localeWithCalendar = new Intl.Locale(locales[locale],
     { calendar }
   ).toString()
