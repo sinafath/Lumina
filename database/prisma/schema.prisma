@@ -43,8 +43,8 @@ model Experience {
   images       Image[]
   categories   Category[]                    @relation("ExperienceCategories")
   tags         Tag[]                         @relation("ExperienceTags")
-  // price is defined on the Price model (one-to-one)
-  price        Price?
+  // price is defined on the Price model (one-to-many)
+  prices       Price[]
   availability Availability[]
   reviews      Review[]
   bookings     Booking[]
@@ -218,7 +218,9 @@ model Price {
   currency     String      @default("USD")
   period       PricePeriod @default(ONE_TIME)
   experience   Experience  @relation(fields: [experienceId], references: [id] , onDelete: Cascade)
-  experienceId Int         @unique
+  experienceId Int
+
+  @@unique([experienceId, currency])
 }
 
 model Availability {
