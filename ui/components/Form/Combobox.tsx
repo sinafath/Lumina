@@ -33,12 +33,13 @@ export function ComboboxMultiple({ placeholder, theme = "light" }: ComboboxMulti
     `border-gray-800 text-gray-900`
   return (
     <Combobox
-      multiple
+      multiple  
       autoHighlight
+      defaultInputValue={placeholder}
       items={frameworks}
     >
-      <ComboboxChips ref={anchor} className={cn(`border-0 border-b pb-2 w-full  py-0
-      h-8.75 text-start 
+      <ComboboxChips ref={anchor} className={cn(`border-0 border-b pb-2 w-full min-w-0 md:py-0 
+      lg:min-h-8.75 text-start 
        `, themeClass)}>
         <ComboboxValue placeholder={placeholder}>
           {(values) => (
@@ -61,6 +62,6 @@ export function ComboboxMultiple({ placeholder, theme = "light" }: ComboboxMulti
           )}
         </ComboboxList>
       </ComboboxContent>
-    </Combobox>
+      </Combobox>
   )
 }
