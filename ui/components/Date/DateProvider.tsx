@@ -26,10 +26,9 @@ export function DateProvider({ children, locale }: DateProviderProps) {
   const [date, setDate] = useState<DateRange | undefined>()
   const [calendar, setCalendar] = useState<calendar>("gregorian")
 
-  const localeWithCalendar = new Intl.Locale(locales[locale], {
-    calendar
-
-  }).toString()
+  const localeWithCalendar = new Intl.Locale(locales[locale],
+    calendar === "gregorian" ? undefined : { calendar }
+  ).toString()
   return (
     <I18nProvider locale={localeWithCalendar}>
       <DateContext.Provider value={{ date, setDate, locale, calendar, setCalendar }}>
