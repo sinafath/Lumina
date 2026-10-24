@@ -50,15 +50,13 @@ export default async function RootLayout({
       dir={lang === "fa" ? "rtl" : "ltr"}
       className={cn("h-full", lang === "fa" ? yekan.variable : googleSans.variable, "antialiased")}
     >
-      
+
       <body>
-          <ThemeProvider
-          >
-        <LayoutShell>
-          
-          <Header />
-          {children}
-        </LayoutShell>
+        <ThemeProvider>
+          <LayoutShell>
+            <Header />
+            {children}
+          </LayoutShell>
         </ThemeProvider>
       </body>
     </html>
