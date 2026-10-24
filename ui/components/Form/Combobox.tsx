@@ -31,16 +31,16 @@ export async function ComboboxMultiple({ placeholder, theme = "light" }: Combobo
     <ComboboxProvider>
         <Combobox
           multiple
-          items={frameworks}
+          items={frameworks}  
         >
-          <ComboboxChips  className={cn(`border-0 border-b pb-2 w-full min-w-0 py-0  overflow-x-auto flex-nowrap no-scrollbar
+          <ComboboxChips  className={cn(`border-0 border-b pb-2 w-full min-w-0 lg:py-0  overflow-x-auto flex-nowrap no-scrollbar
         lg:h-8.75 text-start 
          `, themeClass)}>
             <ComboboxValue placeholder={placeholder}/>
           </ComboboxChips>
           <ComboboxContent >
             <ComboboxEmpty>{dictionary["combobox.noItemsFound"]}</ComboboxEmpty>
-            <ComboboxList items={frameworks} />
+            <ComboboxList items={frameworks}/>
           </ComboboxContent>
         </Combobox>
     </ComboboxProvider>
