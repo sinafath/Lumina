@@ -10,7 +10,7 @@ interface DateProviderProps {
   children: ReactNode
   locale: Locale
 }
-type calendar = "persian" | "gregorian"
+type calendar = "persian" | "gregory"
 interface DateContextValue {
   date: DateRange | undefined
   calendar: calendar
@@ -24,10 +24,9 @@ const locales = { fa: "fa-IR", en: "en-US" }
 PersianCalendar
 export function DateProvider({ children, locale }: DateProviderProps) {
   const [date, setDate] = useState<DateRange | undefined>()
-  const [calendar, setCalendar] = useState<calendar>("gregorian")
-
+  const [calendar, setCalendar] = useState<calendar>(locale === "en" ?"gregory" : "persian")
   const localeWithCalendar = new Intl.Locale(locales[locale],
-    calendar === "gregorian" ? undefined : { calendar }
+    { calendar }
   ).toString()
   return (
     <I18nProvider locale={localeWithCalendar}>

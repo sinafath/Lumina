@@ -17,7 +17,6 @@ const locales = { fa: "fa-IR", en: "en-US" }
     ` border-gray-400 text-white placeholder:text-gray-200` :
     `border-gray-800 text-black placeholder:text-gray-900`
   return (
-    <DateProvider locale={locale}>
     <div
       data-slot="field"
       className={cn(themeClassName, "mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}>
@@ -32,10 +31,10 @@ const locales = { fa: "fa-IR", en: "en-US" }
         </Button>
         <Popover className="w-auto p-0" placement="bottom start">
           <RangeCalendar  numberOfMonths={2} />
+          <Button className="w-fit"></Button>
         </Popover>
       </PopoverTrigger>
     </div>
-    </DateProvider>
   )
 }
 

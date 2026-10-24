@@ -7,6 +7,7 @@ import { cn } from "@/ui/lib/utils";
 import { Header, LayoutShell } from "@/ui/components/Layout";
 import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
+import { DateProvider } from "@/ui/components/Date/DateProvider";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -53,12 +54,16 @@ export default async function RootLayout({
     >
 
       <body>
+            <DateProvider locale={lang}>
+        
         <ThemeProvider>
           <LayoutShell>
             <Header />
             {children}
           </LayoutShell>
         </ThemeProvider>
+            </DateProvider>
+        
       </body>
     </html>
   );
