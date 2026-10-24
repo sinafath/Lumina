@@ -1,24 +1,23 @@
-"use client"
-
-import * as React from "react"
-import { getLocalTimeZone } from "@internationalized/date"
-import type{  DateRange } from "react-aria-components"
 import { Button } from "@/ui/shadcn/button"
 import { RangeCalendar } from "@/ui/shadcn/calendar"
 import { Popover, PopoverTrigger } from "@/ui/shadcn/popover"
 import { cn } from "cn"
+import { DateProvider, useDate } from "./DateProvider"
+import { DateRangeDisplay } from "./DateRangeDisplay"
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 
 type DatePickerWithRangeProps = {
   theme?: "dark" | "light"
 }
 
 const locales = { fa: "fa-IR", en: "en-US" }
-export function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps) {
-  const [date, setDate] = React.useState<DateRange | undefined>()
+ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps) {
+  const{dictionary,locale}= await getCurrentDictionary()
   const themeClassName = theme === "light" ?
     ` border-gray-400 text-white placeholder:text-gray-200` :
     `border-gray-800 text-black placeholder:text-gray-900`
   return (
+    <DateProvider locale={locale}>
     <div
       data-slot="field"
       className={cn(themeClassName, "mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}>
@@ -27,21 +26,17 @@ export function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProp
           id="date-picker-range"
           className="justify-start px-2.5 font-normal text-nowrap"
         >
-          {date?.start && date.end ? (
-            new Intl.DateTimeFormat("fa-IR", {
-              dateStyle: "medium",
-            }).formatRange(
-              date.start.toDate(getLocalTimeZone()),
-              date.end.toDate(getLocalTimeZone())
-            )
-          ) : (
-            <span>Pick a date</span>
-          )}
+          <DateRangeDisplay >
+            {dictionary["date.pickDate"]}
+          </DateRangeDisplay>
         </Button>
         <Popover className="w-auto p-0" placement="bottom start">
-          <RangeCalendar value={date} onChange={setDate} numberOfMonths={2} />
+          <RangeCalendar  numberOfMonths={2} />
         </Popover>
       </PopoverTrigger>
     </div>
+    </DateProvider>
   )
 }
+
+export  {DatePickerWithRange}

@@ -4,7 +4,6 @@ export const messages ={
     "metadata.title": "Lumina | Extraordinary Moments",
     "metadata.description": "Experiences crafted for those who seek more.",
     "language.switch": "فارسی",
-    "language.switchLabel": "Switch language to Persian",
     "header.journal": "Journal",
     "header.experiences": "Experiences",
     "header.destinations": "Destinations",
@@ -47,9 +46,6 @@ export const messages ={
     "common.when": "When",
     "common.guests": "Guests",
     "combobox.noItemsFound": "No items found.",
-    "theme.toggle": "Toggle theme",
-    "theme.light": "Light",
-    "theme.dark": "Dark",
     "common.price": "Price",
     "common.experienceType": "Experience type",
     "common.moreOptions": "More options",
@@ -117,15 +113,16 @@ export const messages ={
     "checkout.cancellation": "Free cancellation up to 14 days before the experience",
     "checkout.reviewCompleted": "Review completed",
     "checkout.detailsCompleted": "Details completed",
-    "checkout.paymentCompleted": "Payment completed"
+    "checkout.paymentCompleted": "Payment completed",
+    "date.pickDate": "date"
 
 }
 ,
 fa:{
+    
         "metadata.title": "لومینا | لحظه‌های استثنایی",
     "metadata.description": "تجربه‌هایی ویژه برای کسانی که به دنبال چیزای بیشتر هستند.",
     "language.switch": "English",
-    "language.switchLabel": "تغییر زبان به انگلیسی",
     "header.journal": "مجله",
     "header.experiences": "تجربه‌ها",
     "header.destinations": "مقصدها",
@@ -168,9 +165,6 @@ fa:{
     "common.when": "چه زمانی",
     "common.guests": "تعداد مهمانان",
     "combobox.noItemsFound": "موردی یافت نشد.",
-    "theme.toggle": "تغییر تم",
-    "theme.light": "روشن",
-    "theme.dark": "تاریک",
     "common.price": "قیمت",
     "common.experienceType": "نوع تجربه",
     "common.moreOptions": "گزینه‌های بیشتر",
@@ -238,6 +232,7 @@ fa:{
     "checkout.cancellation": "امکان لغو رایگان تا ۱۴ روز پیش از تجربه",
     "checkout.reviewCompleted": "بررسی تکمیل شد",
     "checkout.detailsCompleted": "جزئیات تکمیل شد",
-    "checkout.paymentCompleted": "پرداخت تکمیل شد"
+    "checkout.paymentCompleted": "پرداخت تکمیل شد",
+    "date.pickDate": "تاریخ",
 }
 }

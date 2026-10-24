@@ -1,3 +1,5 @@
+export { default as ChevronLeftIcon} from "./ChevronLeftIcon";
+export { default as ChevronRightIcon} from "./ChevronRightIcon";
 export { BigArrow, MediumArrow, PureBigArrow, PureSmallArrow } from "./ArrowsIcon";
 export { default as CloseIcon } from "./CloseIcon";
 export { default as Lumina } from "./LuminaIcon";

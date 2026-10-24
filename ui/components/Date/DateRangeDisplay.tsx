@@ -1,0 +1,27 @@
+"use client"
+
+import { getLocalTimeZone } from "@internationalized/date"
+import { useDate } from "./DateProvider"
+import type { ReactNode } from "react"
+import { Locale } from "@/ui/lib/i18n/types"
+
+type DateRangeDisplayProps= {
+  children:ReactNode
+}
+const locales = { fa: "fa-IR", en: "en-US" }
+
+export function DateRangeDisplay({children}:DateRangeDisplayProps) {
+  const { date ,locale} = useDate()
+  if (!date?.start || !date.end) {
+    return <span>{children}</span>
+  }
+  return (
+    new Intl.DateTimeFormat(locales[locale], {
+      dateStyle: "medium",
+      
+    }).formatRange(
+      date.start.toDate(getLocalTimeZone()),
+      date.end.toDate(getLocalTimeZone())
+    )
+  )
+}

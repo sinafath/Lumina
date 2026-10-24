@@ -3,7 +3,6 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import {
   Calendar as AriaCalendar,
   CalendarGridHeader as AriaCalendarGridHeader,
@@ -30,6 +29,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/ui/shadcn/select"
+import { useDate } from "../components/Date/DateProvider"
+import { ChevronLeftIcon, ChevronRightIcon } from "@/ui/components/Icons"
 
 const cellVariants = cva(
   "group/day relative mt-2 aspect-square h-full w-full cursor-default rounded-(--cell-radius) p-0 text-center select-none [&:is(:last-child>[data-selected=true])>div]:rounded-r-(--cell-radius)",
@@ -94,8 +95,7 @@ function Calendar<
   )
 }
 
-function RangeCalendar<T extends DateValue>(
-  props: RangeCalendarProps<T> & {
+type RangeCalendarPropsType<T extends DateValue> =  RangeCalendarProps<T> & {
     buttonVariant?: React.ComponentProps<typeof Button>["variant"]
     captionLayout?: "label" | "dropdown"
     headerFormat?: Intl.DateTimeFormatOptions
@@ -107,7 +107,16 @@ function RangeCalendar<T extends DateValue>(
       }
     ) => React.ReactNode
   }
+function RangeCalendar<T extends DateValue>(
+  initProps: RangeCalendarPropsType<T>
 ) {
+  const {date,setDate} =useDate()
+  const props:RangeCalendarPropsType<T> ={
+    value:date as unknown as null,
+    
+    onChange:setDate,
+    ...initProps
+  }
   return (
     <AriaRangeCalendar
       {...props}
