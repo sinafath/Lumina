@@ -16,8 +16,8 @@ export function ModeToggle() {
         <span className="sr-only">Toggle theme</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItemLight />
-        <DropdownMenuItemDark />
+        <DropdownMenuItemLight>Light</DropdownMenuItemLight>
+        <DropdownMenuItemDark>Dark</DropdownMenuItemDark>
       </DropdownMenuContent>
     </DropdownMenu>
   )
