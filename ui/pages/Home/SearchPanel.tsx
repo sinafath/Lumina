@@ -2,7 +2,6 @@ import { Input, Inputs } from "@/ui/components/Input";
 import { SearchPanelContainerHome } from "@/ui/features/SearchForm/SearchPanelContainer";
 import ArrowButton from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { ComboboxMultiple } from "@/ui/components/Combobox/Combobox";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 
 export async function SearchPanel() {
@@ -10,7 +9,8 @@ export async function SearchPanel() {
     return (
         <SearchPanelContainerHome>
             <Inputs>
-                <ComboboxMultiple placeholder={dictionary["common.where"]} />
+                {/* <ComboboxMultiple placeholder={dictionary["common.where"]} />
+                <DatePickerWithRange/> */}
                 <DatePickerWithRange/>
                 <Input placeholder={dictionary["common.guests"]} />
             </Inputs>

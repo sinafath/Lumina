@@ -1,43 +1,47 @@
 "use client"
 
-import  {useState} from "react"
-import { type DateRange } from "react-day-picker"
-import { Button  } from "@base-ui/react/button"
-import { Calendar } from "@/ui/shadcn/calendar"
-import { Field } from "@/ui/shadcn/field"
-import { Popover, PopoverTrigger, PopoverContent } from "@/ui/shadcn/popover"
+import * as React from "react"
+import { getLocalTimeZone } from "@internationalized/date"
+import type{  DateRange } from "react-aria-components"
+import { Button } from "@/ui/shadcn/button"
+import { RangeCalendar } from "@/ui/shadcn/calendar"
+import { Popover, PopoverTrigger } from "@/ui/shadcn/popover"
 import { cn } from "cn"
 
-export function DatePickerWithRange() {
-  const [date, setDate] = useState<DateRange | undefined>(undefined)
+type DatePickerWithRangeProps = {
+  theme?: "dark" | "light"
+}
 
+const locales = { fa: "fa-IR", en: "en-US" }
+export function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps) {
+  const [date, setDate] = React.useState<DateRange | undefined>()
+  const themeClassName = theme === "light" ?
+    ` border-gray-400 text-white placeholder:text-gray-200` :
+    `border-gray-800 text-black placeholder:text-gray-900`
   return (
-    <Field className="mx-auto w-full lg:max-w-33 ">
-      <Popover>
-        <PopoverTrigger
-          render={(props) => (
-            <Button
-              {...props}
-              id="date-picker-range"
-              className={cn(`text-base border-b pb-2  lg:h-8.75 text-start border-gray-400
-                text-gray-200 placeholder:text-gray-200 whitespace-nowrap overflow-x-auto 
-                overflow-y-hidden no-scrollbar
-               
-              `) } >
-              {date?.from && date.to ? (
-                new Intl.DateTimeFormat(undefined, {
-                  dateStyle: "long",
-                }).formatRange(date.from, date.to)
-              ) : (
-                <span className="text-start">date</span>
-              )}
-            </Button>
+    <div
+      data-slot="field"
+      className={cn(themeClassName, "mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}>
+      <PopoverTrigger>
+        <Button noStyle
+          id="date-picker-range"
+          className="justify-start px-2.5 font-normal text-nowrap"
+        >
+          {date?.start && date.end ? (
+            new Intl.DateTimeFormat("fa-IR", {
+              dateStyle: "medium",
+            }).formatRange(
+              date.start.toDate(getLocalTimeZone()),
+              date.end.toDate(getLocalTimeZone())
+            )
+          ) : (
+            <span>Pick a date</span>
           )}
-        />
-        <PopoverContent className="w-auto p-0">
-          <Calendar mode="range" selected={date} onSelect={setDate} numberOfMonths={2} />
-        </PopoverContent>
-      </Popover>
-    </Field>
+        </Button>
+        <Popover className="w-auto p-0" placement="bottom start">
+          <RangeCalendar value={date} onChange={setDate} numberOfMonths={2} />
+        </Popover>
+      </PopoverTrigger>
+    </div>
   )
 }
