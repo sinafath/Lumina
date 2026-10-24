@@ -12,23 +12,23 @@ export function DatePickerWithRange() {
   const [date, setDate] = useState<DateRange | undefined>(undefined)
 
   return (
-    <Field className="mx-auto w-full ">
+    <Field className="mx-auto w-full lg:max-w-33 ">
       <Popover>
         <PopoverTrigger
           render={(props) => (
             <Button
               {...props}
               id="date-picker-range"
-              className={cn(`text-base border-b pb-2 w-full lg:h-8.75 text-start border-gray-400   min-w-0 
-                text-gray-200 placeholder:text-gray-200 overflow-x-auto flex-nowrap no-scrollbar
-                
+              className={cn(`text-base border-b pb-2  lg:h-8.75 text-start border-gray-400
+                text-gray-200 placeholder:text-gray-200 whitespace-nowrap overflow-x-auto overflow-y-hidden no-scrollbar flex-none
+               
               `) } >
               {date?.from && date.to ? (
                 new Intl.DateTimeFormat(undefined, {
                   dateStyle: "long",
                 }).formatRange(date.from, date.to)
               ) : (
-                <span className="w-full text-start">date</span>
+                <span className="text-start">date</span>
               )}
             </Button>
           )}
