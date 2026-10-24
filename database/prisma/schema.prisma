@@ -122,9 +122,7 @@ model Image {
   width         Int?
   height        Int?
   createdAt     DateTime    @default(now())
-  // optional profile avatar relation (one-to-one)
   profileAvatar Profile?    @relation("ProfileAvatar")
-  // polymorphic relation to Experience
   experience    Experience? @relation(fields: [experienceId], references: [id])
   experienceId  Int?
 }
