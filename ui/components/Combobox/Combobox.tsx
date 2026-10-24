@@ -38,7 +38,7 @@ export function ComboboxMultiple({placeholder,theme="light"}:ComboboxMultiplePro
       defaultValue={[frameworks[0]]}
       allowsEmptyCollection
     >
-      <ComboboxChips       className={cn(themeClassName, " overflow-x-scroll overflow-y-hidden  lg:max-w-36 bg-transparent mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}
+      <ComboboxChips       className={cn(themeClassName, " overflow-x-scroll overflow-y-hidden   lg:max-w-36 bg-transparent mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}
 >
         <ComboboxChipList<{ name: string }>>
           {(value) => <ComboboxChip id={value.name}>{value.name}</ComboboxChip>}

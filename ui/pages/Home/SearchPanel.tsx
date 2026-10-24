@@ -4,7 +4,7 @@ import ArrowButton from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import { SelectDemo } from "@/ui/components/Select/Select";
-import { ComboboxMultiple } from "@/ui/components/Combobox.tsx/Combobox";
+import { ComboboxMultiple } from "@/ui/components/Combobox/Combobox";
 
 export async function SearchPanel() {
     const { dictionary } = await getCurrentDictionary();
