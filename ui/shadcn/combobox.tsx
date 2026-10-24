@@ -12,6 +12,7 @@ import {
   InputGroupInput,
 } from "@/ui/shadcn/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
+import { useComboboxContext } from "../components/Form/ComboboxContext"
 
 const Combobox = ComboboxPrimitive.Root
 
@@ -90,13 +91,13 @@ function ComboboxContent({
   sideOffset = 6,
   align = "start",
   alignOffset = 0,
-  anchor,
   ...props
 }: ComboboxPrimitive.Popup.Props &
   Pick<
     ComboboxPrimitive.Positioner.Props,
-    "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
+    "side" | "align" | "sideOffset" | "alignOffset" 
   >) {
+      const { anchor } = useComboboxContext()
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -220,6 +221,8 @@ function ComboboxChips({
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
   ComboboxPrimitive.Chips.Props) {
+      const { anchor } = useComboboxContext()
+    
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
@@ -227,7 +230,9 @@ function ComboboxChips({
         "flex flex-wrap items-center gap-0.5 rounded-none border border-transparent border-b-input bg-transparent bg-clip-padding px-0 py-1.5 text-sm transition-[color,border-color] focus-within:border-b-ring has-aria-invalid:border-b-destructive has-data-[slot=combobox-chip]:px-0 dark:has-aria-invalid:border-b-destructive/50",
         className
       )}
+      ref={anchor}
       {...props}
+      
     />
   )
 }
