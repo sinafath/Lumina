@@ -15,6 +15,7 @@ import {
   useComboboxAnchor,
 } from "@/ui/shadcn/combobox"
 import { themeType } from "./theme"
+import { cn } from "cn"
 
 const frameworks = [
   "Next.js",
@@ -27,14 +28,18 @@ const frameworks = [
 type  ComboboxMultipleProps = { placeholder: string, theme?: themeType }
 export function ComboboxMultiple({ placeholder, theme = "light" }: ComboboxMultipleProps) {
   const anchor = useComboboxAnchor()
-
+  const themeClass = theme === "light" ?
+    ` border-gray-400 text-gray-200` :
+    `border-gray-800 text-gray-900`
   return (
     <Combobox
       multiple
       autoHighlight
       items={frameworks}
     >
-      <ComboboxChips ref={anchor} className="w-full max-w-xs">
+      <ComboboxChips ref={anchor} className={cn(`border-0 border-b pb-2 w-full  py-0
+      h-8.75 text-start 
+       `, themeClass)}>
         <ComboboxValue placeholder={placeholder}>
           {(values) => (
             <React.Fragment>
