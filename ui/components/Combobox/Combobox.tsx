@@ -29,7 +29,7 @@ type ComboboxMultipleProps = {
     >
       <ComboboxChips
         className={cn(themeClassName,
-          `thin-scroll overflow-x-auto overflow-y-hidden 
+          `thin-scroll overflow-x-auto overflow-y-hidden   
        lg:max-w-36 bg-transparent mx-auto w-full border-b pb-2 lg:h-8.75 text-start`)}
        
       >

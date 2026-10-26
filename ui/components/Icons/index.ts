@@ -9,6 +9,9 @@ export {
     PiPinterestLogoThin,
     PiLinkedinLogoThin,
     PiTwitterLogoThin,
-    PiSunThin as SunIcon
+    PiSunThin as SunIcon,
+  PiMinus as Minus,
+  PiPlus as Plus,
+  PiCaretDown as CaretDown,
 } from "react-icons/pi";
 

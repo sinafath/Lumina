@@ -5,7 +5,7 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import { SelectDemo } from "@/ui/components/Select/Select";
 import  ComboboxMultiple  from "@/ui/components/Combobox/Combobox";
-import GuestInput from "@/ui/features/GuestInput/GuestInput";
+import {GuestInput} from "@/ui/features/GuestInput/GuestInput";
 
 export async function SearchPanel() {
     const { dictionary } = await getCurrentDictionary();

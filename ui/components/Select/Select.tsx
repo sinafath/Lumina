@@ -27,7 +27,7 @@ export function SelectDemo({theme="light",placeholder}:SelectProps) {
     ` border-gray-400 text-white placeholder:text-gray-200 ` :
     `border-gray-800 text-black placeholder:text-gray-900`
   return (
-    <Select placeholder={placeholder} className="w-full lg:max-w-33 lg:h-8.75 ">
+    <Select placeholder={placeholder} className="w-full lg:h-8.75 ">
       <SelectTrigger  className={cn(themeClassName, " bg-transparent mx-auto w-full border-b pb-2 lg:h-full text-start")}>
         <SelectValue  className={`text-gray-200`}/>
       </SelectTrigger>
