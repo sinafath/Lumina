@@ -169,7 +169,7 @@ export const messages = {
         "common.price": "قیمت",
         "common.experienceType": "نوع تجربه",
         "common.moreOptions": "گزینه‌های بیشتر",
-        "home.discover": "تجربه لحظه‌هایی\nاستثنایی",
+        "home.discover": "تجربه\n لحظه‌هایی\nاستثنایی",
         "home.experiencesCopy": "تجربه‌هایی برای کسانی که به دنبال چیزی بیشتر هستند",
         "home.asSeenIn": "در رسانه‌ها:",
         "home.trustedBy": "مورد اعتماد",

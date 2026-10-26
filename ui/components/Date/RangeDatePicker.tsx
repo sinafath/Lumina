@@ -10,7 +10,6 @@ type DatePickerWithRangeProps = {
   theme?: "dark" | "light"
 }
 
-const locales = { fa: "fa-IR", en: "en-US" }
 async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps) {
   const { dictionary } = await getCurrentDictionary()
   const themeClassName = theme === "light" ?
