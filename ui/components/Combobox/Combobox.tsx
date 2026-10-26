@@ -22,7 +22,6 @@ type ComboboxMultipleProps = {
     `border-gray-800 text-black placeholder:text-gray-900`
   return (
     <Combobox
-      aria-label="Frameworks"
       selectionMode="multiple"
       allowsEmptyCollection
 

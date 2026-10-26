@@ -26,7 +26,7 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
           className="justify-start w-full text-start h-full font-normal text-nowrap text-gray-200"
         >
           <DateRangeDisplay >
-            {dictionary["date.pickDate"]}
+            {dictionary["common.when"]}
           </DateRangeDisplay>
         </Button>
         <Popover className="w-auto p-0" placement="bottom start">
