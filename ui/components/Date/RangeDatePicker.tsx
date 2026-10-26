@@ -18,11 +18,11 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
   return (
     <div
       data-slot="field"
-      className={cn(themeClassName, " lg:max-w-40 mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}>
+      className={cn(themeClassName, "mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}>
       <PopoverTrigger>
         <Button noStyle
           id="date-picker-range"
-          className="justify-start w-full text-start h-full font-normal text-nowrap text-gray-200"
+          className="justify-start text-sm w-full text-start h-full font-normal text-nowrap text-gray-200"
         >
           <DateRangeDisplay >
             {dictionary["common.when"]}

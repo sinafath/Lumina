@@ -5,6 +5,7 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import { SelectDemo } from "@/ui/components/Select/Select";
 import  ComboboxMultiple  from "@/ui/components/Combobox/Combobox";
+import GuestInput from "@/ui/features/GuestInput/GuestInput";
 
 export async function SearchPanel() {
     const { dictionary } = await getCurrentDictionary();
@@ -14,8 +15,8 @@ export async function SearchPanel() {
                 {/* <ComboboxMultiple placeholder={dictionary["common.where"]} />
                 <DatePickerWithRange/> */}
                 <ComboboxMultiple  placeholder={dictionary["common.where"]}/>
-                <SelectDemo placeholder={dictionary["common.where"]}/>
                 <DatePickerWithRange/>
+                <GuestInput placeholder={dictionary["common.guests"]} />
                 {/* <Input placeholder={dictionary["common.guests"]} /> */}
             </Inputs>
             <ArrowButton className="self-end">{dictionary["common.search"]}</ArrowButton>

@@ -54,16 +54,15 @@ export default async function RootLayout({
     >
 
       <body>
-            <DateProvider locale={lang}>
-        
-        <ThemeProvider>
-          <LayoutShell>
-            <Header />
-            {children}
-          </LayoutShell>
-        </ThemeProvider>
-            </DateProvider>
-        
+        <DateProvider locale={lang}>
+          <ThemeProvider>
+            <LayoutShell>
+              <Header />
+              {children}
+            </LayoutShell>
+          </ThemeProvider>
+        </DateProvider>
+
       </body>
     </html>
   );

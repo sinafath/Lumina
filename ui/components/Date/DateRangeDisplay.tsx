@@ -13,11 +13,12 @@ const locales = { fa: "fa-IR", en: "en-US" }
 export function DateRangeDisplay({children}:DateRangeDisplayProps) {
   const { date ,locale,calendar} = useDate()
   if (!date?.start || !date.end) {
-    return <span>{children}</span>
+    return <span className="text-base">{children}</span>
   }
   return (
     new Intl.DateTimeFormat(locales[locale], {
-      dateStyle: "medium",
+      dateStyle : "short",
+      year:"2-digit",
       calendar
       
     }).formatRange(

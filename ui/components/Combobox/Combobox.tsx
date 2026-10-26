@@ -24,12 +24,14 @@ type ComboboxMultipleProps = {
     <Combobox
       selectionMode="multiple"
       allowsEmptyCollection
+      
 
     >
       <ComboboxChips
         className={cn(themeClassName,
           `thin-scroll overflow-x-auto overflow-y-hidden 
        lg:max-w-36 bg-transparent mx-auto w-full border-b pb-2 lg:h-8.75 text-start`)}
+       
       >
         <ComboboxChipList />
         <ComboboxChipsInput placeholder={placeholder} className={`placeholder:text-gray-200`} />
