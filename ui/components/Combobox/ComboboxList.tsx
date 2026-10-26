@@ -8,9 +8,11 @@ export const frameworks = [
   "Remix",
   "Astro",
 ] as const
+
 type ComboboxListProps = {
   children: ReactNode
 }
+
 function ComboboxList({ children }: ComboboxListProps) {
   return (
     <ComboboxListBase

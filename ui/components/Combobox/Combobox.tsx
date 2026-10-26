@@ -16,7 +16,7 @@ type ComboboxMultipleProps = {
   theme?: themeType
 }
  async function ComboboxMultiple({ placeholder, theme = "light" }: ComboboxMultipleProps) {
-   const {dictionary} = await getCurrentDictionary()
+   const { dictionary } = await getCurrentDictionary()
   const themeClassName = theme === "light" ?
     ` border-gray-400 text-white placeholder:text-gray-200 ` :
     `border-gray-800 text-black placeholder:text-gray-900`

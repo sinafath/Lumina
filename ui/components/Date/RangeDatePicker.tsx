@@ -12,7 +12,7 @@ type DatePickerWithRangeProps = {
 
 const locales = { fa: "fa-IR", en: "en-US" }
 async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps) {
-  const { dictionary, locale } = await getCurrentDictionary()
+  const { dictionary } = await getCurrentDictionary()
   const themeClassName = theme === "light" ?
     ` border-gray-400 text-white placeholder:text-gray-200` :
     `border-gray-800 text-black placeholder:text-gray-900`
@@ -23,7 +23,7 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
       <PopoverTrigger>
         <Button noStyle
           id="date-picker-range"
-          className="justify-start font-normal text-nowrap text-gray-200"
+          className="justify-start w-full text-start h-full font-normal text-nowrap text-gray-200"
         >
           <DateRangeDisplay >
             {dictionary["date.pickDate"]}
