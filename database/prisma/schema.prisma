@@ -156,7 +156,8 @@ model Booking {
   experienceId Int
   startDate    DateTime
   endDate      DateTime
-  guests       Int           @default(1)
+  adults       Int           @default(1)
+  children     Int           @default(0)
   status       BookingStatus @default(PENDING)
   totalCents   Int
   currency     String        @default("USD")

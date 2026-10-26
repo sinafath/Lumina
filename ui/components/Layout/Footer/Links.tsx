@@ -34,9 +34,9 @@ async function Links() {
                     <p>{dictionary["footer.copyright"]}</p>
                     <div className="flex gap-2">
                         <ModeToggle/>
-                        <PiPinterestLogoThin className="text-2xl"/>
-                        <PiLinkedinLogoThin className="text-2xl"/>
-                        <PiTwitterLogoThin className="text-2xl"/>
+                        <PiPinterestLogoThin className="text-2xl cursor-pointer"/>
+                        <PiLinkedinLogoThin className="text-2xl cursor-pointer"/>
+                        <PiTwitterLogoThin className="text-2xl cursor-pointer"/>
                     </div>
                 </div>
             </div>

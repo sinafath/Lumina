@@ -226,7 +226,7 @@ function SelectItem({
           <span className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
             {children}
           </span>
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
+          <span className="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center">
             {isSelected ? <CheckIcon className="pointer-events-none" /> : null}
           </span>
         </>

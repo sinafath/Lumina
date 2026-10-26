@@ -186,7 +186,7 @@ function ComboboxItem<T extends object>({
       {composeRenderProps(children, (children, { isSelected }) => (
         <>
           {children}
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
+          <span className="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center">
             {isSelected ? <CheckIcon className="pointer-events-none" /> : null}
           </span>
         </>
@@ -309,7 +309,7 @@ function ComboboxChip({
           slot="remove"
           variant="ghost"
           size="icon-xs"
-          className="-ml-1 opacity-50 hover:opacity-100"
+          className="-ms-1 opacity-50 hover:opacity-100"
           data-slot="combobox-chip-remove"
         >
           <XIcon className="pointer-events-none" />

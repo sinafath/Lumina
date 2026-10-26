@@ -45,10 +45,10 @@ const cellVariants = cva(
         true: "rounded-(--cell-radius) bg-muted text-foreground data-[selected=true]:rounded-none",
       },
       isSelectionStart: {
-        true: "relative isolate z-0 rounded-s-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:right-0 after:w-4 after:bg-muted",
+        true: "relative isolate z-0 rounded-s-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:inset-e-0 after:w-4 after:bg-muted",
       },
       isSelectionEnd: {
-        true: "relative isolate z-0 rounded-e-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:left-0 after:w-4 after:bg-muted",
+        true: "relative isolate z-0 rounded-e-(--cell-radius) bg-muted after:absolute after:inset-y-0 after:inset-s-0 after:w-4 after:bg-muted",
       },
       isUnavailable: {
         true: "text-muted-foreground opacity-50 [&>div]:line-through",
@@ -57,7 +57,7 @@ const cellVariants = cva(
         true: "text-muted-foreground opacity-50",
       },
       isOutsideMonth: {
-        true: "text-muted-foreground aria-selected:text-muted-foreground",
+        true: "text-muted-foreground aria-selected:text-muted-foreground hidden",
       },
     },
   }

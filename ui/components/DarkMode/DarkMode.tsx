@@ -8,8 +8,8 @@ export function ModeToggle() {
   return (
     <>
       {resolvedTheme === "light" ?
-       <MoonIcon className="text-2xl" onClick={() => setTheme("dark")} /> : 
-        <SunIcon className="text-2xl" onClick={() => setTheme("light")} />
+       <MoonIcon className="text-2xl cursor-pointer" onClick={() => setTheme("dark")} /> : 
+        <SunIcon className="text-2xl cursor-pointer" onClick={() => setTheme("light")} />
       }
     </>
   )

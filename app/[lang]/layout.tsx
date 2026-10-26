@@ -17,7 +17,7 @@ const googleSans = Google_Sans({
 const yekan = localFont({
   src: [
     {
-      path: "../../public/yekan.ttf",
+      path: "../../public/Sahel.woff",
     },
   ],
   variable: "--font-yekan",
