@@ -12,16 +12,8 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/ui/shadcn/combobox"
-import { themeType } from "../Input/theme"
 import { cn } from "cn"
-
-const frameworks = [
-  "Next.js",
-  "SvelteKit",
-  "Nuxt.js",
-  "Remix",
-  "Astro",
-] as const
+import { frameworks } from "./frameworks"
 
 type ComboboxMultipleProps ={
     placeholder:string
@@ -35,15 +27,15 @@ export function ComboboxMultiple({placeholder,theme="light"}:ComboboxMultiplePro
     <Combobox
       aria-label="Frameworks"
       selectionMode="multiple"
-      defaultValue={[frameworks[0]]}
       allowsEmptyCollection
+      
     >
-      <ComboboxChips       className={cn(themeClassName, "thin-scroll overflow-x-auto overflow-y-hidden lg:max-w-36 bg-transparent mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}
+      <ComboboxChips      className={cn(themeClassName, "thin-scroll overflow-x-auto overflow-y-hidden lg:max-w-36 bg-transparent mx-auto w-full border-b pb-2 lg:h-8.75 text-start")}
 >
         <ComboboxChipList<{ name: string }>>
           {(value) => <ComboboxChip id={value.name}>{value.name}</ComboboxChip>}
         </ComboboxChipList>
-        <ComboboxChipsInput />
+        <ComboboxChipsInput placeholder={placeholder} className={`placeholder:text-gray-200`} />
       </ComboboxChips>
       <ComboboxContent>
         <ComboboxList

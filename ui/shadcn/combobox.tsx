@@ -247,7 +247,7 @@ function ComboboxChips({ children, className, ...props }: GroupProps) {
     <Group
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-8 flex-row items-center gap-1 bg-transparent bg-clip-padding px-2.5 py-1 transition-colors has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1  dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+        "flex min-h-8 flex-row items-center gap-1 bg-transparent bg-clip-padding py-1 transition-colors has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1  dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
@@ -320,12 +320,14 @@ function ComboboxChip({
   )
 }
 
-function ComboboxChipsInput({ className, ...props }: InputProps) {
+function ComboboxChipsInput({ className, placeholder, ...props }: InputProps) {
   const state = React.useContext(ComboBoxStateContext)
+  const hasSelectedItems = Array.isArray(state?.value) && state.value.length > 0
   return (
     <InputPrimitive
       data-slot="combobox-chip-input"
       className={cn("min-w-16 flex-1 outline-none", className)}
+      placeholder={hasSelectedItems ? "" : placeholder}
       onKeyDown={(e) => {
         if (
           e.key === "Backspace" &&

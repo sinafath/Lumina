@@ -171,15 +171,14 @@
     scrollbar-color: rgba(128, 128, 128, 0.4) transparent;
   }
   .thin-scroll::-webkit-scrollbar {
-    height: 4px;
-    width: 4px;
+    height: 2px;
+    width: 2px;
   }
   .thin-scroll::-webkit-scrollbar-track {
     background: transparent;
   }
   .thin-scroll::-webkit-scrollbar-thumb {
     background-color: rgba(128, 128, 128, 0.4);
-    border-radius: 9999px;
   }
   * {
     @apply border-border outline-ring/50;
