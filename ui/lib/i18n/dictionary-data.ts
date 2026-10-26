@@ -114,7 +114,7 @@ export const messages ={
     "checkout.reviewCompleted": "Review completed",
     "checkout.detailsCompleted": "Details completed",
     "checkout.paymentCompleted": "Payment completed",
-    "date.pickDate": "date",
+    "date.pickDate": "when",
     "date.gregory": "gregory ",
     "date.persian": " persian"
 
@@ -164,7 +164,6 @@ fa:{
     "checkout.guestsInput": "تعداد مهمانان",
     "checkout.selectedDateInput": "تاریخ انتخاب‌شده",
     "common.where": "کجا",
-    "common.when": "چه زمانی",
     "common.guests": "تعداد مهمانان",
     "combobox.noItemsFound": "موردی یافت نشد.",
     "common.price": "قیمت",
@@ -235,7 +234,7 @@ fa:{
     "checkout.reviewCompleted": "بررسی تکمیل شد",
     "checkout.detailsCompleted": "جزئیات تکمیل شد",
     "checkout.paymentCompleted": "پرداخت تکمیل شد",
-    "date.pickDate": "تاریخ",
+    "date.pickDate": "چه زمانی",
     "date.gregory": "میلادی ",
     "date.persian": "شمسی ",
 
