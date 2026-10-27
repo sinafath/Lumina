@@ -6,7 +6,7 @@ import {
 import { themeType } from "@/ui/components/Input/theme"
 import { GuestProvider } from "./GuestContext"
 import { GuestTrigger } from "./GuestTrigger"
-import { GuestPopover } from "./GuestPopover"
+import  GuestPopover  from "./GuestPopover"
 import { GuestLabel } from "./GuestLabel"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 

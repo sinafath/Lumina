@@ -8,8 +8,11 @@ import { Dialog, Popover } from "react-aria-components"
 import { GuestRow } from "./GuestRow"
 import {   Button as AriaButton } from "react-aria-components"
 
-export function GuestPopover() {
-  const rows: { field: "adults" | "children", title: string, description: string }[] = [{
+type field =  "adults" | "children"
+type rows =  { field: field, title: string, description: string }[]
+
+ function GuestPopover() {
+  const rows:rows= [{
     field: "adults",
     title: "Adults",
     description: "Ages 18 or above"
@@ -74,3 +77,5 @@ export function GuestPopover() {
     </Popover>
   )
 }
+export default GuestPopover
+export type {field}
