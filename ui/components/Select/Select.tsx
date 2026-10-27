@@ -31,7 +31,7 @@ export function SelectDemo({theme="light",placeholder}:SelectProps) {
       <SelectTrigger  className={cn(themeClassName, " bg-transparent mx-auto w-full border-b pb-2 lg:h-full text-start")}>
         <SelectValue  className={`text-gray-200`}/>
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className=" border border-gray-400 ">
         <SelectGroup>
           {items.map((item) => (
             <SelectItem key={item.value} id={item.value}>

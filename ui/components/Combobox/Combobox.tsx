@@ -36,7 +36,7 @@ type ComboboxMultipleProps = {
         <ComboboxChipList />
         <ComboboxChipsInput placeholder={placeholder} className={`placeholder:text-gray-200`} />
       </ComboboxChips>
-      <ComboboxContent>
+      <ComboboxContent className=" border border-gray-400 ">
         <ComboboxList >
           <ComboboxEmpty>{dictionary["combobox.noItemsFound"]}</ComboboxEmpty>
         </ComboboxList>

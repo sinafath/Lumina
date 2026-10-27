@@ -56,7 +56,8 @@ function Testimonial() {
                             loop: true, align: "start",
                             breakpoints: {
                                 "(min-width: 1024px)":
-                                    { slidesToScroll: 2, loop: false },
+                                    { slidesToScroll: 2,
+                                         loop: false },
                             }
                         }}>
                         <CarouselContent>

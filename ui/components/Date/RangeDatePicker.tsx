@@ -28,7 +28,7 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
             {dictionary["common.when"]}
           </DateRangeDisplay>
         </Button>
-        <Popover className="w-auto p-0" placement="bottom start">
+        <Popover className="w-auto p-0  border border-gray-400 " placement="bottom start">
           <RangeCalendar numberOfMonths={2} />
           <CalendarSwitcher gregory={dictionary["date.gregory"]} persian={dictionary["date.persian"]} />
         </Popover>
