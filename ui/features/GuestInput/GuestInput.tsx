@@ -1,4 +1,3 @@
-
 "use client"
 
 import {
@@ -9,14 +8,21 @@ import { GuestProvider } from "./GuestContext"
 import { GuestTrigger } from "./GuestTrigger"
 import { GuestPopover } from "./GuestPopover"
 import { GuestLabel } from "./GuestLabel"
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 
-export function GuestInput({ theme = "light" }: { theme: themeType }) {
+export default async function GuestInput({ theme = "light" }: { theme: themeType }) {
+  const { dictionary } = await getCurrentDictionary()
   return (
     <GuestProvider>
       <DialogTrigger>
         <GuestTrigger theme={theme}>
-          <GuestLabel>
-            <span className="text-base">Guests</span>
+          <GuestLabel label={{
+            adult: dictionary["guest.adult"],
+            adults: dictionary["guest.adults"],
+            child: dictionary["guest.child"],
+            children: dictionary["guest.children"],
+          }}>
+            <span className="text-base">{dictionary["common.guests"]}</span>
           </GuestLabel>
         </GuestTrigger>
         <GuestPopover />
