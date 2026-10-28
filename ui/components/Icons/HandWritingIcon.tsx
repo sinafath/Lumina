@@ -7,7 +7,7 @@ type HandWritingIconProps = {
 };
 function HandWritingIcon({ className = "" }: HandWritingIconProps) {
     return (
-     <svg className={cn("h-7.5 w-7.5 lg:w-10 lg:h-10 fill-gray-700 stroke-white", className)} viewBox="0 0 50 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <svg className={cn("h-7.5 w-7.5 lg:w-10 lg:h-10 fill-gray-700 stroke-white", className)} viewBox="0 0 50 41" xmlns="http://www.w3.org/2000/svg">
 <path d="M22.2815 7.00953C23.7626 5.12675 26.7746 1.335 26.9388 1.21832C29.8553 -1.20039 33.568 3.04734 31.1888 
 5.70592C30.5342 6.22 30.0161 6.73168 29.6187 7.23881L29.673 7.29508C29.592 7.36169 29.5134 7.42391 29.4371 
 7.48191C26.0474 12.2528 33.1712 16.5885 37.4343 18.689C39.919 20.1782 38.1634 15.5707 40.4083 15.5907L48.0832

@@ -1,3 +1,7 @@
+export { default as   KeyIcon} from "./KeyIcon";
+export { default as   HeartIcon} from "./HeartIcon";
+export { default as   HandWritingIcon} from "./HandWritingIcon";
+export { default as   CheckIcon} from "./CheckIcon";
 export { default as ChevronLeftIcon } from "./ChevronLeftIcon";
 export { default as ChevronRightIcon } from "./ChevronRightIcon";
 export { BigArrow, MediumArrow, PureBigArrow, PureSmallArrow } from "./ArrowsIcon";

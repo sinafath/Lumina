@@ -3,7 +3,6 @@ import {
     CardsFrame,
     CarouselFrame,
     CarouselItems,
-    CheckIcon,
     Description,
     FeatureCard,
     FeatureSection,
@@ -11,22 +10,24 @@ import {
 import H3 from "@/ui/components/Titltes/H3";
 import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { Component } from "react";
+import type {FC } from "react";
+import { CheckIcon,HandWritingIcon,HeartIcon,KeyIcon } from "@/ui/components/Icons";
 
 
 async function TrustFeature() {
     const { dictionary } = await getCurrentDictionary();
     type keyDictionary = keyof typeof dictionary
-    const featureKeys: ReadonlyArray<readonly [keyDictionary, keyDictionary,]> = [
-        ["home.features.flawless", "home.features.flawlessDescription",CheckIcon],
-        ["home.features.exclusivity", "home.features.exclusivityDescription"],
-        ["home.features.memories", "home.features.memoriesDescription"],
-        ["home.features.curated", "home.features.curatedDescription"],
+    type IconType = FC<any>;
+    const featureKeys: ReadonlyArray<readonly [keyDictionary, keyDictionary, IconType]> = [
+        ["home.features.flawless", "home.features.flawlessDescription", CheckIcon],
+        ["home.features.exclusivity", "home.features.exclusivityDescription", KeyIcon],
+        ["home.features.memories", "home.features.memoriesDescription", HeartIcon],
+        ["home.features.curated", "home.features.curatedDescription", HandWritingIcon],
     ];
-    const features = featureKeys.map(([titleKey, descKey]) => ({
+    const features = featureKeys.map(([titleKey, descKey, Icon]) => ({
         title: dictionary[titleKey],
         description: dictionary[descKey],
-        Icon: CheckIcon
+        Icon
 
     }));
 
