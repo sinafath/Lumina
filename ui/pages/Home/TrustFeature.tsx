@@ -1,5 +1,4 @@
-
-import { CarouselProviderServer} from "@/ui/components/Carousel";
+import { CarouselProviderServer } from "@/ui/components/Carousel";
 import {
     CardsFrame,
     CarouselFrame,
@@ -12,40 +11,45 @@ import {
 import H3 from "@/ui/components/Titltes/H3";
 import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-
-const testimonials = [
-    { },
-    {   },
-    { },
-    { },
-];
+import { Component } from "react";
 
 
 async function TrustFeature() {
-        const { dictionary } = await getCurrentDictionary();
-    
+    const { dictionary } = await getCurrentDictionary();
+    type keyDictionary = keyof typeof dictionary
+    const featureKeys: ReadonlyArray<readonly [keyDictionary, keyDictionary,]> = [
+        ["home.features.flawless", "home.features.flawlessDescription",CheckIcon],
+        ["home.features.exclusivity", "home.features.exclusivityDescription"],
+        ["home.features.memories", "home.features.memoriesDescription"],
+        ["home.features.curated", "home.features.curatedDescription"],
+    ];
+    const features = featureKeys.map(([titleKey, descKey]) => ({
+        title: dictionary[titleKey],
+        description: dictionary[descKey],
+        Icon: CheckIcon
+
+    }));
+
     return (
         <FeatureSection>
             <CarouselProviderServer>
                 <CardsFrame>
                     <CarouselFrame>
                         <CarouselItems>
-                            {testimonials.map(({},index) => (
-                                <FeatureCard key={index}>
-                                    <CheckIcon />
-                                    <H3>{dictionary["home.flawless"]}</H3>
-                                    <Description>{dictionary["home.flawlessDescription"]}</Description>
+                            {features.map(({ title, description, Icon }, index) => (
+                                <FeatureCard key={title}>
+                                    <Icon />
+                                    <H3>{title}</H3>
+                                    <Description>{description}</Description>
                                 </FeatureCard>
                             ))}
                         </CarouselItems>
                     </CarouselFrame>
                 </CardsFrame>
-                <Pagination dashed/>
+                <Pagination dashed />
             </CarouselProviderServer>
         </FeatureSection>
     );
 }
-
-
 
 export default TrustFeature;

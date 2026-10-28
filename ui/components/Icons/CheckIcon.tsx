@@ -20,5 +20,6 @@ function CheckIcon({ className = "" }: CheckIconProps) {
         </svg>
     );
 }
+export {CheckIconProps}
 
 export default CheckIcon;
