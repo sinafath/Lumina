@@ -20,23 +20,20 @@ type ComboboxMultipleProps = {
   const themeClassName = theme === "light" ?
     ` border-gray-400 text-white placeholder:text-gray-200 ` :
     `border-gray-800 text-black placeholder:text-gray-900`
-  return (
+return (
     <Combobox
       selectionMode="multiple"
       allowsEmptyCollection
-      
-
+      className={"overflow-hidden flex-1 w-full"}
     >
       <ComboboxChips
         className={cn(themeClassName,
-          `thin-scroll overflow-x-auto overflow-y-hidden   
-       lg:max-w-36 bg-transparent mx-auto w-full border-b pb-2 lg:h-8.75 text-start`)}
-       
+          `bg-transparent mx-0 border-b pb-2 lg:h-8.75 text-start`)}
       >
         <ComboboxChipList />
         <ComboboxChipsInput placeholder={placeholder} className={`placeholder:text-gray-200`} />
       </ComboboxChips>
-      <ComboboxContent className=" border border-gray-400 ">
+      <ComboboxContent className="  border border-gray-400 ">
         <ComboboxList >
           <ComboboxEmpty>{dictionary["combobox.noItemsFound"]}</ComboboxEmpty>
         </ComboboxList>

@@ -14,6 +14,7 @@ const googleSans = Google_Sans({
   weight: ["400"],
   variable: "--font-google-sans",
 });
+
 const yekan = localFont({
   src: [
     {
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: dictionary["metadata.title"],
     description: dictionary["metadata.description"],
+
   }
 }
 

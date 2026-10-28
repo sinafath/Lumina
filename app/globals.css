@@ -153,21 +153,21 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --primary-100: #F5E8C7;
-  --primary-200: #E8C670;
-  --primary-300: #F4B942;
-  --primary-400: #D4AF37;
-  --primary-500: #C9A227;
+  --primary-200: #f3c95e;
+  --primary-300: #f5b129;
+  --primary-400: #dbb127;
+  --primary-500: #c29c1f;
   --white: #FFFFFF;
-  --black: #1A1A1A;
+  --black: #000000;
   --gray-100: #F3F4F6;
   --gray-200: #EBEBEA;
   --gray-300: #D5D5D5;
   --gray-400: #AAAAAA;
   --gray-500: #979797;
-  --gray-600: #898989;
+  --gray-600: #858585;
   --gray-700: #666666;
-  --gray-800: #4C4A4A;
-  --gray-900: #333333;
+  --gray-800: #3d3d3d;
+  --gray-900: #1b1b1b;
 }
 
 @layer base {

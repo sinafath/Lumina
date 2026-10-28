@@ -12,7 +12,7 @@ function ImageFrame({ children }: ChildrenProps) {
 
 function RoundButton({ children }: ChildrenProps) {
   return (
-    <div className="rounded-full border border-gray-200  
+    <div className="rounded-full border  border-[#D9D9D9]
     flex items-center justify-center w-full h-full">
       {children}
     </div>

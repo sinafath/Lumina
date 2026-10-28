@@ -7,7 +7,7 @@ async function TravelerTrustMessage() {
     return (
         <Message>
             <ParagraphSmall>
-                {dictionary["home.trustedBy"]} <Count>12,000+</Count>{" "}
+                {dictionary["home.trustedBy"]} <Count>{dictionary["home.numberOfTrusted"]}</Count>{" "}
                 {dictionary["home.travelers"]}
             </ParagraphSmall>
         </Message>
