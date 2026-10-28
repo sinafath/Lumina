@@ -1,21 +1,18 @@
-"use client"
 
-import {
-  DialogTrigger,
-} from "react-aria-components"
 import { themeType } from "@/ui/components/Input/theme"
-import { GuestProvider } from "./GuestContext"
+import  GuestProvider  from "./GuestContext"
 import { GuestTrigger } from "./GuestTrigger"
 import  GuestPopover  from "./GuestPopover"
-import { GuestLabel } from "./GuestLabel"
+import  GuestLabel  from "./GuestLabel"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
+import { DialogTrigger } from "@/ui/lib/reactAria"
 
-export default async function GuestInput({ theme = "light" }: { theme: themeType }) {
+ async function GuestInput({ theme = "light" }: { theme: themeType }) {
   const { dictionary } = await getCurrentDictionary()
   return (
     <GuestProvider>
       <DialogTrigger>
-        <GuestTrigger theme={theme}>
+        <GuestTrigger theme={theme} >
           <GuestLabel label={{
             adult: dictionary["guest.adult"],
             adults: dictionary["guest.adults"],
@@ -30,3 +27,4 @@ export default async function GuestInput({ theme = "light" }: { theme: themeType
     </GuestProvider>
   )
 }
+export default GuestInput

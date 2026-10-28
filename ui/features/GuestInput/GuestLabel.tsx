@@ -12,7 +12,7 @@ type GuestLabelProps = {
     children: string
   }
 }
-export function GuestLabel({
+ function GuestLabel({
   children,
   label: { adult, adults, child, children: childrenLabel },
 }: GuestLabelProps) {
@@ -29,3 +29,4 @@ export function GuestLabel({
     (counts.adults + counts.children) > 0 ? guestLabel : children
   )
 }
+export default GuestLabel

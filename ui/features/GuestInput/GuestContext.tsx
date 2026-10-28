@@ -27,7 +27,7 @@ const rowConfig = (key: keyof GuestCounts, counts: GuestCounts) => {
   return { min: 0, max: counts.adults === 0 ? 0 : 9 }
 }
 
-export function GuestProvider({ children }: { children: ReactNode }) {
+ function GuestProvider({ children }: { children: ReactNode }) {
   const [counts, setCounts] = useState(initialCounts)
 
   const updateCount = (key: keyof GuestCounts, delta: number) => {
@@ -47,10 +47,12 @@ export function GuestProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useGuest() {
+ function useGuest() {
   const context = useContext(GuestContext)
   if (context === undefined) {
     throw new Error("useGuest must be used within a GuestProvider")
   }
   return context
 }
+export default GuestProvider
+export {useGuest}

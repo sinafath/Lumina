@@ -4,9 +4,10 @@
 import { Button as AriaButton } from "react-aria-components"
 import { Plus } from "@/ui/components/Icons"
 import { useGuest } from "./GuestContext"
+import { Field } from "./GuestPopover"
 
 type PlusButtonProps = {
-  field: "adults" | "children"
+  field: Field
 }
 
 export function PlusButton({ field }: PlusButtonProps) {

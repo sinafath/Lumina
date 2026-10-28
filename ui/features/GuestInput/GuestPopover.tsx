@@ -1,34 +1,36 @@
 
-"use client"
-
-import { CountDisplay } from "./CountDisplay"
+import  CountDisplay  from "./CountDisplay"
 import { MinusButton } from "./MinusButton"
 import { PlusButton } from "./PlusButton"
-import { Dialog, Popover } from "react-aria-components"
 import { GuestRow } from "./GuestRow"
-import {   Button as AriaButton } from "react-aria-components"
+import { AriaButton, Dialog, Popover  } from "@/ui/lib/reactAria"
 
-type field =  "adults" | "children"
-type rows =  { field: field, title: string, description: string }[]
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 
- function GuestPopover() {
-  const rows:rows= [{
-    field: "adults",
-    title: "Adults",
-    description: "Ages 18 or above"
-  },
-  {
-    field: "children",
-    title: "Children",
-    description: "Ages 0–17"
-  }]
+type Field = "adults" | "children"
+type Rows = { field: Field; title: string; description: string }[]
+
+ async function GuestPopover() {
+  const { dictionary } = await getCurrentDictionary()
+  const rows: Rows = [
+    {
+      field: "adults",
+      title: dictionary["guest.popover.adults"],
+      description: dictionary["guest.popover.adultDescription"],
+    },
+    {
+      field: "children",
+      title: dictionary["guest.popover.children"],
+      description: dictionary["guest.popover.childDescription"],
+    },
+  ]
   return (
     <Popover
       placement="bottom start"
       offset={0}
       className="
         w-[min(22rem,calc(100vw-2rem))]
-          bg-background  border border-gray-400  p-3
+          bg-popover  border border-gray-400  p-3
         text-foreground
         mt-1
         outline-none
@@ -37,16 +39,16 @@ type rows =  { field: field, title: string, description: string }[]
       <Dialog className="outline-none">
         <div className="mb-4">
           <h2 className="text-base font-semibold">
-            Guests and rooms
+            {dictionary["guest.popover.title"]}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Who's coming along?
+            {dictionary["guest.popover.description"]}
           </p>
         </div>
         <div className="divide-y">
-          {rows.map(({ field, title, description }) =>
+          {rows.map(({ field, title, description }) => (
             <GuestRow
-            key={title}
+              key={title}
               field={field}
               title={title}
               description={description}
@@ -55,9 +57,7 @@ type rows =  { field: field, title: string, description: string }[]
               <CountDisplay field={field} />
               <PlusButton field={field} />
             </GuestRow>
-          )
-          }
-
+          ))}
         </div>
         <div className="mt-2 flex justify-end">
           <AriaButton
@@ -70,12 +70,12 @@ type rows =  { field: field, title: string, description: string }[]
               focus-visible:ring-2 focus-visible:ring-ring
             "
           >
-            Done
+            {dictionary["guest.popover.done"]}
           </AriaButton>
         </div>
       </Dialog>
     </Popover>
   )
 }
-export default GuestPopover
-export type {field}
+export type { Field }
+export default  GuestPopover

@@ -36,7 +36,7 @@ function HeroTextContent({ children }: ChildrenProps) {
 
 
 function ContentColumn({ children }: ChildrenProps) {
-  return <div className="md:basis-1/2">{children}</div>;
+  return <div className="flex-1 overflow-hidden">{children}</div>;
 }
 
 export {

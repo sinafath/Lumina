@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Button as AriaButton } from "react-aria-components"
+import { AriaButton } from "@/ui/lib/reactAria"
 import { Minus } from "@/ui/components/Icons"
 import { useGuest } from "./GuestContext"
 

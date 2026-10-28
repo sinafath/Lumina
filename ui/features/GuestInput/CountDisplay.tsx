@@ -2,12 +2,13 @@
 "use client"
 
 import { useGuest } from "./GuestContext"
+import { Field } from "./GuestPopover"
 
 type CountDisplayProps = {
-  field: "adults" | "children"
+  field: Field
 }
 
-export function CountDisplay({ field }: CountDisplayProps) {
+ function CountDisplay({ field }: CountDisplayProps) {
   const { counts } = useGuest()
 
   return (
@@ -19,3 +20,4 @@ export function CountDisplay({ field }: CountDisplayProps) {
     </span>
   )
 }
+export default CountDisplay

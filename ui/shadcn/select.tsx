@@ -105,7 +105,7 @@ function SelectContent({
   className,
   children,
   placement = "bottom",
-  offset = 4,
+  offset = 0,
   crossOffset = 0,
   ...props
 }: Omit<
@@ -117,7 +117,7 @@ function SelectContent({
 }) {
   return (
     <SelectPopover
-      className={className}
+      className={cn(`mt-3`, className)}
       placement={placement}
       offset={offset}
       crossOffset={crossOffset}

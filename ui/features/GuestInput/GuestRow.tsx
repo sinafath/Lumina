@@ -1,12 +1,13 @@
 
 
 import { ReactNode } from "react"
+import { Field } from "./GuestPopover"
 
 
 type GuestRowProps = {
   title: string
   description: string
-  field: "adults" | "children"
+  field: Field
   children: ReactNode
 }
 

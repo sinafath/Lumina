@@ -19,7 +19,7 @@ type SearchPanelContainer = ComponentProps<typeof SearchPanelContainerHome> & {
 
 function SearchPanelContainer({className,isOpen,...props}:SearchPanelContainer){
     return <SearchPanelContainerHome 
-    className={cn("border border-t-0 md:border-t gap-0 md:flex xl:w-full ",
+    className={cn("border border-t-0 md:border-t gap-0 md:flex xl:w-fit ",
         isOpen ? "flex" : "hidden"
         ,className)}
          {...props}/>
