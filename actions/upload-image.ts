@@ -1,4 +1,3 @@
-"use server";
 
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
@@ -16,8 +15,7 @@ const s3 = new S3Client({
 
 const TARGET_WIDTHS = [384, 640, 1080, 1920];
 
-export async function uploadImageAction(formData: FormData) {
-  const file = formData.get("file") as File;
+ async function uploadImage(file: File) {
   if (!file) throw new Error("No file provided");
   
   const imageId = randomUUID();
@@ -54,10 +52,10 @@ export async function uploadImageAction(formData: FormData) {
     });
     );
   */
-
   return {
     success: true,
     imageId,
     storageKey,
   };
 }
+export default  uploadImage

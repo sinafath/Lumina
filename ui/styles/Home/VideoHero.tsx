@@ -6,7 +6,7 @@ type ChildrenProps = {
   children: ReactNode;
 };
 
-function ImageFrame({ children }: ChildrenProps) {
+function VideoFrame({ children }: ChildrenProps) {
   return <div className="h-36 md:h-full  w-full relative">{children}</div>;
 }
 
@@ -19,7 +19,7 @@ function RoundButton({ children }: ChildrenProps) {
   );
 }
 
-function ImageControl({ children }: ChildrenProps) {
+function VideoControl({ children }: ChildrenProps) {
   return (
     <div className="absolute inset-s-6 top-6 lg:inset-s-9.5 
         lg:top-auto lg:bottom-10  h-6.25 w-6.25
@@ -29,7 +29,7 @@ function ImageControl({ children }: ChildrenProps) {
   );
 }
 
-function ImageColumn({ children }: ChildrenProps) {
+function VideoColumn({ children }: ChildrenProps) {
   return (
     <div className="relative md:basis-1/2 flex w-full flex-col 
     items-center justify-center gap-2.5 border-t border-gray-400
@@ -40,9 +40,9 @@ function ImageColumn({ children }: ChildrenProps) {
 }
 
 export {
-  ImageColumn,
-  ImageFrame,
-  ImageControl,
+  VideoColumn,
+  VideoFrame,
+  VideoControl,
   RoundButton
   , Polygon
 };

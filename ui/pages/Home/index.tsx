@@ -1,4 +1,4 @@
-export { default as ImageHero } from "./ImageHero";
+export { default as ImageHero } from "./VideoHero";
 export { default as Hero } from "./Hero";
 export { default as SearchPanel } from "./SearchPanel";
 export { default as AsSeenIn } from "./AsSeenIn";

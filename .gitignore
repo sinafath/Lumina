@@ -24,7 +24,7 @@ pnpm-lock.yaml
 /build
 /app/generated/prisma/
 /database/generated/prisma/
-/app/[lang]/test/*
+/app/*/test/page.tsx
 # misc
 .DS_Store
 *.pem
