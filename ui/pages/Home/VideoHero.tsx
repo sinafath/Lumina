@@ -1,4 +1,3 @@
-"use client";
 
 import { Video, VideoProvider,VideoPlayButton } from "@/ui/components/Video";
 import { VideoControl, VideoColumn, VideoFrame } from "@/ui/styles/Home/VideoHero";
