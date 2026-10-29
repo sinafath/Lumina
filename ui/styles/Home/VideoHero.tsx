@@ -1,5 +1,4 @@
 
-import { Polygon } from "@/ui/components/Icons";
 import type { ReactNode } from "react";
 
 type ChildrenProps = {
@@ -7,17 +6,9 @@ type ChildrenProps = {
 };
 
 function VideoFrame({ children }: ChildrenProps) {
-  return <div className="h-36 md:h-full  w-full relative">{children}</div>;
+  return <div className="h-36 md:h-full w-full relative overflow-hidden">{children}</div>;
 }
 
-function RoundButton({ children }: ChildrenProps) {
-  return (
-    <div className="rounded-full border  border-[#D9D9D9]
-    flex items-center justify-center w-full h-full">
-      {children}
-    </div>
-  );
-}
 
 function VideoControl({ children }: ChildrenProps) {
   return (
@@ -43,6 +34,4 @@ export {
   VideoColumn,
   VideoFrame,
   VideoControl,
-  RoundButton
-  , Polygon
 };

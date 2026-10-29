@@ -1,23 +1,24 @@
-import { VideoControl,VideoColumn, VideoFrame,RoundButton,Polygon } from "@/ui/styles/Home/VideoHero";
+"use client";
 
-function VideoHero(){
-    return(
-      
-          <VideoColumn>
+import { Video, VideoProvider,VideoPlayButton } from "@/ui/components/Video";
+import { VideoControl, VideoColumn, VideoFrame } from "@/ui/styles/Home/VideoHero";
+
+function VideoHero() {
+    return (
+        <VideoProvider>
+            <VideoColumn>
                 <VideoFrame>
-                    <video
-                    autoPlay
-                    controls={false}
-                    src="/16162766_3840_2160_60fps.mp4"
+                    <Video
+                        src="/16162766_3840_2160_60fps.mp4"
+                        className="w-full h-full object-cover"
                     />
                 </VideoFrame>
                 <VideoControl>
-                    <RoundButton>
-                        <Polygon className="mt-0.5 ms-0.5 md:w-5.5 md:h-5.5" />
-                    </RoundButton>
+                    <VideoPlayButton />
                 </VideoControl>
             </VideoColumn>
-    )
+        </VideoProvider>
+    );
 }
 
-export default VideoHero
+export default VideoHero;

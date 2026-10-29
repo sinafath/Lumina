@@ -19,7 +19,7 @@ pnpm-lock.yaml
 # next.js
 /.next/
 /out/
-
+.history
 # production
 /build
 /app/generated/prisma/
