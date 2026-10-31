@@ -19,7 +19,7 @@ function VideoPlayButton() {
                     <rect x="6.5" y="1" width="2" height="8" rx="1" fill="#D9D9D9"  />
                 </svg>
             ) : (
-                <Polygon className="mt-0.5 ms-0.5 md:w-5.5 md:h-5.5" />
+                <Polygon className="mt-0.4 ms-0.5 md:w-[.9rem] md:h-[.9rem]" />
             )}
         </RoundButton>
     );

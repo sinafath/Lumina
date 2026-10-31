@@ -197,7 +197,7 @@
     @apply bg-background text-foreground;
   }
   [dir="rtl"] body {
-    font-family: var(--font-yekan);
+    font-family: var(--font-sahel);
   }
   html {
     @apply font-sans;

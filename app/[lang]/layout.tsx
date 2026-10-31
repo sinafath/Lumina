@@ -15,13 +15,13 @@ const googleSans = Google_Sans({
   variable: "--font-google-sans",
 });
 
-const yekan = localFont({
+const sahel = localFont({
   src: [
     {
       path: "../../public/Sahel.woff",
     },
   ],
-  variable: "--font-yekan",
+  variable: "--font-sahel",
   display: "swap",
 });
 
@@ -46,12 +46,12 @@ export default async function RootLayout({
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-
+  
   return (
     <html
       lang={lang}
       dir={lang === "fa" ? "rtl" : "ltr"}
-      className={cn("h-full", lang === "fa" ? yekan.variable : googleSans.variable, "antialiased")}
+      className={cn("h-full", lang === "fa" ? sahel.variable : googleSans.variable, "antialiased")}
       suppressHydrationWarning
     >
 

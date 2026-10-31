@@ -1,17 +1,8 @@
 
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import {  PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import { randomUUID } from "crypto";
-
-const s3 = new S3Client({
-  region: process.env.S3_REGION, 
-  endpoint: process.env.S3_ENDPOINT, 
-  credentials: {
-    accessKeyId: process.env.S3_ACCESS_KEY_ID!,
-    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY!,
-  },
-  forcePathStyle: true, 
-});
+import s3 from "@/database/lib/storage";
 
 const TARGET_WIDTHS = [384, 640, 1080, 1920];
 
@@ -20,8 +11,6 @@ const TARGET_WIDTHS = [384, 640, 1080, 1920];
   
   const imageId = randomUUID();
   const inputBuffer = Buffer.from(await file.arrayBuffer());
-  const metadata = await sharp(inputBuffer).metadata();
-
   await Promise.all(
     TARGET_WIDTHS.map(async (width) => {
       const buffer = await sharp(inputBuffer)

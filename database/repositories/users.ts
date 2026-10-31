@@ -1,4 +1,4 @@
-import prisma from "../lib/prisma";
+import prisma from "../prisma/prisma";
 import type { Prisma } from "@/database/generated/prisma/client";
 
 /**

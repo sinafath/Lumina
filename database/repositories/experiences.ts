@@ -1,4 +1,4 @@
-import prisma from "../lib/prisma";
+import prisma from "../prisma/prisma";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
 
 function experienceInclude(language?: Language) {
