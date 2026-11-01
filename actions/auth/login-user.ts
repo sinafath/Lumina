@@ -3,17 +3,31 @@
 import { verifyPassword } from "@/database/lib/password";
 import { createSession } from "@/database/lib/session";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 
+// 1. Define login schema
+const loginSchema = z.object({
+email: z.string().email({ message: "Invalid email format" }),
+  password: z.string().min(1, "Password is required"),
+});
 
 export async function loginUserAction(formData: FormData) {
-  const email = formData.get("email") as string;
-  const password = formData.get("password") as string;
+  // 2. Extract and validate raw data with Zod
+  const rawData = {
+    email: formData.get("email"),
+    password: formData.get("password"),
+  };
 
-  if (!email || !password) {
-    return { error: "Email and password are required" };
+  const result = loginSchema.safeParse(rawData);
+
+  if (!result.success) {
+    const errorMessage = result.error.message || "Invalid input data";
+    return { error: errorMessage };
   }
 
-  // 1. Find user by email in your database
+  const { email, password } = result.data;
+
+  // 3. Find user by email in your database
   // const user = await db.user.findUnique({ where: { email } });
   // if (!user || !user.passwordHash) {
   //   return { error: "Invalid credentials" };

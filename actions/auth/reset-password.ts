@@ -5,9 +5,6 @@ import { sendPasswordResetEmail } from "@/database/lib/email";
  import { redirect }from "next/navigation";
 import { createPasswordResetToken, verifyPasswordResetToken } from "@/database/lib/session";
 
-/**
- * Step 1: Request Password Reset (Sends Email)
- */
 export async function requestPasswordResetAction(formData: FormData) {
   const email = (formData.get("email") as string)?.trim().toLowerCase();
 
@@ -15,13 +12,11 @@ export async function requestPasswordResetAction(formData: FormData) {
     return { error: "Email is required" };
   }
 
-  // 1. Find user in database (مثال تستی)
   const fakeUser = {
     id: "usr_123456",
     email: email,
   };
 
-  // 2. ساخت توکن ۱۵ دقیقه‌ای با استفاده از تابع فایل سشن
   const resetToken = await createPasswordResetToken({
     userId: fakeUser.id,
     email: fakeUser.email,
@@ -29,7 +24,6 @@ export async function requestPasswordResetAction(formData: FormData) {
 
   const resetLink = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reset-password?token=${resetToken}`;
 
-  // 3. ارسال ایمیل با Nodemailer
   const emailResult = await sendPasswordResetEmail({
     to: fakeUser.email,
     resetLink,
@@ -45,9 +39,6 @@ export async function requestPasswordResetAction(formData: FormData) {
   };
 }
 
-/**
- * Step 2: Reset Password (Updates Database with New Argon2 Hash)
- */
 export async function resetPasswordAction(formData: FormData) {
   const token = formData.get("token") as string;
   const newPassword = formData.get("password") as string;
@@ -65,7 +56,6 @@ export async function resetPasswordAction(formData: FormData) {
     return { error: "Passwords do not match" };
   }
 
-  // 1. اعتبارسنجی توکن با تابع فایل سشن
   const payload = await verifyPasswordResetToken(token);
 
   if (!payload || !payload.userId) {
