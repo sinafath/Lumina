@@ -1,12 +1,17 @@
 "use server";
 
 import { verifyPassword } from "@/database/lib/password";
+import { createSession } from "@/database/lib/session";
+import { redirect } from "next/navigation";
 
-// import { db } from "@/database";
 
 export async function loginUserAction(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
+
+  if (!email || !password) {
+    return { error: "Email and password are required" };
+  }
 
   // 1. Find user by email in your database
   // const user = await db.user.findUnique({ where: { email } });
@@ -15,15 +20,24 @@ export async function loginUserAction(formData: FormData) {
   // }
 
   // Simulating user fetched from database:
-  const fakeDbHash = "$argon2id$v=19$m=19456,t=2,p=1$someSaltString$someHashedData";
+  const fakeUser = {
+    id: "usr_123456",
+    email: email,
+    role: "user",
+    passwordHash: "$argon2id$v=19$m=19456,t=2,p=1$someSaltString$someHashedData",
+  };
 
-  // 2. Compare the plaintext password with the stored hash
-  const isValid = await verifyPassword(fakeDbHash, password);
+  const isValid = await verifyPassword(fakeUser.passwordHash, password);
 
   if (!isValid) {
     return { error: "Invalid credentials" };
   }
 
-  // 3. Password matched! Proceed to create session cookie using jose...
-  return { success: true };
+  await createSession({
+    userId: fakeUser.id,
+    email: fakeUser.email,
+    role: fakeUser.role,
+  });
+
+  redirect("/profile");
 }

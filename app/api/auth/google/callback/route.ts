@@ -1,7 +1,18 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-import { SignJWT} from "jose"; // We use this to sign the cookie
 import google from "@/database/lib/google";
+import { createSession } from "@/database/lib/session";
+
+interface GoogleUserInfo {
+  sub: string;           // Google's unique permanent subject identifier
+  email: string;
+  email_verified: boolean;
+  name?: string;
+  picture?: string;
+  given_name?: string;
+  family_name?: string;
+}
+
 
 export async function GET(req: NextRequest) {
   const url = req.nextUrl;
@@ -12,45 +23,37 @@ export async function GET(req: NextRequest) {
   const storedState = cookieStore.get("google_oauth_state")?.value;
   const storedCodeVerifier = cookieStore.get("google_code_verifier")?.value;
 
+  // 1. Validation
   if (!code || !state || !storedState || state !== storedState) {
     return new NextResponse("Invalid state or code", { status: 400 });
   }
 
   try {
-    // 1. Validate the code (Arctic)
+    // 2. Validate Authorization Code
     const tokens = await google.validateAuthorizationCode(code, storedCodeVerifier!);
     
-    // 2. Fetch User Data
+    // 3. Fetch User Data (FIXED: Added the actual accessToken here)
     const googleUserResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
-      headers: { Authorization: `Bearer ${tokens.accessToken}` }
+      headers: { Authorization: `Bearer ${tokens.accessToken()}` } 
     });
-    const googleUser = await googleUserResponse.json();
-
-    // 3. HERE IS WHERE SESSION_SECRET IS USED
-    // We create a "signed" session token (JWT)
-    const secret = new TextEncoder().encode(process.env.SESSION_SECRET);
     
-    const sessionToken = await new SignJWT({ 
-        email: googleUser.email,
-        sub: googleUser.sub // Unique Google ID
-    })
-      .setProtectedHeader({ alg: "HS256" })
-      .setIssuedAt()
-      .setExpirationTime("24h")
-      .sign(secret); // <--- BOOM. Using the secret here.
+    if (!googleUserResponse.ok) throw new Error("Failed to fetch user");
+    const googleUser:GoogleUserInfo = await googleUserResponse.json();
 
-    // 4. Set the cookie
-    cookieStore.set("session", sessionToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24, // 24 hours
-      path: "/"
+    // 4. Create Session (using your shared utility!)
+    await createSession({
+      userId: googleUser.sub, // Google's unique ID
+      email: googleUser.email,
     });
+
+    // 5. Cleanup: Delete OAuth cookies so they aren't reused
+    cookieStore.delete("google_oauth_state");
+    cookieStore.delete("google_code_verifier");
 
     return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
 
   } catch (e) {
+    console.error("OAuth Callback Error:", e);
     return new NextResponse("Failed to validate code", { status: 500 });
   }
 }
