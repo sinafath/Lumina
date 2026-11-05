@@ -1,8 +1,8 @@
 "use client";
 
-import { useVideo } from "@/ui/components/Video";
+import { useVideo } from "@/ui/features/Video";
 import RoundButton from "./RoundButton";
-import { Polygon } from "../Icons";
+import { Polygon } from "../../components/Icons";
 
 function VideoPlayButton() {
     const { toggle, isPlaying } = useVideo();

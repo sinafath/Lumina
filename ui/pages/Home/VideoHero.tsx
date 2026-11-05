@@ -1,5 +1,5 @@
 
-import { Video, VideoProvider,VideoPlayButton } from "@/ui/components/Video";
+import { Video, VideoProvider,VideoPlayButton } from "@/ui/features/Video";
 import { VideoControl, VideoColumn, VideoFrame } from "@/ui/styles/Home/VideoHero";
 
 function VideoHero() {
