@@ -1,10 +1,9 @@
-export { default as Header } from "./Header/Header";
+export { default as Header } from "./Header";
 export { default as Footer } from "./Footer/Footer";
 export { default as Links } from "./Footer/Links";
-export { default as LayoutShell } from "./LayoutShell";
-export { default as Main } from "./Main/Main";
+export { default as Main } from "./Main";
 export { default as HostForm } from "./Footer/HostForm";
-export { default as SideBar } from "./LeftSidebar/LeftSideBar";
+export { default as Aside } from "./Aside/Aside";
 
 
 

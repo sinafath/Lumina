@@ -1,0 +1,10 @@
+html, body{
+  height: 100% ;
+}
+.layout{
+    height: 100%;
+}
+
+.footer{
+  display: none;
+}

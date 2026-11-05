@@ -1,4 +1,7 @@
 import {
+    CheckoutSidebar,
+    CheckoutSummaryTable,
+    CheckoutContinueCard,
     CarouselFrame,
     DetailArticle,
     DetailSectionContainer,
@@ -7,18 +10,16 @@ import {
     H2,
     Image,
     CheckoutExperience,
-    CheckoutImageViewport, SideBarMain
+    CheckoutImageViewport,Section
 } from "@/ui/pages/Checkout";
-import SidebarDetails from "@/ui/pages/Checkout/SidebarDetails";
-import { ArrowButton } from "@/ui/styles/Home/Hero";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function SearchPage() {
     const { dictionary } = await getCurrentDictionary();
     return (
         <CheckoutExperience>
-            <SidebarDetails />
-            <SideBarMain className="lg:gap-0">
+            <CheckoutSidebar />
+            <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false} >
                         <CarouselFrame>
@@ -35,11 +36,12 @@ async function SearchPage() {
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>{dictionary["checkout.paymentMethod"]}</H2>
-                        <ArrowButton>{dictionary["common.submit"]}</ArrowButton>
+                        <H2>{dictionary["experience.title"]}</H2>
+                        <CheckoutSummaryTable />
                     </DetailArticle>
                 </DetailSectionContainer>
-            </SideBarMain>
+                <CheckoutContinueCard />
+            </Section>
         </CheckoutExperience>
     );
 }

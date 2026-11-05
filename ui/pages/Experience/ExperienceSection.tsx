@@ -27,7 +27,7 @@ const experiences = [
     },
 ];
 
-async function ExperienceSection() {
+async function ExperienceMoreSection() {
         const { dictionary } = await getCurrentDictionary();
 
     return (
@@ -65,4 +65,4 @@ async function ExperienceSection() {
     );
 }
 
-export default ExperienceSection
+export default ExperienceMoreSection

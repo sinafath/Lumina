@@ -15,17 +15,17 @@ type SideBarProps = {
 };
 
 async function SideBar() {
-        const { dictionary } = await getCurrentDictionary();
-    
+    const { dictionary } = await getCurrentDictionary();
+
     return (
         <SearchPanelContainer isOpen={true}
             className={"xl:flex-col border-t gap-4  bg-transparent xl:gap-5 lg:flex-col"}>
-                <div className="flex flex-col gap-1">
-            <h2 className="text-2xl text-white md:text-[1.75rem]">{dictionary["experience.title"]}</h2>
-            <DetailsRow>
-                <Rating>★ 4.98 (33)</Rating>
-                <p className="text-gray-400">{dictionary["experience.fromPrice"]}</p>
-            </DetailsRow>
+            <div className="flex flex-col gap-1">
+                <h2 className="text-2xl text-white md:text-[1.75rem]">{dictionary["experience.title"]}</h2>
+                <DetailsRow>
+                    <Rating>★ 4.98 (33)</Rating>
+                    <p className="text-gray-400">{dictionary["experience.fromPrice"]}</p>
+                </DetailsRow>
             </div>
             <Inputs>
                 {[dictionary["common.when"], dictionary["common.guests"]].map((label) => (

@@ -1,19 +1,19 @@
 import type { ReactNode } from "react";
 import { cn } from "@/ui/lib/utils";
 
-type SideBarMainProps = {
+type SideBarContainerProps = {
 	children?: ReactNode;
 	className?: string;
 };
 
- function SideBarMain({
+ function Main({
 	children,
 	className,
-}: SideBarMainProps) {
+}: SideBarContainerProps) {
 	return (
 		<main
 			className={cn(
-				"flex w-full flex-col gap-4 xl:flex-[2_1_0%]",
+				"flex w-full flex-col items-center gap-5 xl:flex-row xl:items-start xl:py-5",
 				className,
 			)}
 		>
@@ -22,4 +22,5 @@ type SideBarMainProps = {
 	);
 }
 
-export default SideBarMain
+
+export default Main

@@ -1,7 +1,7 @@
-import { Footer, Links } from "@/ui/components/Layout";
-import Empty from "@/ui/components/Empty";
 import CheckoutProgressSteps from "@/ui/pages/Checkout/CheckoutProgressSteps";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import "@/ui/components/Layout/Footer/footer.css";
+import "./style.css";
 
 export default async function Layout({ children }: LayoutProps<"/[lang]">) {
   const { dictionary } = await getCurrentDictionary();
@@ -11,13 +11,9 @@ export default async function Layout({ children }: LayoutProps<"/[lang]">) {
     dictionary["checkout.payment"],
   ];
   return (
-    <>
+    <main className="w-full">
       <CheckoutProgressSteps steps={checkoutSteps} />
       {children}
-      <Footer>
-        <Links />
-        <Empty />
-      </Footer>
-    </>
+    </main>
   );
 }

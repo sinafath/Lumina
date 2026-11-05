@@ -1,14 +1,14 @@
 import type { ReactNode } from "react";
 import { cn } from "@/ui/lib/utils";
 
-type SideBarProps = {
+type AsideProps = {
 	children?: ReactNode;
 	className?: string;
 };
 
- function SideBar({ children, className }: SideBarProps) {
+ function Aside({ children, className }: AsideProps) {
 	return (
-		<nav
+		<aside
 			className={cn(
 				`w-full xl:flex-[1_1_0%]
 				 md:flex md:flex-row xl:flex-col
@@ -18,8 +18,8 @@ type SideBarProps = {
 			)}
 		>
 			{children}
-		</nav>
+		</aside>
 	);
 }
 
-export default SideBar
+export default Aside

@@ -1,5 +1,5 @@
 
-import { SideBar } from "@/ui/components/Layout";
+import { Aside } from "@/ui/components/Layout";
 import SearchPanelContainer from "@/ui/features/SearchForm/SearchPanelContainer";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
@@ -8,8 +8,8 @@ import ArrowButton from "@/ui/components/Buttons";
 function CheckoutSidebar({
     className = "",
     ...props
-}: ComponentProps<typeof SideBar>) {
-    return <SideBar className={cn("md:mt-0", className)} {...props} />;
+}: ComponentProps<typeof Aside>) {
+    return <Aside className={cn("md:mt-0", className)} {...props} />;
 }
 
 function CheckoutSidebarPanel({

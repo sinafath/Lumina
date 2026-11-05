@@ -1,4 +1,3 @@
-import { Input, Textarea } from "@/ui/components/Input";
 import {
     CarouselFrame,
     DetailArticle,
@@ -8,9 +7,10 @@ import {
     H2,
     Image,
     CheckoutExperience,
-    CheckoutImageViewport, SideBarMain
+    CheckoutImageViewport,
+    Section
 } from "@/ui/pages/Checkout";
-import SidebarDetails from "@/ui/pages/Checkout/SidebarDetails";
+import AsideDetails from "@/ui/pages/Checkout/AsideDetails";
 import { ArrowButton } from "@/ui/styles/Home/Hero";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
@@ -18,8 +18,8 @@ async function SearchPage() {
     const { dictionary } = await getCurrentDictionary();
     return (
         <CheckoutExperience>
-            <SidebarDetails />
-            <SideBarMain className="lg:gap-0">
+            <AsideDetails />
+            <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false} >
                         <CarouselFrame>
@@ -36,21 +36,11 @@ async function SearchPage() {
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>{dictionary["checkout.guestInformation"]}</H2>
-                        <form className="flex flex-col gap-5">
-                            {[
-                                dictionary["checkout.firstName"],
-                                dictionary["checkout.lastName"],
-                                dictionary["checkout.phoneNumber"],
-                            ].map((label) => (
-                                <Input key={label} placeholder={label} />
-                            ))}
-                            <Textarea placeholder={dictionary["checkout.specialRequests"]} />
-                            <ArrowButton>{dictionary["common.submit"]}</ArrowButton>
-                        </form>
+                        <H2>{dictionary["checkout.paymentMethod"]}</H2>
+                        <ArrowButton>{dictionary["common.submit"]}</ArrowButton>
                     </DetailArticle>
                 </DetailSectionContainer>
-            </SideBarMain>
+            </Section>
         </CheckoutExperience>
     );
 }

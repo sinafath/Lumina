@@ -1,3 +1,4 @@
+import { Main } from "@/ui/components/Layout";
 import {
     AsSeenIn, ExperienceSection,
     FeaturedExperienceSection, Hero,
@@ -8,7 +9,7 @@ import {
 
  function HomePage() {
     return (
-        <>
+        <Main>
             <section className="col w-full">
                 <Hero image={<ImageHero />}>
                     <SearchPanel />
@@ -22,7 +23,7 @@ import {
                 <Testimonial />
                 <TrustFeature />
             </div>
-        </>
+        </Main>
     );
 }
 

@@ -2,16 +2,22 @@
 
 import { verifyPassword } from "@/database/lib/password";
 import { createSession } from "@/database/lib/session";
+import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import {type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-// 1. Define login schema
-const loginSchema = z.object({
-email: z.string().email({ message: "Invalid email format" }),
-  password: z.string().min(1, "Password is required"),
-});
+const createLoginSchema = (dictionary: Dictionary) =>
+  z.object({
+    email: z.email({ message: dictionary["auth.error.invalidEmail"] }),
+    password: z.string().min(1, dictionary["auth.error.passwordRequired"]),
+  });
 
 export async function loginUserAction(formData: FormData) {
+  const {dictionary} = await getCurrentActionDictionary();
+
+  const loginSchema = createLoginSchema(dictionary);
+
   // 2. Extract and validate raw data with Zod
   const rawData = {
     email: formData.get("email"),
@@ -21,7 +27,8 @@ export async function loginUserAction(formData: FormData) {
   const result = loginSchema.safeParse(rawData);
 
   if (!result.success) {
-    const errorMessage = result.error.message || "Invalid input data";
+    const errorMessage =
+      result.error.issues[0]?.message || dictionary["auth.error.invalidInput"];
     return { error: errorMessage };
   }
 
@@ -44,7 +51,7 @@ export async function loginUserAction(formData: FormData) {
   const isValid = await verifyPassword(fakeUser.passwordHash, password);
 
   if (!isValid) {
-    return { error: "Invalid credentials" };
+    return { error: dictionary["auth.error.invalidCredentials"] };
   }
 
   await createSession({
@@ -55,3 +62,5 @@ export async function loginUserAction(formData: FormData) {
 
   redirect("/profile");
 }
+
+export default loginUserAction;

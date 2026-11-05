@@ -133,8 +133,23 @@ export const messages = {
         "checkout.detailsCompleted": "Details completed",
         "checkout.paymentCompleted": "Payment completed",
         "date.gregory": "gregory ",
-        "date.persian": " persian"
-
+        "date.persian": " persian",
+        "auth.error.invalidEmail": "Invalid email format",
+        "auth.error.passwordRequired": "Password is required",
+        "auth.error.invalidInput": "Invalid input data",
+        "auth.error.invalidCredentials": "Invalid credentials",
+        "auth.error.passwordMin": "Password must be at least 8 characters long",
+        "auth.error.passwordUppercase": "Password must contain at least one uppercase letter (A-Z)",
+        "auth.error.passwordLowercase": "Password must contain at least one lowercase letter (a-z)",
+        "auth.error.passwordNumber": "Password must contain at least one number (0-9)",
+        "auth.error.passwordSpecial": "Password must contain at least one special character (e.g. @$!%*?&#)",
+        "auth.success.register": "Registration successful",
+        "auth.error.emailRequired": "Email is required",
+        "auth.error.sendResetEmailFailed": "Failed to send reset email. Please try again later.",
+        "auth.success.resetEmailSent": "If that email is registered, instructions have been sent to your inbox.",
+        "auth.error.missingResetToken": "Missing reset token",
+        "auth.error.passwordsDoNotMatch": "Passwords do not match",
+        "auth.error.invalidOrExpiredToken": "Reset link is invalid or has expired."
     }
     ,
     fa: {
@@ -273,7 +288,21 @@ export const messages = {
         "checkout.paymentCompleted": "پرداخت تکمیل شد",
         "date.gregory": "میلادی ",
         "date.persian": "شمسی ",
-
-
+        "auth.error.invalidEmail": "فرمت ایمیل نامعتبر است",
+        "auth.error.passwordRequired": "رمز عبور الزامی است",
+        "auth.error.invalidInput": "اطلاعات ورودی نامعتبر است",
+        "auth.error.invalidCredentials": "اطلاعات ورود نامعتبر است",
+        "auth.error.passwordMin": "رمز عبور باید حداقل ۸ کاراکتر باشد",
+        "auth.error.passwordUppercase": "رمز عبور باید حداقل شامل یک حرف بزرگ انگلیسی (A-Z) باشد",
+        "auth.error.passwordLowercase": "رمز عبور باید حداقل شامل یک حرف کوچک انگلیسی (a-z) باشد",
+        "auth.error.passwordNumber": "رمز عبور باید حداقل شامل یک عدد (0-9) باشد",
+        "auth.error.passwordSpecial": "رمز عبور باید حداقل شامل یک کاراکتر ویژه (مانند @$!%*?&#) باشد",
+        "auth.success.register": "ثبت‌نام با موفقیت انجام شد",
+        "auth.error.emailRequired": "ایمیل الزامی است",
+        "auth.error.sendResetEmailFailed": "ارسال ایمیل بازیابی ناموفق بود. لطفاً بعداً دوباره تلاش کنید.",
+        "auth.success.resetEmailSent": "در صورت ثبت بودن این ایمیل، دستورالعمل به صندوق ورودی شما ارسال شد.",
+        "auth.error.missingResetToken": "توکن بازیابی وجود ندارد",
+        "auth.error.passwordsDoNotMatch": "رمزهای عبور یکسان نیستند",
+        "auth.error.invalidOrExpiredToken": "لینک بازیابی نامعتبر است یا منقضی شده است."
     }
 }

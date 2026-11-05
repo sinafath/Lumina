@@ -1,0 +1,12 @@
+.host-form{
+    visibility: hidden;
+}
+
+@media (max-width: 1024px) {
+  .host-form {
+    display: none;
+  }
+    .footer{
+    margin-top:1rem
+  }
+}

@@ -1,7 +1,5 @@
+import { Input, Textarea } from "@/ui/components/Input";
 import {
-    CheckoutSidebar,
-    CheckoutSummaryTable,
-    CheckoutContinueCard,
     CarouselFrame,
     DetailArticle,
     DetailSectionContainer,
@@ -10,16 +8,19 @@ import {
     H2,
     Image,
     CheckoutExperience,
-    CheckoutImageViewport,SideBarMain
+    CheckoutImageViewport,
+    Section 
 } from "@/ui/pages/Checkout";
+import AsideDetails from "@/ui/pages/Checkout/AsideDetails";
+import { ArrowButton } from "@/ui/styles/Home/Hero";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
-async function SearchPage() {
+async function DetailPage() {
     const { dictionary } = await getCurrentDictionary();
     return (
         <CheckoutExperience>
-            <CheckoutSidebar />
-            <SideBarMain className="lg:gap-0">
+            <AsideDetails />
+            <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false} >
                         <CarouselFrame>
@@ -36,14 +37,23 @@ async function SearchPage() {
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>{dictionary["experience.title"]}</H2>
-                        <CheckoutSummaryTable />
+                        <H2>{dictionary["checkout.guestInformation"]}</H2>
+                        <form className="flex flex-col gap-5">
+                            {[
+                                dictionary["checkout.firstName"],
+                                dictionary["checkout.lastName"],
+                                dictionary["checkout.phoneNumber"],
+                            ].map((label) => (
+                                <Input key={label} placeholder={label} />
+                            ))}
+                            <Textarea placeholder={dictionary["checkout.specialRequests"]} />
+                            <ArrowButton>{dictionary["common.submit"]}</ArrowButton>
+                        </form>
                     </DetailArticle>
                 </DetailSectionContainer>
-                <CheckoutContinueCard />
-            </SideBarMain>
+            </Section>
         </CheckoutExperience>
     );
 }
 
-export default SearchPage;
+export default DetailPage;

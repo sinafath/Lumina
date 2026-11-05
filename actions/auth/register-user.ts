@@ -1,24 +1,29 @@
 "use server";
 
+import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { hashPassword } from "@/database/lib/password";
+import { getDictionary, type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { z } from "zod";
 
-// 1. Define schema with strong password validation
-const registerSchema = z.object({
-  email: z.email("Invalid email format"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters long")
-    .regex(/[A-Z]/, "Password must contain at least one uppercase letter (A-Z)")
-    .regex(/[a-z]/, "Password must contain at least one lowercase letter (a-z)")
-    .regex(/[0-9]/, "Password must contain at least one number (0-9)")
-    .regex(
-      /[^A-Za-z0-9]/,
-      "Password must contain at least one special character (e.g. @$!%*?&#)"
-    ),
-});
+const createRegisterSchema = (dictionary: Dictionary) =>
+  z.object({
+    email: z.email(dictionary["auth.error.invalidEmail"]),
+    password: z
+      .string()
+      .min(8, dictionary["auth.error.passwordMin"])
+      .regex(/[A-Z]/, dictionary["auth.error.passwordUppercase"])
+      .regex(/[a-z]/, dictionary["auth.error.passwordLowercase"])
+      .regex(/[0-9]/, dictionary["auth.error.passwordNumber"])
+      .regex(
+        /[^A-Za-z0-9]/,
+        dictionary["auth.error.passwordSpecial"]
+      ),
+  });
 
 export async function registerUserAction(formData: FormData) {
+  const {dictionary} = await getCurrentActionDictionary();
+  const registerSchema = createRegisterSchema(dictionary);
+
   const rawData = {
     email: formData.get("email"),
     password: formData.get("password"),
@@ -27,7 +32,8 @@ export async function registerUserAction(formData: FormData) {
   const result = registerSchema.safeParse(rawData);
 
   if (!result.success) {
-    const errorMessage = result.error.message || "Invalid input data";
+    const errorMessage =
+      result.error.issues[0]?.message || dictionary["auth.error.invalidInput"];
     return { error: errorMessage };
   }
 
@@ -42,5 +48,7 @@ export async function registerUserAction(formData: FormData) {
   //   },
   // });
 
-  return { success: true, message: "Registration successful" };
+  return { success: true, message: dictionary["auth.success.register"] };
 }
+
+export default registerUserAction;

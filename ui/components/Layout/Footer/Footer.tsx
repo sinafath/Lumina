@@ -8,7 +8,7 @@ type FooterProps = {
 
 function Footer({ children, className = "" }: FooterProps) {
 	return (
-		<footer className={cn("flex flex-col gap-5 w-full xl:flex-row", className)}>
+		<footer className={cn("footer flex flex-col gap-5 w-full xl:flex-row", className)}>
 			{children}
 		</footer>
 	);

@@ -1,13 +1,14 @@
 
 import { CardDetails, CardImage, DetailsRow, Rating } from "@/ui/components/Card";
-import {SideBar} from "@/ui/components/Layout";
+import {Aside} from "@/ui/components/Layout";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import {
     OptionsButton,
-    SearchButton,LeftSideBarContainer, LeftSideBarMain
+    SearchButton, Main, Section
 } from "@/ui/pages/Search";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import "@/ui/components/Layout/Footer/footer.css";
 
 const experiences = [
     {
@@ -55,12 +56,12 @@ const experiences = [
     };
 
     return (
-        <LeftSideBarContainer>
-            <SideBar>
+        <Main>
+            <Aside>
                 <SearchButton labels={searchLabels} />
                 <OptionsButton labels={optionsLabels} />
-            </SideBar>
-            <LeftSideBarMain className="md:grid md:grid-cols-2" >
+            </Aside>
+            <Section className="md:grid md:grid-cols-2" >
                 {experiences.map(({ title, details, price, image,
                  rating }, key) => (
                     <article className="border w-full border-gray-400" key={key}>
@@ -77,8 +78,8 @@ const experiences = [
                         <CardImage src={image} alt={title} />
                     </article>
                 ))}
-            </LeftSideBarMain>
-        </LeftSideBarContainer>
+            </Section>
+        </Main>
     );
 }
 

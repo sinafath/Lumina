@@ -13,7 +13,7 @@ import {
 } from "@/ui/styles/Checkout/Sidebar";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
-async function SidebarDetails() {
+async function AsideDetails() {
   const { dictionary } = await getCurrentDictionary();
   return (
     <CheckoutSidebarContainer>
@@ -41,4 +41,4 @@ async function SidebarDetails() {
   );
 }
 
-export default SidebarDetails;
+export default AsideDetails;
