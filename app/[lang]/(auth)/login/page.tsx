@@ -20,14 +20,9 @@ async function LoginPage() {
             </div>
         </div>
         <div className="flex w-full sm:w-95 p-3 sm:p-4 flex-col z-10 items-start gap-5 shrink-0 border-t sm:border border-[#AAA] bg-[#000]">
-            <div className="flex flex-col items-start gap-1 sm:gap-2 w-fit">
                 <p className="text-[#FFF] font-googleSans text-[28px] w-fit">
                     Sign in to Lumina
                 </p>
-                <p className="text-[#D5D5D5] font-googleSans text-base">
-                    Access your bookings, wishlist, and curated recommendations
-                </p>
-            </div>
             <div className="flex flex-col items-start gap-3 sm:gap-4 w-full">
                 <div className="flex flex-col items-start gap-2 sm:gap-3 w-full">
                     <div className="flex pb-2 flex-col items-start gap-5 w-full">
