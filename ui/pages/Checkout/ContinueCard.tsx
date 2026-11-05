@@ -13,12 +13,17 @@ import {
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function ContinueCard() {
-  const { dictionary } = await getCurrentDictionary();
+  const {
+    dictionary: {
+      checkout: { total, cancellation, continue: continueLabel },
+    },
+  } = await getCurrentDictionary();
+
   return (
     <Card>
       <TotalRow>
         <TotalLabelContainer>
-          <TotalLabel>{dictionary["checkout.total"]}</TotalLabel>
+          <TotalLabel>{total}</TotalLabel>
         </TotalLabelContainer>
         <TotalValueContainer>
           <TotalValue>€5,700</TotalValue>
@@ -26,12 +31,15 @@ async function ContinueCard() {
       </TotalRow>
       <Details>
         <CancellationText>
-          {dictionary["checkout.cancellation"]}
+          {cancellation}
         </CancellationText>
         <ActionContainer>
           <ArrowButton
             theme="outline"
-            fullWidth>{dictionary["checkout.continue"]}</ArrowButton>
+            fullWidth
+          >
+            {continueLabel}
+          </ArrowButton>
         </ActionContainer>
       </Details>
     </Card>

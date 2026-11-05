@@ -38,7 +38,12 @@ const testimonials = [
 ];
 
 async function Timeline() {
-    const { dictionary } = await getCurrentDictionary();
+    const {
+        dictionary: {
+            experience: { transferDescription },
+        },
+    } = await getCurrentDictionary();
+
     return (
         <FeatureSection>
             <CarouselProviderServer>     
@@ -49,7 +54,7 @@ async function Timeline() {
                             {testimonials.map(({ name }) => (
                                 <TimeLineCard key={name}>
                                     <H3>18:30</H3>
-                                    <Description>{dictionary["experience.transferDescription"]}</Description>
+                                    <Description>{transferDescription}</Description>
                                 </TimeLineCard>
                             ))}
                         </CarouselContent>
@@ -62,7 +67,5 @@ async function Timeline() {
         </FeatureSection>
     );
 }
-
-
 
 export default Timeline;

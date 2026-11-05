@@ -2,43 +2,50 @@
 
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { hashPassword } from "@/database/lib/password";
-import { getDictionary, type Dictionary } from "@/ui/lib/i18n/dictionaries";
+import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { z } from "zod";
 
-const createRegisterSchema = (dictionary: Dictionary) =>
+type AuthErrorDict = Dictionary["auth"]["error"];
+
+const createRegisterSchema = ({
+  emailRequired,
+  invalidEmail,
+  passwordRequired,
+  passwordMin,
+  passwordUppercase,
+  passwordLowercase,
+  passwordNumber,
+  passwordSpecial,
+}: AuthErrorDict) =>
   z.object({
-    email: z.email(dictionary["auth.error.invalidEmail"]),
+    email: z
+      .string({ error: emailRequired })
+      .min(1, emailRequired)
+      .email(invalidEmail),
     password: z
-      .string()
-      .min(8, dictionary["auth.error.passwordMin"])
-      .regex(/[A-Z]/, dictionary["auth.error.passwordUppercase"])
-      .regex(/[a-z]/, dictionary["auth.error.passwordLowercase"])
-      .regex(/[0-9]/, dictionary["auth.error.passwordNumber"])
-      .regex(
-        /[^A-Za-z0-9]/,
-        dictionary["auth.error.passwordSpecial"]
-      ),
+      .string({ error: passwordRequired })
+      .min(8, passwordMin)
+      .regex(/[A-Z]/, passwordUppercase)
+      .regex(/[a-z]/, passwordLowercase)
+      .regex(/[0-9]/, passwordNumber)
+      .regex(/[^A-Za-z0-9]/, passwordSpecial),
   });
-
 export async function registerUserAction(formData: FormData) {
-  const {dictionary} = await getCurrentActionDictionary();
-  const registerSchema = createRegisterSchema(dictionary);
-
+  const { dictionary: { auth: { error, success } } } = await getCurrentActionDictionary();
+  const registerSchema = createRegisterSchema(error);
   const rawData = {
     email: formData.get("email"),
     password: formData.get("password"),
   };
-
   const result = registerSchema.safeParse(rawData);
 
   if (!result.success) {
     const errorMessage =
-      result.error.issues[0]?.message || dictionary["auth.error.invalidInput"];
+      result.error.issues[0]?.message || error.invalidInput;
     return { error: errorMessage };
   }
 
   const { email, password } = result.data;
-
   const passwordHash = await hashPassword(password);
 
   // await db.user.create({
@@ -48,7 +55,7 @@ export async function registerUserAction(formData: FormData) {
   //   },
   // });
 
-  return { success: true, message: dictionary["auth.success.register"] };
+  return { success: true, message: success.register };
 }
 
 export default registerUserAction;

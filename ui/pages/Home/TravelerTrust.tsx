@@ -3,15 +3,20 @@ import { Count, Message } from "../../styles/Home/TravelerTrust";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function TravelerTrustMessage() {
-    const { dictionary } = await getCurrentDictionary();
+    const {
+        dictionary: {
+            home: { numberOfTrusted, travelers, trustedBy },
+        },
+
+    } = await getCurrentDictionary();
+
     return (
         <Message>
             <ParagraphSmall>
-                {dictionary["home.trustedBy"]} <Count>{dictionary["home.numberOfTrusted"]}</Count>{" "}
-                {dictionary["home.travelers"]}
+                {trustedBy} <Count>{numberOfTrusted}</Count> {travelers}
             </ParagraphSmall>
         </Message>
     );
 }
 
-export default TravelerTrustMessage
+export default TravelerTrustMessage;

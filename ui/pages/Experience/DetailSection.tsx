@@ -22,7 +22,20 @@ import {
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function DetailSection() {
-    const { dictionary } = await getCurrentDictionary();
+    const {
+        dictionary: {
+            common: { image3 },
+            experience: {
+                title,
+                locationDuration,
+                discoverCopy,
+                remainingCopy,
+                more,
+                less,
+            },
+        },
+    } = await getCurrentDictionary();
+
     return (
         <DetailSectionContainer>
             <GalleryContainer>
@@ -39,7 +52,7 @@ async function DetailSection() {
                                                     src="/Image2.png"
                                                     fill
                                                     objectFit="cover"
-                                                    alt={dictionary["common.image3"]}
+                                                    alt={image3}
                                                 />
                                             </ImageFrame>
                                         </CarouselItem>
@@ -56,14 +69,14 @@ async function DetailSection() {
                 </CarouselProviderServer>
             </GalleryContainer>
             <DetailArticle>
-                <H1>{dictionary["experience.title"]}</H1>
-                <ParagraphSmall>{dictionary["experience.locationDuration"]}</ParagraphSmall>
+                <H1>{title}</H1>
+                <ParagraphSmall>{locationDuration}</ParagraphSmall>
                 <ExperienceDescription
-                    preview={dictionary["experience.discoverCopy"]}
-                    remainingDescription={dictionary["experience.remainingCopy"]}
+                    preview={discoverCopy}
+                    remainingDescription={remainingCopy}
                     labels={{
-                        more: dictionary["experience.more"],
-                        less: dictionary["experience.less"],
+                        more,
+                        less,
                     }}
                 />
             </DetailArticle>

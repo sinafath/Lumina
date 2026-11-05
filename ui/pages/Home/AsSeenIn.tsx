@@ -6,11 +6,16 @@ import { Carousel, CarouselPaginationContainer, CarouselProviderServer } from "@
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function AsSeenIn() {
-    const { dictionary } = await getCurrentDictionary();
+    const {
+        dictionary: {
+            home: { asSeenIn },
+        },
+    } = await getCurrentDictionary();
+
     return (
         <ContainerAsSeenIn>
             <Heading>
-                {dictionary["home.asSeenIn"]}
+                {asSeenIn}
             </Heading>
             <CarouselProviderServer>
                 <Carousel autoPlay={true}>
@@ -33,4 +38,5 @@ async function AsSeenIn() {
         </ContainerAsSeenIn>
     );
 }
-export default AsSeenIn
+
+export default AsSeenIn;

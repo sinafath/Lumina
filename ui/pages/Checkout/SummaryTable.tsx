@@ -1,4 +1,4 @@
-import { getCurrentDictionary, MessageKey } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import {
   Body,
   Label,
@@ -9,39 +9,46 @@ import {
   Cell,
 } from "@/ui/styles/Checkout/SummaryTable";
 
-const summaryRows: { label: MessageKey, value?: MessageKey }[] = [
-  { label: "checkout.location", },
-  { label: "checkout.selectedDate", },
-  { label: "checkout.duration", },
-  { label: "checkout.numberOfGuests" },
-  { label: "checkout.pricePerPerson" },
-  { label: "checkout.subtotal" },
-  { label: "checkout.taxes", value: "checkout.included" },
-];
-
 async function CheckoutSummaryTable() {
-  const { dictionary } = await getCurrentDictionary();
-  const loclaziedRows = summaryRows.map(({ label, value }) => ({
-    label: dictionary[label], value: value ? dictionary[value] : undefined
+  const {
+    dictionary: {
+      checkout: {
+        location,
+        selectedDate,
+        duration,
+        numberOfGuests,
+        pricePerPerson,
+        subtotal,
+        taxes,
+        included,
+      },
+    },
+  } = await getCurrentDictionary();
+  const rows = [
+    { label: location },
+    { label: selectedDate },
+    { label: duration },
+    { label: numberOfGuests },
+    { label: pricePerPerson },
+    { label: subtotal },
+    { label: taxes, value: included },
+  ];
 
-  }))
   return (
     <Table>
       <Body>
-        {loclaziedRows.map((row, index) => (
+        {rows.map((row, index) => (
           <Row
-            key={`${row.label}-${index}`}
+            key={index}
             className={
-              index < summaryRows.length - 1
-                ? "border-b border-b-gray-600"
-                : ""
+              index < rows.length - 1 ? "border-b border-b-gray-600" : ""
             }
           >
             <LabelCell>
               <Label>{row.label}</Label>
             </LabelCell>
             <Cell>
-              <Value>{row.value}</Value>
+              {row.value && <Value>{row.value}</Value>}
             </Cell>
           </Row>
         ))}
@@ -49,4 +56,5 @@ async function CheckoutSummaryTable() {
     </Table>
   );
 }
+
 export default CheckoutSummaryTable;

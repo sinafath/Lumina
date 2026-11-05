@@ -10,18 +10,20 @@ import {
     H2,
     Image,
     CheckoutExperience,
-    CheckoutImageViewport,Section
+    CheckoutImageViewport,
+    Section,
 } from "@/ui/pages/Checkout";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function SearchPage() {
-    const { dictionary } = await getCurrentDictionary();
+    const { dictionary: { common: { image3 }, experience: { title } } } 
+    = await getCurrentDictionary();
     return (
         <CheckoutExperience>
             <CheckoutSidebar />
             <Section className="lg:gap-0">
                 <DetailSectionContainer>
-                    <GalleryContainer borderBottom={false} >
+                    <GalleryContainer borderBottom={false}>
                         <CarouselFrame>
                             <CheckoutImageViewport>
                                 <ImageFrame>
@@ -29,14 +31,14 @@ async function SearchPage() {
                                         src="/Image2.png"
                                         fill
                                         objectFit="cover"
-                                        alt={dictionary["common.image3"]}
+                                        alt={image3}
                                     />
                                 </ImageFrame>
                             </CheckoutImageViewport>
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>{dictionary["experience.title"]}</H2>
+                        <H2>{title}</H2>
                         <CheckoutSummaryTable />
                     </DetailArticle>
                 </DetailSectionContainer>

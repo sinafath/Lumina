@@ -2,18 +2,27 @@ import { Container, HeroTextContent, ContentColumn, ParagraphBig, ArrowButton, H
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function Hero({ children, image }: { children?: React.ReactNode, image?: React.ReactNode }) {
-    const { dictionary } = await getCurrentDictionary();
+    const {
+        dictionary: {
+            home: {
+                discover,
+                experiencesCopy,
+                explore,
+            },
+        },
+    } = await getCurrentDictionary();
+
     return (
         <Container>
             <ContentColumn>
                 {children}
                 <HeroTextContent>
-                    <H1><span className="whitespace-pre-line">{dictionary["home.discover"]}</span></H1>
+                    <H1><span className="whitespace-pre-line">{discover}</span></H1>
                     <ParagraphBig>
-                        {dictionary["home.experiencesCopy"]}
+                        {experiencesCopy}
                     </ParagraphBig>
-                    <ArrowButton size="big" >
-                        {dictionary["home.explore"]}
+                    <ArrowButton size="big">
+                        {explore}
                     </ArrowButton>
                 </HeroTextContent>
             </ContentColumn>

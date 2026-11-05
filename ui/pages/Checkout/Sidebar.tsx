@@ -12,15 +12,20 @@ import {
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function CheckoutSidebar() {
-  const { dictionary } = await getCurrentDictionary();
+  const {
+    dictionary: {
+      checkout: { total },
+      experience: { book },
+    },
+  } = await getCurrentDictionary();
+
   return (
     <CheckoutSidebarContainer>
       <CheckoutSidebarPanel isOpen>
         <CheckoutTotalWrapper>
-          
           <DetailsRow>
             <CheckoutTotalLabelContainer>
-              <CheckoutTotalLabel>{dictionary["checkout.total"]}</CheckoutTotalLabel>
+              <CheckoutTotalLabel>{total}</CheckoutTotalLabel>
             </CheckoutTotalLabelContainer>
             <CheckoutTotalValueContainer>
               <CheckoutTotalValue>€5,700</CheckoutTotalValue>
@@ -28,7 +33,7 @@ async function CheckoutSidebar() {
           </DetailsRow>
         </CheckoutTotalWrapper>
         <CheckoutBookingButton fullWidth>
-          {dictionary["experience.book"]}
+          {book}
         </CheckoutBookingButton>
       </CheckoutSidebarPanel>
     </CheckoutSidebarContainer>

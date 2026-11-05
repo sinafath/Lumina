@@ -28,7 +28,14 @@ const experiences = [
 ];
 
 async function ExperienceMoreSection() {
-        const { dictionary } = await getCurrentDictionary();
+    const {
+        dictionary: {
+            experience: {
+                seeMore,
+                title: experienceTitle,
+            },
+        },
+    } = await getCurrentDictionary();
 
     return (
         <section className="w-full mt-5 lg:mt-0 gap-5 lg:mb-5 xl:flex">
@@ -36,33 +43,31 @@ async function ExperienceMoreSection() {
             <CarouselProviderServer>
                 <Cards className="xl:flex-[2_1_0%]">
                     <SectionHeader className="lg:border-s">
-                        <ParagraphSmall >{dictionary["experience.seeMore"]}</ParagraphSmall>
+                        <ParagraphSmall>{seeMore}</ParagraphSmall>
                         <MoreLink href="/experience/private-sunset-yacht" />
                     </SectionHeader>
-                    <Carousel >
+                    <Carousel>
                         <CarouselContent className=" lg:grid lg:border-s-gray-400 
                         lg:border-s lg:grid-cols-2 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard className="lg:border-s-0" key={key}>
-
                                     <CardImage className="border-t-0" imageClassName="lg:h-90" src={image} alt={title} />
                                     <CardDetails className="pt-0 lg:pt-0">
-                                        <H3>{dictionary["experience.title"]}</H3>
+                                        <H3>{experienceTitle}</H3>
                                         <DetailsRow>
                                             <Metadata>{details}</Metadata>
                                             {rating && <Rating className="text-white">{rating}</Rating>}
                                         </DetailsRow>
                                     </CardDetails>
                                 </CarouselCard>
-                            )
-                            )}
+                            ))}
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-                <Pagination/>
+                <Pagination />
             </CarouselProviderServer>
         </section>
     );
 }
 
-export default ExperienceMoreSection
+export default ExperienceMoreSection;

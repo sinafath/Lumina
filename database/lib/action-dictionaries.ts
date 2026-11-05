@@ -11,6 +11,7 @@ import { cookies } from "next/headers";
   }
   return "en";
 };
+
  const getCurrentActionDictionary = async (): Promise<{
   locale: Locale;
   dictionary: Dictionary;
@@ -21,5 +22,6 @@ import { cookies } from "next/headers";
     dictionary: await getDictionary(currentLocale),
   };
 };
+
 export {getCurrentActionDictionary}
 export default getCurrentLocale;

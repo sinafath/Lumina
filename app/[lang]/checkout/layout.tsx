@@ -1,15 +1,23 @@
+import type { ReactNode } from "react";
 import CheckoutProgressSteps from "@/ui/pages/Checkout/CheckoutProgressSteps";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import "@/ui/components/Layout/Footer/footer.css";
 import "./style.css";
 
-export default async function Layout({ children }: LayoutProps<"/[lang]">) {
-  const { dictionary } = await getCurrentDictionary();
+interface LayoutProps {
+  children: ReactNode;
+  params?: Promise<{ lang: string }>;
+}
+
+export default async function Layout({ children }: LayoutProps) {
+  const { dictionary: { checkout: { review, details, payment } } } = await getCurrentDictionary();
+
   const checkoutSteps = [
-    dictionary["checkout.review"],
-    dictionary["checkout.details"],
-    dictionary["checkout.payment"],
+    review,
+    details,
+    payment,
   ];
+
   return (
     <main className="w-full">
       <CheckoutProgressSteps steps={checkoutSteps} />
