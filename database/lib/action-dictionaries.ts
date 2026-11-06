@@ -5,7 +5,6 @@ import { cookies } from "next/headers";
  const getCurrentLocale = async (): Promise<Locale> => {
   const cookieStore = await cookies();
   const localeCookie = cookieStore.get("NEXT_LOCALE")?.value;
-  
   if (localeCookie && hasLocale(localeCookie)) {
     return localeCookie;
   }

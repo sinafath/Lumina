@@ -7,23 +7,22 @@ import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-const createLoginSchema = (dictionary: Dictionary) =>
+const createLoginSchema = ({
+  emailRequired, invalidEmail, passwordRequired
+}: Dictionary["auth"]["error"]) =>
   z.object({
     email: z
       .string()
-      .min(1, dictionary.auth.error.emailRequired)
-      .email(dictionary.auth.error.invalidEmail),
-    password: z
-      .string()
-      .min(1, dictionary.auth.error.passwordRequired),
+      .min(1, emailRequired)
+      .email({ message: invalidEmail }),
+    password: z.string().min(1, passwordRequired),
   });
 
 export async function loginUserAction(formData: FormData) {
-  const { dictionary } = await getCurrentActionDictionary();
+  const { dictionary: { auth: { error } } } = await getCurrentActionDictionary();
 
-  const loginSchema = createLoginSchema(dictionary);
+  const loginSchema = createLoginSchema(error);
 
-  // 1. Extract and validate raw data with Zod
   const rawData = {
     email: formData.get("email"),
     password: formData.get("password"),
@@ -33,13 +32,12 @@ export async function loginUserAction(formData: FormData) {
 
   if (!result.success) {
     const errorMessage =
-      result.error.issues[0]?.message || dictionary.auth.error.invalidInput;
+      result.error.issues[0]?.message || error.invalidInput;
     return { error: errorMessage };
   }
 
   const { email, password } = result.data;
 
-  // 2. Simulating user fetched from database:
   const fakeUser = {
     id: "usr_123456",
     email: email,
@@ -50,7 +48,7 @@ export async function loginUserAction(formData: FormData) {
   const isValid = await verifyPassword(fakeUser.passwordHash, password);
 
   if (!isValid) {
-    return { error: dictionary.auth.error.invalidCredentials };
+    return { error: error.invalidCredentials };
   }
 
   await createSession({
@@ -61,5 +59,3 @@ export async function loginUserAction(formData: FormData) {
 
   redirect("/profile");
 }
-
-export default loginUserAction;

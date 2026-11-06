@@ -2,20 +2,30 @@
 
 import { hashPassword } from "@/database/lib/password";
 import { sendPasswordResetEmail } from "@/database/lib/email";
-import { createPasswordResetToken, verifyPasswordResetToken } from "@/database/lib/session";
+import {
+  createPasswordResetToken,
+  verifyPasswordResetToken,
+} from "@/database/lib/session";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
-import { getDictionary, type Dictionary } from "@/ui/lib/i18n/dictionaries";
+import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-const createRequestResetSchema = (dictionary: Dictionary) =>
+const createRequestResetSchema = (invalidEmailMessage: string) =>
   z.object({
-    email: z.email({ message: dictionary["auth.error.invalidEmail"] }),
+    email: z.string().email({ message: invalidEmailMessage }),
   });
 
 export async function requestPasswordResetAction(formData: FormData) {
-   const {dictionary} = await getCurrentActionDictionary();
-  const requestResetSchema = createRequestResetSchema(dictionary);
+  const {
+    dictionary: {
+      auth: {
+        error: { emailRequired, sendResetEmailFailed, invalidEmail },
+        success: { resetEmailSent },
+      },
+    },
+  } = await getCurrentActionDictionary();
+  const requestResetSchema = createRequestResetSchema(invalidEmail);
 
   const rawData = {
     email: formData.get("email"),
@@ -24,8 +34,7 @@ export async function requestPasswordResetAction(formData: FormData) {
   const result = requestResetSchema.safeParse(rawData);
 
   if (!result.success) {
-    const errorMessage =
-      result.error.issues[0]?.message || dictionary["auth.error.emailRequired"];
+    const errorMessage = result.error.issues[0]?.message || emailRequired;
     return { error: errorMessage };
   }
 
@@ -41,7 +50,8 @@ export async function requestPasswordResetAction(formData: FormData) {
     email: fakeUser.email,
   });
 
-  const resetLink = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reset-password?token=${resetToken}`;
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const resetLink = `${baseUrl}/reset-password?token=${resetToken}`;
 
   const emailResult = await sendPasswordResetEmail({
     to: fakeUser.email,
@@ -49,32 +59,53 @@ export async function requestPasswordResetAction(formData: FormData) {
   });
 
   if (!emailResult.success) {
-    return { error: dictionary["auth.error.sendResetEmailFailed"] };
+    return { error: sendResetEmailFailed };
   }
 
   return {
     success: true,
-    message: dictionary["auth.success.resetEmailSent"],
+    message: resetEmailSent,
   };
 }
 
 // اسکیمای اعتبارسنجی برای تنظیم رمز عبور جدید
-const createResetPasswordSchema = (dictionary: Dictionary) =>
+const createResetPasswordSchema = ({
+  missingResetToken,
+  passwordMin,
+  passwordsDoNotMatch,
+}: Dictionary["auth"]["error"]) =>
   z
     .object({
-      token: z.string().min(1, dictionary["auth.error.missingResetToken"]),
-      password: z.string().min(8, dictionary["auth.error.passwordMin"]),
+      token: z.string().min(1, missingResetToken),
+      password: z.string().min(8, passwordMin),
       confirmPassword: z.string(),
     })
     .refine((data) => data.password === data.confirmPassword, {
-      message: dictionary["auth.error.passwordsDoNotMatch"],
+      message: passwordsDoNotMatch,
       path: ["confirmPassword"],
     });
 
 export async function resetPasswordAction(formData: FormData) {
-  const {dictionary} = await getCurrentActionDictionary();
+  const {
+    dictionary: {
+      auth: {
+        error: {
+          invalidInput,
+          invalidOrExpiredToken,
+          missingResetToken,
+          passwordMin,
+          passwordsDoNotMatch,
+        },
+      },
+    },
+  } = await getCurrentActionDictionary();
 
-  const resetPasswordSchema = createResetPasswordSchema(dictionary);
+  // انتقال مقادیر تایپ‌شده خطاها به تابع سازنده اسکما
+  const resetPasswordSchema = createResetPasswordSchema({
+    missingResetToken,
+    passwordMin,
+    passwordsDoNotMatch,
+  } as Dictionary["auth"]["error"]);
 
   const rawData = {
     token: formData.get("token"),
@@ -85,8 +116,7 @@ export async function resetPasswordAction(formData: FormData) {
   const result = resetPasswordSchema.safeParse(rawData);
 
   if (!result.success) {
-    const errorMessage =
-      result.error.issues[0]?.message || dictionary["auth.error.invalidInput"];
+    const errorMessage = result.error.issues[0]?.message || invalidInput;
     return { error: errorMessage };
   }
 
@@ -95,18 +125,19 @@ export async function resetPasswordAction(formData: FormData) {
   const payload = await verifyPasswordResetToken(token);
 
   if (!payload || !payload.userId) {
-    return { error: dictionary["auth.error.invalidOrExpiredToken"] };
+    return { error: invalidOrExpiredToken };
   }
 
-  // 2. هش کردن پسورد جدید با Argon2
+  // ۲. هش کردن پسورد جدید با Argon2
   const newPasswordHash = await hashPassword(newPassword);
 
-  // 3. آپدیت پسورد در دیتابیس
+  // ۳. آپدیت پسورد در دیتابیس
   // await db.user.update({
   //   where: { id: payload.userId },
   //   data: { passwordHash: newPasswordHash },
   // });
-  // 4. هدایت به صفحه ورود
+
+  // ۴. هدایت به صفحه ورود
   redirect("/login?reset=success");
 }
 
