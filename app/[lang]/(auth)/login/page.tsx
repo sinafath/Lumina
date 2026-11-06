@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
     FieldGroup,
     FooterLink,
@@ -8,14 +7,12 @@ import {
     FormContent,
     FormTitle,
     RememberRow,
-    RememberText,
-    SocialButton,
     SocialRow,
 } from "@/ui/styles/auth/login";
 import { Input } from "@/ui/components/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
-import ArrowButton from "@/ui/components/Buttons";
+import ArrowButton, { TransparentButton } from "@/ui/components/Buttons";
 
 async function LoginPage() {
     const { dictionary:
@@ -41,12 +38,12 @@ async function LoginPage() {
                 </ArrowButton>
             </FormContent>
             <SocialRow>
-                <SocialButton>
-                    <RememberText>{google}</RememberText>
-                </SocialButton>
-                <SocialButton>
-                    <RememberText>{phoneNumber}</RememberText>
-                </SocialButton>
+                <TransparentButton>
+                    {google}
+                </TransparentButton>
+                <TransparentButton>
+                    {phoneNumber}
+                </TransparentButton>
             </SocialRow>
             <FooterText>
                 {noAccount}

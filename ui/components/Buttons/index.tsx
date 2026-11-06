@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { BigArrow, PureSmallArrow } from "@/ui/components/Icons";
+import { ComponentPropsWithoutRef } from "react";
 
 type ArrowButtonProps = {
     children: string;
@@ -8,7 +9,21 @@ type ArrowButtonProps = {
     theme?: "solid" | "outline";
     size?: "big" | "small"
 };
-
+function TransparentButton({
+    className = "",
+    ...props
+}: ComponentPropsWithoutRef<"button">) {
+    return (
+        <button
+            type="button"
+            className={cn(
+                "flex w-full text-base text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
+                className,
+            )}
+            {...props}
+        />
+    );
+}
 function ArrowButton({ children, 
      theme = "solid", size = "small",
      className = "", fullWidth = false }: ArrowButtonProps) {
@@ -28,5 +43,6 @@ function ArrowButton({ children,
     );
 }
 
+export {TransparentButton}
 export default ArrowButton
 export type { ArrowButtonProps }

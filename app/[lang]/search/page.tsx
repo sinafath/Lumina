@@ -44,7 +44,6 @@ async function SearchPage() {
       common: { where, when, guests, search, moreOptions, price, experienceType },
     },
   } = await getCurrentDictionary();
-
   return (
     <Main>
       <Aside>

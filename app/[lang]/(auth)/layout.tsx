@@ -3,9 +3,8 @@ import "./style.css";
 import Image from "next/image";
 
 export default function Layout({ children }: LayoutProps<"/[lang]">) {
-  return (
-    <>
-         <AuthPage>
+    return (
+        <AuthPage>
             <ImagePanel>
                 <ImageViewport>
                     <Image
@@ -17,9 +16,7 @@ export default function Layout({ children }: LayoutProps<"/[lang]">) {
                     />
                 </ImageViewport>
             </ImagePanel>
-     {children}
-     
+            {children}
         </AuthPage>
-    </>
-  );
+    );
 }
