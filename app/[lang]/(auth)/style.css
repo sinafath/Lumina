@@ -1,10 +1,14 @@
+
+
+.footer{
+  display: none;
+}
+
+@media (min-width: 640px) {
 html, body{
   height: 100% ;
 }
 .layout{
     height: 100%;
 }
-
-.footer{
-  display: none;
 }

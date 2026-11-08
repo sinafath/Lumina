@@ -23,7 +23,7 @@ function ImagePanel({
     return (
         <div
             className={cn(
-                "h-auto flex flex-1 w-full overflow-hidden p-3 sm:absolute sm:mb-0 sm:h-full sm:p-4",
+                "h-55.5 flex flex-none w-full overflow-hidden p-3 sm:absolute sm:mb-0 sm:h-full sm:p-4",
                 className,
             )}
             {...props}
@@ -38,7 +38,7 @@ function ImageViewport({
     return (
         <div
             className={cn(
-                "relative h-49.5 w-full overflow-hidden sm:h-full",
+                "relative h-full w-full overflow-hidden",
                 className,
             )}
             {...props}
