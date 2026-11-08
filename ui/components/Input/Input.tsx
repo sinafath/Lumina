@@ -11,7 +11,7 @@ type Input = InputHTMLAttributes<HTMLInputElement> & {
         `border-gray-800 text-black placeholder:text-gray-900`
     return (
         <input
-            className={cn(themeClassName, `border-b pb-2 w-full lg:h-8.75 text-start`, className)}
+            className={cn(themeClassName, `outline-none focus:outline-none focus:ring-0 border-b pb-2 w-full lg:h-8.75 text-start`, className)}
             {...props}
         />
     );

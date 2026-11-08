@@ -6,9 +6,9 @@ type CheckboxProps = { label?: string };
 function Checkbox({ label }: CheckboxProps) {
     return (
         <FieldGroup className="me-auto w-full">
-            <Field orientation="horizontal">
+            <Field className="gap-2" orientation="horizontal">
                 <CheckboxBase id="terms-checkbox-basic" name="terms-checkbox-basic" />
-                <FieldLabel htmlFor="terms-checkbox-basic">
+                <FieldLabel className="text-sm" htmlFor="terms-checkbox-basic">
                     {label}
                 </FieldLabel>
             </Field>

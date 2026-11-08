@@ -13,6 +13,7 @@ import { Input } from "@/ui/components/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import ArrowButton, { TransparentButton } from "@/ui/components/Buttons";
+import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
 
 async function LoginPage() {
     const { dictionary:
@@ -38,15 +39,17 @@ async function LoginPage() {
                 </ArrowButton>
             </FormContent>
             <SocialRow>
-                <TransparentButton>
+                <TransparentButton className="gap-2">
+                    <GoogleIcon className="text-2xl"  />
                     {google}
                 </TransparentButton>
-                <TransparentButton>
+                <TransparentButton className="gap-2">
+                    <PhoneIcon className="text-2xl" />
                     {phoneNumber}
                 </TransparentButton>
             </SocialRow>
             <FooterText>
-                {noAccount}
+                {noAccount} 
                 <FooterLink>{createAccount}</FooterLink>
             </FooterText>
         </FormCard>

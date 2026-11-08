@@ -14,8 +14,9 @@ export {
     PiLinkedinLogoThin,
     PiTwitterLogoThin,
     PiSunThin as SunIcon,
-  PiMinus as Minus,
-  PiPlus as Plus,
-  PiCaretDown as CaretDown,
+    PiPhoneThin as PhoneIcon,
+    PiMinus as Minus,
+    PiPlus as Plus,
+    PiCaretDown as CaretDown,
 } from "react-icons/pi";
-
+export { FcGoogle as GoogleIcon } from "react-icons/fc";

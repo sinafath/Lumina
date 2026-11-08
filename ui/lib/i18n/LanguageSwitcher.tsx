@@ -4,7 +4,7 @@ import { getCurrentDictionary } from "./dictionaries";
 import { headers } from "next/headers";
 import { cn } from "@/ui/lib/utils"; // یا مسیر معتبر cn در پروژه
 
-const style = "text-sm font-medium text-white underline underline-offset-4";
+const style = "text-sm font-medium text-white";
 
 async function SwitchLink() {
   const [

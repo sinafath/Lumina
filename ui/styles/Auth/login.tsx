@@ -23,7 +23,7 @@ function ImagePanel({
     return (
         <div
             className={cn(
-                "mb-3 h-full w-full overflow-hidden p-3 sm:absolute sm:mb-0 sm:h-full sm:p-4",
+                "h-auto flex flex-1 w-full overflow-hidden p-3 sm:absolute sm:mb-0 sm:h-full sm:p-4",
                 className,
             )}
             {...props}
@@ -53,7 +53,7 @@ function FormCard({
     return (
         <div
             className={cn(
-                "z-10 flex w-full shrink-0 flex-col items-start gap-5 border border-[#AAA] border-t-[#AAA] bg-[#000] p-3 sm:w-95 sm:border sm:p-4",
+                "z-10 flex w-full shrink-0 flex-col items-start gap-4  border-t border-t-[#AAA] bg-[#000] p-3 sm:w-95 sm:border sm:border-[#AAA] sm:p-4",
                 className,
             )}
             {...props}
@@ -91,7 +91,7 @@ function FieldGroup({
 }: ComponentPropsWithoutRef<"div">) {
     return (
         <div
-            className={cn("flex w-full flex-col sm:pb-2 pb-1 items-start gap-2 sm:gap-4", className)}
+            className={cn("flex w-full flex-col  pb-1 items-start gap-2 sm:gap-4", className)}
             {...props}
         />
     );
@@ -168,7 +168,7 @@ function FooterText({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("w-fit text-base font-googleSans text-[#EBEBEA]", className)}
+            className={cn("w-fit flex gap-1 text-base font-googleSans text-[#EBEBEA]", className)}
             {...props}
         />
     );
