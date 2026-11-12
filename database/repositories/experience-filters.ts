@@ -1,0 +1,145 @@
+
+import prisma from "../prisma/prisma";
+import { z } from "zod";
+import { Language, Prisma } from "@/database/generated/prisma/client";
+
+const MAX_PAGE_SIZE = 100;
+
+const paginationSchema = z.object({
+  page: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).default(1),
+  pageSize: z.number().int().positive().max(MAX_PAGE_SIZE).default(10),
+});
+
+const listExperiencesFilterSchema = z
+  .object({
+    pagination: paginationSchema.default({
+      page: 1,
+      pageSize: 10,
+    }),
+    language: z.enum(Language).optional(),
+    startDate: z.date().optional(),
+    endDate: z.date().optional(),
+    spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
+    city: z.string().trim().min(1).optional(),
+  })
+  .refine(
+    ({ startDate, endDate }) =>
+      !startDate || !endDate || startDate <= endDate,
+    {
+      message: "startDate must be before or equal to endDate.",
+      path: ["endDate"],
+    },
+  );
+
+type ListExperiencesFilterArgs = z.input<
+  typeof listExperiencesFilterSchema
+>;
+
+function buildAvailabilityFilter({
+  startDate,
+  endDate,
+  spotCount,
+}: Pick<
+  z.output<typeof listExperiencesFilterSchema>,
+  "startDate" | "endDate" | "spotCount"
+>): Prisma.ExperienceWhereInput | undefined {
+  if (!startDate && !endDate && spotCount === undefined) return undefined;
+  
+  return {
+    availability: {
+      some: {
+        ...(startDate && { startDate: { lte: startDate } }),
+        ...(endDate && { endDate: { gte: endDate } }),
+        ...(spotCount !== undefined && { spotCount: { gte: spotCount } }),
+      },
+    },
+  };
+}
+
+function buildCityFilter(
+  city?: string,
+): Prisma.ExperienceWhereInput | undefined {
+  if (!city) return undefined;
+
+  return {
+    location: {
+      is: {
+        translations: {
+          some: {
+            city: {
+              is: {
+                translations: {
+                  some: {
+                    name: { contains: city, mode: "insensitive" },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+}
+
+function buildLanguageFilter(
+  language?: Language,
+): Prisma.ExperienceWhereInput | undefined {
+  return language
+    ? { translations: { some: { language } } }
+    : undefined;
+}
+
+export async function listExperiencesFilter(
+  args: ListExperiencesFilterArgs,
+) {
+  const {
+    pagination: { page, pageSize },
+    language,
+    startDate,
+    endDate,
+    spotCount,
+    city,
+  } = listExperiencesFilterSchema.parse(args);
+
+  const skip = (page - 1) * pageSize;
+
+  const filters = [
+    buildAvailabilityFilter({ startDate, endDate, spotCount }),
+    buildCityFilter(city),
+    buildLanguageFilter(language),
+  ].filter(
+    (filter): filter is Prisma.ExperienceWhereInput =>
+      filter !== undefined,
+  );
+
+  const where: Prisma.ExperienceWhereInput | undefined =
+    filters.length ? { AND: filters } : undefined;
+
+  const [experiences, totalItems] = await prisma.$transaction([
+    prisma.experience.findMany({
+      where,
+      skip,
+      take: pageSize,
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      include: {
+        translations: language ? { where: { language } } : true,
+      },
+    }),
+    prisma.experience.count({ where }),
+  ]);
+
+  const totalPages = Math.ceil(totalItems / pageSize);
+
+  return {
+    experiences,
+    pagination: {
+      page,
+      pageSize,
+      totalItems,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPreviousPage: page > 1,
+    },
+  };
+}
