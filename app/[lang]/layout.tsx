@@ -28,16 +28,12 @@ const sahel = localFont({
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const dictionary = await getDictionary(lang);
-  return {
-    title: dictionary["metadata.title"],
-    description: dictionary["metadata.description"],
-
-  }
+  const { metadata } = await getDictionary(lang);
+  return metadata
 }
 
 export function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "fa" }];
+  return  [{ lang: "en" }, { lang: "fa" }];
 }
 
 export default async function RootLayout({
@@ -58,12 +54,12 @@ export default async function RootLayout({
       <body className="flex w-full layout flex-col items-start bg-black px-4 py-6 xl:px-22.5 xl:py-12.5">
         <DateProvider locale={lang}>
           <ThemeProvider>
-              <Header />
-              {children}
-              <Footer>
-                <HostForm />
-                <Links />
-              </Footer>
+            <Header />
+            {children}
+            <Footer>
+              <HostForm />
+              <Links />
+            </Footer>
           </ThemeProvider>
         </DateProvider>
 

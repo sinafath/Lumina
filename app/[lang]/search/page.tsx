@@ -3,7 +3,6 @@ import { Aside } from "@/ui/components/Layout";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import { OptionsButton, SearchButton, Main, Section } from "@/ui/pages/Search";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import "@/ui/components/Layout/Footer/footer.css";
 
 const experiences = [
@@ -38,17 +37,11 @@ const experiences = [
 ];
 
 async function SearchPage() {
-  const {
-    dictionary: {
-      experience: { searchSummary },
-      common: { where, when, guests, search, moreOptions, price, experienceType },
-    },
-  } = await getCurrentDictionary();
   return (
     <Main>
       <Aside>
-        <SearchButton labels={{ summary: searchSummary, where, when, guests, search }} />
-        <OptionsButton labels={{ moreOptions, price, experienceType }} />
+        <SearchButton />
+        <OptionsButton />
       </Aside>
       <Section className="md:grid md:grid-cols-2">
         {experiences.map(({ title, details, price: expPrice, image, rating }, key) => (

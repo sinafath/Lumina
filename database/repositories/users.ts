@@ -6,18 +6,16 @@ import type { Prisma } from "@/database/generated/prisma/client";
  */
 
 export async function getUserById(id: number) {
-  return prisma.user.findUnique({ where: { id }, 
-    include: { profile: true, experiences: true } });
+  return prisma.user.findUnique({ where: { id } });
 }
 
 export async function getUserByEmail(email: string) {
-  return prisma.user.findUnique({ where: { email },
-     include: { profile: true } });
+  return prisma.user.findUnique({ where: { email } });
 }
 
 export async function createUser(data: Prisma.UserCreateArgs["data"]) {
   // data should contain email and optional profile relation data
-  return prisma.user.create({ data, include: { profile: true } });
+  return prisma.user.create({ data });
 }
 
 export async function updateUser(id: number, data: Prisma.UserUpdateArgs["data"]) {

@@ -1,98 +1,97 @@
+import Image from "next/image";
 import { CardDetails, CardImage, DetailsRow, Rating } from "@/ui/components/Card";
 import { Aside } from "@/ui/components/Layout";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
-import { Main, Section } from "@/ui/pages/Search";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { Section } from "@/ui/pages/Search";
 import "@/ui/components/Layout/Footer/footer.css";
-import { SearchButton,OptionsButton } from "@/ui/pages/Destinations";
+import { SearchButton, OptionsButton } from "@/ui/pages/Destinations";
+import DestinationsLayout from "@/ui/styles/Destinations";
 
 const experiences = [
-  {
-    title: "Private Sunset Yacht",
-    details: "Dubai • 4 hours",
-    price: "From €2,850",
-    rating: "★ 4.98 (33)",
-    image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
-  },
-  {
-    title: "Private Sunset Yacht",
-    details: "Dubai • 4 hours",
-    price: "From €2,850",
-    rating: "★ 4.98 (33)",
-    image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
-  },
-  {
-    title: "Private Sunset Yacht",
-    details: "Dubai • 4 hours",
-    price: "From €2,850",
-    rating: "★ 4.98 (33)",
-    image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
-  },
-  {
-    title: "Private Sunset Yacht",
-    details: "Dubai • 4 hours",
-    price: "From €2,850",
-    rating: "★ 4.98 (33)",
-    image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
-  },
-];
-function Header() {
-  return (
-    <div className="flex p-4 justify-center items-center border border-t-0 border-gray-400 w-full h-full relative">
-      <div className="flex flex-col items-start gap-2.5 absolute left-4 bottom-4 rounded-sm w-full h-59.5 overflow-hidden">
-        <img
-          src="/Jedvillejo4sbyp8kiooeunsplash1.png"
-          className="shrink-0 w-full h-59.5 max-w-none"
-          alt="jed-villejo-4SByp8kIoOE-unsplash 1"
-        />
-      </div>
-      <div className="cursor-pointer text-nowrap flex flex-col justify-center items-center gap-2 w-fit">
-        <p className="text-white text-[32px] font-bold w-fit">
-          Destinations
-        </p>
-        <p className="text-gray-200 text-lg w-fit">
-          Extraordinary places. Exceptional experiences
-        </p>
-      </div>
-    </div>
-  );
-}
-
-async function SearchPage() {
-  const {
-    dictionary: {
-      experience: { searchSummary },
-      common: { where, when, guests, search, moreOptions, price, experienceType },
+    {
+        title: "Private Sunset Yacht",
+        details: "Dubai • 4 hours",
+        price: "From €2,850",
+        rating: "★ 4.98 (33)",
+        image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
     },
-  } = await getCurrentDictionary();
-  return (
-    <>
-    <Header/>
-    <Main>
-      <Aside>
-        <SearchButton  />
-        <OptionsButton />
-      </Aside>
-      <Section className="md:grid md:grid-cols-2">
-        {experiences.map(({ title, details, price: expPrice, image, rating }, key) => (
-          <article className="border w-full border-gray-400" key={key}>
-            <CardDetails>
-              <DetailsRow>
-                <H3>{title}</H3>
-                {rating && <Rating>24 experiences</Rating>}
-              </DetailsRow>
-              <DetailsRow>
-                <ParagraphGray>{details}</ParagraphGray>
-              </DetailsRow>
-            </CardDetails>
-            <CardImage src={image} alt={title} />
-          </article>
-        ))}
-      </Section>
-    </Main>
-    </>
-  );
+    {
+        title: "Private Sunset Yacht",
+        details: "Dubai • 4 hours",
+        price: "From €2,850",
+        rating: "★ 4.98 (33)",
+        image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
+    },
+    {
+        title: "Private Sunset Yacht",
+        details: "Dubai • 4 hours",
+        price: "From €2,850",
+        rating: "★ 4.98 (33)",
+        image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
+    },
+    {
+        title: "Private Sunset Yacht",
+        details: "Dubai • 4 hours",
+        price: "From €2,850",
+        rating: "★ 4.98 (33)",
+        image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
+    },
+];
+function DestinationHero() {
+    return (
+        <header
+            aria-labelledby="destinations-title"
+            className="relative flex sm:min-h-59.5 w-full items-center justify-center overflow-hidden border border-t-0 border-gray-400 p-4"
+        >
+            <Image
+                src="/Jedvillejo4sbyp8kiooeunsplash1.png"
+                fill
+                sizes="100vw"
+                className="absolute inset-0 h-full w-full object-cover"
+                alt=""
+            />
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="relative flex w-fit flex-col items-center justify-center gap-2 text-center">
+                <h1 id="destinations-title" className="text-[32px] font-bold text-white">
+                    Destinations
+                </h1>
+                <p className="text-lg text-gray-200">
+                    Extraordinary places. Exceptional experiences
+                </p>
+            </div>
+        </header>
+    );
 }
 
-export default SearchPage;
+async function DestinationsPage() {
+    return (
+        <main className="w-full">
+            <DestinationHero />
+            <DestinationsLayout>
+                <Aside>
+                    <SearchButton />
+                    <OptionsButton />
+                </Aside>
+                <Section className="md:grid md:grid-cols-2">
+                    {experiences.map(({ title, details, image, rating }, key) => (
+                        <article className="border w-full border-gray-400" key={key}>
+                            <CardDetails>
+                                <DetailsRow>
+                                    <H3>{title}</H3>
+                                    {rating && <Rating>{rating}</Rating>}
+                                </DetailsRow>
+                                <DetailsRow>
+                                    <ParagraphGray>{details}</ParagraphGray>
+                                </DetailsRow>
+                            </CardDetails>
+                            <CardImage src={image} alt={title} />
+                        </article>
+                    ))}
+                </Section>
+            </DestinationsLayout>
+        </main>
+    );
+}
+
+export default DestinationsPage;

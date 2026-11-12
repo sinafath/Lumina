@@ -79,7 +79,7 @@ function FormTitle({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("w-fit text-[28px] text-[#FFF] font-googleSans", className)}
+            className={cn("w-fit text-[28px] text-[#FFF] ", className)}
             {...props}
         />
     );
@@ -116,7 +116,7 @@ function RememberText({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("text-base text-[#EBEBEA] font-googleSans", className)}
+            className={cn(" text-[#EBEBEA] ", className)}
             {...props}
         />
     );
@@ -128,7 +128,7 @@ function ForgotPassword({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("w-full text-end text-base text-[#F3C95E] font-googleSans", className)}
+            className={cn("w-full text-end  text-[#F3C95E] ", className)}
             {...props}
         />
     );
@@ -154,7 +154,7 @@ function SocialButton({
         <button
             type="button"
             className={cn(
-                "flex w-full text-base text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
+                "flex w-full text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
                 className,
             )}
             {...props}
@@ -168,7 +168,7 @@ function FooterText({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("w-fit flex gap-1 text-base font-googleSans text-[#EBEBEA]", className)}
+            className={cn("w-fit flex gap-1  text-[#EBEBEA]", className)}
             {...props}
         />
     );
@@ -180,7 +180,7 @@ function FooterLink({
 }: ComponentPropsWithoutRef<"span">) {
     return (
         <span
-            className={cn("inline text-base text-[#F3C95E] font-googleSans", className)}
+            className={cn("inline text-base text-[#F3C95E] ", className)}
             {...props}
         />
     );

@@ -1,16 +1,18 @@
-import type SetState from "@/ui/lib/type"
+"use client";
+
 import { cn } from "cn"
 import type { ReactNode } from "react"
+import { useToggle } from "./ToggleContext"
 
 type MainButtonProps =
     {
-        setIsOpen: SetState<boolean>
         className?: string
-        isOpen: boolean
         children: ReactNode
     }
 
-function MainButton({ setIsOpen, isOpen, className, children }: MainButtonProps) {
+function MainButton({ className, children }: MainButtonProps) {
+    const { isOpen, setIsOpen } = useToggle()
+
     return <button
 
         onClick={() => setIsOpen((open) => !open)}

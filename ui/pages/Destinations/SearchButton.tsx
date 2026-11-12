@@ -1,19 +1,13 @@
-"use client";
 
-import { useState } from "react";
-import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input } from "@/ui/components/Input";
-import ButtonForm from "../../styles/Search/Search";
-import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "@/ui/features/SearchForm";
-
-
+import { SimpleSearchPanelContainer } from "@/ui/features/SearchForm/SearchPanelContainer";
 
 function SearchButton() {
     return (
-            <SearchPanelContainer isOpen={true}
-                className={"xl:flex-col"}>
-                        <Input placeholder={"Where would you like to go?"} />
-            </SearchPanelContainer>
+            <SimpleSearchPanelContainer
+                className={"bg-transparent xl:flex-col"}>
+                <Input placeholder={"Where would you like to go?"} />
+            </SimpleSearchPanelContainer>
     );
 }
 ;

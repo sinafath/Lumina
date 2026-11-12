@@ -2,7 +2,7 @@
     visibility: hidden;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1280px) {
   .host-form {
     display: none;
   }

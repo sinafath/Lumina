@@ -1,13 +1,17 @@
+"use client";
+
 import { cn } from "@/ui/lib/utils";
-import type SetState from "@/ui/lib/type";
 import { CloseIcon } from "@/ui/components/Icons";
+import { useToggle } from "./ToggleContext";
 
 type CloseButtonProps = {
     className?: string;
-    setIsOpen: SetState<boolean>;IconClassName?:string
+    IconClassName?: string;
 };
 
-function CloseButton({ className,IconClassName, setIsOpen }: CloseButtonProps) {
+function CloseButton({ className, IconClassName }: CloseButtonProps) {
+    const { setIsOpen } = useToggle();
+
     return (
         <button
             onClick={() => setIsOpen(false)}

@@ -1,12 +1,12 @@
+"use client";
+
 import { ComponentProps, HTMLAttributes } from "react";
 import { cn } from "cn";
+import { useOptionalToggle } from "./ToggleContext";
 
 
-type SearchPanelContainer = ComponentProps<typeof SearchPanelContainerHome> & {
-    isOpen:boolean
-}
-
- function SearchPanelContainerHome({ className = "", ...props }: HTMLAttributes<HTMLElement> ) {
+type SearchPanelContainerProps = ComponentProps<typeof SearchPanelContainerHome>
+function SearchPanelContainerHome({ className = "", ...props }: HTMLAttributes<HTMLElement>) {
     return (
         <section
             className={cn(`md:border-e border-b border-gray-400
@@ -16,14 +16,22 @@ type SearchPanelContainer = ComponentProps<typeof SearchPanelContainerHome> & {
         />
     );
 }
-
-function SearchPanelContainer({className,isOpen,...props}:SearchPanelContainer){
-    return <SearchPanelContainerHome 
-    className={cn("border border-t-0 md:border-t gap-0 md:flex ",
-        isOpen ? "flex" : "hidden"
-        ,className)}
-         {...props}/>
+const seachPanelStyle = "border border-t-0 md:border-t gap-0 md:flex"
+function SimpleSearchPanelContainer({ className, ...props }: SearchPanelContainerProps) {
+    return <SearchPanelContainerHome
+        className={cn(seachPanelStyle, "flex"
+            , className)}
+        {...props} />
+}
+function SearchPanelContainer({ className, ...props }: SearchPanelContainerProps) {
+    const context = useOptionalToggle();
+    return <SearchPanelContainerHome
+        className={cn(seachPanelStyle,
+            context?.isOpen ? "flex" : "hidden"
+            , className)}
+        {...props} />
 }
 
-export {SearchPanelContainerHome}
+
+export { SearchPanelContainerHome,SimpleSearchPanelContainer }
 export default SearchPanelContainer

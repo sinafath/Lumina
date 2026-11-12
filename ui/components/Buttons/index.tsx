@@ -17,7 +17,7 @@ function TransparentButton({
         <button
             type="button"
             className={cn(
-                "flex w-full text-base text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
+                "flex w-full  text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
                 className,
             )}
             {...props}

@@ -67,7 +67,7 @@ function TotalValue({
     ...props
 }: ComponentPropsWithoutRef<"p">) {
     return (
-        <p className={cn("w-fit text-base text-gray-900", className)} {...props} />
+        <p className={cn("w-fit text-gray-900", className)} {...props} />
     );
 }
 
@@ -89,7 +89,7 @@ function CancellationText({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("w-full text-base text-black", className)}
+            className={cn("w-full  text-black", className)}
             {...props}
         />
     );

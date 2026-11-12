@@ -1,48 +1,36 @@
-"use client";
-
-import { useState } from "react";
 import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input } from "@/ui/components/Input";
 import ButtonForm from "../../styles/Search/Search";
-import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton } from "@/ui/features/SearchForm";
+import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton, ToggleProvider } from "@/ui/features/SearchForm";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
-type SearchButtonProps = {
-    labels: {
-        summary: string;
-        where: string;
-        when: string;
-        guests: string;
-        search: string;
-    };
-};
 
-function SearchButton({ labels }: SearchButtonProps) {
-    const [isOpen, setIsOpen] = useState(false);
+async function SearchButton() {
+      const {
+        dictionary: {
+          experience: { searchSummary },
+          common: { where, when, guests, search, },
+        },
+      } = await getCurrentDictionary();
     return (
-        <>
-            <MainButton
-                setIsOpen={setIsOpen}
-                isOpen={isOpen}>
-                {labels.summary}
+        <ToggleProvider>
+            <MainButton>
+                {searchSummary}
                 <PureSmallArrow className={"fill-primary-200"} />
             </MainButton>
-            <SearchPanelContainer isOpen={isOpen}
-                className={"xl:flex-col"}>
+            <SearchPanelContainer className={"xl:flex-col"}>
                 <CloseRow>
-                    <CloseButton setIsOpen={setIsOpen} />
+                    <CloseButton />
                 </CloseRow>
                 <Inputs>
-                    {[labels.where, labels.when, labels.guests].map((label) => (
+                    {[where, when, guests].map((label) => (
                         <Input key={label} placeholder={label} />
                     ))}
                 </Inputs>
-                <ButtonForm>
-                    {labels.search}
-                    </ButtonForm>
+                <ButtonForm>{search}</ButtonForm>
             </SearchPanelContainer>
-        </>
+        </ToggleProvider>
     );
 }
-;
 
-export default SearchButton
+export default SearchButton;

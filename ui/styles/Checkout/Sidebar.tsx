@@ -62,7 +62,7 @@ function CheckoutTotalLabel({
     return (
         <p
             className={cn(
-                "w-fit font-googleSans text-2xl text-gray-200",
+                "w-fit  text-2xl text-gray-200",
                 className,
             )}
             {...props}
@@ -91,7 +91,7 @@ function CheckoutTotalValue({
 }: ComponentPropsWithoutRef<"p">) {
     return (
         <p
-            className={cn("w-fit text-base text-gray-300", className)}
+            className={cn("w-fit text-gray-300", className)}
             {...props}
         >{props.children}</p>
     );

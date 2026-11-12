@@ -19,7 +19,7 @@ async function Header() {
       <div className="flex items-center gap-4">
         <div className="hidden xl:flex items-center gap-3">
           {headerLinks.map((key) => (
-            <p key={key} className="text-gray-200 font-googleSans text-lg">
+            <p key={key} className="text-gray-200  text-lg">
               {header[key]}
             </p>
           ))}
