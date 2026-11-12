@@ -18,5 +18,8 @@ export {
     PiMinus as Minus,
     PiPlus as Plus,
     PiCaretDown as CaretDown,
+    PiCaretDown as ChevronDownIcon,
+    PiMagnifyingGlass as SearchIcon,
+    PiX as XIcon,
 } from "react-icons/pi";
 export { FcGoogle as GoogleIcon } from "react-icons/fc";

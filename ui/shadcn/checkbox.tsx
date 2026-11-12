@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "cn"
-import { CheckIcon } from "lucide-react"
+import { CheckIcon } from "@/ui/components/Icons"
 import {
   Checkbox as CheckboxPrimitive,
   composeRenderProps,
