@@ -15,6 +15,7 @@ model User {
   profile      Profile?
   experiences  Experience[] @relation("owner_experiences")
   bookings     Booking[]
+  bookmarks    Bookmark[]
   reviews      Review[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
@@ -48,6 +49,7 @@ model Experience {
   availability Availability[]
   reviews      Review[]
   bookings     Booking[]
+  bookmarks    Bookmark[]
   published    Boolean                       @default(false)
   createdAt    DateTime                      @default(now())
   updatedAt    DateTime                      @updatedAt
@@ -57,7 +59,7 @@ model Experience {
 
 model ExperienceTranslation {
   id           Int        @id @default(autoincrement())
-  language     Language @default(en)
+  language     Language   @default(en)
   title        String
   description  String     @db.Text
   experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
@@ -75,6 +77,7 @@ model ExperienceFeature {
 
 model ExperienceFeatureAssignment {
   id           Int               @id @default(autoincrement())
+  createdAt    DateTime          @default(now())
   experience   Experience        @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId Int
   feature      ExperienceFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
@@ -85,7 +88,7 @@ model ExperienceFeatureAssignment {
 
 model ExperienceFeatureTranslation {
   id          Int               @id @default(autoincrement())
-  language    Language @default(en)
+  language    Language          @default(en)
   description String            @db.Text
   feature     ExperienceFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
   featureId   Int
@@ -95,18 +98,20 @@ model ExperienceFeatureTranslation {
 
 model ExperienceTimeline {
   id           Int                             @id @default(autoincrement())
+  createdAt    DateTime                        @default(now())
   position     Int
   experience   Experience                      @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId Int
   translations ExperienceTimelineTranslation[]
-  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
-  locationId Int
+  location     Location                        @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  locationId   Int
+
   @@unique([experienceId, position])
 }
 
 model ExperienceTimelineTranslation {
   id          Int                @id @default(autoincrement())
-  language    Language @default(en)
+  language    Language           @default(en)
   time        String
   description String             @db.Text
   timeline    ExperienceTimeline @relation(fields: [timelineId], references: [id], onDelete: Cascade)
@@ -136,12 +141,29 @@ model Location {
   timelines    ExperienceTimeline[]
 }
 
+model City {
+  id           Int                   @id @default(autoincrement())
+  translations CityTranslation[]
+  locations    LocationTranslation[]
+}
+
+model CityTranslation {
+  id       Int      @id @default(autoincrement())
+  language Language @default(en)
+  name     String
+  city     City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  cityId   Int
+
+  @@unique([cityId, language])
+}
+
 model LocationTranslation {
   id         Int      @id @default(autoincrement())
   language   Language @default(en)
   name       String
-  city       String?
   country    String?
+  city       City?    @relation(fields: [cityId], references: [id], onDelete: SetNull)
+  cityId     Int?
   location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
   locationId Int
 
@@ -166,6 +188,16 @@ model Booking {
   updatedAt    DateTime      @updatedAt
 }
 
+model Bookmark {
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       Int
+  experience   Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  experienceId Int
+  createdAt    DateTime   @default(now())
+
+  @@id([userId, experienceId])
+}
+
 model Review {
   id           Int        @id @default(autoincrement())
   user         User       @relation(fields: [userId], references: [id])
@@ -183,6 +215,7 @@ model Review {
 model Category {
   id           Int                   @id @default(autoincrement())
   slug         String                @unique
+  createdAt    DateTime              @default(now())
   translations CategoryTranslation[]
   experiences  Experience[]          @relation("ExperienceCategories")
 }
@@ -218,7 +251,7 @@ model Price {
   amountCents  Int
   currency     String      @default("USD")
   period       PricePeriod @default(ONE_TIME)
-  experience   Experience  @relation(fields: [experienceId], references: [id] , onDelete: Cascade)
+  experience   Experience  @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId Int
 
   @@unique([experienceId, currency])

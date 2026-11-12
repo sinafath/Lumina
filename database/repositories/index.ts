@@ -1,4 +1,5 @@
 export * from './experiences';
+export * from './bookmarks';
 export * from './users';
 export * from './bookings';
 export * from './profiles';

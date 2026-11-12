@@ -1,5 +1,20 @@
+
 import prisma from "../prisma/prisma";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
+
+type ListExperiencesArgs = Pick<
+  Prisma.ExperienceFindManyArgs,
+  "take" | "skip" | "where" | "orderBy"
+> & {
+  language?: Language;
+};
+
+type ListExperiencesFilterArgs = ListExperiencesArgs & {
+  startDate?: Date;
+  endDate?: Date;
+  spotCount?: number;
+  city?: string;
+};
 
 export async function listExperiences({
   language,
@@ -7,20 +22,107 @@ export async function listExperiences({
   skip,
   where,
   orderBy,
-}: Pick<Prisma.ExperienceFindManyArgs,
- "take" | "skip" | "where" | "orderBy"> & {
-  language?: Language;
-}) {
+}: ListExperiencesArgs) {
   return prisma.experience.findMany({
     take,
     skip,
     where: language
-      ? { AND: [where ?? {}, { translations: { some: { language } } }] }
+      ? {
+        AND: [
+          where ?? {},
+          { translations: { some: { language } } },
+        ],
+      }
       : where,
     orderBy,
     include: {
       translations: language ? { where: { language } } : true,
     },
+  });
+}
+function buildAvailabilityFilter({
+  startDate,
+  endDate,
+  spotCount,
+}: Pick<ListExperiencesFilterArgs, "startDate" | "endDate" | "spotCount">): Prisma.ExperienceWhereInput | undefined {
+  if (!startDate && !endDate && spotCount === undefined) return undefined;
+
+  return {
+    availability: {
+      some: {
+        AND: [
+          ...[startDate, endDate]
+            .filter((date): date is Date => date !== undefined)
+            .map((date) => ({
+              startDate: { lte: date },
+              endDate: { gte: date },
+            })),
+          ...(spotCount !== undefined
+            ? [{ spotCount: { gte: spotCount } }]
+            : []),
+        ],
+      },
+    },
+  };
+}
+
+function buildCityFilter(city?: string): Prisma.ExperienceWhereInput | undefined {
+  return city
+    ? {
+        location: {
+          is: {
+            translations: {
+              some: {
+                city: {
+                  is: {
+                    translations: {
+                      some: {
+                        name: {
+                          contains: city,
+                          mode: "insensitive",
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      }
+    : undefined;
+}
+
+export async function listExperiencesFilter({
+  language,
+  take,
+  skip,
+  where,
+  orderBy,
+  startDate,
+  endDate,
+  spotCount,
+  city,
+}: ListExperiencesFilterArgs) {
+  if (startDate && endDate && startDate > endDate) {
+    throw new RangeError("startDate must be before or equal to endDate.");
+  }
+
+  const filters = [
+    where,
+    buildAvailabilityFilter({ startDate, endDate, spotCount }),
+    buildCityFilter(city),
+  ].filter(
+    (filter): filter is Prisma.ExperienceWhereInput =>
+      filter !== undefined
+  );
+
+  return listExperiences({
+    language,
+    take,
+    skip,
+    where: filters.length ? { AND: filters } : undefined,
+    orderBy,
   });
 }
 
