@@ -12,6 +12,9 @@ export async function listExperienceFeatures({ language, where, ...args }: ListE
     where: language
       ? { AND: [where ?? {}, { translations: { some: { language } } }] }
       : where,
+    include: {
+      translations: language ? { where: { language } } : true,
+    },
   });
 }
 
@@ -20,6 +23,9 @@ export async function getExperienceFeatureById(id: number, language?: Language) 
     where: {
       id,
       ...(language ? { translations: { some: { language } } } : {}),
+    },
+    include: {
+      translations: language ? { where: { language } } : true,
     },
   });
 }

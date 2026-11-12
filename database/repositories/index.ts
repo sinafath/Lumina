@@ -3,7 +3,6 @@ export * from './users';
 export * from './bookings';
 export * from './profiles';
 export * from './experience-features';
-export * from './experience-feature-assignments';
 export * from './experience-timelines';
 export * from './images';
 export * from './locations';

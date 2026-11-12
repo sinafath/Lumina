@@ -18,12 +18,16 @@ export async function listExperiences({
       ? { AND: [where ?? {}, { translations: { some: { language } } }] }
       : where,
     orderBy,
+    include: {
+      translations: language ? { where: { language } } : true,
+    },
   });
 }
 
 export async function getExperienceById(id: number, language: Language) {
   return prisma.experience.findUnique({
     where: { id, translations: { some: { language } } },
+    include: { translations: { where: { language } } },
   });
 }
 
