@@ -159,14 +159,14 @@ function CalendarInner({
           slot="previous"
           className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
         >
-          <ChevronLeftIcon className="cn-rtl-flip size-4" />
+          <ChevronLeftIcon className="rtl:-scale-x-100 size-4" />
         </Button>
         <Button
           variant={buttonVariant}
           slot="next"
           className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
         >
-          <ChevronRightIcon className="cn-rtl-flip size-4" />
+          <ChevronRightIcon className="rtl:-scale-x-100 size-4" />
         </Button>
       </header>
       {Array.from({ length: numberOfMonths }, (_, i) => (

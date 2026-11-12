@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "cn"
-import { CheckIcon } from "@/ui/components/Icons"
+import { PiCheck } from "@/ui/components/Icons"
 import {
   Checkbox as CheckboxPrimitive,
   composeRenderProps,
@@ -26,7 +26,7 @@ function Checkbox({ className, children, ...props }: CheckboxProps) {
               data-slot="checkbox-indicator"
               className="grid place-content-center text-current transition-none [&>svg]:size-3.5"
             >
-              {(isSelected || isIndeterminate) && <CheckIcon />}
+              {(isSelected || isIndeterminate) && <PiCheck />}
             </span>
             {children}
           </>

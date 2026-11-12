@@ -19,6 +19,7 @@ export {
     PiPlus as Plus,
     PiCaretDown as CaretDown,
     PiCaretDown as ChevronDownIcon,
+    PiCheck,
     PiMagnifyingGlass as SearchIcon,
     PiX as XIcon,
 } from "react-icons/pi";

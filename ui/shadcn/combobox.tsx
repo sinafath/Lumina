@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { CheckIcon, ChevronDownIcon, XIcon } from "@/ui/components/Icons"
+import { ChevronDownIcon, PiCheck, XIcon } from "@/ui/components/Icons"
 import {
   Button as ButtonPrimitive,
   Collection,
@@ -187,7 +187,7 @@ function ComboboxItem<T extends object>({
         <>
           {children}
           <span className="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center">
-            {isSelected ? <CheckIcon className="pointer-events-none" /> : null}
+            {isSelected ? <PiCheck className="pointer-events-none" /> : null}
           </span>
         </>
       ))}

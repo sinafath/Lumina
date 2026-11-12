@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
-import { CheckIcon, ChevronRightIcon } from "@/ui/components/Icons"
+import { ChevronRightIcon, PiCheck } from "@/ui/components/Icons"
 import {
   composeRenderProps,
   Header as HeaderPrimitive,
@@ -139,7 +139,7 @@ function DropdownMenuItem({
                     : "dropdown-menu-checkbox-item-indicator"
                 }
               >
-                {isSelected ? <CheckIcon /> : null}
+                {isSelected ? <PiCheck /> : null}
               </span>
             ) : null}
             {children}
@@ -178,7 +178,7 @@ function DropdownMenuSubTrigger({
       {composeRenderProps(children, (children) => (
         <>
           {children}
-          <ChevronRightIcon className="cn-rtl-flip ml-auto" />
+          <ChevronRightIcon className="rtl:-scale-x-100 ml-auto" />
         </>
       ))}
     </MenuItemPrimitive>

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { CheckIcon, ChevronDownIcon, SearchIcon } from "@/ui/components/Icons"
+import { ChevronDownIcon, PiCheck, SearchIcon } from "@/ui/components/Icons"
 import {
   Button as ButtonPrimitive,
   composeRenderProps,
@@ -227,7 +227,7 @@ function SelectItem({
             {children}
           </span>
           <span className="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center">
-            {isSelected ? <CheckIcon className="pointer-events-none" /> : null}
+            {isSelected ? <PiCheck className="pointer-events-none" /> : null}
           </span>
         </>
       ))}
