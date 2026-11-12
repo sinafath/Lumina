@@ -10,6 +10,6 @@ export default function imageLoader({
 }) {
   const cdnBase = process.env.NEXT_PUBLIC_STORAGE_CDN_URL; 
   // e.g. "https://s3.yourclientdomain.com/media"
-  console.log(`${cdnBase}/${src}/${width}.webp`)
-  return `${cdnBase}/${src}/${width}.webp`;
+  console.log(`${cdnBase}/${src}/${width}.avif`)
+  return `${cdnBase}/${src}/${width}.avif`;
 }

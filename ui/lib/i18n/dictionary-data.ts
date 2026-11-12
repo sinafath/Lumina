@@ -194,8 +194,8 @@ export const messages = {
       dateJulian: "Amalfi Coast, Italy — August 2025",
     },
     date: {
-      gregory: "gregory ",
-      persian: " persian",
+      gregory: "gregory calendar",
+      persian: "persian calendar",
     },
   },
 
@@ -394,8 +394,8 @@ export const messages = {
       dateJulian: "ساحل آمالفی، ایتالیا — اوت ۲۰۲۵",
     },
     date: {
-      gregory: "میلادی ",
-      persian: "شمسی ",
+      gregory: " تقویم میلادی ",
+      persian: " تقویم شمسی",
     },
   },
 } as const;

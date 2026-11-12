@@ -311,7 +311,7 @@ function ComboboxChip({
           slot="remove"
           variant="ghost"
           size="icon-xs"
-          className="-ms-1 opacity-50 hover:opacity-100"
+          className="-ms-1"
           data-slot="combobox-chip-remove"
         >
           <XIcon className="pointer-events-none" />
