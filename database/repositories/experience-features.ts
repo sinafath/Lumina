@@ -1,12 +1,27 @@
 import prisma from "../prisma/prisma";
-import type { Prisma } from "@/database/generated/prisma/client";
+import type { Language, Prisma } from "@/database/generated/prisma/client";
 
-export async function listExperienceFeatures(args: Prisma.ExperienceFeatureFindManyArgs = {}) {
-  return prisma.experienceFeature.findMany(args);
+type ListExperienceFeaturesArgs = Omit<Prisma.ExperienceFeatureFindManyArgs, "where"> & {
+  language?: Language;
+  where?: Prisma.ExperienceFeatureWhereInput;
+};
+
+export async function listExperienceFeatures({ language, where, ...args }: ListExperienceFeaturesArgs = {}) {
+  return prisma.experienceFeature.findMany({
+    ...args,
+    where: language
+      ? { AND: [where ?? {}, { translations: { some: { language } } }] }
+      : where,
+  });
 }
 
-export async function getExperienceFeatureById(id: number) {
-  return prisma.experienceFeature.findUnique({ where: { id } });
+export async function getExperienceFeatureById(id: number, language?: Language) {
+  return prisma.experienceFeature.findUnique({
+    where: {
+      id,
+      ...(language ? { translations: { some: { language } } } : {}),
+    },
+  });
 }
 
 export async function createExperienceFeature(data: Prisma.ExperienceFeatureCreateArgs["data"]) {

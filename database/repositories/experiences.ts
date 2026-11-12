@@ -14,12 +14,9 @@ export async function listExperiences({
   return prisma.experience.findMany({
     take,
     skip,
-    where: {
-      AND: [
-        where ?? {},
-        { translations: { some: { language } } },
-      ],
-    },
+    where: language
+      ? { AND: [where ?? {}, { translations: { some: { language } } }] }
+      : where,
     orderBy,
   });
 }

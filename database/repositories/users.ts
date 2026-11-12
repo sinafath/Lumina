@@ -1,9 +1,6 @@
 import prisma from "../prisma/prisma";
 import type { Prisma } from "@/database/generated/prisma/client";
 
-/**
- * User helpers
- */
 
 export async function getUserById(id: number) {
   return prisma.user.findUnique({ where: { id } });

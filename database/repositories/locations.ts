@@ -1,12 +1,27 @@
 import prisma from "../prisma/prisma";
-import type { Prisma } from "@/database/generated/prisma/client";
+import type { Language, Prisma } from "@/database/generated/prisma/client";
 
-export async function listLocations(args: Prisma.LocationFindManyArgs = {}) {
-  return prisma.location.findMany(args);
+type ListLocationsArgs = Omit<Prisma.LocationFindManyArgs, "where"> & {
+  language?: Language;
+  where?: Prisma.LocationWhereInput;
+};
+
+export async function listLocations({ language, where, ...args }: ListLocationsArgs = {}) {
+  return prisma.location.findMany({
+    ...args,
+    where: language
+      ? { AND: [where ?? {}, { translations: { some: { language } } }] }
+      : where,
+  });
 }
 
-export async function getLocationById(id: number) {
-  return prisma.location.findUnique({ where: { id } });
+export async function getLocationById(id: number, language?: Language) {
+  return prisma.location.findUnique({
+    where: {
+      id,
+      ...(language ? { translations: { some: { language } } } : {}),
+    },
+  });
 }
 
 export async function createLocation(data: Prisma.LocationCreateArgs["data"]) {

@@ -1,12 +1,27 @@
 import prisma from "../prisma/prisma";
-import type { Prisma } from "@/database/generated/prisma/client";
+import type { Language, Prisma } from "@/database/generated/prisma/client";
 
-export async function listCategories(args: Prisma.CategoryFindManyArgs = {}) {
-  return prisma.category.findMany(args);
+type ListCategoriesArgs = Omit<Prisma.CategoryFindManyArgs, "where"> & {
+  language?: Language;
+  where?: Prisma.CategoryWhereInput;
+};
+
+export async function listCategories({ language, where, ...args }: ListCategoriesArgs = {}) {
+  return prisma.category.findMany({
+    ...args,
+    where: language
+      ? { AND: [where ?? {}, { translations: { some: { language } } }] }
+      : where,
+  });
 }
 
-export async function getCategoryById(id: number) {
-  return prisma.category.findUnique({ where: { id } });
+export async function getCategoryById(id: number, language?: Language) {
+  return prisma.category.findUnique({
+    where: {
+      id,
+      ...(language ? { translations: { some: { language } } } : {}),
+    },
+  });
 }
 
 export async function createCategory(data: Prisma.CategoryCreateArgs["data"]) {

@@ -1,12 +1,27 @@
 import prisma from "../prisma/prisma";
-import type { Prisma } from "@/database/generated/prisma/client";
+import type { Language, Prisma } from "@/database/generated/prisma/client";
 
-export async function listExperienceTimelines(args: Prisma.ExperienceTimelineFindManyArgs = {}) {
-  return prisma.experienceTimeline.findMany(args);
+type ListExperienceTimelinesArgs = Omit<Prisma.ExperienceTimelineFindManyArgs, "where"> & {
+  language?: Language;
+  where?: Prisma.ExperienceTimelineWhereInput;
+};
+
+export async function listExperienceTimelines({ language, where, ...args }: ListExperienceTimelinesArgs = {}) {
+  return prisma.experienceTimeline.findMany({
+    ...args,
+    where: language
+      ? { AND: [where ?? {}, { translations: { some: { language } } }] }
+      : where,
+  });
 }
 
-export async function getExperienceTimelineById(id: number) {
-  return prisma.experienceTimeline.findUnique({ where: { id } });
+export async function getExperienceTimelineById(id: number, language?: Language) {
+  return prisma.experienceTimeline.findUnique({
+    where: {
+      id,
+      ...(language ? { translations: { some: { language } } } : {}),
+    },
+  });
 }
 
 export async function createExperienceTimeline(data: Prisma.ExperienceTimelineCreateArgs["data"]) {

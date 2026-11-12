@@ -1,12 +1,27 @@
 import prisma from "../prisma/prisma";
-import type { Prisma } from "@/database/generated/prisma/client";
+import type { Language, Prisma } from "@/database/generated/prisma/client";
 
-export async function listTags(args: Prisma.TagFindManyArgs = {}) {
-  return prisma.tag.findMany(args);
+type ListTagsArgs = Omit<Prisma.TagFindManyArgs, "where"> & {
+  language?: Language;
+  where?: Prisma.TagWhereInput;
+};
+
+export async function listTags({ language, where, ...args }: ListTagsArgs = {}) {
+  return prisma.tag.findMany({
+    ...args,
+    where: language
+      ? { AND: [where ?? {}, { translations: { some: { language } } }] }
+      : where,
+  });
 }
 
-export async function getTagById(id: number) {
-  return prisma.tag.findUnique({ where: { id } });
+export async function getTagById(id: number, language?: Language) {
+  return prisma.tag.findUnique({
+    where: {
+      id,
+      ...(language ? { translations: { some: { language } } } : {}),
+    },
+  });
 }
 
 export async function createTag(data: Prisma.TagCreateArgs["data"]) {
