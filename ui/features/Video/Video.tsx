@@ -3,7 +3,7 @@
 import { useVideo } from "./VideoContext";
 import type { ComponentProps } from "react";
 
-type VideoProps = ComponentProps<"video">;
+type VideoProps = Omit<ComponentProps<"video">, "src"> & { src: string };
 
 function Video({
   autoPlay = true,
@@ -11,6 +11,7 @@ function Video({
   loop = true,
   playsInline = true,
   controls = false,
+  src,
   className,
   ...props
 }: VideoProps) {
@@ -26,7 +27,10 @@ function Video({
       controls={controls}
       className={className}
       {...props}
-    />
+    >
+      <source src={`${src}.webm`} type="video/webm" />
+      <source src={`${src}.mp4`} type="video/mp4" />
+    </video>
   );
 }
 

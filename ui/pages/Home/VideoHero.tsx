@@ -8,7 +8,7 @@ function VideoHero() {
             <VideoColumn>
                 <VideoFrame>
                     <Video
-                        src="/16162766 3840 2160 60Fps.webm"
+                        src="/16162766 3840 2160 60Fps"
                         className="w-full h-full object-cover"
                     />
                 </VideoFrame>
