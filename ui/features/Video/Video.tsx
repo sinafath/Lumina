@@ -28,7 +28,7 @@ function Video({
       className={className}
       {...props}
     >
-      <source src={`${src}.webm`} type="video/webm" />
+      <source src={`${src}.webm`} type='video/webm; codecs="av01.0.13M.10"'/>
       <source src={`${src}.mp4`} type="video/mp4" />
     </video>
   );

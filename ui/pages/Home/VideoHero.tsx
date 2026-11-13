@@ -1,5 +1,5 @@
 
-import { Video, VideoProvider,VideoPlayButton } from "@/ui/features/Video";
+import { Video, VideoProvider, VideoPlayButton } from "@/ui/features/Video";
 import { VideoControl, VideoColumn, VideoFrame } from "@/ui/styles/Home/VideoHero";
 
 function VideoHero() {
@@ -8,6 +8,7 @@ function VideoHero() {
             <VideoColumn>
                 <VideoFrame>
                     <Video
+                        poster="/poster.avif"
                         src="/16162766 3840 2160 60Fps"
                         className="w-full h-full object-cover"
                     />
