@@ -136,15 +136,18 @@ model Location {
   id           Int                   @id @default(autoincrement())
   lat          Float?
   lng          Float?
+  cityId       Int?
+  city         City?                 @relation("LocationCity", fields: [cityId], references: [id], onDelete: SetNull)
   translations LocationTranslation[]
   experiences  Experience[]
   timelines    ExperienceTimeline[]
 }
 
 model City {
-  id           Int                   @id @default(autoincrement())
-  translations CityTranslation[]
-  locations    LocationTranslation[]
+  id              Int                   @id @default(autoincrement())
+  translations    CityTranslation[]
+  locations       LocationTranslation[]
+  locationRecords Location[]            @relation("LocationCity")
 }
 
 model CityTranslation {

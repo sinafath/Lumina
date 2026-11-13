@@ -1,0 +1,477 @@
+[
+  {
+    "slug": "private-sunset-yacht",
+    "enTitle": "Private Sunset Yacht Cruise",
+    "faTitle": "گشت خصوصی با قایق تفریحی هنگام غروب",
+    "enDesc": "Sail along Dubai's coastline aboard a private yacht with a dedicated captain, a seafood platter, and views of the city at sunset.",
+    "faDesc": "با قایقی تفریحی و کاپیتانی اختصاصی در امتداد ساحل دبی حرکت کنید، از بشقاب دریایی لذت ببرید و غروب شهر را تماشا کنید.",
+    "priceCents": 285000,
+    "category": "sailing",
+    "timelineEn": [
+      { "time": "4:30 PM", "description": "Meet your captain at the marina and settle aboard your private yacht." },
+      { "time": "5:00 PM", "description": "Cruise past the shoreline with refreshments and a seafood platter." },
+      { "time": "6:30 PM", "description": "Watch the sunset over the Gulf before returning to the marina." }
+    ],
+    "timelineFa": [
+      { "time": "۱۶:۳۰", "description": "در مارینا با کاپیتان دیدار کنید و در قایق خصوصی خود مستقر شوید." },
+      { "time": "۱۷:۰۰", "description": "در امتداد ساحل حرکت کنید و از نوشیدنی و بشقاب دریایی لذت ببرید." },
+      { "time": "۱۸:۳۰", "description": "غروب آفتاب بر فراز خلیج را تماشا کنید و سپس به مارینا بازگردید." }
+    ]
+  },
+  {
+    "slug": "old-dubai-creek-walk",
+    "enTitle": "Old Dubai Creek & Souk Walk",
+    "faTitle": "پیاده‌روی در خور و بازارهای قدیمی دبی",
+    "enDesc": "Explore the historic creekside neighborhoods with a local guide, cross the water by abra, and discover the city's traditional souks.",
+    "faDesc": "با راهنمای محلی در محله‌های تاریخی کنار خور قدم بزنید، با عبره از آب بگذرید و بازارهای سنتی شهر را کشف کنید.",
+    "priceCents": 9500,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Meet your guide in Al Fahidi and walk through its heritage lanes." },
+      { "time": "10:30 AM", "description": "Ride a traditional abra across Dubai Creek." },
+      { "time": "11:00 AM", "description": "Browse the Gold and Spice Souks with time for local tastings." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "در الفهیدی با راهنمای خود دیدار کنید و در کوچه‌های تاریخی قدم بزنید." },
+      { "time": "۱۰:۳۰", "description": "با عبره سنتی از خور دبی عبور کنید." },
+      { "time": "۱۱:۰۰", "description": "از بازار طلا و ادویه دیدن کنید و خوراکی‌های محلی را بچشید." }
+    ]
+  },
+  {
+    "slug": "desert-safari-private-camp",
+    "enTitle": "Private Desert Safari & Camp",
+    "faTitle": "سافاری خصوصی و کمپ در کویر",
+    "enDesc": "Travel into the dunes in a private 4x4, pause for golden-hour photographs, and enjoy an intimate dinner under the desert sky.",
+    "faDesc": "با خودروی چهارچرخ محرک خصوصی به میان تپه‌های شنی بروید، در ساعت طلایی عکس بگیرید و شامی آرام زیر آسمان کویر میل کنید.",
+    "priceCents": 39500,
+    "category": "adventure",
+    "timelineEn": [
+      { "time": "3:30 PM", "description": "Depart Dubai with your private desert guide." },
+      { "time": "5:00 PM", "description": "Explore the dunes and stop for sunset photographs." },
+      { "time": "7:00 PM", "description": "Enjoy a private camp dinner before your return transfer." }
+    ],
+    "timelineFa": [
+      { "time": "۱۵:۳۰", "description": "همراه راهنمای خصوصی کویر از دبی حرکت کنید." },
+      { "time": "۱۷:۰۰", "description": "در تپه‌های شنی گشت بزنید و هنگام غروب عکس بگیرید." },
+      { "time": "۱۹:۰۰", "description": "در کمپ خصوصی شام میل کنید و سپس به شهر بازگردید." }
+    ]
+  },
+  {
+    "slug": "burj-khalifa-sunrise",
+    "enTitle": "Burj Khalifa Sunrise Visit",
+    "faTitle": "تماشای طلوع آفتاب از برج خلیفه",
+    "enDesc": "Begin the day above the clouds with early access to the observation decks and a relaxed breakfast overlooking Dubai.",
+    "faDesc": "روز را بالاتر از ابرها آغاز کنید؛ با ورود زودهنگام به سکوی تماشا، طلوع را ببینید و صبحانه‌ای با چشم‌انداز دبی میل کنید.",
+    "priceCents": 17500,
+    "category": "sightseeing",
+    "timelineEn": [
+      { "time": "5:30 AM", "description": "Meet your host at Dubai Mall for early entry." },
+      { "time": "6:00 AM", "description": "Watch the city brighten from the observation deck." },
+      { "time": "7:30 AM", "description": "Enjoy breakfast nearby and receive local recommendations." }
+    ],
+    "timelineFa": [
+      { "time": "۰۵:۳۰", "description": "برای ورود زودهنگام در دبی مال با میزبان خود دیدار کنید." },
+      { "time": "۰۶:۰۰", "description": "از سکوی تماشا روشن شدن شهر را تماشا کنید." },
+      { "time": "۰۷:۳۰", "description": "صبحانه میل کنید و پیشنهادهای محلی میزبان را بشنوید." }
+    ]
+  },
+  {
+    "slug": "emirati-home-cooking",
+    "enTitle": "Emirati Home Cooking Workshop",
+    "faTitle": "کارگاه آشپزی خانگی اماراتی",
+    "enDesc": "Join a local home cook to prepare regional dishes, learn about Emirati ingredients, and share the meal around a family table.",
+    "faDesc": "در خانه یک آشپز محلی غذاهای منطقه‌ای آماده کنید، با مواد اولیه اماراتی آشنا شوید و دور سفره‌ای صمیمی غذا بخورید.",
+    "priceCents": 12500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "11:00 AM", "description": "Welcome your host and explore the ingredients and spices." },
+      { "time": "11:30 AM", "description": "Prepare a selection of Emirati dishes together." },
+      { "time": "1:00 PM", "description": "Share lunch and stories about local food traditions." }
+    ],
+    "timelineFa": [
+      { "time": "۱۱:۰۰", "description": "با میزبان آشنا شوید و مواد اولیه و ادویه‌ها را ببینید." },
+      { "time": "۱۱:۳۰", "description": "با همراهی میزبان چند غذای اماراتی آماده کنید." },
+      { "time": "۱۳:۰۰", "description": "ناهار را همراه با گفت‌وگو درباره سنت‌های غذایی محلی میل کنید." }
+    ]
+  },
+  {
+    "slug": "mangrove-kayak-abu-dhabi",
+    "enTitle": "Mangrove Kayak Escape",
+    "faTitle": "قایق‌سواری کایاک در میان جنگل‌های حرا",
+    "enDesc": "Paddle through calm mangrove channels with a naturalist guide and look out for the birds and marine life of Abu Dhabi's coast.",
+    "faDesc": "با راهنمای طبیعت‌شناس در مسیرهای آرام جنگل حرا پارو بزنید و پرندگان و جانوران دریایی ساحل ابوظبی را تماشا کنید.",
+    "priceCents": 8900,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "8:00 AM", "description": "Meet your guide for a safety briefing and equipment fitting." },
+      { "time": "8:30 AM", "description": "Kayak through the mangrove channels at an easy pace." },
+      { "time": "10:00 AM", "description": "Return to shore for refreshments and a wildlife discussion." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۰۰", "description": "برای آموزش ایمنی و دریافت تجهیزات با راهنما دیدار کنید." },
+      { "time": "۰۸:۳۰", "description": "با آرامش در مسیرهای جنگل حرا کایاک‌سواری کنید." },
+      { "time": "۱۰:۰۰", "description": "برای نوشیدنی و گفت‌وگو درباره حیات‌وحش به ساحل بازگردید." }
+    ]
+  },
+  {
+    "slug": "louvre-abu-dhabi-private-tour",
+    "enTitle": "Louvre Abu Dhabi Curator Walk",
+    "faTitle": "بازدید اختصاصی از لوور ابوظبی",
+    "enDesc": "Discover the museum's landmark architecture and selected works across civilizations on a thoughtful, small-group guided visit.",
+    "faDesc": "در بازدیدی راهنمایی‌شده و گروهی کوچک، معماری شاخص موزه و آثاری منتخب از تمدن‌های گوناگون را بشناسید.",
+    "priceCents": 14500,
+    "category": "art",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet your art guide beneath the museum's iconic dome." },
+      { "time": "10:15 AM", "description": "Explore a curated route through the galleries and collections." },
+      { "time": "12:00 PM", "description": "Finish with time to revisit a favorite gallery or relax by the waterfront." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "زیر گنبد نمادین موزه با راهنمای هنری خود دیدار کنید." },
+      { "time": "۱۰:۱۵", "description": "مسیر منتخب راهنما را در گالری‌ها و مجموعه‌ها دنبال کنید." },
+      { "time": "۱۲:۰۰", "description": "برای بازدید دوباره از گالری دلخواه یا استراحت کنار آب وقت خواهید داشت." }
+    ]
+  },
+  {
+    "slug": "palm-jumeirah-helicopter-flight",
+    "enTitle": "Palm Jumeirah Helicopter Flight",
+    "faTitle": "پرواز هلیکوپتر بر فراز پالم جمیرا",
+    "enDesc": "See Dubai's coastline, Palm Jumeirah, and landmark skyline from above on a scenic helicopter flight with a professional crew.",
+    "faDesc": "در پروازی دیدنی با خدمه حرفه‌ای، ساحل دبی، پالم جمیرا و آسمان‌خراش‌های شاخص شهر را از بالا ببینید.",
+    "priceCents": 23500,
+    "category": "sightseeing",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Check in at the helipad and attend the safety briefing." },
+      { "time": "9:30 AM", "description": "Take off for an aerial route over Palm Jumeirah and the coast." },
+      { "time": "10:00 AM", "description": "Land and receive your flight highlights from the crew." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "در محل پرواز پذیرش شوید و آموزش ایمنی را دریافت کنید." },
+      { "time": "۰۹:۳۰", "description": "برای تماشای هوایی پالم جمیرا و ساحل به پرواز درآیید." },
+      { "time": "۱۰:۰۰", "description": "فرود بیایید و نکات دیدنی مسیر را از خدمه بشنوید." }
+    ]
+  },
+  {
+    "slug": "ras-al-khaimah-jebel-jais-hike",
+    "enTitle": "Jebel Jais Guided Mountain Hike",
+    "faTitle": "پیاده‌روی راهنمایی‌شده در کوه جبل جیس",
+    "enDesc": "Follow a local mountain guide along a scenic Jebel Jais trail, with a steady pace, panoramic viewpoints, and a summit-side picnic.",
+    "faDesc": "همراه راهنمای کوهستان در مسیری خوش‌منظره از جبل جیس پیاده‌روی کنید و از چشم‌اندازهای وسیع و پیک‌نیک کوهستانی لذت ببرید.",
+    "priceCents": 11900,
+    "category": "adventure",
+    "timelineEn": [
+      { "time": "6:30 AM", "description": "Meet your guide at the trailhead and check your hiking gear." },
+      { "time": "7:00 AM", "description": "Hike the marked route with breaks at scenic viewpoints." },
+      { "time": "10:00 AM", "description": "Enjoy a light picnic before descending to the trailhead." }
+    ],
+    "timelineFa": [
+      { "time": "۰۶:۳۰", "description": "در ابتدای مسیر با راهنما دیدار کنید و تجهیزات را بررسی کنید." },
+      { "time": "۰۷:۰۰", "description": "در مسیر مشخص‌شده پیاده‌روی کنید و در نقاط دیدنی استراحت کنید." },
+      { "time": "۱۰:۰۰", "description": "پیش از بازگشت به ابتدای مسیر، پیک‌نیکی سبک میل کنید." }
+    ]
+  },
+  {
+    "slug": "dubai-design-district-studio-tour",
+    "enTitle": "Dubai Design District Studio Visit",
+    "faTitle": "بازدید از استودیوهای منطقه طراحی دبی",
+    "enDesc": "Meet independent designers, step inside creative studios, and hear how local makers bring ideas from sketch to finished piece.",
+    "faDesc": "با طراحان مستقل دیدار کنید، به استودیوهای خلاق سر بزنید و با مسیر تبدیل ایده‌های محلی به آثار نهایی آشنا شوید.",
+    "priceCents": 7800,
+    "category": "art",
+    "timelineEn": [
+      { "time": "2:00 PM", "description": "Meet your design host and get an introduction to the district." },
+      { "time": "2:30 PM", "description": "Visit two working studios and speak with their makers." },
+      { "time": "4:00 PM", "description": "Browse a local concept store and close with coffee." }
+    ],
+    "timelineFa": [
+      { "time": "۱۴:۰۰", "description": "با میزبان حوزه طراحی دیدار کنید و با منطقه آشنا شوید." },
+      { "time": "۱۴:۳۰", "description": "از دو استودیوی فعال دیدن کنید و با سازندگان گفت‌وگو کنید." },
+      { "time": "۱۶:۰۰", "description": "در فروشگاه مفهومی محلی گشتی بزنید و با قهوه برنامه را تمام کنید." }
+    ]
+  },
+  {
+    "slug": "arabic-coffee-and-dates-tasting",
+    "enTitle": "Arabic Coffee & Dates Tasting",
+    "faTitle": "چشیدن قهوه عربی و خرما",
+    "enDesc": "Taste regional coffees and dates with a knowledgeable host, and learn about the rituals and hospitality traditions behind each serving.",
+    "faDesc": "با همراهی میزبانی آگاه، قهوه‌ها و خرماهای منطقه را بچشید و با آیین پذیرایی و رسم‌های هر سرو آشنا شوید.",
+    "priceCents": 6500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "4:00 PM", "description": "Welcome your host with a traditional cup of Arabic coffee." },
+      { "time": "4:15 PM", "description": "Taste a flight of dates paired with regional coffee styles." },
+      { "time": "5:00 PM", "description": "Learn serving customs and choose a favorite pairing." }
+    ],
+    "timelineFa": [
+      { "time": "۱۶:۰۰", "description": "با یک فنجان قهوه عربی سنتی به استقبال میزبان بروید." },
+      { "time": "۱۶:۱۵", "description": "چند نوع خرما را همراه با سبک‌های مختلف قهوه منطقه بچشید." },
+      { "time": "۱۷:۰۰", "description": "با آداب پذیرایی آشنا شوید و ترکیب محبوب خود را انتخاب کنید." }
+    ]
+  },
+  {
+    "slug": "private-yoga-beach-sunrise",
+    "enTitle": "Sunrise Beach Yoga Session",
+    "faTitle": "جلسه یوگا در ساحل هنگام طلوع",
+    "enDesc": "Start the morning with a private, all-levels yoga practice by the water, followed by a mindful tea and fresh fruit.",
+    "faDesc": "صبح را با تمرین خصوصی یوگا برای همه سطوح در کنار آب آغاز کنید و پس از آن از چای و میوه تازه لذت ببرید.",
+    "priceCents": 7200,
+    "category": "wellness",
+    "timelineEn": [
+      { "time": "6:00 AM", "description": "Meet your instructor on the beach and set up your mat." },
+      { "time": "6:15 AM", "description": "Move through a gentle sunrise yoga sequence." },
+      { "time": "7:15 AM", "description": "Cool down with tea, fruit, and quiet time by the shore." }
+    ],
+    "timelineFa": [
+      { "time": "۰۶:۰۰", "description": "در ساحل با مربی دیدار کنید و زیرانداز خود را آماده کنید." },
+      { "time": "۰۶:۱۵", "description": "حرکات ملایم یوگا را هم‌زمان با طلوع انجام دهید." },
+      { "time": "۰۷:۱۵", "description": "با چای، میوه و زمانی آرام کنار ساحل سرد کنید." }
+    ]
+  },
+  {
+    "slug": "abu-dhabi-grand-mosque-architecture",
+    "enTitle": "Sheikh Zayed Grand Mosque Architecture Tour",
+    "faTitle": "بازدید معماری از مسجد جامع شیخ زاید",
+    "enDesc": "Explore the mosque's craftsmanship, materials, and design with a specialist guide on a respectful, small-group visit.",
+    "faDesc": "در بازدیدی گروهی و محترمانه، با همراهی راهنمای متخصص از هنر، مصالح و طراحی مسجد آشنا شوید.",
+    "priceCents": 9800,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Meet your guide and review visitor etiquette at the entrance." },
+      { "time": "9:30 AM", "description": "Walk through the courtyards and learn about the mosque's design." },
+      { "time": "11:00 AM", "description": "Pause for photographs at designated areas before departure." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "با راهنما دیدار کنید و آداب بازدید را در ورودی مرور کنید." },
+      { "time": "۰۹:۳۰", "description": "در حیاط‌ها قدم بزنید و درباره طراحی مسجد بیاموزید." },
+      { "time": "۱۱:۰۰", "description": "پیش از پایان بازدید، در محل‌های مجاز عکس بگیرید." }
+    ]
+  },
+  {
+    "slug": "dubai-marina-night-photography",
+    "enTitle": "Dubai Marina Night Photography Walk",
+    "faTitle": "پیاده‌روی عکاسی شبانه در مارینای دبی",
+    "enDesc": "Capture reflections, illuminated towers, and waterfront details on an easy-paced night walk with a local photographer.",
+    "faDesc": "همراه عکاسی محلی در پیاده‌روی شبانه‌ای آرام، بازتاب نورها، برج‌های روشن و جزئیات ساحل را ثبت کنید.",
+    "priceCents": 8900,
+    "category": "photography",
+    "timelineEn": [
+      { "time": "7:00 PM", "description": "Meet your photographer and review camera or phone settings." },
+      { "time": "7:15 PM", "description": "Walk the marina promenade and practice night compositions." },
+      { "time": "9:00 PM", "description": "Review a few favorite frames over a drink by the water." }
+    ],
+    "timelineFa": [
+      { "time": "۱۹:۰۰", "description": "با عکاس دیدار کنید و تنظیمات دوربین یا تلفن را مرور کنید." },
+      { "time": "۱۹:۱۵", "description": "در مسیر ساحلی مارینا قدم بزنید و ترکیب‌بندی شبانه را تمرین کنید." },
+      { "time": "۲۱:۰۰", "description": "چند عکس منتخب را کنار آب و همراه نوشیدنی مرور کنید." }
+    ]
+  },
+  {
+    "slug": "fujairah-east-coast-snorkel",
+    "enTitle": "Fujairah East Coast Snorkel",
+    "faTitle": "اسنورکلینگ در ساحل شرقی فجیره",
+    "enDesc": "Explore a calm stretch of the Gulf of Oman with a certified guide, using provided snorkel gear and taking breaks on the beach.",
+    "faDesc": "با راهنمای دارای گواهی در بخشی آرام از دریای عمان شنا و اسنورکلینگ کنید؛ تجهیزات فراهم است و میان برنامه در ساحل استراحت می‌کنید.",
+    "priceCents": 11500,
+    "category": "water",
+    "timelineEn": [
+      { "time": "8:30 AM", "description": "Meet the guide, check your equipment, and review water safety." },
+      { "time": "9:00 AM", "description": "Snorkel along the sheltered coast at a comfortable pace." },
+      { "time": "11:00 AM", "description": "Return to the beach for refreshments and a relaxed break." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۳۰", "description": "با راهنما دیدار کنید، تجهیزات را بررسی کنید و نکات ایمنی را بشنوید." },
+      { "time": "۰۹:۰۰", "description": "با سرعتی مناسب در امتداد ساحل محافظت‌شده اسنورکلینگ کنید." },
+      { "time": "۱۱:۰۰", "description": "برای نوشیدنی و استراحت به ساحل بازگردید." }
+    ]
+  },
+  {
+    "slug": "sharjah-calligraphy-workshop",
+    "enTitle": "Arabic Calligraphy Workshop in Sharjah",
+    "faTitle": "کارگاه خوشنویسی عربی در شارجه",
+    "enDesc": "Learn the basic strokes of Arabic calligraphy from an artist and create a small keepsake to take home.",
+    "faDesc": "با راهنمایی هنرمندی محلی، حرکت‌های پایه خوشنویسی عربی را یاد بگیرید و یادگاری کوچکی برای خود خلق کنید.",
+    "priceCents": 8300,
+    "category": "art",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet the calligrapher and learn about traditional tools and scripts." },
+      { "time": "10:30 AM", "description": "Practice basic strokes and compose a short word or phrase." },
+      { "time": "12:00 PM", "description": "Finish your keepsake and see examples from the artist's studio." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "با خوشنویس دیدار کنید و ابزارها و خط‌های سنتی را بشناسید." },
+      { "time": "۱۰:۳۰", "description": "حرکت‌های پایه را تمرین کنید و واژه یا عبارت کوتاهی بنویسید." },
+      { "time": "۱۲:۰۰", "description": "یادگاری خود را تکمیل کنید و آثار استودیوی هنرمند را ببینید." }
+    ]
+  },
+  {
+    "slug": "al-ain-oasis-cycling",
+    "enTitle": "Al Ain Oasis Cycling Route",
+    "faTitle": "دوچرخه‌سواری در واحه العین",
+    "enDesc": "Cycle shaded paths through a UNESCO-listed oasis and learn how the falaj irrigation system has sustained date farms for generations.",
+    "faDesc": "در مسیرهای سایه‌دار واحه ثبت‌شده در یونسکو دوچرخه‌سواری کنید و درباره نقش سامانه آبیاری فلج در پایداری نخلستان‌ها بیاموزید.",
+    "priceCents": 7600,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "7:30 AM", "description": "Meet your guide, choose a bicycle, and adjust your helmet." },
+      { "time": "8:00 AM", "description": "Ride beneath the palms and stop to learn about falaj channels." },
+      { "time": "10:00 AM", "description": "Finish with dates and refreshments near the oasis entrance." }
+    ],
+    "timelineFa": [
+      { "time": "۰۷:۳۰", "description": "با راهنما دیدار کنید، دوچرخه انتخاب کنید و کلاه ایمنی را تنظیم کنید." },
+      { "time": "۰۸:۰۰", "description": "زیر سایه نخل‌ها رکاب بزنید و درباره کانال‌های فلج بیاموزید." },
+      { "time": "۱۰:۰۰", "description": "نزدیک ورودی واحه با خرما و نوشیدنی برنامه را به پایان برسانید." }
+    ]
+  },
+  {
+    "slug": "private-dubai-food-tour",
+    "enTitle": "Private Dubai Neighborhood Food Tour",
+    "faTitle": "تور خصوصی خوراک در محله‌های دبی",
+    "enDesc": "Follow a local food host through neighborhood eateries to sample Emirati favorites and dishes shaped by Dubai's many communities.",
+    "faDesc": "همراه میزبان محلی به غذاخوری‌های محله‌ای سر بزنید و خوراک‌های اماراتی و غذاهای متأثر از فرهنگ‌های گوناگون دبی را بچشید.",
+    "priceCents": 16500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "5:00 PM", "description": "Meet your host and begin with a traditional local snack." },
+      { "time": "5:45 PM", "description": "Visit several neighborhood spots for shared small plates." },
+      { "time": "8:00 PM", "description": "End with a sweet treat and tips for finding local favorites." }
+    ],
+    "timelineFa": [
+      { "time": "۱۷:۰۰", "description": "با میزبان دیدار کنید و برنامه را با خوراکی محلی آغاز کنید." },
+      { "time": "۱۷:۴۵", "description": "برای چشیدن چند پیش‌غذای اشتراکی به غذاخوری‌های محله سر بزنید." },
+      { "time": "۲۰:۰۰", "description": "با دسر و پیشنهادهایی برای یافتن خوراکی‌های محبوب محلی برنامه را تمام کنید." }
+    ]
+  },
+  {
+    "slug": "desert-stargazing-evening",
+    "enTitle": "Desert Stargazing Evening",
+    "faTitle": "شب رصد ستارگان در کویر",
+    "enDesc": "Leave the city lights behind for a guided evening of constellation spotting, stories of the night sky, and warm desert refreshments.",
+    "faDesc": "از نورهای شهر فاصله بگیرید و در شبی راهنمایی‌شده صورت‌های فلکی را پیدا کنید، قصه‌های آسمان را بشنوید و نوشیدنی گرم بنوشید.",
+    "priceCents": 14500,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "6:00 PM", "description": "Travel to a quiet desert viewing point with your guide." },
+      { "time": "7:00 PM", "description": "Learn to identify visible constellations and use the telescope." },
+      { "time": "9:00 PM", "description": "Enjoy warm refreshments before heading back to the city." }
+    ],
+    "timelineFa": [
+      { "time": "۱۸:۰۰", "description": "همراه راهنما به نقطه‌ای آرام در کویر بروید." },
+      { "time": "۱۹:۰۰", "description": "پیدا کردن صورت‌های فلکی و استفاده از تلسکوپ را یاد بگیرید." },
+      { "time": "۲۱:۰۰", "description": "پیش از بازگشت به شهر از نوشیدنی گرم لذت ببرید." }
+    ]
+  },
+  {
+    "slug": "dubai-opera-backstage-tour",
+    "enTitle": "Dubai Opera Backstage Tour",
+    "faTitle": "تور پشت‌صحنه اپرای دبی",
+    "enDesc": "Go behind the curtain with a theater guide to discover the performance spaces, stagecraft, and stories of this downtown landmark.",
+    "faDesc": "همراه راهنمای تئاتر به پشت‌صحنه بروید و فضاهای اجرا، فنون صحنه و داستان‌های این بنای شاخص مرکز شهر را بشناسید.",
+    "priceCents": 9900,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "11:00 AM", "description": "Meet your guide in the opera lobby for an introduction." },
+      { "time": "11:15 AM", "description": "Explore selected backstage areas and learn how productions are staged." },
+      { "time": "12:30 PM", "description": "Conclude with time for questions and a look at the building's design." }
+    ],
+    "timelineFa": [
+      { "time": "۱۱:۰۰", "description": "در لابی اپرا با راهنما دیدار کنید و مقدمه‌ای بشنوید." },
+      { "time": "۱۱:۱۵", "description": "از بخش‌هایی از پشت‌صحنه دیدن کنید و با آماده‌سازی اجراها آشنا شوید." },
+      { "time": "۱۲:۳۰", "description": "با فرصت پرسش‌وپاسخ و نگاهی به طراحی بنا بازدید را تمام کنید." }
+    ]
+  },
+  {
+    "slug": "palm-jumeirah-paddleboard",
+    "enTitle": "Palm Jumeirah Paddleboard Session",
+    "faTitle": "پدل‌بورد در پالم جمیرا",
+    "enDesc": "Take a beginner-friendly paddleboard lesson on calm water with an instructor and enjoy coastal views from a new perspective.",
+    "faDesc": "با مربی در آب‌های آرام پالم جمیرا پدل‌بورد را در سطح مقدماتی تجربه کنید و ساحل را از زاویه‌ای تازه ببینید.",
+    "priceCents": 7900,
+    "category": "water",
+    "timelineEn": [
+      { "time": "8:00 AM", "description": "Meet your instructor and get fitted with a board and life vest." },
+      { "time": "8:15 AM", "description": "Practice balance and paddling techniques close to shore." },
+      { "time": "9:30 AM", "description": "Take a relaxed guided paddle and return for a beachside cool-down." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۰۰", "description": "با مربی دیدار کنید و تخته و جلیقه نجات دریافت کنید." },
+      { "time": "۰۸:۱۵", "description": "تعادل و روش پارو زدن را نزدیک ساحل تمرین کنید." },
+      { "time": "۰۹:۳۰", "description": "در مسیری آرام پدل‌بورد کنید و برای سرد کردن به ساحل بازگردید." }
+    ]
+  },
+  {
+    "slug": "ras-al-khaimah-pearl-diving",
+    "enTitle": "Pearl Diving Heritage Experience",
+    "faTitle": "تجربه میراث غواصی مروارید",
+    "enDesc": "Discover the region's pearling heritage with a coastal host, learn about traditional diving equipment, and take a short boat trip.",
+    "faDesc": "با میزبانی ساحلی میراث مرواریدگیری منطقه را کشف کنید، ابزار سنتی غواصی را ببینید و گشتی کوتاه با قایق داشته باشید.",
+    "priceCents": 13200,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Meet your host and hear how pearling shaped coastal life." },
+      { "time": "9:45 AM", "description": "See traditional diving tools and learn how they were used." },
+      { "time": "10:30 AM", "description": "Take a short coastal boat ride before returning to shore." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "با میزبان دیدار کنید و درباره تأثیر مرواریدگیری بر زندگی ساحلی بشنوید." },
+      { "time": "۰۹:۴۵", "description": "ابزار غواصی سنتی را ببینید و با کاربرد آن‌ها آشنا شوید." },
+      { "time": "۱۰:۳۰", "description": "پیش از بازگشت به ساحل، گشتی کوتاه با قایق داشته باشید." }
+    ]
+  },
+  {
+    "slug": "abu-dhabi-artisan-pottery",
+    "enTitle": "Abu Dhabi Artisan Pottery Session",
+    "faTitle": "جلسه سفالگری با هنرمند ابوظبی",
+    "enDesc": "Spend an easygoing afternoon at an independent pottery studio, shape clay with an artisan, and learn about the firing process.",
+    "faDesc": "بعدازظهری آرام را در استودیوی سفالگری مستقل بگذرانید، با راهنمایی هنرمند به گل شکل دهید و با فرایند پخت آشنا شوید.",
+    "priceCents": 10800,
+    "category": "art",
+    "timelineEn": [
+      { "time": "2:00 PM", "description": "Meet the ceramic artist and choose your clay and tools." },
+      { "time": "2:15 PM", "description": "Learn hand-building techniques and shape a small piece." },
+      { "time": "4:00 PM", "description": "Finish decorating your work and discuss drying and collection options." }
+    ],
+    "timelineFa": [
+      { "time": "۱۴:۰۰", "description": "با هنرمند سفالگر دیدار کنید و گل و ابزار خود را انتخاب کنید." },
+      { "time": "۱۴:۱۵", "description": "روش‌های ساخت دستی را بیاموزید و اثری کوچک شکل دهید." },
+      { "time": "۱۶:۰۰", "description": "تزئین اثر را تمام کنید و درباره خشک شدن و تحویل آن گفت‌وگو کنید." }
+    ]
+  },
+  {
+    "slug": "dubai-creek-dhow-dinner",
+    "enTitle": "Dubai Creek Traditional Dhow Dinner",
+    "faTitle": "شام روی قایق سنتی در خور دبی",
+    "enDesc": "Cruise the historic creek aboard a traditional dhow, enjoy a relaxed dinner, and take in the illuminated old and new cityscape.",
+    "faDesc": "با قایق سنتی در خور تاریخی حرکت کنید، شامی آرام میل کنید و چشم‌انداز روشن بخش قدیمی و جدید شهر را ببینید.",
+    "priceCents": 11500,
+    "category": "sailing",
+    "timelineEn": [
+      { "time": "7:00 PM", "description": "Board the dhow at the creek and find your table." },
+      { "time": "7:30 PM", "description": "Set sail past the waterfront neighborhoods as dinner is served." },
+      { "time": "9:30 PM", "description": "Return to the pier after a relaxed evening on the water." }
+    ],
+    "timelineFa": [
+      { "time": "۱۹:۰۰", "description": "در خور سوار قایق شوید و جای خود را پیدا کنید." },
+      { "time": "۱۹:۳۰", "description": "هم‌زمان با سرو شام از کنار محله‌های ساحلی عبور کنید." },
+      { "time": "۲۱:۳۰", "description": "پس از شبی آرام روی آب به اسکله بازگردید." }
+    ]
+  },
+  {
+    "slug": "al-qudra-lakes-cycling",
+    "enTitle": "Al Qudra Lakes Cycling Escape",
+    "faTitle": "دوچرخه‌سواری در دریاچه‌های القدره",
+    "enDesc": "Ride a desert cycling route with a local guide, pause at Al Qudra Lakes, and look for the area's native and migratory birds.",
+    "faDesc": "همراه راهنمای محلی در مسیری کویری دوچرخه‌سواری کنید، کنار دریاچه‌های القدره توقف کنید و پرندگان بومی و مهاجر را ببینید.",
+    "priceCents": 9900,
+    "category": "adventure",
+    "timelineEn": [
+      { "time": "6:00 AM", "description": "Meet at the cycling track and get fitted with a bike and helmet." },
+      { "time": "6:30 AM", "description": "Ride the marked route with regular water and photo stops." },
+      { "time": "9:00 AM", "description": "Pause by the lakes for birdwatching and a light breakfast." }
+    ],
+    "timelineFa": [
+      { "time": "۰۶:۰۰", "description": "در مسیر دوچرخه‌سواری با راهنما دیدار کنید و دوچرخه و کلاه بگیرید." },
+      { "time": "۰۶:۳۰", "description": "در مسیر مشخص‌شده رکاب بزنید و برای آب و عکاسی توقف کنید." },
+      { "time": "۰۹:۰۰", "description": "کنار دریاچه‌ها پرنده‌نگری کنید و صبحانه‌ای سبک بخورید." }
+    ]
+  }
+]
