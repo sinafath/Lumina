@@ -1,3 +1,5 @@
+"use server";
+
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import { randomUUID } from "crypto";

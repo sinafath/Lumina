@@ -130,6 +130,8 @@ model Image {
   profileAvatar Profile?    @relation("ProfileAvatar")
   experience    Experience? @relation(fields: [experienceId], references: [id])
   experienceId  Int?
+  category      Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryId    Int?
 }
 
 model Location {
@@ -221,6 +223,7 @@ model Category {
   createdAt    DateTime              @default(now())
   translations CategoryTranslation[]
   experiences  Experience[]          @relation("ExperienceCategories")
+  images       Image[]
 }
 
 model CategoryTranslation {
