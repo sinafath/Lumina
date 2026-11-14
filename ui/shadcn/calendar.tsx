@@ -95,26 +95,25 @@ function Calendar<
   )
 }
 
-type RangeCalendarPropsType<T extends DateValue> =  RangeCalendarProps<T> & {
-    buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-    captionLayout?: "label" | "dropdown"
-    headerFormat?: Intl.DateTimeFormatOptions
-    numberOfMonths?: number
-    showWeekNumber?: boolean
-    renderCell?: (
-      renderProps: CalendarCellRenderProps & {
-        defaultChildren: React.ReactNode
-      }
-    ) => React.ReactNode
-  }
+type RangeCalendarPropsType<T extends DateValue> = RangeCalendarProps<T> & {
+  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+  captionLayout?: "label" | "dropdown"
+  headerFormat?: Intl.DateTimeFormatOptions
+  numberOfMonths?: number
+  showWeekNumber?: boolean
+  renderCell?: (
+    renderProps: CalendarCellRenderProps & {
+      defaultChildren: React.ReactNode
+    }
+  ) => React.ReactNode
+}
 function RangeCalendar<T extends DateValue>(
   initProps: RangeCalendarPropsType<T>
 ) {
-  const {date,setDate} =useDate()
-  const props:RangeCalendarPropsType<T> ={
-    value:date as unknown as null,
-    
-    onChange:setDate,
+  const { date, setDate } = useDate()
+  const props: RangeCalendarPropsType<T> = {
+    value: date as unknown as null,
+    onChange: setDate,
     ...initProps
   }
   return (

@@ -1,13 +1,13 @@
 "use client"
 import { Button } from "@/ui/shadcn/button"
-import { useDate } from "./DateProvider";
+import { useCalendar } from "./CalendarProvider";
 
 type CalendarSwitcherProps = {
     gregory: string,
     persian: string
 }
 function CalendarSwitcher ({gregory,persian}:CalendarSwitcherProps){
-      const {setCalendar,calendar} = useDate()
+      const {setCalendar,calendar} = useCalendar()
 
   return <Button className="w-fit" onClick={(e) => {
     e.preventDefault()

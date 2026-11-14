@@ -1,15 +1,17 @@
 "use client"
 
 import { getLocalTimeZone } from "@internationalized/date"
-import { useDate } from "./DateProvider"
+import { useCalendar } from "./CalendarProvider"
 import type { ReactNode } from "react"
+import { useDate } from "./DateProvider"
 
 type DateRangeDisplayProps = {
   children: ReactNode
 }
 
 export function DateRangeDisplay({ children }: DateRangeDisplayProps) {
-  const { date, locale, calendar } = useDate()
+  const {locale, calendar } = useCalendar()
+  const { date } = useDate()
   if (!date?.start || !date.end) {
     return <span className="text-base">{children}</span>
   }

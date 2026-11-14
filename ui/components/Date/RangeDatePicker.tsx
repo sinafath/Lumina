@@ -5,6 +5,7 @@ import { cn } from "@/ui/lib/utils"; // اصلاح مسیر ایمپورت
 import { DateRangeDisplay } from "./DateRangeDisplay";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import CalendarSwitcher from "./CalendarSwitcher";
+import { DateProvider } from "./DateProvider";
 
 type DatePickerWithRangeProps = {
   theme?: "dark" | "light";
@@ -24,6 +25,7 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
       : `border-gray-800 text-black placeholder:text-gray-900`;
 
   return (
+    <DateProvider>
     <div
       data-slot="field"
       className={cn(themeClassName, "mx-0 w-full flex-1 border-b pb-2 lg:h-8.75 text-start")}
@@ -42,6 +44,7 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
         </Popover>
       </PopoverTrigger>
     </div>
+    </DateProvider>
   );
 }
 

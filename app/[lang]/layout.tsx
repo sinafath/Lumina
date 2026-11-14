@@ -7,7 +7,7 @@ import { cn } from "@/ui/lib/utils";
 import { Footer, Header, HostForm, Links } from "@/ui/components/Layout";
 import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
-import { DateProvider } from "@/ui/components/Date/DateProvider";
+import { CalendarProvider } from "@/ui/components/Date/CalendarProvider";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -52,7 +52,7 @@ export default async function RootLayout({
     >
 
       <body className="flex w-full layout flex-col items-start bg-black px-4 py-6 xl:px-22.5 xl:py-12.5">
-        <DateProvider locale={lang}>
+        <CalendarProvider locale={lang}>
           <ThemeProvider>
             <Header />
             {children}
@@ -61,7 +61,7 @@ export default async function RootLayout({
               <Links />
             </Footer>
           </ThemeProvider>
-        </DateProvider>
+        </CalendarProvider>
 
       </body>
     </html>
