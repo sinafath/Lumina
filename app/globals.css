@@ -64,6 +64,11 @@
   --color-gray-700: var(--gray-700);
   --color-gray-800:  var(--gray-800) ;
   --color-gray-900:  var(--gray-900);
+  --color-red-100: var(--red-100);
+  --color-red-200: var(--red-200);
+  --color-red-300: var(--red-300);
+  --color-red-400: var(--red-400);
+  --color-red-500: var(--red-500);
 }
 
 :root {
@@ -118,6 +123,12 @@
 --gray-700: #D4D4D4;
 --gray-800: #E8E8E8;
 --gray-900: #F7F7F7;      /* near-white */
+
+--red-100: #8B762F;
+--red-200: #A77D17;
+--red-300: #B7660C;
+--red-400: #C13D1C;
+--red-500: #A5231C;
 }
 
 .dark {
@@ -168,6 +179,11 @@
   --gray-700: #666666;
   --gray-800: #3d3d3d;
   --gray-900: #1b1b1b;
+  --red-100: #EAD8A1;
+  --red-200: #F1CC62;
+  --red-300: #EE9522;
+  --red-400: #E85628;
+  --red-500: #CD3B2E;
 }
 
 @layer base {

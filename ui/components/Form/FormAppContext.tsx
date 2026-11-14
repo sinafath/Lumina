@@ -5,6 +5,7 @@ import {
     createContext,
     useContext,
 } from "react";
+import { useController, useFormContext } from "react-hook-form";
 
 interface FormExtraContextValue {
     isPending: boolean;
@@ -39,4 +40,13 @@ function useAppFormContext() {
     return ctx;
 }
 
-export { FormAppProvider, FormAppContext, useAppFormContext };
+function useControllerForm(name: string) {
+  const { control } = useFormContext();   
+
+  return useController({
+    name,
+    control,
+  });    
+}
+
+export { FormAppProvider, FormAppContext, useAppFormContext,useControllerForm };

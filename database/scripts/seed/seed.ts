@@ -1,8 +1,39 @@
-import { Language, Role, PricePeriod } from "../generated/prisma/client";
-import experiencesData from "../../experiences.json";
-import prisma from "./prisma";
+import { Language, Role, PricePeriod } from "../../generated/prisma/client";
+import experiencesData from "./experiences.json";
+import prisma from "../../prisma/prisma";
 
 async function main() {
+  const existingRecordCounts = await Promise.all([
+    prisma.user.count(),
+    prisma.profile.count(),
+    prisma.experience.count(),
+    prisma.experienceFeature.count(),
+    prisma.experienceFeatureAssignment.count(),
+    prisma.experienceFeatureTranslation.count(),
+    prisma.experienceTimeline.count(),
+    prisma.experienceTimelineTranslation.count(),
+    prisma.image.count(),
+    prisma.location.count(),
+    prisma.city.count(),
+    prisma.cityTranslation.count(),
+    prisma.locationTranslation.count(),
+    prisma.booking.count(),
+    prisma.bookmark.count(),
+    prisma.review.count(),
+    prisma.category.count(),
+    prisma.categoryTranslation.count(),
+    prisma.tag.count(),
+    prisma.tagTranslation.count(),
+    prisma.price.count(),
+    prisma.availability.count(),
+    prisma.payment.count(),
+  ]);
+
+  if (existingRecordCounts.some((count) => count > 0)) {
+    console.log("Database is not empty; skipping seed.");
+    return;
+  }
+
   console.log(`🚀 Seeding ${experiencesData.length} AI-generated experiences...`);
 
   // ۱. ساخت یا دریافت Host

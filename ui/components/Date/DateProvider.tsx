@@ -1,10 +1,9 @@
 "use client"
 
-import type { Locale } from "@/ui/lib/i18n/types"
 import SetState, { hasChildren } from "@/ui/lib/type"
-import { PersianCalendar } from "@internationalized/date"
-import { useState, createContext, useContext, type ReactNode } from "react"
+import { useState, createContext, useContext, useEffect } from "react"
 import { type DateRange } from "react-aria-components"
+import { useControllerForm } from "../Form/FormAppContext"
 
 interface DateContextValue {
   date: DateRange | undefined
@@ -12,20 +11,39 @@ interface DateContextValue {
 }
 
 const DateContext = createContext<DateContextValue | undefined>(undefined)
-PersianCalendar
+
 export function DateProvider({ children }: hasChildren) {
-  const [date, setDate] = useState<DateRange | undefined>()
+  const {
+    field: { value, onChange }
+  } = useControllerForm("dateRange")
+
+  const [date, setDate] = useState<DateRange | undefined>(value)
+  useEffect(() => {
+    setDate(value)
+  }, [value])
+  const handleDateChange: SetState<DateRange | undefined> = (newDate) => {
+    setDate(newDate)
+    onChange(newDate)
+  }
+
   return (
-      <DateContext.Provider value={{ date, setDate }}>
-        {children}
-      </DateContext.Provider>
+    <DateContext.Provider
+      value={{
+        date,
+        setDate: handleDateChange,
+      }}
+    >
+      {children}
+    </DateContext.Provider>
   )
 }
 
 export function useDate() {
   const context = useContext(DateContext)
+
   if (context === undefined) {
     throw new Error("useDate must be used within a DateProvider")
   }
+
   return context
 }
