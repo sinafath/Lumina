@@ -12,7 +12,6 @@ import {
   composeRenderProps,
   Group,
   Header as HeaderPrimitive,
-  Input as InputPrimitive,
   ListBoxItem as ListBoxItemPrimitive,
   ListBox as ListBoxPrimitive,
   ListBoxSection as ListBoxSectionPrimitive,
@@ -25,7 +24,6 @@ import {
   type ComboBoxValueProps,
   type GroupProps,
   type HeaderProps,
-  type InputProps,
   type ListBoxItemProps,
   type ListBoxProps,
   type ListBoxSectionProps,
@@ -321,30 +319,6 @@ function ComboboxChip({
   )
 }
 
-function ComboboxChipsInput({ className, placeholder, ...props }: InputProps) {
-  const state = React.useContext(ComboBoxStateContext)
-  const hasSelectedItems = Array.isArray(state?.value) && state.value.length > 0
-  return (
-    <InputPrimitive
-      data-slot="combobox-chip-input"
-      className={cn("min-w-16 flex-1 outline-none", className)}
-      placeholder={hasSelectedItems ? "" : placeholder}
-      onKeyDown={(e) => {
-        if (
-          e.key === "Backspace" &&
-          e.currentTarget.value === "" &&
-          Array.isArray(state?.value) &&
-          state.value.length > 0
-        ) {
-          e.preventDefault()
-          state.setValue(state.value.slice(0, -1))
-        }
-      }}
-      {...props}
-    />
-  )
-}
-
 function useComboboxAnchor() {
   return React.useRef<HTMLDivElement | null>(null)
 }
@@ -363,7 +337,6 @@ export {
   ComboboxChips,
   ComboboxChip,
   ComboboxChipList,
-  ComboboxChipsInput,
   ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,

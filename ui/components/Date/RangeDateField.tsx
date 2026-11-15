@@ -21,10 +21,22 @@ function RangeDateField({ children, className, theme }: RangeDateFieldProps) {
       : `border-gray-800 text-black placeholder:text-gray-900`;
 
   return (
-    <div
-      className={cn(className, "mx-0 w-full flex-1 border-b pb-2 lg:h-8.75 text-start")}
-    >
-      {children}
+    <div className="relative mx-0 w-full flex-1 text-start">
+      <div
+        className={cn(
+          className,
+          themeClassName,
+          "w-full border-b pb-2 lg:h-8.75 text-start",
+          error && "border-red-500"
+        )}
+      >
+        {children}
+      </div>
+      {error?.message && (
+        <p className="absolute inset-s-0 top-full z-10 mt-1 text-xs text-red-500">
+          {error.message}
+        </p>
+      )}
     </div>
   );
 }

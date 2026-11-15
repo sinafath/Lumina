@@ -5,6 +5,7 @@ import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import ComboboxMultiple from "@/ui/components/Combobox/Combobox";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { FormAction } from "@/ui/components/Form/FormAction";
 
 export async function SearchPanel() {
     const {
@@ -15,15 +16,16 @@ export async function SearchPanel() {
 
     return (
         <SearchPanelContainerHome>
-            <Inputs>
-                {/* <ComboboxMultiple placeholder={where} />
-                <DatePickerWithRange /> */}
-                <ComboboxMultiple placeholder={where} />
-                <DatePickerWithRange />
-                <GuestInput theme="light" />
-                {/* <Input placeholder={search} /> */}
-            </Inputs>
-            <ArrowButton className="self-end">{search}</ArrowButton>
+            <FormAction >
+                <Inputs>
+                    {/* <ComboboxMultiple placeholder={where} />*/}
+                    <ComboboxMultiple name={where} placeholder={where} />
+                    <DatePickerWithRange />
+                    <GuestInput theme="light" />
+                    {/* <Input placeholder={search} /> */}
+                </Inputs>
+                <ArrowButton className="self-end">{search}</ArrowButton>
+            </FormAction>
         </SearchPanelContainerHome>
     );
 }

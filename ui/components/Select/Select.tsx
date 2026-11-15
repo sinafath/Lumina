@@ -23,7 +23,8 @@ type SelectProps = {
 }
 
 export function SelectDemo({theme="light",placeholder}:SelectProps) {
-     const themeClassName = theme === "light" ?
+    
+  const themeClassName = theme === "light" ?
     ` border-gray-400 text-white placeholder:text-gray-200 ` :
     `border-gray-800 text-black placeholder:text-gray-900`
   return (
