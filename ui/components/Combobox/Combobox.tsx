@@ -28,7 +28,6 @@ async function ComboboxMultiple({
       combobox: { noItemsFound },
     },
   } = await getCurrentDictionary();
-
   const themeClassName =
     theme === "light"
       ? ` border-gray-400 text-white placeholder:text-gray-200 `
