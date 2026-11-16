@@ -1,5 +1,5 @@
 import { Lumina } from "@/ui/components/Icons";
-import LanguageSwitcher from "@/ui/lib/i18n/LanguageSwitcher";
+import SwitchLink from "@/ui/lib/i18n/SwitchLink";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 const headerLinks = [
@@ -10,9 +10,8 @@ const headerLinks = [
 
 async function Header() {
   const {
-    dictionary: { header },
+    dictionary: { header, language },
   } = await getCurrentDictionary();
-
   return (
     <header className="flex items-center justify-between border border-gray-400 bg-gray-900 p-3 lg:p-4 w-full">
       <Lumina />
@@ -24,7 +23,9 @@ async function Header() {
             </p>
           ))}
         </div>
-        <LanguageSwitcher />
+        <SwitchLink>
+          {language.switch}
+        </SwitchLink>
         <button aria-label={header.openMenu} className="flex w-6 flex-col gap-1.5">
           {[1, 2, 3].map((id) => (
             <span key={id} className="h-0.5 w-full bg-white" />

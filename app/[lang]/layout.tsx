@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import localFont from "next/font/local";
-import "../globals.css";
+import "./globals.css";
 import { cn } from "@/ui/lib/utils";
 import { Footer, Header, HostForm, Links } from "@/ui/components/Layout";
 import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
