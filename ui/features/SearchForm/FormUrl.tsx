@@ -30,8 +30,16 @@ const dateFromUrlOrForm = z.union([
 ]);
 
 const whereSchema = z.array(z.object({ name: z.string() })).optional();
+const guestsSchema = z
+    .object({
+        adults: z.coerce.number().int().min(0).max(9).default(0),
+        children: z.coerce.number().int().min(0).max(9).default(0),
+    })
+    .default({ adults: 0, children: 0 });
+
 export const outputSchema = z.looseObject({
   where: whereSchema,
+  guests: guestsSchema,
   dateRange: z
     .object({
       start: z.instanceof(CalendarDate).transform((date) => 
@@ -47,6 +55,7 @@ export const outputSchema = z.looseObject({
 
 export const schema = z.looseObject({
     where: whereSchema,
+    guests: guestsSchema,
     dateRange: z
         .object({
             start: dateFromUrlOrForm,
