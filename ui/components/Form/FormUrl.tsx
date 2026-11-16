@@ -101,7 +101,7 @@ export function FormUrl<
         const queryString = qs.stringify(parsedOutput, {
 
             skipNulls: true,
-            arrayFormat: "comma",        // where=Next.js,SvelteKit        
+            arrayFormat: "repeat",
             filter: (_, value) => {
                 if (value === "") return undefined;
                 return value;

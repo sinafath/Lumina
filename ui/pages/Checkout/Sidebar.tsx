@@ -21,7 +21,7 @@ async function CheckoutSidebar() {
 
   return (
     <CheckoutSidebarContainer>
-      <CheckoutSidebarPanel isOpen>
+      <CheckoutSidebarPanel >
         <CheckoutTotalWrapper>
           <DetailsRow>
             <CheckoutTotalLabelContainer>

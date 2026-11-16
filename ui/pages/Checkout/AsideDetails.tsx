@@ -23,7 +23,7 @@ async function AsideDetails() {
 
   return (
     <CheckoutSidebarContainer>
-      <CheckoutSidebarPanel isOpen>
+      <CheckoutSidebarPanel >
         <CheckoutTotalWrapper className="gap-4">
           <Inputs>
             {[selectedDateInput, guestsInput].map((label) => (
