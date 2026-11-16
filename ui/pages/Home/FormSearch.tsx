@@ -17,7 +17,7 @@ export async function FormSearch() {
     return (
         <FormUrl >
             <Inputs>
-                <ComboboxMultiple name={where} placeholder={where} />
+                <ComboboxMultiple name="where" placeholder={where} />
                 <DatePickerWithRange />
                 <GuestInput theme="light" />
                 {/* <Input placeholder={search} /> */}

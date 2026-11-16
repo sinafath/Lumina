@@ -15,7 +15,6 @@ function ComboboxChipsInput({ className, placeholder, ...props }: InputProps) {
     field: { name, onBlur, ref },
   } = useComboboxForm();
   const hasSelectedItems = Array.isArray(state?.value) && state.value.length > 0;
-
   return (
     <InputPrimitive
       {...props}

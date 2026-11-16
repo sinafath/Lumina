@@ -40,12 +40,13 @@ function useAppFormContext() {
     return ctx;
 }
 
-function useControllerForm(name: string) {
+function useControllerForm(name: string, defaultValue?: unknown) {
   const { control } = useFormContext();   
 
   return useController({
     name,
     control,
+    defaultValue,
   });    
 }
 
