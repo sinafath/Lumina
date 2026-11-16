@@ -103,7 +103,6 @@ export function FormUrl<
 
     const applyToUrl = useCallback((parsedOutput: TOutput) => {
         const queryString = qs.stringify(parsedOutput, {
-
             skipNulls: true,
             arrayFormat: "repeat",
             filter: (key, value) => {
