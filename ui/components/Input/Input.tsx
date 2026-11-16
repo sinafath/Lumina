@@ -12,18 +12,32 @@ type Input = InputHTMLAttributes<HTMLInputElement> & {
     theme?: "dark" | "light"
 }
 
- function Input({ theme = "light", className = "",name = "input", ...props }: Input) {
+function Input({ theme = "light", className = "", name = "input", ...props }: Input) {
     const {
-        field: { value, onChange }
+        field,
+        fieldState: { error },
       } = useControllerForm(name)
     
     return (
-        <input
-
-            className={cn( themeStyles[theme], `outline-none focus:outline-none 
-                focus:ring-0 border-b pb-2 w-full lg:h-8.75 text-start`, className)}
-            {...props}
-        />
+        <div className="relative w-full">
+            <input
+                {...props}
+                {...field}
+                aria-invalid={!!error}
+                className={cn(
+                    themeStyles[theme],
+                    `outline-none focus:outline-none 
+                focus:ring-0 border-b pb-2 w-full lg:h-8.75 text-start`,
+                    error && "border-red-500",
+                    className
+                )}
+            />
+            {error?.message && (
+                <p className="absolute inset-s-0 top-full z-10 mt-1 text-xs text-red-500">
+                    {error.message}
+                </p>
+            )}
+        </div>
     );
 }
 export {Input}

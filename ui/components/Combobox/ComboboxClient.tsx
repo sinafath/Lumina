@@ -18,14 +18,21 @@ function ComboboxClient({ children, ...props }: ComboboxClientProps) {
   } = useComboboxForm();
 
   return (
-    <ComboboxPrimitive
-      {...props}
-      value={value ?? []}
-      onChange={onChange}
-      isInvalid={!!error}
-    >
-      {children}
-    </ComboboxPrimitive>
+    <div className="relative flex-1 w-full">
+      <ComboboxPrimitive
+        {...props}
+        value={value ?? []}
+        onChange={onChange}
+        isInvalid={!!error}
+      >
+        {children}
+      </ComboboxPrimitive>
+      {error?.message && (
+        <p className="absolute inset-s-0 top-full z-10 mt-1 text-xs text-red-500">
+          {error.message}
+        </p>
+      )}
+    </div>
   );
 }
 
