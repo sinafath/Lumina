@@ -3,7 +3,7 @@ import { Inputs } from "@/ui/features/SearchForm"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import ArrowButton from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { SimpleSearchPanelContainer } from "@/ui/features/SearchForm/SearchPanelContainer";
+import { SimpleSearchPanelContainer } from "@/ui/features/SearchForm/FormUrl";
 
 type SideBarProps = {
     labels: {

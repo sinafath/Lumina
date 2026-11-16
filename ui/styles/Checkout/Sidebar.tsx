@@ -1,6 +1,6 @@
 
 import { Aside } from "@/ui/components/Layout";
-import SearchPanelContainer from "@/ui/features/SearchForm/SearchPanelContainer";
+import SearchPanelContainer from "@/ui/features/SearchForm/FormUrl";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 import ArrowButton from "@/ui/components/Buttons";
