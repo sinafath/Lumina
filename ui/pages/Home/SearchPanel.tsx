@@ -15,7 +15,7 @@ export async function SearchPanel() {
     } = await getCurrentDictionary();
   
     return (
-        <FormUrl >
+        <FormUrl>
             <Inputs>
                 {/* <ComboboxMultiple placeholder={where} />*/}
                 <ComboboxMultiple name={where} placeholder={where} />

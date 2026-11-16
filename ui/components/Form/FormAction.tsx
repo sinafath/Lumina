@@ -27,28 +27,8 @@ export type ActionResult<TData = unknown> =
         fieldErrors?: Record<string, string[]>;
     };
 
-export type FormActionType<TValues, TData = unknown> = (
-    values: TValues
-) => Promise<ActionResult<TData>>;
-
-interface FormProps<
-    TSchema extends z.ZodType<any, any, any>,
-    TValues extends FieldValues = z.input<TSchema>,
-    TOutput = z.output<TSchema>,
-    TData = unknown
-> {
-    className?: string;
-    schema: TSchema;
-    initialValues?: DefaultValues<TValues>;
-    action: FormActionType<TOutput, TData>;
-    children: ReactNode;
-    onSuccess?: (data?: TData, form?: UseFormReturn<TValues>) => void;
-}
-
 export function FormAction<
     TSchema extends z.ZodType<any, any, any>,
-    TValues extends FieldValues = z.input<TSchema>,
-    TOutput = z.output<TSchema>,
     TData = unknown
 >({
     schema,
@@ -57,9 +37,18 @@ export function FormAction<
     children,
     onSuccess,
     className,
-}: FormProps<TSchema, TValues, TOutput, TData>) {
-    const form = useForm<TValues>({
-        resolver: zodResolver(schema) as unknown as Resolver<TValues>,
+}: {
+    className?: string;
+    schema: TSchema;
+    initialValues?: DefaultValues<z.infer<typeof schema>>;
+    action: (
+        values: z.output<TSchema>
+    ) => Promise<ActionResult<TData>>;
+    children: ReactNode;
+    onSuccess?: (data?: TData, form?: UseFormReturn<z.infer<typeof schema>>) => void;
+}) {
+    const form = useForm<z.infer<typeof schema>>({
+        resolver: zodResolver(schema) as Resolver<z.infer<typeof schema>, any>,
         defaultValues: initialValues,
         mode: "onBlur",
         reValidateMode: "onChange"
@@ -80,13 +69,13 @@ export function FormAction<
         startTransition(async () => {
             setServerError(null);
             try {
-                const result = await action(values as unknown as TOutput);
+                const result = await action(values as unknown as z.output<TSchema>);
                 if (!result.success) {
                     setServerError(result.error);
                     if (result.fieldErrors) {
                         for (const [key, messages] of Object.entries(result.fieldErrors)) {
                             if (messages?.[0]) {
-                                form.setError(key as Path<TValues>, {
+                                form.setError(key as Path<z.infer<typeof schema>>, {
                                     type: "server",
                                     message: messages[0],
                                 });

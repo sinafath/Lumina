@@ -110,10 +110,9 @@ type RangeCalendarPropsType<T extends DateValue> = RangeCalendarProps<T> & {
 function RangeCalendar<T extends DateValue>(
   initProps: RangeCalendarPropsType<T>
 ) {
-  const { date, setDate } = useDate()
+  const date: {} = useDate()
   const props: RangeCalendarPropsType<T> = {
-    value: date as unknown as null,
-    onChange: setDate,
+    ...date,
     ...initProps
   }
   return (

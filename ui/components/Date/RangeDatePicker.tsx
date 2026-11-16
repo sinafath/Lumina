@@ -19,24 +19,23 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
     },
   } = await getCurrentDictionary();
 
-  
   return (
     <DateProvider>
-    <RangeDateField  theme={theme}>
-      <PopoverTrigger>
-        <Button
-          noStyle
-          id="date-picker-range"
-          className="justify-start text-sm w-full text-start h-full font-normal text-nowrap text-gray-200"
-        >
-          <DateRangeDisplay>{when}</DateRangeDisplay>
-        </Button>
-        <Popover className="w-auto p-3 lg:p-4 border border-gray-400" placement="bottom start">
-          <RangeCalendar numberOfMonths={2} />
-          <CalendarSwitcher gregory={gregory} persian={persian} />
-        </Popover>
-      </PopoverTrigger>
-    </RangeDateField>
+      <RangeDateField theme={theme}>
+        <PopoverTrigger>
+          <Button
+            noStyle
+            id="date-picker-range"
+            className="justify-start text-sm w-full text-start h-full font-normal text-nowrap text-gray-200"
+          >
+            <DateRangeDisplay>{when}</DateRangeDisplay>
+          </Button>
+          <Popover className="w-auto p-3 lg:p-4 border border-gray-400" placement="bottom start">
+            <RangeCalendar numberOfMonths={2} />
+            <CalendarSwitcher gregory={gregory} persian={persian} />
+          </Popover>
+        </PopoverTrigger>
+      </RangeDateField>
     </DateProvider>
   );
 }

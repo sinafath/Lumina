@@ -6,8 +6,8 @@ import { type DateRange } from "react-aria-components"
 import { useControllerForm } from "../Form/FormAppContext"
 
 interface DateContextValue {
-  date: DateRange | undefined
-  setDate: SetState<DateRange | undefined>
+  value: DateRange | undefined
+  onChange: SetState<DateRange | undefined>
 }
 
 const DateContext = createContext<DateContextValue | undefined>(undefined)
@@ -17,20 +17,11 @@ export function DateProvider({ children }: hasChildren) {
     field: { value, onChange }
   } = useControllerForm("dateRange")
 
-  const [date, setDate] = useState<DateRange | undefined>(value)
-  useEffect(() => {
-    setDate(value)
-  }, [value])
-  const handleDateChange: SetState<DateRange | undefined> = (newDate) => {
-    setDate(newDate)
-    onChange(newDate)
-  }
-
   return (
     <DateContext.Provider
       value={{
-        date,
-        setDate: handleDateChange,
+        value,
+        onChange,
       }}
     >
       {children}

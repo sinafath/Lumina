@@ -40,10 +40,14 @@ function searchParamsToValues<
 
 interface FormUrlProps<
     TSchema extends z.ZodType<any, any, any>,
+    TOutputSchema extends z.ZodType<any, any, any>,
     TValues extends FieldValues = z.input<TSchema>,
-    TOutput = z.output<TSchema>
+    TOutput = z.output<TOutputSchema>
 > {
+    /** URL → form (input schema, e.g. with z.coerce.date()) */
     schema: TSchema;
+    /** form → URL (output schema, e.g. Date → string) */
+    outputSchema?: TOutputSchema;
     children: ReactNode | ((form: UseFormReturn<TValues>) => ReactNode);
     className?: string;
     navigationMethod?: "replace" | "push";
@@ -55,10 +59,12 @@ interface FormUrlProps<
 
 export function FormUrl<
     TSchema extends z.ZodType<any, any, any>,
+    TOutputSchema extends z.ZodType<any, any, any>,
     TValues extends FieldValues = z.input<TSchema>,
-    TOutput = z.output<TSchema>
+    TOutput = z.output<TOutputSchema>
 >({
-    schema,
+    schema ,
+    outputSchema,
     children,
     className,
     navigationMethod = "replace",
@@ -66,7 +72,7 @@ export function FormUrl<
     onUrlUpdate,
     scroll = false,
     defaultPathname,
-}: FormUrlProps<TSchema, TValues, TOutput>) {
+}: FormUrlProps<TSchema, TOutputSchema, TValues, TOutput>) {
     const router = useRouter();
     const pathnameFromRouter = usePathname();
     const pathname = defaultPathname ?? pathnameFromRouter;
@@ -80,6 +86,16 @@ export function FormUrl<
     });
 
     const lastSyncedQueryRef = useRef(searchParams.toString());
+
+    const toUrlValues = useCallback(
+        (values: unknown): TOutput => {
+            if (!outputSchema) return values as TOutput;
+            const parsed = outputSchema.safeParse(values);
+            if (parsed.success) return parsed.data as TOutput;
+            return values as TOutput;
+        },
+        [outputSchema]
+    );
 
     const applyToUrl = useCallback((parsedOutput: TOutput) => {
         const queryString = qs.stringify(parsedOutput, {
@@ -99,7 +115,7 @@ export function FormUrl<
     }, [pathname, navigationMethod, router, scroll, onUrlUpdate]);
 
     const onSubmit = form.handleSubmit((values) => {
-        applyToUrl(values as unknown as TOutput);
+        applyToUrl(toUrlValues(values));
     });
 
     useEffect(() => {
@@ -110,10 +126,7 @@ export function FormUrl<
                 clearTimeout(handler);
                 handler = setTimeout(() => {
                     const values = form.getValues();
-                    const parsed = schema.safeParse(values);
-                    if (parsed.success) {
-                        applyToUrl(parsed.data);
-                    }
+                    applyToUrl(toUrlValues(values));
                 }, 300);
             }
         });
@@ -121,7 +134,7 @@ export function FormUrl<
             clearTimeout(handler);
             subscription.unsubscribe();
         };
-    }, [form, syncOnChange, applyToUrl, schema]);
+    }, [form, syncOnChange, applyToUrl, toUrlValues]);
 
     useEffect(() => {
         const currentQuery = searchParams.toString();
