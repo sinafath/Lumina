@@ -1,6 +1,6 @@
 
 import { Aside } from "@/ui/components/Layout";
-import SearchPanelContainer from "@/ui/features/SearchForm/FormUrl";
+import FormSearchContainer from "@/ui/features/SearchForm/FormUrl";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 import ArrowButton from "@/ui/components/Buttons";
@@ -15,9 +15,9 @@ function CheckoutSidebar({
 function CheckoutSidebarPanel({
     className = "",
     ...props
-}: ComponentProps<typeof SearchPanelContainer>) {
+}: ComponentProps<typeof FormSearchContainer>) {
     return (
-        <SearchPanelContainer
+        <FormSearchContainer
             className={cn(
                 "xl:flex-col border-t gap-4 bg-transparent xl:gap-5 lg:flex-col",
                 className,

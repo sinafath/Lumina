@@ -2,7 +2,7 @@
 
 import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input } from "@/ui/components/Input";
-import { CloseButton, CloseRow, Inputs, MainButton, SearchPanelContainer, ToggleProvider } from "@/ui/features/SearchForm";
+import { CloseButton, CloseRow, Inputs, MainButton, FormSearchContainer, ToggleProvider } from "@/ui/features/SearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 
@@ -22,7 +22,7 @@ async function OptionsButton() {
                 {moreOptions}
                 <PureSmallArrow className={"fill-black"} />
             </MainButton>
-            <SearchPanelContainer className={"py-3 bg-primary-200"}>
+            <FormSearchContainer className={"py-3 bg-primary-200"}>
                 <CloseRow className="justify-between mb-3 flex-row"  >
                     <h3 className="text-lg text-black md:text-xl">{moreOptions}</h3>
                     <CloseButton IconClassName="stroke-black" />
@@ -34,7 +34,7 @@ async function OptionsButton() {
                             key={label} placeholder={label} />
                     ))}
                 </Inputs>
-            </SearchPanelContainer>
+            </FormSearchContainer>
         </ToggleProvider>
     )
 }

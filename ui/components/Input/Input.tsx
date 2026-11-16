@@ -40,4 +40,21 @@ function Input({ theme = "light", className = "", name = "input", ...props }: In
         </div>
     );
 }
-export {Input}
+
+function OldInput({ theme = "light", className = "", name = "input", ...props }: Input) {
+
+    return (
+        <div className="relative w-full">
+            <input
+                {...props}
+                className={cn(
+                    themeStyles[theme],
+                    `outline-none focus:outline-none 
+                focus:ring-0 border-b pb-2 w-full lg:h-8.75 text-start`,
+                    className
+                )}
+            />
+        </div>
+    );
+}
+export {OldInput as Input}

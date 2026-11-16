@@ -1,14 +1,14 @@
 
 
 import { Input } from "@/ui/components/Input";
-import { SimpleSearchPanelContainer } from "@/ui/features/SearchForm/FormUrl";
+import { SimpleFormSearchContainer } from "@/ui/features/SearchForm/FormUrl";
 
 function OptionsButton() {
 
     return (
-            <SimpleSearchPanelContainer className={"bg-transparent "}>
+            <SimpleFormSearchContainer className={"bg-transparent "}>
                 <Input placeholder={"region"} />
-            </SimpleSearchPanelContainer>
+            </SimpleFormSearchContainer>
 
     )
 }

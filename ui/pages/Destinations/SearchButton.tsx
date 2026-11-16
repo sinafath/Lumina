@@ -1,13 +1,13 @@
 
 import { Input } from "@/ui/components/Input";
-import { SimpleSearchPanelContainer } from "@/ui/features/SearchForm/FormUrl";
+import { SimpleFormSearchContainer } from "@/ui/features/SearchForm/FormUrl";
 
 function SearchButton() {
     return (
-            <SimpleSearchPanelContainer
+            <SimpleFormSearchContainer
                 className={"bg-transparent xl:flex-col"}>
                 <Input placeholder={"Where would you like to go?"} />
-            </SimpleSearchPanelContainer>
+            </SimpleFormSearchContainer>
     );
 }
 ;

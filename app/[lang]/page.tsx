@@ -2,7 +2,7 @@ import { Main } from "@/ui/components/Layout";
 import {
     AsSeenIn, ExperienceSection,
     FeaturedExperienceSection, Hero,
-    ImageHero, SearchPanel,
+    ImageHero, FormSearch,
     Testimonial, TravelerTrustMessage,
     TrustFeature
 } from "@/ui/pages/Home";
@@ -12,7 +12,7 @@ import {
         <Main>
             <section className="col w-full">
                 <Hero image={<ImageHero />}>
-                    <SearchPanel />
+                    <FormSearch />
                 </Hero>
                 <AsSeenIn />
                 <TravelerTrustMessage />

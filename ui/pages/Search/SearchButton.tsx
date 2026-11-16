@@ -1,7 +1,7 @@
 import { PureSmallArrow } from "@/ui/components/Icons";
 import { Input } from "@/ui/components/Input";
 import ButtonForm from "../../styles/Search/Search";
-import { CloseButton, CloseRow, Inputs, SearchPanelContainer, MainButton, ToggleProvider } from "@/ui/features/SearchForm";
+import { CloseButton, CloseRow, Inputs, FormSearchContainer, MainButton, ToggleProvider } from "@/ui/features/SearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 
@@ -18,7 +18,7 @@ async function SearchButton() {
                 {searchSummary}
                 <PureSmallArrow className={"fill-primary-200"} />
             </MainButton>
-            <SearchPanelContainer className={"xl:flex-col"}>
+            <FormSearchContainer className={"xl:flex-col"}>
                 <CloseRow>
                     <CloseButton />
                 </CloseRow>
@@ -28,7 +28,7 @@ async function SearchButton() {
                     ))}
                 </Inputs>
                 <ButtonForm>{search}</ButtonForm>
-            </SearchPanelContainer>
+            </FormSearchContainer>
         </ToggleProvider>
     );
 }

@@ -63,7 +63,7 @@ export function FormUrl<
     TValues extends FieldValues = z.input<TSchema>,
     TOutput = z.output<TOutputSchema>
 >({
-    schema ,
+    schema,
     outputSchema,
     children,
     className,
@@ -99,12 +99,13 @@ export function FormUrl<
 
     const applyToUrl = useCallback((parsedOutput: TOutput) => {
         const queryString = qs.stringify(parsedOutput, {
+
             skipNulls: true,
+            arrayFormat: "comma",        // where=Next.js,SvelteKit        
             filter: (_, value) => {
                 if (value === "") return undefined;
                 return value;
             },
-            arrayFormat: "brackets",
         });
         lastSyncedQueryRef.current = queryString;
         const targetUrl = queryString ? `${pathname}?${queryString}` : pathname;

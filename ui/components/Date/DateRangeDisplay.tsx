@@ -11,8 +11,8 @@ type DateRangeDisplayProps = {
 
 export function DateRangeDisplay({ children }: DateRangeDisplayProps) {
   const {locale, calendar } = useCalendar()
-  const { date } = useDate()
-  if (!date?.start || !date.end) {
+  const { value } = useDate()
+  if (!value?.start || !value.end) {
     return <span className="text-base">{children}</span>
   }
 
@@ -33,8 +33,8 @@ export function DateRangeDisplay({ children }: DateRangeDisplayProps) {
   return (
     <>
       {formatRangeNoYear(
-        date.start.toDate(getLocalTimeZone()),
-        date.end.toDate(getLocalTimeZone())
+        value.start.toDate(getLocalTimeZone()),
+        value.end.toDate(getLocalTimeZone())
       )}
     </>
   )

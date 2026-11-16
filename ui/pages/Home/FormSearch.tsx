@@ -7,7 +7,7 @@ import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { z } from "zod";
 
-export async function SearchPanel() {
+export async function FormSearch() {
     const {
         dictionary: {
             common: { search, where },
@@ -15,9 +15,8 @@ export async function SearchPanel() {
     } = await getCurrentDictionary();
   
     return (
-        <FormUrl>
+        <FormUrl >
             <Inputs>
-                {/* <ComboboxMultiple placeholder={where} />*/}
                 <ComboboxMultiple name={where} placeholder={where} />
                 <DatePickerWithRange />
                 <GuestInput theme="light" />
@@ -28,4 +27,4 @@ export async function SearchPanel() {
     );
 }
 
-export default SearchPanel;
+export default FormSearch;

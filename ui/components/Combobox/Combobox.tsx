@@ -17,6 +17,10 @@ type ComboboxMultipleProps = {
   name: string;
   theme?: themeType;
 };
+const themeStyles = {
+  light: `border-gray-400 text-white placeholder:text-gray-200`,
+  dark: `border-gray-800 text-black placeholder:text-gray-900`,
+};
 
 async function ComboboxMultiple({
   placeholder,
@@ -28,21 +32,15 @@ async function ComboboxMultiple({
       combobox: { noItemsFound },
     },
   } = await getCurrentDictionary();
-  const themeClassName =
-    theme === "light"
-      ? ` border-gray-400 text-white placeholder:text-gray-200 `
-      : `border-gray-800 text-black placeholder:text-gray-900`;
-
   return (
     <ComboboxFormProvider name={name}>
       <ComboboxClient
         selectionMode="multiple"
         allowsEmptyCollection
-        className="overflow-hidden flex-1 w-full"
       >
         <ComboboxChips
           className={cn(
-            themeClassName,
+            themeStyles[theme],
             "bg-transparent mx-0 border-b pb-2 lg:h-8.75 text-start"
           )}
         >
