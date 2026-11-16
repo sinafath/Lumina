@@ -21,6 +21,8 @@ import { z } from "zod";
 import qs from "qs";
 import { FormAppProvider } from "./FormAppContext";
 
+const defaultResetPaginationKeys = ["page"];
+
 function searchParamsToValues<
     TSchema extends z.ZodType<any, any, any>,
     TValues extends FieldValues = z.input<TSchema>
@@ -55,6 +57,7 @@ interface FormUrlProps<
     onUrlUpdate?: (values: TOutput) => void;
     scroll?: boolean;
     defaultPathname?: string;
+    resetPaginationKeys?: readonly string[];
 }
 
 export function FormUrl<
@@ -72,6 +75,7 @@ export function FormUrl<
     onUrlUpdate,
     scroll = false,
     defaultPathname,
+    resetPaginationKeys = defaultResetPaginationKeys,
 }: FormUrlProps<TSchema, TOutputSchema, TValues, TOutput>) {
     const router = useRouter();
     const pathnameFromRouter = usePathname();
@@ -102,7 +106,8 @@ export function FormUrl<
 
             skipNulls: true,
             arrayFormat: "repeat",
-            filter: (_, value) => {
+            filter: (key, value) => {
+                if (resetPaginationKeys.includes(key)) return undefined;
                 if (value === "") return undefined;
                 return value;
             },
@@ -113,7 +118,7 @@ export function FormUrl<
             router[navigationMethod](targetUrl, { scroll });
             onUrlUpdate?.(parsedOutput);
         });
-    }, [pathname, navigationMethod, router, scroll, onUrlUpdate]);
+    }, [pathname, navigationMethod, router, scroll, onUrlUpdate, resetPaginationKeys]);
 
     const onSubmit = form.handleSubmit((values) => {
         applyToUrl(toUrlValues(values));
