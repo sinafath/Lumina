@@ -1,11 +1,11 @@
 import { Button } from "@/ui/shadcn/button";
-import { RangeCalendar } from "@/ui/shadcn/calendar";
 import { Popover, PopoverTrigger } from "@/ui/shadcn/popover";
 import { DateRangeDisplay } from "./DateRangeDisplay";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import CalendarSwitcher from "./CalendarSwitcher";
 import { DateProvider } from "./DateProvider";
 import RangeDateField from "./RangeDateField";
+import FutureRangeCalendar from "./FutureRangeCalendar";
 
 type DatePickerWithRangeProps = {
   theme?: "dark" | "light";
@@ -32,7 +32,7 @@ async function DatePickerWithRange({ theme = "light",placeholder }: DatePickerWi
             <DateRangeDisplay>{placeholder}</DateRangeDisplay>
           </Button>
           <Popover className="w-auto p-3 lg:p-4 border border-gray-400" placement="bottom start">
-            <RangeCalendar numberOfMonths={2} />
+            <FutureRangeCalendar />
             <CalendarSwitcher gregory={gregory} persian={persian} />
           </Popover>
         </PopoverTrigger>

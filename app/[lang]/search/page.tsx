@@ -70,18 +70,21 @@ async function SearchPage({
   const { data: {
     dateRange, guests: { adults = 0, children = 0 } = {}, where,page
   } = {} } = searchSchema.safeParse(query );
+  const spotCount = adults + children;
   const { start, end } = dateRange ?? {}
   const timeZone = getLocalTimeZone()
   const locale = await getCurrentLocale()
   console.log({
     pagination: { page },
-    spotCount: children + adults, cities: where, language: locale,
+    ...(spotCount > 0 ? { spotCount } : {}),
+    cities: where, language: locale,
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
   const { experiences ,pagination} = await listExperiencesFilter({
     pagination: { page },
-    spotCount: children + adults, cities: where, language: locale,
+    ...(spotCount > 0 ? { spotCount } : {}),
+    cities: where, language: locale,
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
