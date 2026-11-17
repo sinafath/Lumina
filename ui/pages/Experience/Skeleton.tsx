@@ -12,7 +12,7 @@ function ResultCardSkeleton() {
       <div className="flex flex-col items-start justify-between gap-1 p-3 lg:gap-2 lg:p-4">
         <div className="flex w-full flex-row items-start justify-between">
           <TitleSkeleton />
-          <RatingSkeleton  />
+          <RatingSkeleton />
         </div>
         <div className="flex w-full flex-row items-start justify-between">
           <PriceSkeleton />
@@ -25,5 +25,5 @@ function ResultCardSkeleton() {
     </article>
   )
 }
-export { TitleSkeleton, PriceSkeleton, ImageSkeleton,RatingSkeleton }
+export { TitleSkeleton, PriceSkeleton, DescriptionSkeleton, ImageSkeleton, RatingSkeleton }
 export default ResultCardSkeleton

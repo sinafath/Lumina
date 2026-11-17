@@ -1,26 +1,26 @@
 
 import z from "zod";
 import {
-    CalendarDate,
-    toCalendar,
-    GregorianCalendar, parseDate
+  CalendarDate,
+  toCalendar,
+  GregorianCalendar, parseDate
 } from "@internationalized/date";
 
 const gregorian = new GregorianCalendar();
 
 const dateFromUrlOrForm = z.union([
-    z.instanceof(CalendarDate),
-    z.string().transform((value, ctx) => {
-        try {
-            return parseDate(value);
-        } catch {
-            ctx.addIssue({
-                code: "custom",
-                message: "Invalid date",
-            });
-            return z.NEVER;
-        }
-    }),
+  z.instanceof(CalendarDate),
+  z.string().transform((value, ctx) => {
+    try {
+      return parseDate(value);
+    } catch {
+      ctx.addIssue({
+        code: "custom",
+        message: "Invalid date",
+      });
+      return z.NEVER;
+    }
+  }),
 ]);
 
 const whereFromUrl = (value: unknown): string[] | undefined => {
@@ -37,12 +37,12 @@ const whereFromUrl = (value: unknown): string[] | undefined => {
 const whereSchema = z.array(z.string()).optional();
 
 const guestsSchema = z
-    .object({
-        adults: z.coerce.number().int().min(0).max(9).default(0),
-        children: z.coerce.number().int().min(0).max(9).default(0),
-    }).optional();
+  .object({
+    adults: z.coerce.number().int().min(0).max(9).default(0),
+    children: z.coerce.number().int().min(0).max(9).default(0),
+  }).optional();
 
- const searchSchema = z.preprocess(
+const searchSchema = z.preprocess(
   (raw) => {
     const data =
       raw !== null && typeof raw === "object"
@@ -77,39 +77,41 @@ const guestsSchema = z
         message: "End date must be on or after start date",
       })
       .nullish(),
+            page: z.coerce.number().optional()
+
   })
 );
- const searchOutputSchema = z
-    .looseObject({
-        where: whereSchema,
-        guests: guestsSchema,
-        dateRange: z
-            .object({
-                start: z.instanceof(CalendarDate).transform((date) =>
-                    toCalendar(date, gregorian).toString()
-                ),
-                end: z.instanceof(CalendarDate).transform((date) =>
-                    toCalendar(date, gregorian).toString()
-                ),
-            })
-            .nullish(),
-    })
-    .transform((data) => {
-        const result: Record<string, unknown> = {};
+const searchOutputSchema = z
+  .looseObject({
+    where: whereSchema,
+    guests: guestsSchema,
+    dateRange: z
+      .object({
+        start: z.instanceof(CalendarDate).transform((date) =>
+          toCalendar(date, gregorian).toString()
+        ),
+        end: z.instanceof(CalendarDate).transform((date) =>
+          toCalendar(date, gregorian).toString()
+        ),
+      })
+      .nullish(),
+  })
+  .transform((data) => {
+    const result: Record<string, unknown> = {};
 
-        if (data.where?.length) {
-            result.where = data.where;
-        }
+    if (data.where?.length) {
+      result.where = data.where;
+    }
 
-        if (data.guests?.adults) result.a = data.guests.adults;
-        if (data.guests?.children) result.c = data.guests.children;
+    if (data.guests?.adults) result.a = data.guests.adults;
+    if (data.guests?.children) result.c = data.guests.children;
 
-        if (data.dateRange) {
-            result.from = data.dateRange.start;
-            result.to = data.dateRange.end;
-        }
+    if (data.dateRange) {
+      result.from = data.dateRange.start;
+      result.to = data.dateRange.end;
+    }
 
-        return result;
-    });
+    return result;
+  });
 
-    export {searchOutputSchema,searchSchema}
+export { searchOutputSchema, searchSchema }

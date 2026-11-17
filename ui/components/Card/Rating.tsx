@@ -1,7 +1,7 @@
+import { hasChildren } from "@/ui/lib/type";
 import { cn } from "@/ui/lib/utils";
 
-type RatingProps = {
-    children: string;
+type RatingProps = hasChildren &{
     className?: string;
 };
 
