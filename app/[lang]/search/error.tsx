@@ -18,9 +18,9 @@ export default function SearchError({ error, retry }: SearchErrorProps) {
 
   return (
     <main
-      className="flex min-h-[50vh] w-full items-center justify-center px-6 py-16"
+      className="flex min-h-[50vh] w-full items-center justify-center"
     >
-      <section className="w-full max-w-lg rounded-2xl border border-white/15 bg-white/5 p-8 text-center text-white shadow-xl sm:p-10">
+      <section className="w-full h-100 flex flex-col justify-center items-center  border border-white/15 bg-white/5 p-8 text-center text-white shadow-xl sm:p-10">
         <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-white/60">
           Lumina
         </p>
@@ -30,13 +30,6 @@ export default function SearchError({ error, retry }: SearchErrorProps) {
         <p className="mb-8 text-sm leading-6 text-white/70 sm:text-base">
           {copy.searchErrorDescription}
         </p>
-        <button
-          type="button"
-          onClick={() => retry()}
-          className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          {copy.tryAgain}
-        </button>
       </section>
     </main>
   )

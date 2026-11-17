@@ -5,6 +5,7 @@ import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
 import { getCityByExperienceId, getExperienceTranslationByExperienceId, getPriceByExperienceId, getReviewByExperienceId, listExperiencesFilter } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
+import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/SearchForm/schema";
 import getCurrentLocale from "@/database/lib/action-dictionaries";
 import ResultCardSkeleton, { ImageSkeleton, PriceSkeleton, TitleSkeleton, DescriptionSkeleton, RatingSkeleton } from "@/ui/pages/Experience/Skeleton";
@@ -78,6 +79,8 @@ async function SearchPage({
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
+  if (experiences.length === 0) notFound()
+
   return (
     <>
       <section className="w-full flex md:grid md:grid-cols-2 flex-col gap-4 ">
