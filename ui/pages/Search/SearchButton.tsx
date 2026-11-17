@@ -3,15 +3,18 @@ import { Input } from "@/ui/components/Input";
 import ButtonForm from "../../styles/Search/Search";
 import { CloseButton, CloseRow, Inputs, FormSearchContainer, MainButton, ToggleProvider } from "@/ui/features/SearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import ComboboxMultiple from "@/ui/components/Combobox/Combobox";
+import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
+import GuestInput from "@/ui/features/GuestInput/GuestInput";
 
 
 async function SearchButton() {
-      const {
+    const {
         dictionary: {
-          experience: { searchSummary },
-          common: { where, when, guests, search, },
+            experience: { searchSummary },
+            common: { where, when, guests, search, },
         },
-      } = await getCurrentDictionary();
+    } = await getCurrentDictionary();
     return (
         <ToggleProvider>
             <MainButton>
@@ -23,9 +26,9 @@ async function SearchButton() {
                     <CloseButton />
                 </CloseRow>
                 <Inputs>
-                    {[where, when, guests].map((label) => (
-                        <Input key={label} placeholder={label} />
-                    ))}
+                    <ComboboxMultiple name="where" placeholder={where} />
+                    <DatePickerWithRange />
+                    <GuestInput theme="light" />
                 </Inputs>
                 <ButtonForm>{search}</ButtonForm>
             </FormSearchContainer>

@@ -1,9 +1,12 @@
 import { CardDetails, CardImage, DetailsRow, Rating } from "@/ui/components/Card";
-import { Aside } from "@/ui/components/Layout";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
-import { OptionsButton, SearchButton, Main, Section } from "@/ui/pages/Search";
 import "@/ui/components/Layout/Footer/footer.css";
+import { Pagination } from "@/ui/components/Pagination";
+import { listExperiencesFilter } from "@/database/repositories";
+import qs from "qs";
+import { searchSchema } from "@/ui/features/SearchForm/schema";
+import getCurrentLocale from "@/database/lib/action-dictionaries";
 
 const experiences = [
   {
@@ -36,14 +39,25 @@ const experiences = [
   },
 ];
 
-async function SearchPage() {
+async function SearchPage({
+  params,
+  searchParams,
+}: PageProps<"/[lang]/search">) {
+  const query = await searchParams
+  const parsed = qs.parse(query.toString(), { ignoreQueryPrefix: true });
+  const { data: {
+    dateRange, guests: { adults = 0, children = 0 } = {}, where
+  } = {} } = searchSchema.safeParse(parsed);
+  const { start, end } = dateRange ?? {}
+  const locale = await getCurrentLocale()
+  const {experiences,pagination} = await listExperiencesFilter({
+    spotCount: children + adults, cities: where, language: locale, 
+    startDate: start.toDate()
+    , endDate: end.toDate()
+  })
   return (
-    <Main>
-      <Aside>
-        <SearchButton />
-        <OptionsButton />
-      </Aside>
-      <Section className="md:grid md:grid-cols-2">
+    <>
+      <section className="w-full flex md:grid md:grid-cols-2 flex-col gap-4 ">
         {experiences.map(({ title, details, price: expPrice, image, rating }, key) => (
           <article className="border w-full border-gray-400" key={key}>
             <CardDetails>
@@ -59,8 +73,9 @@ async function SearchPage() {
             <CardImage src={image} alt={title} />
           </article>
         ))}
-      </Section>
-    </Main>
+      </section >
+      <Pagination />
+    </>
   );
 }
 

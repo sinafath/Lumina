@@ -1,10 +1,11 @@
 "use client";
 
-import { ComponentProps, HTMLAttributes } from "react";
+import { ComponentProps } from "react";
 import { cn } from "cn";
 import { useOptionalToggle } from "./ToggleContext";
-import { FormUrlPush  } from "@/ui/components/Form/FormUrlPush";
-import { searchOutputSchema } from "./schema";
+import FormUrlBase from "@/ui/components/Form/FormUrl";
+import { searchOutputSchema,searchSchema } from "./schema";
+import { FormUrlAdvanced as FormUrlAdvancedBase } from "@/ui/components/Form/FormUrlAdvanced";
 
 const homePageFormStyle = cn(
     "flex w-full flex-col gap-3 border-b border-gray-400 bg-gray-900 p-3",
@@ -13,12 +14,16 @@ const homePageFormStyle = cn(
 );
 const simpleFormSearchStyle = "border border-t-0 md:border-t gap-0 md:flex"
 type FormUrlBaseProps = Omit<
-    React.ComponentProps<typeof FormUrlPush>,
+    ComponentProps<typeof FormUrlBase>,
     "outputSchema" | "to"
+>
+type FormUrlAdvancedProps = Omit<
+    ComponentProps<typeof FormUrlAdvancedBase>,
+    "schema"
 >
 function FormUrl({ className = "", ...props }: FormUrlBaseProps) {
     return (
-        <FormUrlPush
+        <FormUrlBase
             to="search"
             outputSchema={searchOutputSchema}
             className={cn(homePageFormStyle, className)}
@@ -26,24 +31,26 @@ function FormUrl({ className = "", ...props }: FormUrlBaseProps) {
         />
     );
 }
-type FormSearchContainerProps = ComponentProps<typeof FormSearchContainerHome>
-function FormSearchContainerHome({ className = "", ...props }: HTMLAttributes<HTMLElement>) {
+type FormSearchContainerProps = ComponentProps<typeof FormUrlAdvancedBase>
+function FormUrlAdvanced({ className = "", ...props }: FormUrlAdvancedProps) {
     return (
-        <section
+        <FormUrlAdvancedBase
+                outputSchema={searchOutputSchema}
+                schema={searchSchema}
             className={cn(homePageFormStyle, className)}
             {...props}
         />
     );
 }
-function SimpleFormSearchContainer({ className, ...props }: FormSearchContainerProps) {
-    return <FormSearchContainerHome
+function SimpleFormSearchContainer({ className, ...props }: FormUrlAdvancedProps) {
+    return <FormUrlAdvanced
         className={cn(simpleFormSearchStyle, "flex"
             , className)}
         {...props} />
 }
-function FormSearchContainer({ className, ...props }: FormSearchContainerProps) {
+function FormSearchContainer({ className, ...props }: FormUrlAdvancedProps) {
     const context = useOptionalToggle();
-    return <FormSearchContainerHome
+    return <FormUrlAdvanced
         className={cn(simpleFormSearchStyle,
             context?.isOpen ? "flex" : "hidden"
             , className)}
@@ -51,5 +58,5 @@ function FormSearchContainer({ className, ...props }: FormSearchContainerProps) 
 }
 
 
-export { FormSearchContainerHome, SimpleFormSearchContainer, homePageFormStyle, FormUrl }
+export {  SimpleFormSearchContainer, homePageFormStyle, FormUrl }
 export default FormSearchContainer

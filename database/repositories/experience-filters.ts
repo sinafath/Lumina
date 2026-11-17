@@ -20,7 +20,7 @@ const listExperiencesFilterSchema = z
     startDate: z.date().optional(),
     endDate: z.date().optional(),
     spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
-    city: z.string().trim().min(1).optional(),
+    cities: z.array(z.string().trim().min(1)).optional(),
   })
   .refine(
     ({ startDate, endDate }) =>
@@ -57,9 +57,9 @@ function buildAvailabilityFilter({
 }
 
 function buildCityFilter(
-  city?: string,
+  cities?: string[],
 ): Prisma.ExperienceWhereInput | undefined {
-  if (!city) return undefined;
+  if (!cities?.length) return undefined;
 
   return {
     location: {
@@ -70,7 +70,9 @@ function buildCityFilter(
               is: {
                 translations: {
                   some: {
-                    name: { contains: city, mode: "insensitive" },
+                    OR: cities.map((city) => ({
+                      name: { contains: city, mode: "insensitive" },
+                    })),
                   },
                 },
               },
@@ -99,14 +101,14 @@ export async function listExperiencesFilter(
     startDate,
     endDate,
     spotCount,
-    city,
+    cities,
   } = listExperiencesFilterSchema.parse(args);
 
   const skip = (page - 1) * pageSize;
 
   const filters = [
     buildAvailabilityFilter({ startDate, endDate, spotCount }),
-    buildCityFilter(city),
+    buildCityFilter(cities),
     buildLanguageFilter(language),
   ].filter(
     (filter): filter is Prisma.ExperienceWhereInput =>

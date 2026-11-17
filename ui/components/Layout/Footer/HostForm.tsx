@@ -13,7 +13,7 @@ async function HostForm() {
 
   return (
     <section className="host-form w-full lg:flex-[1_1_0%]">
-      <div className="border border-gray-400 p-3 h-full">
+      <div className="border border-gray-400 p-3 w-full h-full">
         <H2>{title}</H2>
         <form className="mt-4 flex flex-col gap-5">
           <div className="flex gap-5 xl:gap-2 flex-col xl:flex-row">

@@ -13,7 +13,7 @@ type SideBarContainerProps = {
 	return (
 		<main
 			className={cn(
-				"flex w-full flex-col items-center gap-5 xl:flex-row xl:items-start xl:py-5",
+				"flex w-full flex-col items-center gap-5 xl:grid  xl:grid-cols-3 xl:items-start xl:py-5",
 				className,
 			)}
 		>

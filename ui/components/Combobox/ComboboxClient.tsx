@@ -17,7 +17,7 @@ function ComboboxClient({ children, ...props }: ComboboxClientProps) {
     fieldState: { error },
   } = useComboboxForm();
   return (
-    <div className="relative  overflow-hidden  overflow-y-visible  flex-1 w-full">
+    <div className="relative flex-1 w-full">
       <ComboboxPrimitive
         {...props}
         value={value ?? []}

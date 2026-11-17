@@ -47,7 +47,7 @@ function PaginationLink({
     <LinkButton
       variant={isActive ? "outline" : "ghost"}
       size={size}
-      className={cn(className)}
+      className={cn(className,"rounded-none")}
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive}

@@ -6,13 +6,13 @@ type SideBarMainProps = {
 	className?: string;
 };
 
- function Section({children,
+ function Column({children,
 	className,
 }: SideBarMainProps) {
 	return (
 		<section
 			className={cn(
-				"flex w-full flex-col gap-4 xl:flex-[2_1_0%]",
+				"flex w-full xl:col-span-2 gap-4 flex-col",
 				className,
 			)}
 		>
@@ -21,4 +21,4 @@ type SideBarMainProps = {
 	);
 }
 
-export default Section
+export default Column

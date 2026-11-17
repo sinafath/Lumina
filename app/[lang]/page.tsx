@@ -6,20 +6,17 @@ import {
     Testimonial, TravelerTrustMessage,
     TrustFeature
 } from "@/ui/pages/Home";
-import { Suspense } from "react";
 
 function HomePage() {
     return (
         <Main>
-            <Suspense>
-                <section className="col w-full">
-                    <Hero image={<ImageHero />}>
-                        <FormSearch />
-                    </Hero>
-                    <AsSeenIn />
-                    <TravelerTrustMessage />
-                </section>
-            </Suspense>
+            <section className="col w-full">
+                <Hero image={<ImageHero />}>
+                    <FormSearch />
+                </Hero>
+                <AsSeenIn />
+                <TravelerTrustMessage />
+            </section>
             <ExperienceSection />
             <FeaturedExperienceSection />
             <div className="w-full flex flex-col lg:flex-row gap-5">

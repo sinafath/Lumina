@@ -1,162 +1,59 @@
 "use client";
 
+import type { ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import {
-    useCallback,
-    useEffect,
-    useRef,
-    useTransition,
-    type ReactNode,
-} from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import {
-    useForm,
     FormProvider,
+    useForm,
     type DefaultValues,
     type FieldValues,
-    type Resolver,
-    type UseFormReturn,
+    type Path,
 } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import qs from "qs";
-import { FormAppProvider } from "./FormAppContext";
 import { buildFormUrl } from "./formUrlUtils";
 
-const defaultResetPaginationKeys = ["page"];
-
-function searchParamsToValues<
-    TSchema extends z.ZodType<any, any, any>,
-    TValues extends FieldValues = z.input<TSchema>
->(
-    searchParams: URLSearchParams,
-    schema: TSchema
-) {
-    const queryString = searchParams.toString();
-    const parsed = qs.parse(queryString, { ignoreQueryPrefix: true });
-    const result = schema.safeParse(parsed);
-    if (result.success) {
-        return result.data as DefaultValues<TValues>;
-    }
-
-    return {} as DefaultValues<TValues>;
-}
-
-interface FormUrlProps<
-    TSchema extends z.ZodType<any, any, any>,
-    TOutputSchema extends z.ZodType<any, any, any>,
-    TValues extends FieldValues = z.input<TSchema>,
-    TOutput = z.output<TOutputSchema>
-> {
-    /** URL → form (input schema, e.g. with z.coerce.date()) */
-    schema: TSchema;
-    /** form → URL (output schema, e.g. Date → string) */
-    outputSchema?: TOutputSchema;
+interface FormUrlPushProps<TValues extends FieldValues> {
+    to: string;
+    outputSchema: z.ZodType;
     children: ReactNode;
     className?: string;
-    navigationMethod?: "replace" | "push";
-    syncOnChange?: boolean;
-    onUrlUpdate?: (values: TOutput) => void;
-    scroll?: boolean;
-    defaultPathname?: string;
-    resetPaginationKeys?: readonly string[];
+    defaultValues?: DefaultValues<TValues>;
 }
 
-export function FormUrl<
-    TSchema extends z.ZodType<any, any, any>,
-    TOutputSchema extends z.ZodType<any, any, any>,
-    TValues extends FieldValues = z.input<TSchema>,
-    TOutput = z.output<TOutputSchema>
->({
-    schema,
+function FormUrl<TValues extends FieldValues = FieldValues>({
+    to,
     outputSchema,
     children,
     className,
-    navigationMethod = "replace",
-    syncOnChange = false,
-    onUrlUpdate,
-    scroll = false,
-    defaultPathname,
-    resetPaginationKeys = defaultResetPaginationKeys,
-}: FormUrlProps<TSchema, TOutputSchema, TValues, TOutput>) {
+    defaultValues,
+}: FormUrlPushProps<TValues>) {
     const router = useRouter();
-    const pathnameFromRouter = usePathname();
-    const pathname = defaultPathname ?? pathnameFromRouter;
-    const searchParams = useSearchParams();
-    const [isPending, startTransition] = useTransition();
-
-    const form = useForm<TValues>({
-        resolver: zodResolver(schema) as unknown as Resolver<TValues>,
-        defaultValues: searchParamsToValues(searchParams, schema) as DefaultValues<TValues>,
-        mode: "onBlur",
-    });
-
-    const lastSyncedQueryRef = useRef(searchParams.toString());
-
-    const toUrlValues = useCallback(
-        (values: unknown): TOutput => {
-            if (!outputSchema) return values as TOutput;
-            const parsed = outputSchema.safeParse(values);
-            if (parsed.success) return parsed.data as TOutput;
-            return values as TOutput;
-        },
-        [outputSchema]
-    );
-
-    const applyToUrl = useCallback((parsedOutput: TOutput) => {
-        const { queryString, url: targetUrl } = buildFormUrl(
-            pathname,
-            parsedOutput,
-            resetPaginationKeys
-        );
-        lastSyncedQueryRef.current = queryString;
-        startTransition(() => {
-            router[navigationMethod](targetUrl, { scroll });
-            onUrlUpdate?.(parsedOutput);
-        });
-    }, [pathname, navigationMethod, router, scroll, onUrlUpdate, resetPaginationKeys]);
+    const form = useForm<TValues>({ defaultValues });
 
     const onSubmit = form.handleSubmit((values) => {
-        applyToUrl(toUrlValues(values));
-    });
-
-    useEffect(() => {
-        if (!syncOnChange) return;
-        let handler: NodeJS.Timeout;
-        const subscription = form.watch((_, { name, type }) => {
-            if (type === "change" && name) {
-                clearTimeout(handler);
-                handler = setTimeout(() => {
-                    const values = form.getValues();
-                    applyToUrl(toUrlValues(values));
-                }, 300);
+        form.clearErrors();
+        const parsedOutput = outputSchema.safeParse(values);
+        if (!parsedOutput.success) {
+            for (const issue of parsedOutput.error.issues) {
+                const field = issue.path.join(".");
+                form.setError(field ? (field as Path<TValues>) : "root.outputSchema", {
+                    type: "outputSchema",
+                    message: issue.message,
+                });
             }
-        });
-        return () => {
-            clearTimeout(handler);
-            subscription.unsubscribe();
-        };
-    }, [form, syncOnChange, applyToUrl, toUrlValues]);
+            return;
+        }
 
-    useEffect(() => {
-        const currentQuery = searchParams.toString();
-        if (currentQuery === lastSyncedQueryRef.current) return;
-        const currentUrlValues = searchParamsToValues<TSchema, TValues>(searchParams, schema);
-        form.reset(currentUrlValues, {
-            keepDirtyValues: true,
-            keepErrors: true,
-            keepTouched: true,
-            keepIsValid: true,
-            keepDefaultValues: false
-        });
-    }, [searchParams, form, schema]);
+        router.push(buildFormUrl(to, parsedOutput.data).url);
+    });
 
     return (
         <FormProvider {...form}>
-            <FormAppProvider isPending={isPending}>
-                <form onSubmit={onSubmit} noValidate className={className}>
-                    {children}
-                </form>
-            </FormAppProvider>
+            <form onSubmit={onSubmit} noValidate className={className}>
+                {children}
+            </form>
         </FormProvider>
     );
 }
+
+export default FormUrl;

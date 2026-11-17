@@ -10,9 +10,9 @@ type AsideProps = {
 	return (
 		<aside
 			className={cn(
-				`w-full xl:flex-[1_1_0%]
-				 md:flex md:flex-row xl:flex-col
-				 md:gap-4 md:mt-5 xl:mt-0`,
+				`w-full 
+				 md:grid md:grid-cols-2  xl:flex xl:flex-col
+				 md:gap-4 md:mt-5 xl:mt-0 xl:col-span-1 `,
 				
 				className,
 			)}

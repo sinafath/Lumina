@@ -1,5 +1,5 @@
 import {
-  Pagination,
+  Pagination as PaginationBase,
   PaginationContent,
   PaginationEllipsis,
   PaginationItem,
@@ -18,7 +18,7 @@ function toPersianNumerals(num: number): string {
     .join("")
 }
 
-export async function PaginationRtl() {
+export async function Pagination() {
   const {
     locale,
     dictionary: { pagination },
@@ -32,7 +32,7 @@ export async function PaginationRtl() {
   }
 
   return (
-    <Pagination>
+    <PaginationBase>
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious href="#" text={pagination.previous} />
@@ -55,6 +55,6 @@ export async function PaginationRtl() {
           <PaginationNext href="#" text={pagination.next} />
         </PaginationItem>
       </PaginationContent>
-    </Pagination>
+    </PaginationBase>
   )
 }

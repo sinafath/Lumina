@@ -1,9 +1,22 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { Dictionary } from "./dictionaries";
 
-const SwitchLink = dynamic(() => import("./SwitchLinkClient"), {
-  ssr: false,
-});
+type Props = {
+  children: Dictionary["language"]["switch"];
+};
 
-export default SwitchLink;
+export default function SwitchLink({ children }: Props) {
+  const pathname = usePathname();
+  const newPath = pathname.replace(
+    /^\/(en|fa)(?=\/|$)/,
+    (match) => (match === "/fa" ? "/en" : "/fa")
+  );
+  return (
+    <Link href={newPath} className="text-sm font-medium text-white">
+      {children}
+    </Link>
+  );
+}

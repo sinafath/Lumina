@@ -16,7 +16,7 @@ export async function FormSearch() {
   
     return (
         <FormUrl >
-            <Inputs>
+            <Inputs className="lg:grid lg:grid-cols-3 ">
                 <ComboboxMultiple name="where" placeholder={where} />
                 <DatePickerWithRange />
                 <GuestInput theme="light" />
