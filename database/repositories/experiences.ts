@@ -38,6 +38,58 @@ export async function getExperienceById(id: number, language: Language) {
   });
 }
 
+export async function getExperienceTranslationByExperienceId(
+  experienceId: number,
+  language: Language,
+) {
+  return prisma.experienceTranslation.findUnique({
+    where: {
+      experienceId_language: { experienceId, language },
+    },
+  });
+}
+
+export async function getCityByExperienceId(
+  experienceId: number,
+  language: Language,
+) {
+  const experience = await prisma.experience.findUnique({
+    where: { id: experienceId },
+    select: {
+      location: {
+        select: {
+          translations: {
+            where: { language },
+            select: {
+              city: {
+                select: {
+                  translations: {
+                    where: { language },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return (
+    experience?.location?.translations[0]?.city?.translations[0] ?? null
+  );
+}
+
+export async function getReviewByExperienceId(
+  experienceId: number,
+  language: Language,
+) {
+  return prisma.review.findFirst({
+    where: { experienceId, language },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+  });
+}
+
 export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]) {
   return prisma.experience.create({
     data,

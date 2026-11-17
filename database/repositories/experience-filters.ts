@@ -16,7 +16,7 @@ const listExperiencesFilterSchema = z
       page: 1,
       pageSize: 10,
     }),
-    language: z.enum(Language).optional(),
+    language: z.enum(Language),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
     spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
@@ -85,11 +85,9 @@ function buildCityFilter(
 }
 
 function buildLanguageFilter(
-  language?: Language,
-): Prisma.ExperienceWhereInput | undefined {
-  return language
-    ? { translations: { some: { language } } }
-    : undefined;
+  language: Language,
+): Prisma.ExperienceWhereInput {
+  return { translations: { some: { language } } };
 }
 
 export async function listExperiencesFilter(
@@ -124,17 +122,16 @@ export async function listExperiencesFilter(
       skip,
       take: pageSize,
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-      include: {
-        translations: language ? { where: { language } } : true,
-      },
+
     }),
     prisma.experience.count({ where }),
   ]);
 
+
   const totalPages = Math.ceil(totalItems / pageSize);
 
   return {
-    experiences,
+    experiences: experiences,
     pagination: {
       page,
       pageSize,

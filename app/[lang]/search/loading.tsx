@@ -1,26 +1,9 @@
+import ResultCardSkeleton from "@/ui/pages/Experience/Skeleton"
 import { Skeleton } from "@/ui/shadcn/skeleton"
 
-const resultPlaceholders = Array.from({ length: 4 })
+const resultPlaceholders = Array.from({ length: 10 })
 
-function ResultCardSkeleton() {
-  return (
-    <article className="w-full border border-gray-400">
-      <div className="flex flex-col items-start justify-between gap-1 p-3 lg:gap-2 lg:p-4">
-        <div className="flex w-full flex-row items-start justify-between">
-          <Skeleton className="h-6 w-40" />
-          <Skeleton className="h-5 w-20" />
-        </div>
-        <div className="flex w-full flex-row items-start justify-between">
-          <Skeleton className="h-4 w-32" />
-          <Skeleton className="h-4 w-28" />
-        </div>
-      </div>
-      <div className="border-t border-gray-400 p-3 lg:p-4">
-        <Skeleton className="h-60.75 w-full rounded-none" />
-      </div>
-    </article>
-  )
-}
+
 
 function PaginationSkeleton() {
   return (
