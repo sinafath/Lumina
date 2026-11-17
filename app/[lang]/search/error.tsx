@@ -27,9 +27,16 @@ export default function SearchError({ error, retry }: SearchErrorProps) {
         <h1 className="mb-3 text-2xl font-semibold sm:text-3xl">
           {copy.searchFailureTitle}
         </h1>
-        <p className="mb-8 text-sm leading-6 text-white/70 sm:text-base">
+        <p className="mb-8 text-error text-sm leading-6 text-white/70 sm:text-base">
           {copy.searchFailureDescription}
         </p>
+          <button
+          type="button"
+          onClick={() => retry()}
+          className="rounded-sm bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          {copy.tryAgain}
+        </button>
       </section>
     </main>
   )

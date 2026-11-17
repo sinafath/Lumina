@@ -48,8 +48,8 @@ function buildAvailabilityFilter({
   return {
     availability: {
       some: {
-        ...(startDate && { startDate: { lte: startDate } }),
-        ...(endDate && { endDate: { gte: endDate } }),
+        ...(startDate && { endDate: { gte: startDate } }),
+        ...(endDate && { startDate: { lte: endDate } }),
         ...(spotCount !== undefined && { spotCount: { gte: spotCount } }),
       },
     },
@@ -102,7 +102,6 @@ export async function listExperiencesFilter(
     cities,
   } = listExperiencesFilterSchema.parse(args);
   const skip = (page - 1) * pageSize;
-
   const filters = [
     buildAvailabilityFilter({ startDate, endDate, spotCount }),
     buildCityFilter(cities),

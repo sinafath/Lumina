@@ -3,7 +3,7 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
-import { getCityByExperienceId, getExperienceTranslationByExperienceId, getPriceByExperienceId, getReviewByExperienceId, listExperiences, listExperiencesFilter } from "@/database/repositories";
+import { getCityByExperienceId, getExperienceTranslationByExperienceId, getPriceByExperienceId, getReviewByExperienceId, listExperiencesFilter } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/SearchForm/schema";
@@ -79,7 +79,6 @@ async function SearchPage({
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
-  console.log({experiences})
   if (experiences.length === 0) notFound()
   return (
     <>
