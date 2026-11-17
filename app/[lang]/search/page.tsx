@@ -73,6 +73,12 @@ async function SearchPage({
   const { start, end } = dateRange ?? {}
   const timeZone = getLocalTimeZone()
   const locale = await getCurrentLocale()
+  console.log({
+    pagination: { page },
+    spotCount: children + adults, cities: where, language: locale,
+    startDate: start?.toDate(timeZone),
+    endDate: end?.toDate(timeZone),
+  })
   const { experiences ,pagination} = await listExperiencesFilter({
     pagination: { page },
     spotCount: children + adults, cities: where, language: locale,

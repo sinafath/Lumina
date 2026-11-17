@@ -12,8 +12,7 @@ async function HostForm() {
   } = await getCurrentDictionary();
 
   return (
-    <section className="host-form w-full lg:flex-[1_1_0%]">
-      <div className="border border-gray-400 p-3 w-full h-full">
+    <section className="host-form w-full  border border-gray-400 p-3 ">
         <H2>{title}</H2>
         <form className="mt-4 flex flex-col gap-5">
           <div className="flex gap-5 xl:gap-2 flex-col xl:flex-row">
@@ -24,7 +23,6 @@ async function HostForm() {
           <Textarea placeholder={description} aria-label={description} />
           <ArrowButton>{submit}</ArrowButton>
         </form>
-      </div>
     </section>
   );
 }

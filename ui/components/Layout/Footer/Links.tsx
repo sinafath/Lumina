@@ -17,8 +17,7 @@ async function Links() {
   } = await getCurrentDictionary();
 
   return (
-    <div className="min-w-0 xl:flex-[2_1_0%]">
-      <div className="border border-gray-400 p-3 lg:p-4">
+    <div className="min-w-0 xl:col-span-2 border border-gray-400 p-3 lg:p-4">
         <div className="mb-4">
           <Lumina />
           <p className="mt-2 lg:mt-3 text-white">{footer.tagline}</p>
@@ -49,7 +48,6 @@ async function Links() {
             <PiTwitterLogoThin className="text-2xl cursor-pointer" />
           </div>
         </div>
-      </div>
     </div>
   );
 }
