@@ -12,7 +12,7 @@ async function SearchButton() {
     const {
         dictionary: {
             experience: { searchSummary },
-            common: { where, when, guests, search, },
+            common: { where, when, search, },
         },
     } = await getCurrentDictionary();
     return (
@@ -27,7 +27,7 @@ async function SearchButton() {
                 </CloseRow>
                 <Inputs>
                     <ComboboxMultiple name="where" placeholder={where} />
-                    <DatePickerWithRange />
+                    <DatePickerWithRange placeholder={when}/>
                     <GuestInput theme="light" />
                 </Inputs>
                 <ButtonForm>{search}</ButtonForm>

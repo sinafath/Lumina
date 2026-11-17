@@ -9,9 +9,10 @@ import RangeDateField from "./RangeDateField";
 
 type DatePickerWithRangeProps = {
   theme?: "dark" | "light";
+  placeholder:string
 };
 
-async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps) {
+async function DatePickerWithRange({ theme = "light",placeholder }: DatePickerWithRangeProps) {
   const {
     dictionary: {
       common: { when },
@@ -28,7 +29,7 @@ async function DatePickerWithRange({ theme = "light" }: DatePickerWithRangeProps
             id="date-picker-range"
             className="justify-start text-sm w-full text-start h-full font-normal text-nowrap text-gray-200"
           >
-            <DateRangeDisplay>{when}</DateRangeDisplay>
+            <DateRangeDisplay>{placeholder}</DateRangeDisplay>
           </Button>
           <Popover className="w-auto p-3 lg:p-4 border border-gray-400" placement="bottom start">
             <RangeCalendar numberOfMonths={2} />

@@ -10,7 +10,7 @@ import { z } from "zod";
 export async function FormSearch() {
     const {
         dictionary: {
-            common: { search, where },
+            common: { search, where,when },
         },
     } = await getCurrentDictionary();
   
@@ -18,9 +18,8 @@ export async function FormSearch() {
         <FormUrl >
             <Inputs className="lg:grid lg:grid-cols-3 ">
                 <ComboboxMultiple name="where" placeholder={where} />
-                <DatePickerWithRange />
+                <DatePickerWithRange placeholder={when} />
                 <GuestInput theme="light" />
-                {/* <Input placeholder={search} /> */}
             </Inputs>
             <ArrowButton className="self-end">{search}</ArrowButton>
         </FormUrl>

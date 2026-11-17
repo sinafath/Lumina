@@ -83,6 +83,9 @@ export const messages = {
     common: {
       submit: "Submit",
       search: "Search",
+      searchErrorTitle: "We couldn't load your search results",
+      searchErrorDescription: "Something went wrong while loading experiences. Please try again.",
+      tryAgain: "Try again",
       image3: "image 3",
       where: "Where",
       when: "When",
@@ -287,6 +290,9 @@ export const messages = {
     common: {
       submit: "ارسال",
       search: "جستجو",
+      searchErrorTitle: "نتایج جستجو بارگذاری نشد",
+      searchErrorDescription: "هنگام بارگذاری تجربه‌ها مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+      tryAgain: "تلاش دوباره",
       image3: "تصویر ۳",
       where: "کجا",
       when: "چه زمانی",
