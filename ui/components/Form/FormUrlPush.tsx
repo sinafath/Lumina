@@ -10,13 +10,13 @@ import {
     type Path,
     type UseFormReturn,
 } from "react-hook-form";
-import qs from "qs";
 import { z } from "zod";
+import { buildFormUrl } from "./formUrlUtils";
 
 interface FormUrlPushProps<TValues extends FieldValues> {
     to: string;
     outputSchema: z.ZodType;
-    children: ReactNode | ((form: UseFormReturn<TValues>) => ReactNode);
+    children: ReactNode;
     className?: string;
     defaultValues?: DefaultValues<TValues>;
 }
@@ -45,20 +45,13 @@ export function FormUrlPush<TValues extends FieldValues = FieldValues>({
             return;
         }
 
-        const queryString = qs.stringify(parsedOutput.data, {
-            skipNulls: true,
-            arrayFormat: "repeat",
-            filter: (_, value) => (value === "" ? undefined : value),
-        });
-        const targetUrl = queryString ? `${to}?${queryString}` : to;
-
-        router.push(targetUrl);
+        router.push(buildFormUrl(to, parsedOutput.data).url);
     });
 
     return (
         <FormProvider {...form}>
             <form onSubmit={onSubmit} noValidate className={className}>
-                {typeof children === "function" ? children(form) : children}
+                {children}
             </form>
         </FormProvider>
     );

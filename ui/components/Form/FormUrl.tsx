@@ -20,6 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import qs from "qs";
 import { FormAppProvider } from "./FormAppContext";
+import { buildFormUrl } from "./formUrlUtils";
 
 const defaultResetPaginationKeys = ["page"];
 
@@ -50,7 +51,7 @@ interface FormUrlProps<
     schema: TSchema;
     /** form → URL (output schema, e.g. Date → string) */
     outputSchema?: TOutputSchema;
-    children: ReactNode | ((form: UseFormReturn<TValues>) => ReactNode);
+    children: ReactNode;
     className?: string;
     navigationMethod?: "replace" | "push";
     syncOnChange?: boolean;
@@ -102,17 +103,12 @@ export function FormUrl<
     );
 
     const applyToUrl = useCallback((parsedOutput: TOutput) => {
-        const queryString = qs.stringify(parsedOutput, {
-            skipNulls: true,
-            arrayFormat: "repeat",
-            filter: (key, value) => {
-                if (resetPaginationKeys.includes(key)) return undefined;
-                if (value === "") return undefined;
-                return value;
-            },
-        });
+        const { queryString, url: targetUrl } = buildFormUrl(
+            pathname,
+            parsedOutput,
+            resetPaginationKeys
+        );
         lastSyncedQueryRef.current = queryString;
-        const targetUrl = queryString ? `${pathname}?${queryString}` : pathname;
         startTransition(() => {
             router[navigationMethod](targetUrl, { scroll });
             onUrlUpdate?.(parsedOutput);
@@ -158,7 +154,7 @@ export function FormUrl<
         <FormProvider {...form}>
             <FormAppProvider isPending={isPending}>
                 <form onSubmit={onSubmit} noValidate className={className}>
-                    {typeof children === "function" ? children(form) : children}
+                    {children}
                 </form>
             </FormAppProvider>
         </FormProvider>

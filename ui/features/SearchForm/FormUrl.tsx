@@ -3,8 +3,8 @@
 import { ComponentProps, HTMLAttributes } from "react";
 import { cn } from "cn";
 import { useOptionalToggle } from "./ToggleContext";
-import { FormUrl as FormUrlBase } from "@/ui/components/Form/FormUrl";
-import { searchOutputSchema, searchSchema } from "./schema";
+import { FormUrlPush  } from "@/ui/components/Form/FormUrlPush";
+import { searchOutputSchema } from "./schema";
 
 const homePageFormStyle = cn(
     "flex w-full flex-col gap-3 border-b border-gray-400 bg-gray-900 p-3",
@@ -13,15 +13,14 @@ const homePageFormStyle = cn(
 );
 const simpleFormSearchStyle = "border border-t-0 md:border-t gap-0 md:flex"
 type FormUrlBaseProps = Omit<
-    React.ComponentProps<typeof FormUrlBase>,
-    "schema"
+    React.ComponentProps<typeof FormUrlPush>,
+    "outputSchema" | "to"
 >
 function FormUrl({ className = "", ...props }: FormUrlBaseProps) {
     return (
-        <FormUrlBase
-            defaultPathname="search"
+        <FormUrlPush
+            to="search"
             outputSchema={searchOutputSchema}
-            schema={searchSchema}
             className={cn(homePageFormStyle, className)}
             {...props}
         />
