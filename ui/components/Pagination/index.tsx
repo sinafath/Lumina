@@ -1,30 +1,58 @@
 import {
   Pagination,
   PaginationContent,
+  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
 } from "@/ui/shadcn/pagination"
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 
-export function PaginationSimple() {
+function toPersianNumerals(num: number): string {
+  const persianNumerals = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
+  return num
+    .toString()
+    .split("")
+    .map((digit) => persianNumerals[parseInt(digit, 10)])
+    .join("")
+}
+
+export async function PaginationRtl() {
+  const {
+    locale,
+    dictionary: { pagination },
+  } = await getCurrentDictionary()
+
+  const formatNumber = (num: number): string => {
+    if (locale === "fa") {
+      return toPersianNumerals(num)
+    }
+    return num.toString()
+  }
+
   return (
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationLink href="#">1</PaginationLink>
+          <PaginationPrevious href="#" text={pagination.previous} />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#">{formatNumber(1)}</PaginationLink>
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="#" isActive>
-            2
+            {formatNumber(2)}
           </PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">3</PaginationLink>
+          <PaginationLink href="#">{formatNumber(3)}</PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">4</PaginationLink>
+          <PaginationEllipsis />
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="#">5</PaginationLink>
+          <PaginationNext href="#" text={pagination.next} />
         </PaginationItem>
       </PaginationContent>
     </Pagination>

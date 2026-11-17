@@ -91,6 +91,10 @@ export const messages = {
       experienceType: "Experience type",
       moreOptions: "More options",
     },
+    pagination: {
+      previous: "Previous",
+      next: "Next",
+    },
     checkout: {
       guestsInput: "Number of guests",
       selectedDateInput: "Selected date",
@@ -290,6 +294,10 @@ export const messages = {
       price: "قیمت",
       experienceType: "نوع تجربه",
       moreOptions: "گزینه‌های بیشتر",
+    },
+    pagination: {
+      previous: "قبلی",
+      next: "بعدی",
     },
     checkout: {
       guestsInput: "تعداد مهمانان",

@@ -8,9 +8,7 @@ export function ThemeProvider({
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
   return <NextThemesProvider
-
-    defaultTheme="system" // از system استفاده کنید
-    enableSystem={true}    // این مورد خیلی مهم است
+    defaultTheme="dark" 
     storageKey="theme"
     disableTransitionOnChange  {...props}>{children}</NextThemesProvider>
 }

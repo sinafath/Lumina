@@ -1,3 +1,4 @@
+"use client"
 import * as React from "react"
 import { cn } from "cn"
 import { PiCaretLeft, PiCaretRight, PiDotsThree } from "@/ui/components/Icons"
@@ -67,7 +68,7 @@ function PaginationPrevious({
       className={cn("pl-1.5!", className)}
       {...props}
     >
-      <PiCaretLeft data-icon="inline-start" className="cn-rtl-flip" />
+      <PiCaretLeft data-icon="inline-start" className="rtl:rotate-180" />
       <span className="hidden sm:block">{text}</span>
     </PaginationLink>
   )
@@ -86,7 +87,7 @@ function PaginationNext({
       {...props}
     >
       <span className="hidden sm:block">{text}</span>
-      <PiCaretRight data-icon="inline-end" className="cn-rtl-flip" />
+      <PiCaretRight data-icon="inline-end" className="rtl:rotate-180" />
     </PaginationLink>
   )
 }
