@@ -19,7 +19,7 @@ const listExperiencesFilterSchema = z
     language: z.enum(Language),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
-    spotCount: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).optional(),
+    spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
     cities: z.array(z.string().trim().min(1)).optional(),
   })
   .refine(

@@ -26,6 +26,9 @@ const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
     adapter,
+    transactionOptions: {
+      maxWait: 5_000,
+    },
   });
 
 if (process.env.NODE_ENV !== "production") {

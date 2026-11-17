@@ -3,7 +3,7 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
-import { getCityByExperienceId, getExperienceTranslationByExperienceId, getPriceByExperienceId, getReviewByExperienceId, listExperiencesFilter } from "@/database/repositories";
+import { getCityByExperienceId, getExperienceTranslationByExperienceId, getPriceByExperienceId, getReviewByExperienceId, listExperiences, listExperiencesFilter } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/SearchForm/schema";
@@ -70,26 +70,17 @@ async function SearchPage({
   const { data: {
     dateRange, guests: { adults = 0, children = 0 } = {}, where,page
   } = {} } = searchSchema.safeParse(query );
-  const spotCount = adults + children;
   const { start, end } = dateRange ?? {}
   const timeZone = getLocalTimeZone()
   const locale = await getCurrentLocale()
-  console.log({
-    pagination: { page },
-    ...(spotCount > 0 ? { spotCount } : {}),
-    cities: where, language: locale,
-    startDate: start?.toDate(timeZone),
-    endDate: end?.toDate(timeZone),
-  })
   const { experiences ,pagination} = await listExperiencesFilter({
     pagination: { page },
-    ...(spotCount > 0 ? { spotCount } : {}),
-    cities: where, language: locale,
+    spotCount: children + adults, cities: where, language: locale,
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
+  console.log({experiences})
   if (experiences.length === 0) notFound()
-
   return (
     <>
       <section className="w-full flex md:grid md:grid-cols-2 flex-col gap-4 ">

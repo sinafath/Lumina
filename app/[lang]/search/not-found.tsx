@@ -9,7 +9,7 @@ export default async function SearchNotFound() {
 
   return (
    <main
-      className="flex  h-[20.81rem] w-full items-center justify-center"
+      className="flex  h-84 w-full items-center justify-center"
     >
       <section className="w-full h-full flex flex-col justify-center items-center  border border-gray-400 p-8 text-center text-white shadow-xl sm:p-10">
         <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-white/60">

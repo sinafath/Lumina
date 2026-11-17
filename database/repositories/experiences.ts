@@ -25,9 +25,6 @@ export async function listExperiences({
         }
       : where,
     orderBy,
-    include: {
-      translations: language ? { where: { language } } : true,
-    },
   });
 }
 
