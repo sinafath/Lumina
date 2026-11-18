@@ -2,7 +2,7 @@ import {
     Carousel,
     CarouselProviderServer,
 } from "@/ui/components/Carousel";
-import { CarouselContent } from "@/ui/shadcn/carousel";
+import { CarouselContent } from "@/ui/components/Base/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes";
 import MoreLink from "@/ui/components/Links/MoreLink";

@@ -4,7 +4,7 @@ import { GuestTrigger } from "./GuestTrigger"
 import GuestPopover from "./GuestPopover"
 import GuestLabel from "./GuestLabel"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
-import { DialogTrigger } from "@/ui/lib/reactAria"
+import { DialogTrigger } from "@/ui/components/Base/reactAria"
 
 async function GuestInput({ theme = "light" }: { theme?: themeType }) {
   const {

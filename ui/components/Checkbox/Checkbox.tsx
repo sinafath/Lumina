@@ -1,5 +1,5 @@
-import { Checkbox as CheckboxBase } from "@/ui/shadcn/checkbox";
-import { Field, FieldGroup, FieldLabel } from "@/ui/shadcn/field";
+import { Checkbox as CheckboxBase } from "@/ui/components/Base/checkbox";
+import { Field, FieldGroup, FieldLabel } from "@/ui/components/Base/field";
 
 
 type CheckboxProps = { label?: string };

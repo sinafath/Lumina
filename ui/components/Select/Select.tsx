@@ -5,7 +5,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/ui/shadcn/select"
+} from "@/ui/components/Base/select"
 import { cn } from "cn"
 import { themeType } from "../Input/theme"
 

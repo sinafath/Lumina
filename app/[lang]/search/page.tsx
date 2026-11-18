@@ -10,14 +10,16 @@ import { searchSchema } from "@/ui/features/SearchForm/schema";
 import getCurrentLocale from "@/database/lib/action-dictionaries";
 import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
-import formatRelativeTime from "@/ui/lib/formatRelativeTime";
-
-async function Experience({ id, createdAt }: { id: number, createdAt: Date }) {
+import formatRelativeTime from "@/ui/lib/formatRelativeTime"
+  ;
+async function Experience({ id, createdAt }:
+  { id: number, createdAt: Date }) {
   const locale = await getCurrentLocale()
-  const [translation, price, city, review] = await Promise.all([getExperienceTranslationByExperienceId(id, locale),
-  getPriceByExperienceId(id, locale, "USD"),
-  getCityByExperienceId(id, locale),
-  getReviewByExperienceId(id, locale)])
+  const [translation, price, city, review] = await Promise.all([
+    getExperienceTranslationByExperienceId(id, locale),
+    getPriceByExperienceId(id, locale, "USD"),
+    getCityByExperienceId(id, locale),
+    getReviewByExperienceId(id, locale)])
   return (
     <article className="border w-full border-gray-400">
       <CardDetails>
@@ -68,7 +70,7 @@ async function SearchPage({
     <>
       <section className="w-full flex md:grid md:grid-cols-2 flex-col gap-4 ">
         {experiences.map(
-          (props) => (<Experience {...props} />)
+          props => (<Experience key={props.id} {...props} />)
         )}
       </section >
       <Pagination pagination={pagination} searchParams={query} />

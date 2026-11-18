@@ -26,7 +26,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@/ui/shadcn/input-group"
+} from "@/ui/components/Base/input-group"
 
 function Select<T extends object, M extends "single" | "multiple" = "single">({
   className,

@@ -2,7 +2,8 @@ import {
   ComboboxChips,
   ComboboxContent,
   ComboboxEmpty,
-} from "@/ui/shadcn/combobox";
+  ComboboxItem,
+} from "@/ui/components/Base/combobox";
 import { cn } from "@/ui/lib/utils";
 import { themeType } from "../Input/theme";
 import ComboboxList from "./ComboboxList";
@@ -16,6 +17,7 @@ type ComboboxMultipleProps = {
   placeholder: string;
   name: string;
   theme?: themeType;
+  list: string[]
 };
 const themeStyles = {
   light: `border-gray-400 text-white placeholder:text-gray-200`,
@@ -26,6 +28,7 @@ async function ComboboxMultiple({
   placeholder,
   name,
   theme = "light",
+  list
 }: ComboboxMultipleProps) {
   const {
     dictionary: {
@@ -51,7 +54,11 @@ async function ComboboxMultiple({
           />
         </ComboboxChips>
         <ComboboxContent className="border border-gray-400">
-          <ComboboxList>
+          <ComboboxList list={<>  {list.map((item) => (
+            <ComboboxItem key={item} id={item} value={{ name: item }}>
+              {item}
+            </ComboboxItem>
+          ))}</>}>
             <ComboboxEmpty>{noItemsFound}</ComboboxEmpty>
           </ComboboxList>
         </ComboboxContent>

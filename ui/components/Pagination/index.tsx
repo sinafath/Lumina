@@ -6,7 +6,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/ui/shadcn/pagination"
+} from "@/ui/components/Base/pagination"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 import type { listExperiencesFilter } from "@/database/repositories"
 

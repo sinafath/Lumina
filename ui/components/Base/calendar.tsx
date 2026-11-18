@@ -20,7 +20,7 @@ import {
   type RangeCalendarProps,
 } from "react-aria-components"
 
-import { Button, buttonVariants } from "@/ui/shadcn/button"
+import { Button, buttonVariants } from "@/ui/components/Base/button"
 import {
   Select,
   SelectContent,
@@ -28,8 +28,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/ui/shadcn/select"
-import { useDate } from "../components/Date/DateProvider"
+} from "@/ui/components/Base/select"
+import { useDate } from "../Date/DateProvider"
 import { ChevronLeftIcon, ChevronRightIcon } from "@/ui/components/Icons"
 
 const cellVariants = cva(

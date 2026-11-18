@@ -5,9 +5,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Group, type GroupProps } from "react-aria-components"
 
-import { Button } from "@/ui/shadcn/button"
-import { Input } from "@/ui/shadcn/input"
-import { Textarea } from "@/ui/shadcn/textarea"
+import { Button } from "@/ui/components/Base/button"
+import { Input } from "@/ui/components/Base/input"
+import { Textarea } from "@/ui/components/Base/textarea"
 
 function InputGroup({ className, ...props }: GroupProps) {
   return (

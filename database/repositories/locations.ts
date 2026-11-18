@@ -30,6 +30,22 @@ export async function getLocationById(id: number, language?: Language) {
   });
 }
 
+export async function getCities(query: string, language: Language) {
+  return prisma.city.findMany({
+    where: {
+      translations: {
+        some: {
+          language,
+          name: { contains: query, mode: "insensitive" },
+        },
+      },
+    },
+    include: {
+      translations: { where: { language } },
+    },
+  });
+}
+
 export async function createLocation(data: Prisma.LocationCreateArgs["data"]) {
   return prisma.location.create({ data });
 }

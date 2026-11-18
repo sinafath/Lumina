@@ -1,5 +1,5 @@
-import { Button } from "@/ui/shadcn/button";
-import { Popover, PopoverTrigger } from "@/ui/shadcn/popover";
+import { Button } from "@/ui/components/Base/button";
+import { Popover, PopoverTrigger } from "@/ui/components/Base/popover";
 import { DateRangeDisplay } from "./DateRangeDisplay";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import CalendarSwitcher from "./CalendarSwitcher";

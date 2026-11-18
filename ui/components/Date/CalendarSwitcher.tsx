@@ -1,5 +1,5 @@
 "use client"
-import { Button } from "@/ui/shadcn/button"
+import { Button } from "@/ui/components/Base/button"
 import { useCalendar } from "./CalendarProvider";
 
 type CalendarSwitcherProps = {

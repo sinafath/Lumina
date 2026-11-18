@@ -3,7 +3,7 @@ import { H1 } from "@/ui/components/Titltes";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import ExperienceDescription from "./ExperienceDescription";
 import { CarouselProviderServer, Carousel } from "@/ui/components/Carousel";
-import { CarouselItem } from "@/ui/shadcn/carousel";
+import { CarouselItem } from "@/ui/components/Base/carousel";
 import {
     CarouselFrame,
     DetailArticle,

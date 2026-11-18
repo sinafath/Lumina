@@ -2,7 +2,7 @@ import CountDisplay from "./CountDisplay"
 import { MinusButton } from "./MinusButton"
 import { PlusButton } from "./PlusButton"
 import { GuestRow } from "./GuestRow"
-import { AriaButton, Dialog, Popover } from "@/ui/lib/reactAria"
+import { AriaButton, Dialog, Popover } from "@/ui/components/Base/reactAria"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 
 type Field = "adults" | "children"

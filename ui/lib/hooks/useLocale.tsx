@@ -1,15 +1,12 @@
 'use client'
 
 import { useParams } from 'next/navigation'
-
-const locales = ['en', 'fa'] as const
-export type Locale = (typeof locales)[number]
-const defaultLocale: Locale = 'en'
+import { type Locale, defaultLocale, isLocale } from '../i18n/locales'
 
 export function useLocale(): Locale {
-  const params = useParams()
-  if (params?.locale && locales.includes(params.locale as Locale)) {
-    return params.locale as Locale
+  const { locale } = useParams()
+  if (locale && isLocale(locale as Locale)) {
+    return locale as Locale
   }
   return defaultLocale
 }

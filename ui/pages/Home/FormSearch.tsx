@@ -1,5 +1,5 @@
-import { Input, Inputs } from "@/ui/components/Input";
-import { FormUrl, homePageFormStyle } from "@/ui/features/SearchForm/FormUrl";
+import { Inputs } from "@/ui/components/Input";
+import { FormUrl } from "@/ui/features/SearchForm/FormUrl";
 import ArrowButton from "@/ui/components/Buttons";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import ComboboxMultiple from "@/ui/components/Combobox/Combobox";
@@ -13,7 +13,6 @@ export async function FormSearch() {
             common: { search, where,when },
         },
     } = await getCurrentDictionary();
-  
     return (
         <FormUrl >
             <Inputs className="lg:grid lg:grid-cols-3 ">

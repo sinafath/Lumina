@@ -1,4 +1,4 @@
-import { Input, Textarea } from "@/ui/components/Input";
+  import { Input, Textarea } from "@/ui/components/Input";
 import {
   CarouselFrame,
   DetailArticle,

@@ -1,6 +1,6 @@
 "use client";
 import { useCarouselContext } from "@/ui/components/Carousel/CarouselContext";
-import { Carousel as CarouselComponent, CarouselOptions } from "@/ui/shadcn/carousel";
+import { Carousel as CarouselComponent, CarouselOptions } from "@/ui/components/Base/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { ComponentProps, useMemo } from "react";
 

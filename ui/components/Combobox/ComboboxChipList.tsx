@@ -1,5 +1,5 @@
 "use client"
-import { ComboboxChip, ComboboxChipList as ComboboxChipListBase } from "@/ui/shadcn/combobox"
+import { ComboboxChip, ComboboxChipList as ComboboxChipListBase } from "@/ui/components/Base/combobox"
 
  function ComboboxChipList() {
   return (

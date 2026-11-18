@@ -1,6 +1,6 @@
 import { Carousel, CarouselProviderServer, Next, Previous } from "@/ui/components/Carousel";
 import { H3 } from "@/ui/components/Titltes/";
-import { CarouselContent } from "@/ui/shadcn/carousel";
+import { CarouselContent } from "@/ui/components/Base/carousel";
 import {
     CardsFrame,
     Description,

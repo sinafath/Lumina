@@ -1,5 +1,5 @@
 import qs from "qs";
-import { DefaultValues, FieldValues } from "react-hook-form";
+import { FieldValues } from "react-hook-form";
 import z from "zod";
 
 type NextSearchParams = Record<
@@ -13,7 +13,7 @@ function searchParamsToValues<
 >(
     searchParams: URLSearchParams | NextSearchParams,
     schema: TSchema
-) {
+): Partial<TValues> {
     const parsed = qs.parse( searchParams instanceof URLSearchParams
       ? searchParams.toString()
       : new URLSearchParams(
@@ -27,9 +27,9 @@ function searchParamsToValues<
         ).toString(), { ignoreQueryPrefix: true });
     const result = schema.safeParse(parsed);
     if (result.success) {
-        return result.data as DefaultValues<TValues>;
+        return result.data as Partial<TValues>;
     }
 
-    return {} as DefaultValues<TValues>;
+    return {};
 }
 export default searchParamsToValues 

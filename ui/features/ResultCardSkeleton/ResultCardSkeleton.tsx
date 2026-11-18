@@ -1,4 +1,4 @@
-import { Skeleton } from "@/ui/shadcn/skeleton";
+import { Skeleton } from "@/ui/components/Base/skeleton";
 
 const TitleSkeleton = () => <Skeleton className="h-6 w-40" />
 const PriceSkeleton = () => <Skeleton className="h-4 w-32" />

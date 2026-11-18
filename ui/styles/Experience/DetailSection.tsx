@@ -3,7 +3,7 @@ import CarouselPaginationBase from "@/ui/components/Carousel/CarouselPagination"
 import CarouselPaginationContainerBase from "@/ui/components/Carousel/CarouselPaginationContainer";
 import PreviousControl from "@/ui/components/Carousel/Previous";
 import NextControl from "@/ui/components/Carousel/Next";
-import { CarouselContent as SharedCarouselContent } from "@/ui/shadcn/carousel";
+import { CarouselContent as SharedCarouselContent } from "@/ui/components/Base/carousel";
 import type { ComponentProps, ComponentPropsWithoutRef } from "react";
 
 function Previous({ className = "", ...props }: ComponentProps<typeof PreviousControl>) {

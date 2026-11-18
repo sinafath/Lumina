@@ -1,5 +1,5 @@
 "use client"
-import { ComboboxItem, ComboboxList as ComboboxListBase } from "@/ui/shadcn/combobox"
+import {  ComboboxList as ComboboxListBase } from "@/ui/components/Base/combobox"
 import { ReactNode } from "react"
 export const frameworks = [
   "Next.js",
@@ -10,20 +10,16 @@ export const frameworks = [
 ] as const
 
 type ComboboxListProps = {
-  children: ReactNode
+  children: ReactNode,
+  list:ReactNode
 }
 
-function ComboboxList({ children }: ComboboxListProps) {
+function ComboboxList({ children,list }: ComboboxListProps) {
   return (
     <ComboboxListBase
-    
       renderEmptyState={() => <>{children}</>}
     >
-      {frameworks.map((item) => (
-        <ComboboxItem key={item} id={item} value={{ name: item }}>
-          {item}
-        </ComboboxItem>
-      ))}
+  {list}
     </ComboboxListBase>
   )
 }

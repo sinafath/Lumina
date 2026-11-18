@@ -1,5 +1,5 @@
 import { cn } from "@/ui/lib/utils";
-import { CarouselContent } from "@/ui/shadcn/carousel";
+import { CarouselContent } from "@/ui/components/Base/carousel";
 import type { ComponentProps } from "react";
 
 function CarouselItems({
