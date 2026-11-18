@@ -10,8 +10,8 @@ export default async function Layout({ children }:  LayoutProps<"/[lang]/search"
       <Aside>
         <Suspense>
         <SearchButton />
-        <OptionsButton />
         </Suspense>
+        <OptionsButton />
       </Aside>
       <Column>    
       {children}

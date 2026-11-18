@@ -1,9 +1,7 @@
-import Link from "next/link"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 
 export default async function SearchNotFound() {
   const {
-    locale,
     dictionary: { common },
   } = await getCurrentDictionary()
 

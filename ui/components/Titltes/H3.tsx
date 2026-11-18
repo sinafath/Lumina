@@ -1,7 +1,7 @@
+import { hasChildren } from "@/ui/lib/type";
 import { cn } from "@/ui/lib/utils";
 
-type H3Props = {
-    children: string;
+type H3Props = hasChildren & {
     className?: string;
 };
 

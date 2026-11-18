@@ -1,4 +1,4 @@
-import { CardDetails, CardImage, WrapperImage, DetailsRow, Rating as RatingComponent } from "@/ui/components/Card";
+import { CardDetails, CardImage, WrapperImage, DetailsRow, Rating } from "@/ui/components/Card";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import "@/ui/components/Layout/Footer/footer.css";
@@ -8,74 +8,58 @@ import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/SearchForm/schema";
 import getCurrentLocale from "@/database/lib/action-dictionaries";
-import ResultCardSkeleton, { ImageSkeleton, PriceSkeleton, TitleSkeleton, DescriptionSkeleton, RatingSkeleton } from "@/ui/pages/Experience/Skeleton";
-import type {
-  DescriptionProps,
-  PriceProps,
-  RatingProps,
-  TranslationProps,
-} from "./types";
 import "@/ui/components/Layout/Footer/footer.css";
-import { Suspense } from "react";
+import searchParamsToValues from "@/ui/components/Form/parse";
+import formatRelativeTime from "@/ui/lib/formatRelativeTime";
 
-async function Price({ pricePromise, language }: PriceProps) {
-  const price = await pricePromise;
-  if (!price) return null;
+async function Experience({ id, createdAt }: { id: number, createdAt: Date }) {
+  const locale = await getCurrentLocale()
+  const [translation, price, city, review] = await Promise.all([getExperienceTranslationByExperienceId(id, locale),
+  getPriceByExperienceId(id, locale, "USD"),
+  getCityByExperienceId(id, locale),
+  getReviewByExperienceId(id, locale)])
   return (
-    <ParagraphGray>
-      {new Intl.NumberFormat(language, {
-        style: "currency",
-        currency: price.currency,
-      }).format(price.amountCents / 100)}
-    </ParagraphGray>
-  );
-}
-async function Rating({ ratingPromise }: RatingProps) {
-  const review = await ratingPromise;
-  if (!review) return null;
-  return <RatingComponent>{review.rating}</RatingComponent>;
-}
-async function Title({ translationPromise }: TranslationProps) {
-  const translation = await translationPromise;
-  return translation ? <H3>{translation.title}</H3> : null;
-}
-async function Image({ translationPromise }: TranslationProps) {
-  const translation = await translationPromise;
-  return translation ? (
-    <CardImage
-      src="/amein-shareef77-HlIH5xlq_ig-unsplash 1.png"
-      alt={translation.title}
-    />
-  ) : null;
-}
-async function Description({
-  cityPromise,
-  createdAt,
-  language,
-}: DescriptionProps) {
-  const city = await cityPromise;
-  const date = createdAt.toLocaleDateString(language);
-  return (
-    <ParagraphGray>
-      {city ? `${city.name} · ` : ""}
-      {date}
-    </ParagraphGray>
-  );
+    <article className="border w-full border-gray-400">
+      <CardDetails>
+        <DetailsRow>
+          <H3>{translation?.title}</H3>
+          {review && <Rating>{review.rating}</Rating>}
+        </DetailsRow>
+        <DetailsRow>
+          {price && <ParagraphGray>
+            {new Intl.NumberFormat(locale, {
+              style: "currency",
+              currency: price.currency,
+            }).format(price.amountCents / 100)}
+          </ParagraphGray>}
+          <ParagraphGray>
+            {city ? `${city.name} · ` : ""}
+            {formatRelativeTime(createdAt, locale)}
+          </ParagraphGray>
+        </DetailsRow>
+      </CardDetails>
+      <WrapperImage>
+        {translation && <CardImage
+          src="/amein-shareef77-HlIH5xlq_ig-unsplash 1.png"
+          alt={translation?.title}
+        />}
+      </WrapperImage>
+    </article>
+  )
 }
 
 async function SearchPage({
   searchParams,
 }: PageProps<"/[lang]/search">) {
-  const query = await searchParams;
-  const { data: {
-    dateRange, guests: { adults = 0, children = 0 } = {}, where,page
-  } = {} } = searchSchema.safeParse(query );
+  const query = await searchParams
+  const {
+    dateRange, guests: { adults = 0, children = 0 } = {}, where, page
+  } = searchParamsToValues(query, searchSchema)
   const { start, end } = dateRange ?? {}
   const timeZone = getLocalTimeZone()
-  const locale = await getCurrentLocale()
-  const { experiences ,pagination} = await listExperiencesFilter({
+  const { experiences, pagination } = await listExperiencesFilter({
     pagination: { page },
-    spotCount: children + adults, cities: where, language: locale,
+    spotCount: children + adults, cities: where, language: await getCurrentLocale(),
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
@@ -84,45 +68,7 @@ async function SearchPage({
     <>
       <section className="w-full flex md:grid md:grid-cols-2 flex-col gap-4 ">
         {experiences.map(
-          ({ id, createdAt }) => {
-            const translationPromise = getExperienceTranslationByExperienceId(id, locale)
-            const pricePromise = getPriceByExperienceId(id, locale, "USD");
-            const cityPromise = getCityByExperienceId(id, locale)
-            const reviewPromise = getReviewByExperienceId(id, locale)
-            return (
-              <Suspense key={id} fallback={<ResultCardSkeleton />}>
-                <article className="border w-full border-gray-400">
-                  <CardDetails>
-                    <DetailsRow>
-                      <Suspense fallback={<TitleSkeleton />}>
-                        <Title translationPromise={translationPromise} />
-                      </Suspense>
-                      <Suspense fallback={<RatingSkeleton />}>
-                        <Rating ratingPromise={reviewPromise} />
-                      </Suspense>
-                    </DetailsRow>
-                    <DetailsRow>
-                      <Suspense fallback={<PriceSkeleton />}>
-                        <Price pricePromise={pricePromise} language={locale} />
-                      </Suspense>
-                      <Suspense fallback={<DescriptionSkeleton />}>
-                        <Description
-                          createdAt={createdAt}
-                          cityPromise={cityPromise}
-                          language={locale}
-                        />
-                      </Suspense>
-                    </DetailsRow>
-                  </CardDetails>
-                  <WrapperImage>
-                    <Suspense fallback={<ImageSkeleton />}>
-                      <Image translationPromise={translationPromise} />
-                    </Suspense>
-                  </WrapperImage>
-                </article>
-              </Suspense>
-            )
-          }
+          (props) => (<Experience {...props} />)
         )}
       </section >
       <Pagination pagination={pagination} searchParams={query} />

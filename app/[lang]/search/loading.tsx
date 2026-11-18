@@ -1,4 +1,4 @@
-import ResultCardSkeleton from "@/ui/pages/Experience/Skeleton"
+import ResultCardSkeleton from "@/ui/features/ResultCardSkeleton/ResultCardSkeleton"
 import { Skeleton } from "@/ui/shadcn/skeleton"
 
 const resultPlaceholders = Array.from({ length: 10 })

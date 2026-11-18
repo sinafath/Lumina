@@ -14,32 +14,14 @@ import {
     type DefaultValues,
     type FieldValues,
     type Resolver,
-    type UseFormReturn,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import qs from "qs";
 import { FormAppProvider } from "./FormAppContext";
 import { buildFormUrl } from "./formUrlUtils";
+import searchParamsToValues from "./parse";
 
 const defaultResetPaginationKeys = ["page"];
-
-function searchParamsToValues<
-    TSchema extends z.ZodType<any, any, any>,
-    TValues extends FieldValues = z.input<TSchema>
->(
-    searchParams: URLSearchParams,
-    schema: TSchema
-) {
-    const queryString = searchParams.toString();
-    const parsed = qs.parse(queryString, { ignoreQueryPrefix: true });
-    const result = schema.safeParse(parsed);
-    if (result.success) {
-        return result.data as DefaultValues<TValues>;
-    }
-
-    return {} as DefaultValues<TValues>;
-}
 
 interface FormUrlAdvancedProps<
     TSchema extends z.ZodType<any, any, any>,
