@@ -33,14 +33,8 @@ function ComboboxSearchableProvider({
   action,
 }: ComboboxFormProviderProps) {
   const controller = useControllerForm(name);
-  const initialSelectedKeys = Array.isArray(controller.field.value)
-    ? controller.field.value.filter(
-        (value): value is string => typeof value === "string",
-      )
-    : [];
 
   const list = useAsyncList<ComboboxItemData>({
-    initialSelectedKeys,
     async load({ filterText }) {
       const result = await action(filterText);
 

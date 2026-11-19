@@ -8,7 +8,6 @@ import { cn } from "@/ui/lib/utils";
 import { themeType } from "../Input/theme";
 import ComboboxList from "./ComboboxList";
 import ComboboxChipList from "./ComboboxChipList";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { ComboboxFormProvider } from "./ComboboxFormContext";
 import ComboboxClient from "./ComboboxClient";
 import ComboboxChipsInput from "./ComboboxChipsInput";

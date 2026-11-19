@@ -56,6 +56,7 @@ function SearchableComboboxList({
         <ComboboxItem
           key={item.name}
           id={item.name}
+          value={item}
           textValue={item.name}
         >
           {item.name}
