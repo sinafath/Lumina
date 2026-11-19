@@ -1,4 +1,3 @@
-export { Section } from "../Search";
 
 export { CheckoutExperience, CheckoutImageViewport } from "@/ui/styles/Checkout/Checkout";
 export  { default as Image} from "next/image";
