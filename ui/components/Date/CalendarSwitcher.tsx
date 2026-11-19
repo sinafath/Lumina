@@ -1,5 +1,5 @@
 "use client"
-import { Button } from "@/ui/components/Base/button"
+import { Button } from "../Buttons";
 import { useCalendar } from "./CalendarProvider";
 
 type CalendarSwitcherProps = {
@@ -9,7 +9,7 @@ type CalendarSwitcherProps = {
 function CalendarSwitcher ({gregory,persian}:CalendarSwitcherProps){
       const {setCalendar,calendar} = useCalendar()
 
-  return <Button className="w-fit" onClick={(e) => {
+  return <Button hasArrowIcon size="xs" className="w-fit" onClick={(e) => {
     e.preventDefault()
     setCalendar((prev) => (prev === "gregory" ? "persian" : "gregory"))
   }}>{calendar === "gregory"?  persian : gregory}</Button>

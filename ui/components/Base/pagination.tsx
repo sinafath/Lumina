@@ -2,7 +2,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { PiCaretLeft, PiCaretRight, PiDotsThree } from "@/ui/components/Icons"
-import { LinkButton } from "@/ui/components/Base/button"
+import { LinkButton } from "@/ui/components/Base/link"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (

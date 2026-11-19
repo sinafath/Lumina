@@ -1,12 +1,10 @@
 import { PureSmallArrow } from "@/ui/components/Icons";
-import { Input } from "@/ui/components/Input";
 import ButtonForm from "../../styles/Search/Search";
 import { CloseButton, CloseRow, Inputs, FormSearchContainer, MainButton, ToggleProvider } from "@/ui/features/SearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
-
 
 async function SearchButton() {
     const {

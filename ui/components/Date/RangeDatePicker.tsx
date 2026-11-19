@@ -15,7 +15,6 @@ type DatePickerWithRangeProps = {
 async function DatePickerWithRange({ theme = "light",placeholder }: DatePickerWithRangeProps) {
   const {
     dictionary: {
-      common: { when },
       date: { gregory, persian },
     },
   } = await getCurrentDictionary();
