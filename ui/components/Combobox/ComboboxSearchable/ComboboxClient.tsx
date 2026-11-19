@@ -24,7 +24,10 @@ function ComboboxClient({ children, ...props }: ComboboxClientProps) {
       <ComboboxPrimitive
         {...props}
         value={value ?? []}
-        onChange={onChange}
+        onChange={(nextValue) => {
+          onChange(nextValue);
+          list.setFilterText("");
+        }}
         inputValue={list.filterText}
         onInputChange={list.setFilterText}
         isInvalid={!!error}
