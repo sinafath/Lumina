@@ -1,11 +1,11 @@
 import { cn } from "@/ui/lib/utils";
 import ArrowButton from "@/ui/components/Buttons";
-import type { ComponentProps, ComponentPropsWithoutRef } from "react";
+import type { ComponentProps, ComponentProps } from "react";
 
 function Card({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(
@@ -20,7 +20,7 @@ function Card({
 function TotalRow({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div className={cn("flex w-33 items-center", className)} {...props} />
     );
@@ -29,7 +29,7 @@ function TotalRow({
 function TotalLabelContainer({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn("flex w-16 shrink-0 items-center", className)}
@@ -41,7 +41,7 @@ function TotalLabelContainer({
 function TotalLabel({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p className={cn("w-fit text-2xl text-gray-900", className)} {...props} />
     );
@@ -50,7 +50,7 @@ function TotalLabel({
 function TotalValueContainer({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(
@@ -65,7 +65,7 @@ function TotalValueContainer({
 function TotalValue({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p className={cn("w-fit text-gray-900", className)} {...props} />
     );
@@ -74,7 +74,7 @@ function TotalValue({
 function Details({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn("flex w-full flex-col items-start gap-2", className)}
@@ -86,7 +86,7 @@ function Details({
 function CancellationText({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p
             className={cn("w-full  text-black", className)}
@@ -98,7 +98,7 @@ function CancellationText({
 function ActionContainer({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(

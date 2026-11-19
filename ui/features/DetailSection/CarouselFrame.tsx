@@ -1,10 +1,10 @@
 import { cn } from "@/ui/lib/utils";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 function CarouselFrame({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return <div className={cn("relative w-full", className)} {...props} />;
 }
 

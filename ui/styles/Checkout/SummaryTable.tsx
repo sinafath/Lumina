@@ -1,10 +1,10 @@
 import { cn } from "@/ui/lib/utils";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 function Table({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"table">) {
+}: ComponentProps<"table">) {
     return (
         <table
             className={cn("flex flex-col items-start gap-2", className)}
@@ -16,7 +16,7 @@ function Table({
 function Body({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"tbody">) {
+}: ComponentProps<"tbody">) {
     return (
         <tbody
             className={cn("flex w-full flex-col items-start gap-2", className)}
@@ -28,7 +28,7 @@ function Body({
 function Row({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"tr">) {
+}: ComponentProps<"tr">) {
     return (
         <tr
             className={cn("flex w-full items-start pb-2", className)}
@@ -40,7 +40,7 @@ function Row({
 function Cell({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"td">) {
+}: ComponentProps<"td">) {
     return (
         <td
             className={cn("flex w-full overflow-hidden", className)}
@@ -52,7 +52,7 @@ function Cell({
 function LabelCell({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"td">) {
+}: ComponentProps<"td">) {
     return (
         <Cell
             className={cn("lg:w-[200px] lg:shrink-0", className)}
@@ -64,7 +64,7 @@ function LabelCell({
 function Label({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p className={cn("w-fit text-gray-200", className)} {...props}>
             {props.children}
@@ -75,7 +75,7 @@ function Label({
 function Value({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p className={cn("text-gray-300", className)} {...props}>
             {props.children}

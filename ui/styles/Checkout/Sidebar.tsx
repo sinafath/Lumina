@@ -2,7 +2,7 @@
 import { Aside } from "@/ui/components/Layout";
 import FormSearchContainer from "@/ui/features/SearchForm/FormUrl";
 import { cn } from "@/ui/lib/utils";
-import type { ComponentProps, ComponentPropsWithoutRef } from "react";
+import type { ComponentProps, ComponentProps } from "react";
 import ArrowButton from "@/ui/components/Buttons";
 
 function CheckoutSidebar({
@@ -37,7 +37,7 @@ function CheckoutBookingButton({
 function CheckoutTotalWrapper({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return <div className={cn("flex flex-col", className)} {...props} />;
 }
 
@@ -46,7 +46,7 @@ function CheckoutTotalWrapper({
 function CheckoutTotalLabelContainer({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn("flex w-fit items-center overflow-hidden", className)}
@@ -58,7 +58,7 @@ function CheckoutTotalLabelContainer({
 function CheckoutTotalLabel({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p
             className={cn(
@@ -73,7 +73,7 @@ function CheckoutTotalLabel({
 function CheckoutTotalValueContainer({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(
@@ -88,7 +88,7 @@ function CheckoutTotalValueContainer({
 function CheckoutTotalValue({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p
             className={cn("w-fit text-gray-300", className)}

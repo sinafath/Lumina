@@ -1,6 +1,6 @@
 import { cn } from "@/ui/lib/utils";
 import {ExperienceSection} from "@/ui/styles/Experience/Experinece";
-import type { ComponentProps, ComponentPropsWithoutRef } from "react";
+import type { ComponentProps, ComponentProps } from "react";
 
 function CheckoutExperience({
     className = "",
@@ -18,7 +18,7 @@ function CheckoutExperience({
 function CheckoutImageViewport({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return <div className={cn("w-full", className)} {...props} />;
 }
 

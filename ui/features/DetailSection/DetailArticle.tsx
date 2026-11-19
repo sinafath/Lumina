@@ -1,9 +1,9 @@
 import { cn } from "@/ui/lib/utils";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 type Gap = 1 | 2 | 3 | 4 | 5 | 6 
 
-type DetailArticleProps = ComponentPropsWithoutRef<"article"> & {
+type DetailArticleProps = ComponentProps<"article"> & {
     gap?: Gap;
 };
 

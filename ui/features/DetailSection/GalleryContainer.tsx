@@ -1,7 +1,7 @@
 import { cn } from "@/ui/lib/utils";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
-type GalleryContainerProps = ComponentPropsWithoutRef<"div"> & {
+type GalleryContainerProps = ComponentProps<"div"> & {
     borderBottom?: boolean;
 };
 

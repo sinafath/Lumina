@@ -1,10 +1,10 @@
 import { cn } from "@/ui/lib/utils";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 function DetailSectionContainer({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"section">) {
+}: ComponentProps<"section">) {
     return (
         <section
             className={cn("flex w-full flex-col border border-gray-400", className)}

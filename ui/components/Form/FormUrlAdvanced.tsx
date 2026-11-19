@@ -123,7 +123,7 @@ export function FormUrlAdvanced<
         const currentQuery = searchParams.toString();
         if (currentQuery === lastSyncedQueryRef.current) return;
         const currentUrlValues = searchParamsToValues<TSchema, TValues>(searchParams, schema);
-        form.reset(currentUrlValues, {
+        form.reset(currentUrlValues  as DefaultValues<TValues>, {
             keepDirtyValues: true,
             keepErrors: true,
             keepTouched: true,

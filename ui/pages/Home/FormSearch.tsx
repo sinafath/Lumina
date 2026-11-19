@@ -2,10 +2,9 @@ import { Inputs } from "@/ui/components/Input";
 import { FormUrl } from "@/ui/features/SearchForm/FormUrl";
 import ArrowButton from "@/ui/components/Buttons";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
-import ComboboxMultiple from "@/ui/components/Combobox/Combobox";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { z } from "zod";
+import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
 
 export async function FormSearch() {
     const {
@@ -16,7 +15,7 @@ export async function FormSearch() {
     return (
         <FormUrl >
             <Inputs className="lg:grid lg:grid-cols-3 ">
-                <ComboboxMultiple name="where" placeholder={where} />
+                <CityCombobox name="where" placeholder={where} />
                 <DatePickerWithRange placeholder={when} />
                 <GuestInput theme="light" />
             </Inputs>

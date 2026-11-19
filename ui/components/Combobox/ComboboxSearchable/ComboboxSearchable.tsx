@@ -1,40 +1,35 @@
 import {
   ComboboxChips,
   ComboboxContent,
-  ComboboxEmpty,
-  ComboboxItem,
 } from "@/ui/components/Base/combobox";
 import { cn } from "@/ui/lib/utils";
-import { themeType } from "../Input/theme";
-import ComboboxList from "./ComboboxList";
-import ComboboxChipList from "./ComboboxChipList";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { themeType } from "../../Input/theme";
+import ComboboxChipList from "../ComboboxChipList";
 import ComboboxClient from "./ComboboxClient";
-import ComboboxChipsInput from "./ComboboxChipsInput";
-import { ComboboxSearchableProvider } from "./ComboboxSearchableContext";
+import ComboboxChipsInput from "../ComboboxChipsInput";
+import { type ActionType, ComboboxSearchableProvider } from "./ComboboxSearchableContext";
+import SearchableComboboxList, { SearchableComboboxListProps } from "./SearchableComboboxList";
 
-type ComboboxMultipleProps = {
+
+type ComboboxSearchableProps =  {
+  messages: SearchableComboboxListProps
   placeholder: string;
   name: string;
   theme?: themeType;
-  action: ()=> unknown
+  action: ActionType
 };
 const themeStyles = {
   light: `border-gray-400 text-white placeholder:text-gray-200`,
   dark: `border-gray-800 text-black placeholder:text-gray-900`,
 };
 
-async function ComboboxMultiple({
+async function ComboboxSearchable({
+  messages,
   placeholder,
   name,
   theme = "light",
   action
-}: ComboboxMultipleProps) {
-  const {
-    dictionary: {
-      combobox: { noItemsFound },
-    },
-  } = await getCurrentDictionary();
+}: ComboboxSearchableProps) {
   return (
     <ComboboxSearchableProvider action={action} name={name}>
       <ComboboxClient
@@ -54,13 +49,11 @@ async function ComboboxMultiple({
           />
         </ComboboxChips>
         <ComboboxContent className="border border-gray-400">
-          <ComboboxList>
-            <ComboboxEmpty>{noItemsFound}</ComboboxEmpty>
-          </ComboboxList>
+            <SearchableComboboxList {...messages}/>
         </ComboboxContent>
       </ComboboxClient>
     </ComboboxSearchableProvider>
   );
 }
 
-export default ComboboxMultiple;
+export default ComboboxSearchable;

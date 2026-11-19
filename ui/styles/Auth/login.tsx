@@ -1,10 +1,10 @@
 ﻿import { cn } from "@/ui/lib/utils";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 function AuthPage({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(
@@ -19,7 +19,7 @@ function AuthPage({
 function ImagePanel({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(
@@ -34,7 +34,7 @@ function ImagePanel({
 function ImageViewport({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(
@@ -49,7 +49,7 @@ function ImageViewport({
 function FormCard({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn(
@@ -64,7 +64,7 @@ function FormCard({
 function FormContent({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn("flex w-full flex-col items-start gap-3 sm:gap-4", className)}
@@ -76,7 +76,7 @@ function FormContent({
 function FormTitle({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p
             className={cn("w-fit text-[28px] text-[#FFF] ", className)}
@@ -88,7 +88,7 @@ function FormTitle({
 function FieldGroup({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn("flex w-full flex-col  pb-1 items-start gap-2 sm:gap-4", className)}
@@ -101,7 +101,7 @@ function FieldGroup({
 function RememberRow({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div
             className={cn("flex w-full items-start justify-between", className)}
@@ -113,7 +113,7 @@ function RememberRow({
 function RememberText({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p
             className={cn(" text-[#EBEBEA] ", className)}
@@ -125,7 +125,7 @@ function RememberText({
 function ForgotPassword({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p
             className={cn("w-full text-end  text-[#F3C95E] ", className)}
@@ -140,7 +140,7 @@ function ForgotPassword({
 function SocialRow({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"div">) {
+}: ComponentProps<"div">) {
     return (
         <div className={cn("flex w-full items-center gap-2", className)} {...props} />
     );
@@ -149,7 +149,7 @@ function SocialRow({
 function SocialButton({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"button">) {
+}: ComponentProps<"button">) {
     return (
         <button
             type="button"
@@ -165,7 +165,7 @@ function SocialButton({
 function FooterText({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"p">) {
+}: ComponentProps<"p">) {
     return (
         <p
             className={cn("w-fit flex gap-1  text-[#EBEBEA]", className)}
@@ -177,7 +177,7 @@ function FooterText({
 function FooterLink({
     className = "",
     ...props
-}: ComponentPropsWithoutRef<"span">) {
+}: ComponentProps<"span">) {
     return (
         <span
             className={cn("inline text-base text-[#F3C95E] ", className)}

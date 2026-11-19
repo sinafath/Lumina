@@ -155,7 +155,7 @@ function CarouselContent({ className, wrapperClassName, ...props }: React.Compon
 type CarouselItemProps<T extends React.ElementType = "div"> = {
   as?: T
   className?: string
-} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className">
+} & Omit<React.ComponentProps<T>, "as" | "className">
 
 function CarouselItem<T extends React.ElementType = "div">({
   as,
