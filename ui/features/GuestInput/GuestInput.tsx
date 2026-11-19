@@ -1,10 +1,6 @@
-import { themeType } from "@/ui/components/Input/theme"
-import GuestProvider from "./GuestContext"
-import { GuestTrigger } from "./GuestTrigger"
-import GuestPopover from "./GuestPopover"
-import GuestLabel from "./GuestLabel"
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
-import { DialogTrigger } from "@/ui/components/Base/reactAria"
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import type { themeType } from "@/ui/components/Input/theme";
+import GuestInputClient from "./GuestInputClient";
 
 async function GuestInput({ theme = "light" }: { theme?: themeType }) {
   const {
@@ -12,22 +8,9 @@ async function GuestInput({ theme = "light" }: { theme?: themeType }) {
       guest,
       common: { guests },
     },
-  } = await getCurrentDictionary()
+  } = await getCurrentDictionary();
 
-  return (
-    <GuestProvider>
-      <DialogTrigger>
-        <GuestTrigger theme={theme}>
-          <GuestLabel
-            label={guest}
-          >
-            <span className="text-base">{guests}</span>
-          </GuestLabel>
-        </GuestTrigger>
-        <GuestPopover />
-      </DialogTrigger>
-    </GuestProvider>
-  )
+  return <GuestInputClient theme={theme} guest={guest} guests={guests} />;
 }
 
-export default GuestInput
+export default GuestInput;

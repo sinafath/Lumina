@@ -4,7 +4,7 @@ import type { Locale } from "@/ui/lib/i18n/types"
 import SetState from "@/ui/lib/type"
 import { PersianCalendar } from "@internationalized/date"
 import { useState, createContext, useContext, type ReactNode } from "react"
-import { I18nProvider, type DateRange } from "react-aria-components"
+import { I18nProvider } from "react-aria-components"
 
 interface CalendarProviderProps {
   children: ReactNode

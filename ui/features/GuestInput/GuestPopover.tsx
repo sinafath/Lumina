@@ -1,22 +1,21 @@
+"use client"
+
 import CountDisplay from "./CountDisplay"
 import { MinusButton } from "./MinusButton"
 import { PlusButton } from "./PlusButton"
 import { GuestRow } from "./GuestRow"
 import { AriaButton, Dialog, Popover } from "@/ui/components/Base/reactAria"
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
+import type { Dictionary } from "@/ui/lib/i18n/dictionaries"
 
 type Field = "adults" | "children"
 type Rows = { field: Field; title: string; description: string }[]
 
-async function GuestPopover() {
-  const {
-    dictionary: {
-      guest: {
-        popover: { adults, adultDescription, children, childDescription, title, description, done },
-      },
-    },
-  } = await getCurrentDictionary()
+type GuestPopoverProps = {
+  labels: Dictionary["guest"]["popover"]
+}
 
+function GuestPopover({ labels }: GuestPopoverProps) {
+  const { adults, adultDescription, children, childDescription, title, description, done } = labels
   const rows: Rows = [
     {
       field: "adults",

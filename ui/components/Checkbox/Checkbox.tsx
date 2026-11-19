@@ -1,19 +1,20 @@
-import { Checkbox as CheckboxBase } from "@/ui/components/Base/checkbox";
-import { Field, FieldGroup, FieldLabel } from "@/ui/components/Base/field";
+"use client";
 
+import dynamic from "next/dynamic";
+import { Skeleton } from "@/ui/components/Base/skeleton";
+import type { CheckboxProps } from "./CheckboxContent";
 
-type CheckboxProps = { label?: string };
-function Checkbox({ label }: CheckboxProps) {
-    return (
-        <FieldGroup className="me-auto w-full">
-            <Field className="gap-2" orientation="horizontal">
-                <CheckboxBase id="terms-checkbox-basic" name="terms-checkbox-basic" />
-                <FieldLabel className="text-sm" htmlFor="terms-checkbox-basic">
-                    {label}
-                </FieldLabel>
-            </Field>
-        </FieldGroup>
-    )
+const CheckboxContent = dynamic(() => import("./CheckboxContent"), {
+  loading: () => (
+    <div aria-hidden="true" className="me-auto flex w-full items-center gap-2">
+      <Skeleton className="size-5 rounded-1" />
+      <Skeleton className="h-4 w-32" />
+    </div>
+  ),
+});
+
+function Checkbox(props: CheckboxProps) {
+  return <CheckboxContent {...props} />;
 }
 
-export default Checkbox
+export default Checkbox;
