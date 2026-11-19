@@ -4,14 +4,14 @@ import type { ComponentProps, ReactNode } from "react";
 import { Combobox as ComboboxPrimitive } from "@/ui/components/Base/combobox";
 import { useComboboxSearchable } from "./ComboboxSearchableContext";
 
-type ComboboxClientProps = Omit<
+type ComboboxProps = Omit<
   ComponentProps<typeof ComboboxPrimitive>,
   "children" | "onChange" | "value"
 > & {
   children: ReactNode;
 };
 
-function ComboboxClient({ children, ...props }: ComboboxClientProps) {
+function Combobox({ children, ...props }: ComboboxProps) {
   const {
     controller: {
       field: { value, onChange },
@@ -43,4 +43,4 @@ function ComboboxClient({ children, ...props }: ComboboxClientProps) {
   );
 }
 
-export default ComboboxClient;
+export default Combobox;

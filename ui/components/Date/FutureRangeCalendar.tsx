@@ -8,7 +8,8 @@ import { toGregorian, toPersian } from "@/ui/lib/date/toCalendar"
 function FutureRangeCalendar() {
   const {calendar}=useCalendar()
   const minDate = today(getLocalTimeZone())
-  return <RangeCalendar minValue={calendar ==="persian" ? toPersian(minDate) : toGregorian(minDate)} numberOfMonths={2} />
+  return <RangeCalendar minValue={calendar ==="persian" ? toPersian(minDate) 
+    : toGregorian(minDate)} numberOfMonths={2} />
 }
 
 export default FutureRangeCalendar

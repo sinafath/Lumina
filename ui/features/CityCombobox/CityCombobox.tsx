@@ -1,18 +1,20 @@
+"use client";
+
 import { searchCities } from "@/actions/searchCities";
 import ComboboxSearchable from "@/ui/components/Combobox/ComboboxSearchable/ComboboxSearchable";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 
 type CityComboboxProps = {
   placeholder: string;
   name:string
 };
 
-export default async function CityCombobox(props: CityComboboxProps) {
+export default function CityCombobox(props: CityComboboxProps) {
   const {
     dictionary: {
       common: { citySearchFailure, noCitiesFound, searching, tryAgain },
     },
-  } = await getCurrentDictionary();
+  } = useDictionary();
 
   return (
     <ComboboxSearchable

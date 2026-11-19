@@ -1,18 +1,21 @@
+"use client";
+
 import { PureSmallArrow } from "@/ui/components/Icons";
 import ButtonForm from "../../styles/Search/Search";
 import { CloseButton, CloseRow, Inputs, FormSearchContainer, MainButton, ToggleProvider } from "@/ui/features/SearchForm";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
+import  DatePickerRange  from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
+import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 
-async function SearchButton() {
+
+function SearchButton() {
     const {
         dictionary: {
             experience: { searchSummary },
             common: { where, when, search, },
         },
-    } = await getCurrentDictionary();
+    } = useDictionary();
     return (
         <ToggleProvider>
             <MainButton>
@@ -25,7 +28,7 @@ async function SearchButton() {
                 </CloseRow>
                 <Inputs>
                     <CityCombobox name="where" placeholder={where} />
-                    <DatePickerWithRange placeholder={when}/>
+                    <DatePickerRange placeholder={when} />
                     <GuestInput theme="light" />
                 </Inputs>
                 <ButtonForm>{search}</ButtonForm>

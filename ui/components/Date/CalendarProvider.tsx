@@ -7,7 +7,7 @@ import {
 } from "./CalendarContext";
 
 const CalendarProviderContent = dynamic(
-  () => import("./CalendarProviderContent"),
+  () => import("./CalendarProviderContent")
 );
 
 function CalendarProvider(props: CalendarProviderProps) {
