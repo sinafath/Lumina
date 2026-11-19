@@ -1,7 +1,7 @@
 import { Input, Textarea } from "@/ui/components/Input";
 import { H2 } from "@/ui/components/Titltes";
-import ArrowButton from "../../Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { Button } from "../../Buttons";
 
 async function HostForm() {
   const {
@@ -21,7 +21,7 @@ async function HostForm() {
           </div>
           <Input placeholder={email} />
           <Textarea placeholder={description} aria-label={description} />
-          <ArrowButton>{submit}</ArrowButton>
+          <Button hasArrowIcon>{submit}</Button>
         </form>
     </section>
   );

@@ -1,19 +1,9 @@
 import { Input } from "@/ui/components/Input";
 import { Inputs } from "@/ui/features/SearchForm"
 import { DetailsRow, Rating } from "@/ui/components/Card";
-import ArrowButton from "@/ui/components/Buttons";
+import  { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { SimpleFormSearchContainer } from "@/ui/features/SearchForm/FormUrl";
-
-type SideBarProps = {
-    labels: {
-        title: string;
-        price: string;
-        when: string;
-        guests: string;
-        book: string;
-    };
-};
 
 async function SideBar() {
     const {
@@ -42,9 +32,12 @@ async function SideBar() {
                     <Input key={label} placeholder={label} name={label} />
                 ))}
             </Inputs>
-            <ArrowButton className="self-end xl:self-start xl:w-full lg:self-start mt-0 ">
+            <Button
+                hasArrowIcon
+                className="self-end xl:self-start xl:w-full lg:self-start mt-0"
+            >
                 {book}
-            </ArrowButton>
+            </Button>
         </SimpleFormSearchContainer>
     );
 }

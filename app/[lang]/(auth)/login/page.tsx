@@ -12,7 +12,7 @@ import {
 import { Input } from "@/ui/components/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
-import ArrowButton, { TransparentButton } from "@/ui/components/Buttons";
+import {Button ,TransparentButton } from "@/ui/components/Buttons";
 import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
 
 async function LoginPage() {
@@ -34,9 +34,9 @@ async function LoginPage() {
                     <Checkbox label={rememberMe} />
                     <ForgotPassword>{forgotPassword}</ForgotPassword>
                 </RememberRow>
-                <ArrowButton fullWidth>
+                <Button hasArrowIcon fullWidth>
                     {signIn}
-                </ArrowButton>
+                </Button>
             </FormContent>
             <SocialRow>
                 <TransparentButton className="gap-2">

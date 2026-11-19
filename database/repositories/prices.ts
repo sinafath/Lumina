@@ -9,26 +9,6 @@ export async function getPriceById(id: number) {
   return prisma.price.findUnique({ where: { id } });
 }
 
-export async function getPriceByExperienceId(
-  experienceId: number,
-  language: Language,
-  currency: string,
-) {
-  return prisma.price.findFirst({
-    where: {
-      experienceId,
-      currency,
-      experience: {
-        is: {
-          translations: {
-            some: { language },
-          },
-        },
-      },
-    },
-  });
-}
-
 export async function createPrice(data: Prisma.PriceCreateArgs["data"]) {
   return prisma.price.create({ data });
 }

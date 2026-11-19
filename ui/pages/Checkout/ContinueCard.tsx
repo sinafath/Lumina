@@ -1,4 +1,4 @@
-import ArrowButton from "@/ui/components/Buttons";
+import  { Button } from "@/ui/components/Buttons";
 import {
   ActionContainer,
   CancellationText,
@@ -34,12 +34,13 @@ async function ContinueCard() {
           {cancellation}
         </CancellationText>
         <ActionContainer>
-          <ArrowButton
+          <Button
+          hasArrowIcon
             theme="outline"
             fullWidth
           >
             {continueLabel}
-          </ArrowButton>
+          </Button>
         </ActionContainer>
       </Details>
     </Card>

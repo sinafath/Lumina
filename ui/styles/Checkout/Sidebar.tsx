@@ -2,8 +2,8 @@
 import { Aside } from "@/ui/components/Layout";
 import FormSearchContainer from "@/ui/features/SearchForm/FormUrl";
 import { cn } from "@/ui/lib/utils";
-import type { ComponentProps, ComponentProps } from "react";
-import ArrowButton from "@/ui/components/Buttons";
+import type { ComponentProps } from "react";
+import  { Button } from "@/ui/components/Buttons";
 
 function CheckoutSidebar({
     className = "",
@@ -29,8 +29,8 @@ function CheckoutSidebarPanel({
 function CheckoutBookingButton({
     className = "",
     ...props
-}: ComponentProps<typeof ArrowButton>) {
-    return <ArrowButton className={cn("w-full", className)} {...props} />;
+}: ComponentProps<typeof Button>) {
+    return <Button hasArrowIcon fullWidth {...props} />;
 }
 
 

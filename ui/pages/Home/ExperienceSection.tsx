@@ -4,7 +4,7 @@ import {
     CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/components/Base/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating, WrapperImage } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes";
 import Pagination from "@/ui/features/Pagination/Pagination";
 
@@ -43,21 +43,23 @@ function ExperienceSection() {
                         <CarouselContent className="lg:gap-5 lg:grid lg:grid-cols-4 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard key={key}>
-                                        <CardDetails>
-                                            <H3>{title}</H3>
-                                            <DetailsRow>
-                                                <Metadata>{details}</Metadata>
-                                                {rating && <Rating>{rating}</Rating>}
-                                            </DetailsRow>
-                                        </CardDetails>
+                                    <CardDetails>
+                                        <H3>{title}</H3>
+                                        <DetailsRow>
+                                            <Metadata>{details}</Metadata>
+                                            {rating && <Rating>{rating}</Rating>}
+                                        </DetailsRow>
+                                    </CardDetails>
+                                    <WrapperImage>
                                         <CardImage src={image} alt={title} />
+                                    </WrapperImage>
                                 </CarouselCard>
                             )
                             )}
                         </CarouselContent>
                     </Carousel>
                 </Cards>
-               <Pagination/>
+                <Pagination />
             </CarouselProviderServer>
         </section>
     );

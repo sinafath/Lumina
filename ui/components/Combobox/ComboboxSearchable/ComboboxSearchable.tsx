@@ -6,9 +6,9 @@ import { cn } from "@/ui/lib/utils";
 import { themeType } from "../../Input/theme";
 import ComboboxChipList from "../ComboboxChipList";
 import ComboboxClient from "./ComboboxClient";
-import ComboboxChipsInput from "../ComboboxChipsInput";
 import { type ActionType, ComboboxSearchableProvider } from "./ComboboxSearchableContext";
 import SearchableComboboxList, { SearchableComboboxListProps } from "./SearchableComboboxList";
+import ComboboxChipsInputSearchable from "./ComboboxChipsInputSearchable";
 
 
 type ComboboxSearchableProps =  {
@@ -43,7 +43,7 @@ async function ComboboxSearchable({
           )}
         >
           <ComboboxChipList />
-          <ComboboxChipsInput
+          <ComboboxChipsInputSearchable
             placeholder={placeholder}
             className="placeholder:text-gray-200"
           />

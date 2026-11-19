@@ -1,12 +1,10 @@
 
 import z from "zod";
 import {
-  CalendarDate,
-  toCalendar,
-  GregorianCalendar, parseDate
+  CalendarDate, parseDate
 } from "@internationalized/date";
+import { toGregorian, toPersian } from "@/ui/lib/date/toCalendar";
 
-const gregorian = new GregorianCalendar();
 
 const dateFromUrlOrForm = z.union([
   z.instanceof(CalendarDate),
@@ -88,10 +86,10 @@ const searchOutputSchema = z
     dateRange: z
       .object({
         start: z.instanceof(CalendarDate).transform((date) =>
-          toCalendar(date, gregorian).toString()
+          toPersian(date).toString()
         ),
         end: z.instanceof(CalendarDate).transform((date) =>
-          toCalendar(date, gregorian).toString()
+          toGregorian(date).toString()
         ),
       })
       .nullish(),

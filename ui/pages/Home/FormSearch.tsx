@@ -1,6 +1,6 @@
 import { Inputs } from "@/ui/components/Input";
 import { FormUrl } from "@/ui/features/SearchForm/FormUrl";
-import ArrowButton from "@/ui/components/Buttons";
+import  { Button } from "@/ui/components/Buttons";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
@@ -19,7 +19,7 @@ export async function FormSearch() {
                 <DatePickerWithRange placeholder={when} />
                 <GuestInput theme="light" />
             </Inputs>
-            <ArrowButton className="self-end">{search}</ArrowButton>
+            <Button hasArrowIcon className="self-end">{search}</Button>
         </FormUrl>
     );
 }

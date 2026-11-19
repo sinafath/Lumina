@@ -19,11 +19,11 @@ function PureBigArrow({ className }: ArrowProps) {
     )
 }
 
-function BigArrow() {
+function BigArrow({ className }: ArrowProps) {
     return (
         <>
-            <PureBigArrow className={"hidden lg:block" } />
-            <PureMediumArrow className={ "lg:hidden" } />
+            <PureBigArrow className={cn("hidden lg:block", className)} />
+            <PureMediumArrow className={cn("lg:hidden", className)} />
         </>
 
     );
@@ -32,14 +32,14 @@ function MediumArrow({ className }: ArrowProps) {
 
     return (
         <>
-            <PureMediumArrow className={ cn("fill-primary-200 hidden lg:block", className)} />
-            <PureSmallArrow className={ cn("fill-primary-200 lg:hidden", className)}  />
+            <PureMediumArrow className={cn("fill-primary-200 hidden lg:block", className)} />
+            <PureSmallArrow className={cn("fill-primary-200 lg:hidden", className)} />
         </>
 
     );
 }
 
-function PureMediumArrow({ className  }: ArrowProps) {
+function PureMediumArrow({ className }: ArrowProps) {
     return (
         <svg
             viewBox="0 0 45 15"
@@ -54,7 +54,7 @@ function PureMediumArrow({ className  }: ArrowProps) {
         </svg>)
 }
 
-function PureSmallArrow({ className  }: ArrowProps) {
+function PureSmallArrow({ className }: ArrowProps) {
     return (
         <svg
             viewBox="0 0 37 15"

@@ -11,8 +11,8 @@ import {
   Section,
 } from "@/ui/pages/Checkout";
 import AsideDetails from "@/ui/pages/Checkout/AsideDetails";
-import { ArrowButton } from "@/ui/styles/Home/Hero";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { Button } from "@/ui/components/Buttons";
 
 async function SearchPage() {
   const {
@@ -43,7 +43,7 @@ async function SearchPage() {
           </GalleryContainer>
           <DetailArticle gap={3}>
             <H2>{paymentMethod}</H2>
-            <ArrowButton>{submit}</ArrowButton>
+            <Button hasArrowIcon>{submit}</Button>
           </DetailArticle>
         </DetailSectionContainer>
       </Section>

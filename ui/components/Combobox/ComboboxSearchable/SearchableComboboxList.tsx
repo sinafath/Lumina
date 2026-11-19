@@ -6,7 +6,7 @@ import {
   ComboboxList,
 } from "@/ui/components/Base/combobox";
 import { useComboboxSearchable } from "./ComboboxSearchableContext";
-import ArrowButton from "../../Buttons";
+import  { Button } from "../../Buttons";
 
 type SearchableComboboxListProps = {
   noItemsFound: string;
@@ -36,13 +36,15 @@ function SearchableComboboxList({
             searching
           ) : hasError ? (
             <div className="flex flex-col gap-2">
-              <span>{searchError}</span>
-              <ArrowButton
+              <span className="text-red-200">{searchError}</span>
+              <Button
+              hasArrowIcon
                 size="xs"
+                className="mx-auto"
                 onClick={() => list.reload()}
               >
                 {retryLabel}
-              </ArrowButton>
+              </Button>
             </div>
           ) : (
             noItemsFound
@@ -57,6 +59,7 @@ function SearchableComboboxList({
           textValue={item.name}
         >
           {item.name}
+          
         </ComboboxItem>
       ))}
     </ComboboxList>

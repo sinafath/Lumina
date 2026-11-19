@@ -3,9 +3,9 @@ import { Input } from "@/ui/components/Input";
 import ButtonForm from "../../styles/Search/Search";
 import { CloseButton, CloseRow, Inputs, FormSearchContainer, MainButton, ToggleProvider } from "@/ui/features/SearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import ComboboxMultiple from "@/ui/components/Combobox/Combobox";
 import { DatePickerWithRange } from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
+import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
 
 
 async function SearchButton() {
@@ -26,7 +26,7 @@ async function SearchButton() {
                     <CloseButton />
                 </CloseRow>
                 <Inputs>
-                    <ComboboxMultiple name="where" placeholder={where} />
+                    <CityCombobox name="where" placeholder={where} />
                     <DatePickerWithRange placeholder={when}/>
                     <GuestInput theme="light" />
                 </Inputs>

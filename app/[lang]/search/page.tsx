@@ -3,23 +3,23 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
-import { getCityByExperienceId, getExperienceTranslationByExperienceId, getPriceByExperienceId, getReviewByExperienceId, listExperiencesFilter } from "@/database/repositories";
+import { getExperienceCardDataById, listExperiencesFilter } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/SearchForm/schema";
 import getCurrentLocale from "@/database/lib/action-dictionaries";
 import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
-import formatRelativeTime from "@/ui/lib/formatRelativeTime"
+import formatRelativeTime from "@/ui/lib/date/formatRelativeTime"
   ;
 async function Experience({ id, createdAt }:
   { id: number, createdAt: Date }) {
   const locale = await getCurrentLocale()
-  const [translation, price, city, review] = await Promise.all([
-    getExperienceTranslationByExperienceId(id, locale),
-    getPriceByExperienceId(id, locale, "USD"),
-    getCityByExperienceId(id, locale),
-    getReviewByExperienceId(id, locale)])
+  
+  const { translation, price, city, review } =
+    await getExperienceCardDataById(
+      id, locale) ?? {}
+
   return (
     <article className="border w-full border-gray-400">
       <CardDetails>
@@ -61,11 +61,15 @@ async function SearchPage({
   const timeZone = getLocalTimeZone()
   const { experiences, pagination } = await listExperiencesFilter({
     pagination: { page },
-    spotCount: children + adults, cities: where, language: await getCurrentLocale(),
+    spotCount: children + adults,
+    cities: where,
+    language: await getCurrentLocale(),
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
+
   if (experiences.length === 0) notFound()
+
   return (
     <>
       <section className="w-full flex md:grid md:grid-cols-2 flex-col gap-4 ">

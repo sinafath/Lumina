@@ -3,39 +3,44 @@ import { BigArrow, PureSmallArrow } from "@/ui/components/Icons";
 import { ComponentProps, ReactNode, } from "react";
 import NextLink from "next/link";
 
-function TransparentButton({
-    className = "",
-    ...props
-}: ComponentProps<"button">) {
-    return (
-        <button
-            type="button"
-            className={cn(
-                "flex w-full  text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
-                className,
-            )}
-            {...props}
-        />
-    );
-}
+
+type ButtonProps = ComponentProps<"button"> & {
+    children: string;
+    className?: string;
+    fullWidth?: boolean;
+    theme?: keyof typeof arrowButtonStyles.theme;
+    size?: keyof typeof arrowButtonStyles.size;
+    icon?: ReactNode
+    hasArrowIcon?: boolean
+};
+
 const arrowButtonStyles = {
     base: "flex cursor-pointer items-center justify-center",
     size: {
-        xs: "w-fit gap-1 rounded-sm px-2 py-1 text-sm",
+        xs: "w-fit gap-1 rounded-xs px-2 py-1 text-sm",
         small: "w-fit gap-2 rounded-sm px-3 py-2 text-lg",
         big: "gap-2 rounded-lg px-2 py-3 lg:gap-3 lg:p-3",
     },
     theme: {
         solid: "bg-primary-200 text-black",
         outline: "border border-black bg-primary-200 text-black",
-        error: "bg-red-500 text-white"
+        error: "bg-red-300 text-black [&_.icon]:fill-black"
     },
     fullWidth: {
         true: "w-full",
         false: "",
     },
 } as const;
-type LinkProps =ButtonProps & ComponentProps<typeof NextLink>
+
+const arrowIcon = {
+    small: <PureSmallArrow className="icon"/>,
+    xs: <PureSmallArrow className="w-7 icon" />,
+    big: <BigArrow className="icon" />
+
+} as const
+
+const getIcon = (size: keyof typeof arrowIcon = "small") => arrowIcon[size]
+type LinkProps = ButtonProps & ComponentProps<typeof NextLink>
 
 const getArrowStyle = (
     size: keyof typeof arrowButtonStyles.size,
@@ -48,16 +53,23 @@ const getArrowStyle = (
         arrowButtonStyles.fullWidth[fullWidth ? "true" : "false"],
     ];
 
-type ButtonProps = ComponentProps<"button"> & {
-    children: string;
-    className?: string;
-    fullWidth?: boolean;
-    theme?: keyof typeof arrowButtonStyles.theme;
-    size?: keyof typeof arrowButtonStyles.size;
-    icon: ReactNode
-};
-type ArrowButtonProps = Omit<ButtonProps, "icon">
-type ArrowLinkProps = Omit<LinkProps, "icon">
+
+function TransparentButton({
+    className = "",
+    ...props
+}: ComponentProps<"button">) {
+    return (
+        <button
+            type="button"
+            className={cn(
+                "flex w-full  text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
+                className,
+            )}
+
+            {...props}
+        />
+    );
+}
 
 function Button({
     children,
@@ -65,7 +77,8 @@ function Button({
     size = "small",
     className = "",
     fullWidth = false,
-    icon
+    icon,
+    hasArrowIcon = false
 }: ButtonProps) {
     return (
         <button
@@ -73,12 +86,15 @@ function Button({
                 getArrowStyle(size, theme, fullWidth),
                 className,
             )}
+
         >
             {children}
-            {icon}
+            {hasArrowIcon && getIcon(size)}
+            {!hasArrowIcon && icon}
         </button>
     )
 }
+
 function Link({
     children,
     theme = "solid",
@@ -86,6 +102,7 @@ function Link({
     className = "",
     fullWidth = false,
     icon,
+    hasArrowIcon = false,
     ...props
 }: LinkProps) {
     return (
@@ -96,34 +113,13 @@ function Link({
             )}
             {...props}
         >
-            <>
-                {children}
-                {icon}
-            </>
+            {children}
+            {hasArrowIcon && getIcon(size)}
+            {!hasArrowIcon && icon}
         </NextLink>
     )
 }
-function ArrowLink({ size, children, ...props }: ArrowLinkProps){
-    return   <Button
-            {...props}
-            icon={size === "small" ? <PureSmallArrow /> : <BigArrow />
-            }
-        >
-            {children}
-        </Button>
-}
-function ArrowButton({ size, children, ...props }: ArrowButtonProps) {
-    return (
-        <Button
-            {...props}
-            icon={size === "small" ? <PureSmallArrow /> : <BigArrow />
-            }
-        >
-            {children}
-        </Button>
-    );
-}
 
-export { TransparentButton,ArrowLink,Link }
-export default ArrowButton
-export type { ArrowButtonProps,ArrowLinkProps }
+
+export { TransparentButton, Button, Link }
+export type { ButtonProps }

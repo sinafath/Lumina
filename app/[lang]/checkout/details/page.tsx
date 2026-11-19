@@ -12,8 +12,8 @@ import {
   Section,
 } from "@/ui/pages/Checkout";
 import AsideDetails from "@/ui/pages/Checkout/AsideDetails";
-import { ArrowButton } from "@/ui/styles/Home/Hero";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { Button } from "@/ui/components/Buttons";
 
 async function DetailPage() {
   const {
@@ -55,7 +55,7 @@ async function DetailPage() {
                 <Input key={label} placeholder={label} />
               ))}
               <Textarea placeholder={specialRequests} />
-              <ArrowButton>{submit}</ArrowButton>
+              <Button hasArrowIcon>{submit}</Button>
             </form>
           </DetailArticle>
         </DetailSectionContainer>

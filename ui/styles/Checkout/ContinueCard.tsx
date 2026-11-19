@@ -1,6 +1,6 @@
 import { cn } from "@/ui/lib/utils";
-import ArrowButton from "@/ui/components/Buttons";
-import type { ComponentProps, ComponentProps } from "react";
+import {Button} from "@/ui/components/Buttons";
+import type {  ComponentProps } from "react";
 
 function Card({
     className = "",
@@ -113,9 +113,10 @@ function ActionContainer({
 function ContinueButton({
     className = "",
     ...props
-}: ComponentProps<typeof ArrowButton>) {
+}: ComponentProps<typeof Button>) {
     return (
-        <ArrowButton
+        <Button
+        hasArrowIcon
             className={className}
             theme="outline"
             fullWidth

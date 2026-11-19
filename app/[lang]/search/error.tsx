@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { useDictionary } from "@/ui/lib/i18n/use-dictionary"
-import ArrowButton from "@/ui/components/Buttons"
+import { Button } from "@/ui/components/Buttons"
 
 type SearchErrorProps = {
   error: Error & { digest?: string }
@@ -31,13 +31,14 @@ export default function SearchError({ error, retry }: SearchErrorProps) {
         <p className="mb-8 text-error text-sm   text-white/70   leading-6  sm:text-base">
           {copy.searchFailureDescription}
         </p>
-          <ArrowButton
+          <Button
+          hasArrowIcon
           size="small"
           theme="error"
           onClick={() => retry()}
         >
           {copy.tryAgain}
-        </ArrowButton>
+        </Button>
       </section>
     </main>
   )

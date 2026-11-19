@@ -1,4 +1,5 @@
-import { Container, HeroTextContent, ContentColumn, ParagraphBig, ArrowButton, H1 } from "../../styles/Home/Hero";
+import { Button } from "@/ui/components/Buttons";
+import { Container, HeroTextContent, ContentColumn, ParagraphBig, H1 } from "../../styles/Home/Hero";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function Hero({ children, image }: { children?: React.ReactNode, image?: React.ReactNode }) {
@@ -11,19 +12,18 @@ async function Hero({ children, image }: { children?: React.ReactNode, image?: R
             },
         },
     } = await getCurrentDictionary();
-
     return (
         <Container>
             <ContentColumn>
                 {children}
                 <HeroTextContent>
-                    <H1><span className="whitespace-pre-line">{discover}</span></H1>
+                    <H1>{discover}</H1>
                     <ParagraphBig>
                         {experiencesCopy}
                     </ParagraphBig>
-                    <ArrowButton size="big">
+                    <Button hasArrowIcon size="big">
                         {explore}
-                    </ArrowButton>
+                    </Button>
                 </HeroTextContent>
             </ContentColumn>
             {image}

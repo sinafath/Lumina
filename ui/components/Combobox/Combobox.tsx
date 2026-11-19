@@ -18,6 +18,7 @@ type ComboboxMultipleProps = {
   name: string;
   theme?: themeType;
   list: string[]
+  noItemsFoundText: string
 };
 const themeStyles = {
   light: `border-gray-400 text-white placeholder:text-gray-200`,
@@ -28,13 +29,9 @@ async function ComboboxMultiple({
   placeholder,
   name,
   theme = "light",
-  list
+  list,
+  noItemsFoundText
 }: ComboboxMultipleProps) {
-  const {
-    dictionary: {
-      combobox: { noItemsFound },
-    },
-  } = await getCurrentDictionary();
   return (
     <ComboboxFormProvider name={name}>
       <ComboboxClient
@@ -59,7 +56,7 @@ async function ComboboxMultiple({
               {item}
             </ComboboxItem>
           ))}</>}>
-            <ComboboxEmpty>{noItemsFound}</ComboboxEmpty>
+            <ComboboxEmpty>{noItemsFoundText}</ComboboxEmpty>
           </ComboboxList>
         </ComboboxContent>
       </ComboboxClient>

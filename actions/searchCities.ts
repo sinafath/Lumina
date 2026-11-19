@@ -3,7 +3,7 @@
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { getCities } from "@/database/repositories";
 import z from "zod";
-export const searchItemsInputSchema = z.object({
+ const searchItemsInputSchema = z.object({
   query: z.string().trim().max(100).default(""),
 });
 

@@ -1,9 +1,9 @@
-import ArrowButton from "@/ui/components/Buttons";
-import type { ArrowButtonProps } from "@/ui/components/Buttons";
+import { Button } from "@/ui/components/Buttons";
+import type { ButtonProps } from "@/ui/components/Buttons";
 import { cn } from "cn";
 
-function ButtonForm({ className, children }: ArrowButtonProps) {
-    return <ArrowButton className={cn("self-end xl:self-start mt-3",className)}>{children}</ArrowButton>
+function ButtonForm({ className, children }: ButtonProps) {
+    return <Button hasArrowIcon className={cn("self-end xl:self-start mt-3",className)}>{children}</Button>
 
 }
 

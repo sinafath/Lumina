@@ -11,7 +11,7 @@ import {
 import { Input } from "@/ui/components/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
-import ArrowButton, { TransparentButton } from "@/ui/components/Buttons";
+import  {Button, TransparentButton } from "@/ui/components/Buttons";
 import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
 
 async function SignupPage() {
@@ -40,9 +40,9 @@ async function SignupPage() {
                 <RememberRow>
                     <Checkbox label={"I agree to the Terms of Service and Privacy Policy"} />
                 </RememberRow>
-                <ArrowButton fullWidth>
+                <Button hasArrowIcon fullWidth>
                     Create Account
-                </ArrowButton>
+                </Button>
             </FormContent>
             <SocialRow>
                 <TransparentButton className="gap-2">

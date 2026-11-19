@@ -35,15 +35,62 @@ export async function getExperienceById(id: number, language: Language) {
   });
 }
 
-export async function getExperienceTranslationByExperienceId(
+
+export async function getExperienceCardDataById(
   experienceId: number,
   language: Language,
+  currency: string ="USD",
 ) {
-  return prisma.experienceTranslation.findUnique({
-    where: {
-      experienceId_language: { experienceId, language },
+  const experience = await prisma.experience.findUnique({
+    where: { id: experienceId },
+    select: {
+      translations: {
+        where: { language },
+        select: { title: true },
+        take: 1,
+      },
+      prices: {
+        where: { currency },
+        select: { amountCents: true, currency: true },
+        take: 1,
+      },
+      location: {
+        select: {
+          translations: {
+            where: { language },
+            select: {
+              city: {
+                select: {
+                  translations: {
+                    where: { language },
+                    select: { name: true },
+                    take: 1,
+                  },
+                },
+              },
+            },
+            take: 1,
+          },
+        },
+      },
+      reviews: {
+        where: { language },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        select: { rating: true },
+        take: 1,
+      },
     },
   });
+
+  if (!experience) return null;
+
+  return {
+    translation: experience.translations[0] ?? null,
+    price: experience.prices[0] ?? null,
+    city:
+      experience.location?.translations[0]?.city?.translations[0] ?? null,
+    review: experience.reviews[0] ?? null,
+  };
 }
 
 export async function getCityByExperienceId(

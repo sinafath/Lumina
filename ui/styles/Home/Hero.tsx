@@ -1,6 +1,5 @@
 
 import { ParagraphBig } from "@/ui/components/Paragraphs";
-import ArrowButton from "@/ui/components/Buttons";
 import H2 from "@/ui/components/Titltes/H2";
 import type { ReactNode } from "react";
 import { cn } from "@/ui/lib/utils";
@@ -42,5 +41,5 @@ function ContentColumn({ children }: ChildrenProps) {
 export {
   Container,
   ContentColumn,
-  HeroTextContent, H2, ArrowButton, ParagraphBig,H1
+  HeroTextContent, H2, ParagraphBig,H1
 };

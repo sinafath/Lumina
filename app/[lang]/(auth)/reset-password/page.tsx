@@ -11,7 +11,7 @@ import {
 import { Input } from "@/ui/components/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
-import ArrowButton, { TransparentButton } from "@/ui/components/Buttons";
+import {Button, TransparentButton } from "@/ui/components/Buttons";
 import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
 
 async function ResetPasswordPage() {
@@ -27,9 +27,9 @@ async function ResetPasswordPage() {
                 <FieldGroup>
                     <Input placeholder={email} />
                 </FieldGroup>
-                <ArrowButton fullWidth>
+                <Button hasArrowIcon fullWidth>
                     Send Reset Link
-                </ArrowButton>
+                </Button>
             </FormContent>
             <SocialRow>
                 <TransparentButton>

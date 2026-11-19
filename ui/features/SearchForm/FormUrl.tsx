@@ -4,7 +4,7 @@ import { ComponentProps } from "react";
 import { cn } from "cn";
 import { useOptionalToggle } from "./ToggleContext";
 import FormUrlBase from "@/ui/components/Form/FormUrl";
-import { searchOutputSchema,searchSchema } from "./schema";
+import { searchOutputSchema, searchSchema } from "./schema";
 import { FormUrlAdvanced as FormUrlAdvancedBase } from "@/ui/components/Form/FormUrlAdvanced";
 
 const homePageFormStyle = cn(
@@ -31,32 +31,37 @@ function FormUrl({ className = "", ...props }: FormUrlBaseProps) {
         />
     );
 }
-type FormSearchContainerProps = ComponentProps<typeof FormUrlAdvancedBase>
 function FormUrlAdvanced({ className = "", ...props }: FormUrlAdvancedProps) {
     return (
         <FormUrlAdvancedBase
-                outputSchema={searchOutputSchema}
-                schema={searchSchema}
+            outputSchema={searchOutputSchema}
+            schema={searchSchema}
             className={cn(homePageFormStyle, className)}
             {...props}
         />
     );
 }
 function SimpleFormSearchContainer({ className, ...props }: FormUrlAdvancedProps) {
-    return <FormUrlAdvanced
-        className={cn(simpleFormSearchStyle, "flex"
+    return <FormUrlAdvancedBase
+        outputSchema={searchOutputSchema}
+        schema={searchSchema}
+        className={cn(homePageFormStyle, simpleFormSearchStyle, "flex"
             , className)}
         {...props} />
 }
 function FormSearchContainer({ className, ...props }: FormUrlAdvancedProps) {
     const context = useOptionalToggle();
-    return <FormUrlAdvanced
-        className={cn(simpleFormSearchStyle,
+    return <FormUrlAdvancedBase
+        outputSchema={searchOutputSchema}
+        schema={searchSchema}
+        className={cn(
+            homePageFormStyle,
+            simpleFormSearchStyle,
             context?.isOpen ? "flex" : "hidden"
             , className)}
         {...props} />
 }
 
 
-export {  SimpleFormSearchContainer, homePageFormStyle, FormUrl }
+export { SimpleFormSearchContainer, homePageFormStyle, FormUrl }
 export default FormSearchContainer
