@@ -21,12 +21,29 @@ function SearchableComboboxList({
   searching,
   retryLabel,
 }: SearchableComboboxListProps) {
-  const { list } = useComboboxSearchable();
+  const {
+    controller: {
+      field: { value },
+    },
+    list,
+  } = useComboboxSearchable();
 
   const hasError = Boolean(list.error);
   const isLoading =
     list.loadingState === "loading" ||
     list.loadingState === "filtering";
+  const items = [...list.items];
+  const availableNames = new Set(items.map((item) => item.name));
+  const selectedNames = Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+
+  for (const name of selectedNames) {
+    if (!availableNames.has(name)) {
+      items.push({ name });
+      availableNames.add(name);
+    }
+  }
 
   return (
     <ComboboxList
@@ -52,7 +69,7 @@ function SearchableComboboxList({
         </ComboboxEmpty>
       )}
     >
-      {list.items.map((item) => (
+      {items.map((item) => (
         <ComboboxItem
           key={item.name}
           id={item.name}
