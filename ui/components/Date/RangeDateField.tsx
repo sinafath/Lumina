@@ -3,11 +3,12 @@
 import type { ReactNode } from "react";
 import { cn } from "@/ui/lib/utils";
 import { useControllerForm } from "../Form/FormAppContext";
+import { themeType } from "../Input/theme";
 
 type RangeDateFieldProps = {
   children: ReactNode;
   className?: string;
-  theme?: "dark" | "light";
+  theme?: themeType;
 
 };
 const themeStyles = {

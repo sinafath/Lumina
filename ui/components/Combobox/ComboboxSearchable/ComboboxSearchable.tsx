@@ -5,7 +5,6 @@ import {
   ComboboxContent,
 } from "@/ui/components/Base/combobox";
 import { cn } from "@/ui/lib/utils";
-import ComboboxChipList from "../ComboboxChipList";
 import Combobox from "./Combobox";
 import {
   ActionType,
@@ -13,6 +12,7 @@ import {
 } from "./ComboboxSearchableContext";
 import SearchableComboboxList, { SearchableComboboxListProps } from "./SearchableComboboxList";
 import ComboboxChipsInputSearchable from "./ComboboxChipsInputSearchable";
+import { ComboboxChip, ComboboxChipList } from "@/ui/components/Base/combobox"
 
 import { themeType } from "../../Input/theme";
 export type ComboboxSearchableProps = {
@@ -43,7 +43,9 @@ function ComboboxSearchable({
             "mx-0 bg-transparent border-b pb-2 text-start lg:h-8.75",
           )}
         >
-          <ComboboxChipList />
+          <ComboboxChipList<{ name: string }>>
+            {(value) => <ComboboxChip id={value.name}>{value.name}</ComboboxChip>}
+          </ComboboxChipList>
           <ComboboxChipsInputSearchable
             placeholder={placeholder}
             className="placeholder:text-gray-200"

@@ -37,11 +37,9 @@ function ComboboxSearchableProvider({
   const list = useAsyncList<ComboboxItemData>({
     async load({ filterText }) {
       const result = await action(filterText);
-
       if (!result.ok) {
         throw new Error(result.error);
       }
-
       return {
         items: result.items.map((name) => ({ name })),
       };

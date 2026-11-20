@@ -2,8 +2,8 @@
 
 import { ComponentProps } from "react";
 import { cn } from "cn";
-import { useOptionalToggle } from "./ToggleContext";
 import FormUrlBase from "@/ui/components/Form/FormUrl";
+import { useOptionalToggle } from "./ToggleContext";
 import { searchOutputSchema, searchSchema } from "./schema";
 import { FormUrlAdvanced as FormUrlAdvancedBase } from "@/ui/components/Form/FormUrlAdvanced";
 
@@ -13,10 +13,8 @@ const homePageFormStyle = cn(
     "lg:flex-row lg:pt-4 lg:pe-5 lg:pb-4 lg:ps-4"
 );
 const simpleFormSearchStyle = "border border-t-0 md:border-t gap-0 md:flex"
-type FormUrlBaseProps = Omit<
-    ComponentProps<typeof FormUrlBase>,
-    "outputSchema" | "to"
->
+type FormUrlBaseProps =  ComponentProps<typeof FormUrlBase>
+
 type FormUrlAdvancedProps = Omit<
     ComponentProps<typeof FormUrlAdvancedBase>,
     "schema"
@@ -24,8 +22,6 @@ type FormUrlAdvancedProps = Omit<
 function FormUrl({ className = "", ...props }: FormUrlBaseProps) {
     return (
         <FormUrlBase
-            to="search"
-            outputSchema={searchOutputSchema}
             className={cn(homePageFormStyle, className)}
             {...props}
         />

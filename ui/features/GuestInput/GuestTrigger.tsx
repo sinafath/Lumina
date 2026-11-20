@@ -6,6 +6,10 @@ import { cn } from "cn"
 import { ReactNode } from "react"
 import { useGuest } from "./GuestContext"
 
+const themeStyles = {
+  light: ` border-gray-400 text-gray-200 `,
+  dark:`border-gray-800 text-black placeholder:text-gray-900`
+}
 export function GuestTrigger({ theme,children }: { theme: string ,children:ReactNode}) {
   const { error } = useGuest()
   const themeClassName = theme === "light"
