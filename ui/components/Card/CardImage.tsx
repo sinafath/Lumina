@@ -6,13 +6,13 @@ import { hasChildren } from "@/ui/lib/type";
 type CardImageProps = {
   src: string;
   alt: string;
-  imageClassName?: string;
+  className?: string;
 };
 type WrapperImage = hasChildren & {
     className?: string;
 
 }
-async function CardImage({ src, alt, imageClassName }: CardImageProps) {
+async function CardImage({ src, alt, className }: CardImageProps) {
   const { dictionary } = await getCurrentDictionary();
   
   return (

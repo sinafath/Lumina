@@ -5,6 +5,7 @@ import { cn } from "cn";
 import FormUrlBase from "@/ui/components/Form/FormUrl";
 import { useOptionalToggle } from "./ToggleContext";
 import { FormUrlAdvanced as FormUrlAdvancedBase } from "@/ui/components/Form/FormUrlAdvanced";
+import { hasChildren } from "@/ui/lib/type";
 
 const homePageFormStyle = cn(
     "flex w-full flex-col gap-3 border-b border-gray-400 bg-gray-900 p-3",
@@ -25,11 +26,14 @@ function FormHomeHero({ className = "", ...props }: FormUrlBaseProps) {
     );
 }
 
-function SimpleFormSearchContainer({ className, ...props }: {className:string}) {
+function SimpleFormSearchContainer({ className,children, ...props }: hasChildren &{className:string}) {
     return <div
         className={cn(homePageFormStyle, simpleFormSearchStyle, "flex"
             , className)}
-        {...props} />
+               {...props} 
+     >
+        {children}
+        </div>
 }
 function FormSearchPage({ className, ...props }: FormUrlAdvancedProps) {
     const context = useOptionalToggle();

@@ -4,7 +4,7 @@ import CarouselPaginationContainerBase from "@/ui/components/Carousel/CarouselPa
 import PreviousControl from "@/ui/components/Carousel/Previous";
 import NextControl from "@/ui/components/Carousel/Next";
 import { CarouselContent as SharedCarouselContent } from "@/ui/components/Base/carousel";
-import type { ComponentProps, ComponentProps } from "react";
+import type { ComponentProps } from "react";
 
 function Previous({ className = "", ...props }: ComponentProps<typeof PreviousControl>) {
     return (

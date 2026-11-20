@@ -23,15 +23,15 @@ export type ComboboxSearchableProps = {
   action: ActionType;
 };
 const themeStyles = {
-  light: "border-gray-400 text-white placeholder:text-gray-200",
-  dark: "border-gray-800 text-black placeholder:text-gray-900",
+  white: "border-gray-400 text-white placeholder:text-gray-200",
+  black: "border-gray-800 text-black placeholder:text-gray-900",
 };
 
 function ComboboxSearchable({
   messages,
   placeholder,
   name,
-  theme = "light",
+  theme = "white",
   action,
 }: ComboboxSearchableProps) {
   return (
