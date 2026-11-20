@@ -5,21 +5,19 @@ import { AriaButton } from "@/ui/components/Base/reactAria"
 import { cn } from "cn"
 import { ReactNode } from "react"
 import { useGuest } from "./GuestContext"
+import { themeType } from "@/ui/components/Input/theme"
 
-const themeStyles = {
-  light: ` border-gray-400 text-gray-200 `,
-  dark:`border-gray-800 text-black placeholder:text-gray-900`
-}
-export function GuestTrigger({ theme,children }: { theme: string ,children:ReactNode}) {
+const colorStyles = {
+  white: ` border-gray-400 text-gray-200 `,
+  black:`border-gray-800 text-black placeholder:text-gray-900`
+} as const
+export function GuestTrigger({ color,children }: { color: themeType ,children:ReactNode}) {
   const { error } = useGuest()
-  const themeClassName = theme === "light"
-    ? ` border-gray-400 text-gray-200 `
-    : `border-gray-800 text-black placeholder:text-gray-900`
 
   return (
     <AriaButton
       aria-invalid={!!error}
-      className={cn(themeClassName, error && "border-red-500", `
+      className={cn(colorStyles[color], error && "border-red-500", `
         relative flex items-center gap-3
          w-full border-b pb-2 lg:h-8.75 text-start
         focus-visible:outline-none flex-1

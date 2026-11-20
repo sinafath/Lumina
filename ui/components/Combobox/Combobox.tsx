@@ -16,19 +16,19 @@ import ComboboxChipsInput from "./ComboboxChipsInput";
 type ComboboxMultipleProps = {
   placeholder: string;
   name: string;
-  theme?: themeType;
+  color?: themeType;
   list: string[]
   noItemsFoundText: string
 };
 const themeStyles = {
-  light: `border-gray-400 text-white placeholder:text-gray-200`,
-  dark: `border-gray-800 text-black placeholder:text-gray-900`,
+  white: `border-gray-400 text-white placeholder:text-gray-200`,
+  black: `border-gray-800 text-black placeholder:text-gray-900`,
 };
 
 async function ComboboxMultiple({
   placeholder,
   name,
-  theme = "light",
+  color = "white",
   list,
   noItemsFoundText
 }: ComboboxMultipleProps) {
@@ -40,7 +40,7 @@ async function ComboboxMultiple({
       >
         <ComboboxChips
           className={cn(
-            themeStyles[theme],
+            themeStyles[color],
             "bg-transparent mx-0 border-b pb-2 lg:h-8.75 text-start"
           )}
         >

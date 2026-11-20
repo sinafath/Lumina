@@ -7,19 +7,20 @@ import CalendarSwitcher from "./CalendarSwitcher";
 import { DateProvider } from "./DateProvider";
 import RangeDateField from "./RangeDateField";
 import FutureRangeCalendar from "./FutureRangeCalendar";
+import { themeType } from "../Input/theme";
 
 export type RangeDatePickerProps = {
-  theme?: "dark" | "light";
+  color?: themeType;
   placeholder: string;
 };
 
 function RangeDatePicker({
-  theme = "light",
+  color = "white",
   placeholder,
 }: RangeDatePickerProps) {
   return (
     <DateProvider>
-      <RangeDateField theme={theme}>
+      <RangeDateField color={color}>
         <PopoverTrigger>
           <Button
             noStyle

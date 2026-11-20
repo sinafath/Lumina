@@ -3,10 +3,12 @@
 import { cn } from "cn"
 import { PiCheck } from "@/ui/components/Icons"
 import {
+  composeRenderProps
+} from "react-aria-components/composeRenderProps"
+import {
   Checkbox as CheckboxPrimitive,
-  composeRenderProps,
   type CheckboxProps,
-} from "react-aria-components"
+} from "react-aria-components/Checkbox"
 
 function Checkbox({ className, children, ...props }: CheckboxProps) {
   return (

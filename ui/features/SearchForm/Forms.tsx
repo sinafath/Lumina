@@ -4,7 +4,6 @@ import { ComponentProps } from "react";
 import { cn } from "cn";
 import FormUrlBase from "@/ui/components/Form/FormUrl";
 import { useOptionalToggle } from "./ToggleContext";
-import { searchOutputSchema, searchSchema } from "./schema";
 import { FormUrlAdvanced as FormUrlAdvancedBase } from "@/ui/components/Form/FormUrlAdvanced";
 
 const homePageFormStyle = cn(
@@ -15,11 +14,9 @@ const homePageFormStyle = cn(
 const simpleFormSearchStyle = "border border-t-0 md:border-t gap-0 md:flex"
 type FormUrlBaseProps =  ComponentProps<typeof FormUrlBase>
 
-type FormUrlAdvancedProps = Omit<
-    ComponentProps<typeof FormUrlAdvancedBase>,
-    "schema"
->
-function FormUrl({ className = "", ...props }: FormUrlBaseProps) {
+type FormUrlAdvancedProps = ComponentProps<typeof FormUrlAdvancedBase>
+
+function FormHomeHero({ className = "", ...props }: FormUrlBaseProps) {
     return (
         <FormUrlBase
             className={cn(homePageFormStyle, className)}
@@ -27,29 +24,16 @@ function FormUrl({ className = "", ...props }: FormUrlBaseProps) {
         />
     );
 }
-function FormUrlAdvanced({ className = "", ...props }: FormUrlAdvancedProps) {
-    return (
-        <FormUrlAdvancedBase
-            outputSchema={searchOutputSchema}
-            schema={searchSchema}
-            className={cn(homePageFormStyle, className)}
-            {...props}
-        />
-    );
-}
-function SimpleFormSearchContainer({ className, ...props }: FormUrlAdvancedProps) {
-    return <FormUrlAdvancedBase
-        outputSchema={searchOutputSchema}
-        schema={searchSchema}
+
+function SimpleFormSearchContainer({ className, ...props }: {className:string}) {
+    return <div
         className={cn(homePageFormStyle, simpleFormSearchStyle, "flex"
             , className)}
         {...props} />
 }
-function FormSearchContainer({ className, ...props }: FormUrlAdvancedProps) {
+function FormSearchPage({ className, ...props }: FormUrlAdvancedProps) {
     const context = useOptionalToggle();
     return <FormUrlAdvancedBase
-        outputSchema={searchOutputSchema}
-        schema={searchSchema}
         className={cn(
             homePageFormStyle,
             simpleFormSearchStyle,
@@ -59,5 +43,5 @@ function FormSearchContainer({ className, ...props }: FormUrlAdvancedProps) {
 }
 
 
-export { SimpleFormSearchContainer, homePageFormStyle, FormUrl }
-export default FormSearchContainer
+export { SimpleFormSearchContainer, homePageFormStyle, FormHomeHero }
+export default FormSearchPage

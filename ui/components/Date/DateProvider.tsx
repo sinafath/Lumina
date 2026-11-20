@@ -2,7 +2,7 @@
 
 import SetState, { hasChildren } from "@/ui/lib/type"
 import { useState, createContext, useContext, useEffect } from "react"
-import { type DateRange } from "react-aria-components"
+import { type DateRange } from "react-aria-components/DateRangePicker"
 import { useControllerForm } from "../Form/FormAppContext"
 
 interface DateContextValue {

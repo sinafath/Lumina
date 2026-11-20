@@ -1,6 +1,6 @@
 
 import { Aside } from "@/ui/components/Layout";
-import FormSearchContainer from "@/ui/features/SearchForm/FormUrl";
+import FormSearchContainer from "@/ui/features/SearchForm/Forms";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
 import  { Button } from "@/ui/components/Buttons";

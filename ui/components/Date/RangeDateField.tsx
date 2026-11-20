@@ -8,15 +8,15 @@ import { themeType } from "../Input/theme";
 type RangeDateFieldProps = {
   children: ReactNode;
   className?: string;
-  theme?: themeType;
+  color?: themeType;
 
 };
 const themeStyles = {
-  light: "border-gray-400 text-white placeholder:text-gray-200",
-  dark: "border-gray-800 text-black placeholder:text-gray-900",
+  white: "border-gray-400 text-white placeholder:text-gray-200",
+  black: "border-gray-800 text-black placeholder:text-gray-900",
 };
 
-function RangeDateField({ children, className, theme }: RangeDateFieldProps) {
+function RangeDateField({ children, className, color }: RangeDateFieldProps) {
    const {
     fieldState:{error}
   } = useControllerForm("dateRange")
@@ -25,7 +25,7 @@ function RangeDateField({ children, className, theme }: RangeDateFieldProps) {
       <div
         className={cn(
           className,
-          theme && themeStyles[theme],
+          color && themeStyles[color],
           "w-full border-b pb-2 lg:h-8.75 text-start",
           error && "border-red-500"
         )}

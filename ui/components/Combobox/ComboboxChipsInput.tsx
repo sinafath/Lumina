@@ -2,10 +2,13 @@
 
 import { useContext } from "react";
 import {
-  ComboBoxStateContext,
   Input as InputPrimitive,
   type InputProps,
-} from "react-aria-components";
+} from "react-aria-components/Input";
+
+import {
+  ComboBoxStateContext,
+} from "react-aria-components/ComboBox";
 import { cn } from "@/ui/lib/utils";
 import { useComboboxForm } from "./ComboboxFormContext";
 

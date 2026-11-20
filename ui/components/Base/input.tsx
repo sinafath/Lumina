@@ -3,10 +3,11 @@
 import * as React from "react"
 import { cn } from "cn"
 import {
-  composeRenderProps,
   Input as InputPrimitive,
-} from "react-aria-components"
-
+} from "react-aria-components/Input"
+import {
+  composeRenderProps,
+} from "react-aria-components/composeRenderProps"
 function Input({
   className,
   type,

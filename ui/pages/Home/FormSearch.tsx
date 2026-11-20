@@ -3,9 +3,9 @@
 import dynamic from "next/dynamic";
 import FormSearchSkeleton from "./FormSearchSkeleton";
 
-const FormSearch = dynamic(() => import("./FormSearchContent"), {
+const FormSearchPage= dynamic(() => import("./FormSearchContent"), {
   loading: () => <FormSearchSkeleton />,ssr:false
 });
 
-export { FormSearch };
-export default FormSearch;
+export { FormSearchPage};
+export default FormSearchPage;

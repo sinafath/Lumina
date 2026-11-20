@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import { Group, type GroupProps } from "react-aria-components"
+import { Group, type GroupProps } from "react-aria-components/Group"
 
 import { Button } from "@/ui/components/Base/button"
 import { Input } from "@/ui/components/Base/input"

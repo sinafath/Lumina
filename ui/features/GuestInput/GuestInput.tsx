@@ -9,27 +9,18 @@ import type { themeType } from "@/ui/components/Input/theme";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 
 type GuestInputContentProps = {
-  theme: themeType;
+  color?: themeType;
 };
-
 function GuestInputContent({
-  theme,
+  color = "white",
 }: GuestInputContentProps) {
-  const {
-    dictionary: {
-      guest,
-      common: { guests },
-    },
-  } = useDictionary()
   return (
     <GuestProvider>
       <DialogTrigger>
-        <GuestTrigger theme={theme}>
-          <GuestLabel label={guest}>
-            <span className="text-base">{guests}</span>
-          </GuestLabel>
+        <GuestTrigger color={color}>
+          <GuestLabel/>
         </GuestTrigger>
-        <GuestPopover labels={guest.popover} />
+        <GuestPopover />
       </DialogTrigger>
     </GuestProvider>
   );

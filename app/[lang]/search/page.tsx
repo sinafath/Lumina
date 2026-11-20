@@ -7,19 +7,17 @@ import { getExperienceCardDataById, listExperiencesFilter } from "@/database/rep
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/SearchForm/schema";
-import getCurrentLocale from "@/database/lib/action-dictionaries";
 import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/date/formatRelativeTime"
   ;
+import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 async function Experience({ id, createdAt }:
   { id: number, createdAt: Date }) {
   const locale = await getCurrentLocale()
-  
   const { translation, price, city, review } =
     await getExperienceCardDataById(
       id, locale) ?? {}
-
   return (
     <article className="border w-full border-gray-400">
       <CardDetails>

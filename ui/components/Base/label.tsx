@@ -5,7 +5,7 @@ import {
   LabelContext,
   Label as LabelPrimitive,
   type LabelProps,
-} from "react-aria-components"
+} from "react-aria-components/Label"
 
 function Label({ className, htmlFor, slot, ...props }: LabelProps) {
   const label = (

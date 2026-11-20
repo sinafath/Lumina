@@ -1,40 +1,25 @@
 
 
 import { PureSmallArrow } from "@/ui/components/Icons";
-import { Input } from "@/ui/components/Input";
-import { CloseButton, CloseRow, Inputs, MainButton, FormSearchContainer, ToggleProvider } from "@/ui/features/SearchForm";
+import {  ToggleFormButton, ToggleProvider } from "@/ui/features/SearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-
+import FormOptions from "../Experience/FormOptions";
 
 async function OptionsButton() {
-
-  const {
-    dictionary: {
-      experience: { searchSummary },
-      common: { where, when, guests, search, moreOptions, price, experienceType },
-    },
-  } = await getCurrentDictionary();
+    const {
+        dictionary: {
+            common: { moreOptions },
+        },
+    } = await getCurrentDictionary();
     return (
         <ToggleProvider>
-            <MainButton
+            <ToggleFormButton
                 className={`border-gray-400 bg-primary-200
                   text-black `}>
                 {moreOptions}
                 <PureSmallArrow className={"fill-black"} />
-            </MainButton>
-            <FormSearchContainer className={"py-3 bg-primary-200"}>
-                <CloseRow className="justify-between mb-3 flex-row"  >
-                    <h3 className="text-lg text-black md:text-xl">{moreOptions}</h3>
-                    <CloseButton IconClassName="stroke-black" />
-                </CloseRow>
-                <Inputs>
-                    {[price, experienceType].map((label) => (
-                        <Input
-                            theme="dark"
-                            key={label} placeholder={label} />
-                    ))}
-                </Inputs>
-            </FormSearchContainer>
+            </ToggleFormButton>
+          <FormOptions/>
         </ToggleProvider>
     )
 }

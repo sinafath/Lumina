@@ -6,7 +6,7 @@ import { cn } from "cn"
 import {
   Button as ButtonPrimitive,
   type ButtonProps as ButtonPrimitiveProps,
-} from "react-aria-components"
+} from "react-aria-components/Button"
 import { buttonVariants } from "./link"
 function Button({
   className,

@@ -2,19 +2,18 @@
 
 import { cn } from "cn"
 import type { ReactNode } from "react"
-import { useToggle } from "./ToggleContext"
+import { useToggle } from "../ToggleContext"
 
-type MainButtonProps =
+type ToggleFormButtonProps =
     {
         className?: string
         children: ReactNode
     }
 
-function MainButton({ className, children }: MainButtonProps) {
+function ToggleFormButton({ className, children }: ToggleFormButtonProps) {
     const { isOpen, setIsOpen } = useToggle()
 
     return <button
-
         onClick={() => setIsOpen((open) => !open)}
         className={cn(isOpen ? "hidden" : "flex",
             `md:hidden cursor-pointer justify-between
@@ -25,4 +24,4 @@ function MainButton({ className, children }: MainButtonProps) {
     </button>
 }
 
-export default MainButton
+export default ToggleFormButton

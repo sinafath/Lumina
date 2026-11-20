@@ -1,6 +1,6 @@
 export { default as ImageHero } from "./VideoHero";
 export { default as Hero } from "./Hero";
-export { default as FormSearch } from "./FormSearch";
+export { default as FormSearchPage} from "./FormSearch";
 export { default as AsSeenIn } from "./AsSeenIn";
 export { default as ExperienceSection } from "./ExperienceSection";
 export { default as TravelerTrustMessage } from "./TravelerTrust";

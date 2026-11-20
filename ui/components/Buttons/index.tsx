@@ -78,7 +78,8 @@ function Button({
     className = "",
     fullWidth = false,
     icon,
-    hasArrowIcon = false
+    hasArrowIcon = false,
+    ...props
 }: ButtonProps) {
     return (
         <button
@@ -86,6 +87,7 @@ function Button({
                 getArrowStyle(size, theme, fullWidth),
                 className,
             )}
+            {...props}
 
         >
             {children}

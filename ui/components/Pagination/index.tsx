@@ -70,9 +70,7 @@ export async function Pagination({ pagination, searchParams }: PaginationProps) 
     }
     return num.toString()
   }
-
   const pageItems = getPageItems(page, totalPages)
-
   return (
     <PaginationBase>
       <PaginationContent>

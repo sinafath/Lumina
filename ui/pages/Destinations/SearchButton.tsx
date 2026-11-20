@@ -1,6 +1,6 @@
 
 import { Input } from "@/ui/components/Input";
-import { SimpleFormSearchContainer } from "@/ui/features/SearchForm/FormUrl";
+import { SimpleFormSearchContainer } from "@/ui/features/SearchForm/Forms";
 
 function SearchButton() {
     return (

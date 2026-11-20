@@ -4,19 +4,34 @@ import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import { ChevronRightIcon, PiCheck } from "@/ui/components/Icons"
+
 import {
   composeRenderProps,
+} from "react-aria-components/composeRenderProps"
+
+import {
   Header as HeaderPrimitive,
-  MenuItem as MenuItemPrimitive,
+} from "react-aria-components/Header"
+
+import {
   Menu as MenuPrimitive,
-  MenuSection as MenuSectionPrimitive,
-  MenuTrigger as MenuTriggerPrimitive,
-  Popover as PopoverPrimitive,
-  Separator as SeparatorPrimitive,
-  SubmenuTrigger as SubmenuTriggerPrimitive,
+} from "react-aria-components/Menu"
+
+import {
+  MenuItem as MenuItemPrimitive,
   type MenuItemProps as MenuItemPrimitiveProps,
+  MenuTrigger as MenuTriggerPrimitive,
+  SubmenuTrigger as SubmenuTriggerPrimitive,
+  MenuSection as MenuSectionPrimitive,
   type MenuSectionProps as MenuSectionPrimitiveProps,
-} from "react-aria-components"
+} from "react-aria-components/Menu"
+import {
+  Popover as PopoverPrimitive,
+} from "react-aria-components/Popover"
+
+import {
+  Separator as SeparatorPrimitive,
+} from "react-aria-components/Separator"
 
 function DropdownMenuTrigger({
   ...props
@@ -50,7 +65,7 @@ function DropdownMenu({
       placement={placement}
       offset={offset}
       crossOffset={crossOffset}
-      className={cn("z-50 w-(--trigger-width) min-w-32 origin-(--trigger-anchor-point) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:overflow-hidden data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 **:data-[slot$=-item]:data-focused:bg-foreground/10", className )}
+      className={cn("z-50 w-(--trigger-width) min-w-32 origin-(--trigger-anchor-point) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 outline-none data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:overflow-hidden data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2 **:data-[slot$=-item]:data-focused:bg-foreground/10", className)}
     >
       <MenuPrimitive
         className="max-h-[inherit] overflow-x-hidden overflow-y-auto outline-hidden"
@@ -195,7 +210,7 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenu
       data-slot="dropdown-menu-sub-content"
-      className={cn("w-auto min-w-[96px] rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100", className )}
+      className={cn("w-auto min-w-[96px] rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 duration-100", className)}
       placement={placement}
       crossOffset={crossOffset}
       offset={offset}

@@ -3,9 +3,11 @@
 import { useContext, useEffect, useRef } from "react";
 import {
   ComboBoxStateContext,
-  Input as InputPrimitive,
+} from "react-aria-components/ComboBox";
+import {
   type InputProps,
-} from "react-aria-components";
+    Input as InputPrimitive,
+} from "react-aria-components/Input";
 import { cn } from "@/ui/lib/utils";
 import { useComboboxSearchable } from "./ComboboxSearchableContext";
 

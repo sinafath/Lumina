@@ -2,20 +2,16 @@
 
 import { type ReactNode } from "react"
 import { useGuest } from "./GuestContext"
+import { useDictionary } from "@/ui/lib/hooks/useDictionary"
 
-type GuestLabelProps = {
-  children: ReactNode,
-  label: {
-    adult: string
-    adults: string
-    child: string
-    children: string
-  }
-}
- function GuestLabel({
-  children,
-  label: { adult, adults, child, children: childrenLabel },
-}: GuestLabelProps) {
+
+function GuestLabel() {
+  const {
+    dictionary: {
+      common: { guests },
+      guest: { adult, adults, child, children: childrenLabel },
+    }
+  } = useDictionary()
   const { counts } = useGuest()
   const guestLabel = [
     `${counts.adults} ${counts.adults === 1 ? adult : adults}`,
@@ -26,7 +22,8 @@ type GuestLabelProps = {
       : []),
   ].join(" · ")
   return (
-    (counts.adults + counts.children) > 0 ? guestLabel : children
+    (counts.adults + counts.children) > 0 ? guestLabel : <span
+      className="text-base">{guests}</span>
   )
 }
 export default GuestLabel

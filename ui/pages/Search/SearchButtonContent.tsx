@@ -6,14 +6,15 @@ import {
   CloseButton,
   CloseRow,
   Inputs,
-  FormSearchContainer,
-  MainButton,
+  FormSearch,
+  ToggleFormButton,
   ToggleProvider,
 } from "@/ui/features/SearchForm";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
+import { searchOutputSchema,searchSchema } from "@/ui/features/SearchForm/schema";
 
 function SearchButton() {
   const {
@@ -22,24 +23,26 @@ function SearchButton() {
       common: { where, when, search },
     },
   } = useDictionary();
-
   return (
     <ToggleProvider>
-      <MainButton>
+      <ToggleFormButton>
         {searchSummary}
         <PureSmallArrow className="fill-primary-200" />
-      </MainButton>
-      <FormSearchContainer className="xl:flex-col">
+      </ToggleFormButton>
+      <FormSearch
+        outputSchema={searchOutputSchema}
+        schema={searchSchema}
+        className="xl:flex-col">
         <CloseRow>
           <CloseButton />
         </CloseRow>
         <Inputs>
           <CityCombobox name="where" placeholder={where} />
           <DatePickerRange placeholder={when} />
-          <GuestInput theme="light" />
+          <GuestInput  />
         </Inputs>
         <ButtonForm>{search}</ButtonForm>
-      </FormSearchContainer>
+      </FormSearch>
     </ToggleProvider>
   );
 }

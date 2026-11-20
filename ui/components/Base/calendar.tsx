@@ -4,7 +4,6 @@ import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import {
-  Calendar as AriaCalendar,
   CalendarGridHeader as AriaCalendarGridHeader,
   RangeCalendar as AriaRangeCalendar,
   CalendarCell,
@@ -15,11 +14,9 @@ import {
   CalendarMonthPicker,
   CalendarYearPicker,
   type CalendarCellRenderProps,
-  type CalendarProps,
   type DateValue,
   type RangeCalendarProps,
-} from "react-aria-components"
-
+} from "react-aria-components/RangeCalendar"
 import { Button, buttonVariants } from "@/ui/components/Base/button"
 import {
   Select,
@@ -63,37 +60,7 @@ const cellVariants = cva(
   }
 )
 
-function Calendar<
-  T extends DateValue,
-  M extends "single" | "multiple" = "single",
->(
-  props: Omit<CalendarProps<T, M>, "visibleDuration"> & {
-    buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-    captionLayout?: "label" | "dropdown"
-    numberOfMonths?: number
-    showWeekNumber?: boolean
-    headerFormat?: Intl.DateTimeFormatOptions
-    renderCell?: (
-      renderProps: CalendarCellRenderProps & {
-        defaultChildren: React.ReactNode
-      }
-    ) => React.ReactNode
-  }
-) {
-  return (
-    <AriaCalendar
-      {...props}
-      data-slot="calendar"
-      visibleDuration={{ months: props.numberOfMonths || 1 }}
-      className={cn(
-        "group/calendar w-fit bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        props.className
-      )}
-    >
-      <CalendarInner {...props} />
-    </AriaCalendar>
-  )
-}
+
 
 type RangeCalendarPropsType<T extends DateValue> = RangeCalendarProps<T> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
@@ -277,4 +244,4 @@ function YearDropdown({ format }: { format?: Intl.DateTimeFormatOptions }) {
   )
 }
 
-export { Calendar, RangeCalendar }
+export { RangeCalendar }

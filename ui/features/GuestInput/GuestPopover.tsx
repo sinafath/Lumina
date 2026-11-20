@@ -5,17 +5,18 @@ import { MinusButton } from "./MinusButton"
 import { PlusButton } from "./PlusButton"
 import { GuestRow } from "./GuestRow"
 import { AriaButton, Dialog, Popover } from "@/ui/components/Base/reactAria"
-import type { Dictionary } from "@/ui/lib/i18n/dictionaries"
+import { useDictionary } from "@/ui/lib/hooks/useDictionary"
 
 type Field = "adults" | "children"
 type Rows = { field: Field; title: string; description: string }[]
 
-type GuestPopoverProps = {
-  labels: Dictionary["guest"]["popover"]
-}
-
-function GuestPopover({ labels }: GuestPopoverProps) {
-  const { adults, adultDescription, children, childDescription, title, description, done } = labels
+function GuestPopover() {
+  const {
+    dictionary: {
+      guest: { popover: { adultDescription, adults,
+        childDescription, children, description, done, title } },
+    }
+  } = useDictionary()
   const rows: Rows = [
     {
       field: "adults",
@@ -48,7 +49,8 @@ function GuestPopover({ labels }: GuestPopoverProps) {
         </div>
         <div className="divide-y">
           {rows.map(({ field, title, description }) => (
-            <GuestRow key={title} field={field} title={title} description={description}>
+            <GuestRow key={title} field={field} title={title} 
+            description={description}>
               <MinusButton field={field} />
               <CountDisplay field={field} />
               <PlusButton field={field} />

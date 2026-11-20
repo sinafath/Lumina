@@ -12,7 +12,7 @@ import { cn } from "cn";
 import type { themeType } from "../Input/theme";
 
 export type SelectDemoProps = {
-  theme?: themeType;
+  color?: themeType;
   placeholder: string;
 };
 
@@ -23,18 +23,16 @@ const items = [
   { label: "Grapes", value: "grapes" },
   { label: "Pineapple", value: "pineapple" },
 ];
-
-function Select({ theme = "light", placeholder }: SelectDemoProps) {
-  const themeClassName =
-    theme === "light"
-      ? "border-gray-400 text-white placeholder:text-gray-200"
-      : "border-gray-800 text-black placeholder:text-gray-900";
-
+const colorStyles = {
+  white: "border-gray-400 text-white placeholder:text-gray-200",
+  black: "border-gray-800 text-black placeholder:text-gray-900"
+}
+function Select({ color = "white", placeholder }: SelectDemoProps) {
   return (
     <SelectBase placeholder={placeholder} className="w-full lg:h-8.75">
       <SelectTrigger
         className={cn(
-          themeClassName,
+          colorStyles[color],
           "mx-auto w-full border-b bg-transparent pb-2 text-start lg:h-full",
         )}
       >

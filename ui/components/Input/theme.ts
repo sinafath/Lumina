@@ -1,2 +1,2 @@
-type themeType = "dark" | "light"
+type themeType = "black" | "white"
 export type {themeType}

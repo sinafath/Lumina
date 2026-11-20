@@ -1,7 +1,7 @@
 "use client";
 
 import { Inputs } from "@/ui/components/Input";
-import { FormUrl } from "@/ui/features/SearchForm/FormUrl";
+import { FormHomeHero } from "@/ui/features/SearchForm/Forms";
 import { Button } from "@/ui/components/Buttons";
 import RangeDatePicker from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
@@ -16,18 +16,18 @@ function FormSearch() {
     },
   } = useDictionary();
   return (
-    <FormUrl 
-            to="search"
-            outputSchema={searchOutputSchema}>
+    <FormHomeHero
+      to="search"
+      outputSchema={searchOutputSchema}>
       <Inputs className="lg:grid lg:grid-cols-3">
         <CityCombobox name="where" placeholder={where} />
         <RangeDatePicker placeholder={when} />
-        <GuestInput theme="light" />
+        <GuestInput/>
       </Inputs>
       <Button hasArrowIcon className="self-end">
         {search}
       </Button>
-    </FormUrl>
+    </FormHomeHero>
   );
 }
 

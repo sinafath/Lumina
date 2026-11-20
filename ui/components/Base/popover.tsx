@@ -4,12 +4,13 @@ import * as React from "react"
 import { cn } from "cn"
 import {
   DialogTrigger,
-  Heading,
   Popover as PopoverPrimitive,
   type DialogTriggerProps,
   type PopoverProps as PopoverPrimitiveProps,
-} from "react-aria-components"
-
+} from "react-aria-components/Popover"
+import {
+  Heading,
+} from "react-aria-components/Heading"
 function PopoverTrigger({ children, ...props }: DialogTriggerProps) {
   return (
     <DialogTrigger data-slot="popover-trigger" {...props}>
