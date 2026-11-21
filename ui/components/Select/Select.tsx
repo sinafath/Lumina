@@ -14,15 +14,12 @@ import type { themeType } from "../Input/theme";
 export type SelectDemoProps = {
   color?: themeType;
   placeholder: string;
+  items:  {
+ label: string;
+ value: string;
+}[]
 };
 
-const items = [
-  { label: "Apple", value: "apple" },
-  { label: "Banana", value: "banana" },
-  { label: "Blueberry", value: "blueberry" },
-  { label: "Grapes", value: "grapes" },
-  { label: "Pineapple", value: "pineapple" },
-];
 const colorStyles = {
   white: "border-gray-400 text-white placeholder:text-gray-200",
   black: "border-gray-800 text-black placeholder:text-gray-900"
@@ -41,7 +38,7 @@ const colorSelectedItem = {
               data-focused:bg-primary-300 data-focused:text-black focus:bg-transparent `,
   white: ""
 }
-function Select({ color = "white", placeholder }: SelectDemoProps) {
+function Select({ color = "white", placeholder,items }: SelectDemoProps) {
   return (
     <SelectBase placeholder={placeholder} className="w-full lg:h-8.75">
       <SelectTrigger

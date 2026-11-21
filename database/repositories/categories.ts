@@ -12,7 +12,7 @@ export async function listCategories({ language, where, ...args }: ListCategorie
     where: language
       ? { AND: [where ?? {}, { translations: { some: { language } } }] }
       : where,
-    include: {
+    select: {
       translations: language ? { where: { language } } : true,
     },
   });
