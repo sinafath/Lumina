@@ -56,6 +56,7 @@ const searchSchema = z.preprocess(
         adults: data.a ?? guests.adults ?? 0,
         children: data.c ?? guests.children ?? 0,
       },
+      page: data.page,
       dateRange:
         typeof data.from === "string" && typeof data.to === "string"
           ? { start: data.from, end: data.to }
