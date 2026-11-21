@@ -1,6 +1,4 @@
 import {
-  ComboboxChip,
-  ComboboxChipList,
   ComboboxChips,
   ComboboxContent,
   ComboboxEmpty,
@@ -12,6 +10,7 @@ import { themeType } from "../Input/theme";
 import { ComboboxFormProvider } from "./ComboboxFormContext";
 import ComboboxClient from "./ComboboxClient";
 import ComboboxChipsInput from "./ComboboxChipsInput";
+import ComboboxChipList from "./ComboboxChipList";
 
 type ComboboxMultipleProps = {
   placeholder: string;
@@ -44,9 +43,7 @@ async function ComboboxMultiple({
             "bg-transparent mx-0 border-b pb-2 lg:h-8.75 text-start"
           )}
         >
-          <ComboboxChipList<{ name: string }>>
-            {(value) => <ComboboxChip id={value.name}>{value.name}</ComboboxChip>}
-          </ComboboxChipList>
+          <ComboboxChipList/>
           <ComboboxChipsInput
             placeholder={placeholder}
             className="placeholder:text-gray-200"

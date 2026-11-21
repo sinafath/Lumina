@@ -2,7 +2,7 @@
 
 import { cn } from "cn"
 import type { ReactNode } from "react"
-import { useToggle } from "../ToggleContext"
+import { useToggle } from "./ToggleContext"
 
 type ToggleFormButtonProps =
     {

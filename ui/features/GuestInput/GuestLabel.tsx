@@ -23,7 +23,7 @@ function GuestLabel() {
   ].join(" · ")
   return (
     (counts.adults + counts.children) > 0 ? guestLabel : <span
-      className="text-base">{guests}</span>
+      className="text-base h-6.75">{guests}</span>
   )
 }
 export default GuestLabel

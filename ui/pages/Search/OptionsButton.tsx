@@ -1,7 +1,7 @@
 
 
 import { PureSmallArrow } from "@/ui/components/Icons";
-import {  ToggleFormButton, ToggleProvider } from "@/ui/features/SearchForm";
+import {  ToggleFormButton, ToggleProvider } from "@/ui/features/Forms";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import FormOptions from "../Experience/FormOptions";
 

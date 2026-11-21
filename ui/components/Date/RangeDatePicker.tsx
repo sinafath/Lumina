@@ -1,4 +1,3 @@
-"use client";
 
 import { Button } from "@/ui/components/Base/button";
 import { Popover, PopoverTrigger } from "@/ui/components/Base/popover";

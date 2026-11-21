@@ -5,15 +5,15 @@ import { useControllerForm } from "../Form/FormAppContext";
 import { themeType } from "./theme";
 
 const themeStyles = {
-  light:  ` border-gray-400 text-white placeholder:text-gray-200`,
-  dark: `border-gray-800 text-black placeholder:text-gray-900`,
+  white:  ` border-gray-400 text-white placeholder:text-gray-200`,
+  black: `border-gray-800 text-black placeholder:text-gray-900`,
 };
 
 type Input = InputHTMLAttributes<HTMLInputElement> & {
     theme?: themeType
 }
 
-function Input({ theme = "light", className = "", name = "input", ...props }: Input) {
+function Input({ theme = "white", className = "", name = "input", ...props }: Input) {
     const {
         field,
         fieldState: { error },

@@ -1,11 +1,45 @@
-"use client";
 
-import dynamic from "next/dynamic";
-import SearchButtonSkeleton from "./SearchButtonSkeleton";
-
-const SearchButton = dynamic(() => import("./SearchButtonContent"), {
-    loading: () => <SearchButtonSkeleton />
-    , ssr: false
-});
+import { PureSmallArrow } from "@/ui/components/Icons";
+import ButtonForm from "../../styles/Search/Search";
+import {
+  CloseButton,
+  CloseRow,
+  Inputs,
+  ToggleFormButton,
+  ToggleProvider,
+} from "@/ui/features/Forms";
+import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
+import GuestInput from "@/ui/features/GuestInput/GuestInput";
+import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
+import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+async function SearchButton() {
+  const {
+    dictionary: {
+      experience: { searchSummary },
+      common: { where, when, search },
+    },
+  } = await getCurrentDictionary();
+  return (
+    <ToggleProvider>
+      <ToggleFormButton>
+        {searchSummary}
+        <PureSmallArrow className="fill-primary-200" />
+      </ToggleFormButton>
+      <FormSearchPage
+        className="xl:flex-col">
+        <CloseRow>
+          <CloseButton />
+        </CloseRow>
+        <Inputs>
+          <CityCombobox name="where" placeholder={where} />
+          <DatePickerRange placeholder={when} />
+          <GuestInput  />
+        </Inputs>
+        <ButtonForm>{search}</ButtonForm>
+      </FormSearchPage>
+    </ToggleProvider>
+  );
+}
 
 export default SearchButton;

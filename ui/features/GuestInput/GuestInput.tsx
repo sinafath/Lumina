@@ -1,4 +1,3 @@
-"use client";
 
 import { DialogTrigger } from "@/ui/components/Base/DialogTrigger";
 import GuestProvider from "./GuestContext";
@@ -10,7 +9,7 @@ import type { themeType } from "@/ui/components/Input/theme";
 type GuestInputContentProps = {
   color?: themeType;
 };
-function GuestInputContent({
+function GuestInput({
   color = "white",
 }: GuestInputContentProps) {
   return (
@@ -25,4 +24,4 @@ function GuestInputContent({
   );
 }
 
-export default GuestInputContent;
+export default GuestInput;

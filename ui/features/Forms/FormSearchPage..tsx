@@ -1,0 +1,24 @@
+
+"use client"
+import { cn } from "cn";
+import FormUrlBase from "@/ui/components/Form/FormUrl";
+import { useOptionalToggle } from "./ToogleForm/ToggleContext";
+import { searchOutputSchema, searchSchema } from "./schema";
+import { ComponentProps } from "react";
+import { homePageFormStyle } from "./FormHomePage";
+type FormUrldProps = Omit<ComponentProps<typeof FormUrlBase>, "schema">
+
+function FormSearchPage({ className, ...props }: FormUrldProps) {
+    const context = useOptionalToggle();
+    return <FormUrlBase
+        className={cn(
+            homePageFormStyle,
+            "border border-t-0 md:border-t gap-0 md md:flex",
+            context?.isOpen ? "flex" : "hidden"
+            , className)}
+        outputSchema={searchOutputSchema}
+        schema={searchSchema}
+        {...props} />
+}
+
+export default FormSearchPage

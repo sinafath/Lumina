@@ -7,7 +7,7 @@ import { cn } from "@/ui/lib/utils";
 import { Footer, Header, HostForm, Links } from "@/ui/components/Layout";
 import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
-import { CalendarProvider } from "@/ui/components/Date/CalendarProvider";
+import  CalendarProvider  from "@/ui/components/Date/CalendarProvider";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],

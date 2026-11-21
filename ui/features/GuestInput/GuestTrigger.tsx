@@ -19,13 +19,13 @@ export function GuestTrigger({ color,children }: { color: themeType ,children:Re
       aria-invalid={!!error}
       className={cn(colorStyles[color], error && "border-red-500", `
         relative flex items-center gap-3
-         w-full border-b pb-2 lg:h-8.75 text-start
+         w-full border-b pb-2 lg:h-8.75  text-start
         focus-visible:outline-none flex-1
         focus-visible:ring-2 focus-visible:ring-ring
       truncate text-sm
       `)}
     >
-      <span className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
+      <span className="flex min-w-0 h-6.75 flex-1 flex-col justify-end gap-1 text-sm">
         {children}
       </span>
       {error && (

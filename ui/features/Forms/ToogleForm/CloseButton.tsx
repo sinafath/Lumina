@@ -2,7 +2,7 @@
 
 import { cn } from "@/ui/lib/utils";
 import { CloseIcon } from "@/ui/components/Icons";
-import { useToggle } from "../ToggleContext";
+import { useToggle } from "./ToggleContext";
 
 type CloseButtonProps = {
     className?: string;

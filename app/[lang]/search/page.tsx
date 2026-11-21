@@ -6,7 +6,7 @@ import { Pagination } from "@/ui/components/Pagination";
 import { getExperienceCardDataById, listExperiencesFilter } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
-import { searchSchema } from "@/ui/features/SearchForm/schema";
+import { searchSchema } from "@/ui/features/Forms/schema";
 import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/date/formatRelativeTime"
