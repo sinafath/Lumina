@@ -1,9 +1,11 @@
 
 
 import { PureSmallArrow } from "@/ui/components/Icons";
-import {  ToggleFormButton, ToggleProvider } from "@/ui/features/Forms";
+import { ToggleFormButton, ToggleProvider } from "@/ui/features/Forms";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import FormOptions from "../Experience/FormOptions";
+import { Suspense } from "react";
+import FormOptionsSkeleton from "../Experience/FormOptionsSkeleton";
 
 async function OptionsButton() {
     const {
@@ -19,7 +21,9 @@ async function OptionsButton() {
                 {moreOptions}
                 <PureSmallArrow className={"fill-black"} />
             </ToggleFormButton>
-          <FormOptions/>
+            <Suspense fallback={<FormOptionsSkeleton />}>
+                <FormOptions />
+            </Suspense>
         </ToggleProvider>
     )
 }

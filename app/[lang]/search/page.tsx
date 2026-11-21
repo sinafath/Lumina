@@ -9,8 +9,7 @@ import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema";
 import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
-import formatRelativeTime from "@/ui/lib/date/formatRelativeTime"
-  ;
+import formatRelativeTime from "@/ui/lib/date/formatRelativeTime";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 async function Experience({ id, createdAt }:
   { id: number, createdAt: Date }) {
