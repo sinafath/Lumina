@@ -4,8 +4,9 @@ import CountDisplay from "./CountDisplay"
 import { MinusButton } from "./MinusButton"
 import { PlusButton } from "./PlusButton"
 import { GuestRow } from "./GuestRow"
-import { AriaButton, Dialog, Popover } from "@/ui/components/Base/reactAria"
+import {  Popover } from "@/ui/components/Base/popover"
 import { useDictionary } from "@/ui/lib/hooks/useDictionary"
+import { Button } from "@/ui/components/Base/button"
 
 type Field = "adults" | "children"
 type Rows = { field: Field; title: string; description: string }[]
@@ -42,7 +43,6 @@ function GuestPopover() {
         outline-none
       "
     >
-      <Dialog className="outline-none">
         <div className="mb-4">
           <h2 className="text-base font-semibold">{title}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
@@ -58,7 +58,7 @@ function GuestPopover() {
           ))}
         </div>
         <div className="mt-2 flex justify-end">
-          <AriaButton
+          <Button
             slot="close"
             className="
               rounded-sm bg-primary px-3 py-2
@@ -69,9 +69,8 @@ function GuestPopover() {
             "
           >
             {done}
-          </AriaButton>
+          </Button>
         </div>
-      </Dialog>
     </Popover>
   )
 }

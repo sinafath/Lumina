@@ -21,11 +21,11 @@ export default function SearchError({ error, retry }: SearchErrorProps) {
     <main
       className="flex h-84 w-full items-center justify-center"
     >
-      <section className="w-full h-full flex flex-col justify-center items-center  border border-red-500  p-8 text-center text-white shadow-xl sm:p-10">
+      <section className="w-full h-full flex flex-col justify-center items-center  border border-gray-400  p-8 text-center text-white shadow-xl sm:p-10">
         <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-white/60">
           Lumina
         </p>
-        <h1 className="mb-3 text-2xl font-semibold text-red-500  sm:text-3xl">
+        <h1 className="mb-3 text-2xl font-semibold text-primary-200  sm:text-3xl">
           {copy.searchFailureTitle}
         </h1>
         <p className="mb-8 text-error text-sm   text-white/70   leading-6  sm:text-base">
@@ -34,7 +34,6 @@ export default function SearchError({ error, retry }: SearchErrorProps) {
           <Button
           hasArrowIcon
           size="small"
-          theme="error"
           onClick={() => retry()}
         >
           {copy.tryAgain}

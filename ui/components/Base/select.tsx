@@ -48,6 +48,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/ui/components/Base/input-group"
+import { themeType } from "../Input/theme"
 
 function Select<T extends object, M extends "single" | "multiple" = "single">({
   className,
@@ -96,8 +97,12 @@ function SelectValue<T extends object>({
     </SelectValuePrimitive>
   )
 }
-
+const colorIccon ={
+  white: "text-muted-foreground",
+  black:"text-black"
+}
 function SelectTrigger({
+  color="white",
   className,
   size = "default",
   children,
@@ -105,6 +110,7 @@ function SelectTrigger({
 }: Omit<React.ComponentProps<typeof ButtonPrimitive>, "children"> & {
   children?: React.ReactNode
   size?: "sm" | "default"
+  color?:themeType
 }) {
   return (
     <ButtonPrimitive
@@ -117,7 +123,7 @@ function SelectTrigger({
       {...props}
     >
       {children}
-      <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+      <ChevronDownIcon className={cn("pointer-events-none size-4 " ,colorIccon[color])} />
     </ButtonPrimitive>
   )
 }
@@ -138,7 +144,7 @@ function SelectContent({
 }) {
   return (
     <SelectPopover
-      className={cn(`mt-3`, className)}
+      className={cn(`mt-1`, className)}
       placement={placement}
       offset={offset}
       crossOffset={crossOffset}

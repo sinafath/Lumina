@@ -20,7 +20,7 @@ async function CardImage({ src, alt, className }: CardImageProps) {
         src={src}
         width={2000}
         height={2000}
-        className={cn("h-60.75 w-full object-cover", imageClassName)}
+        className={cn("h-60.75 w-full object-cover", className)}
         alt={alt === "image 3" ? dictionary.common.image3 : alt}
       />
   );

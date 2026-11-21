@@ -3,7 +3,7 @@ import {
     CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/components/Base/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow } from "@/ui/components/Card";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, WrapperImage } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes/index"
 import { MoreLink } from "@/ui/components/Links";
 import Pagination from "@/ui/features/Pagination/Pagination";
@@ -50,9 +50,11 @@ function FeaturedExperienceSection() {
                                             <MoreLink href="/experience/private-sunset-yacht" />
                                         </DetailsRow>
                                     </CardDetails>
-                                    <CardImage className="border-t-0 p-0 lg:p-0" 
-                                    imageClassName="lg:h-[28.9375rem] h-[17.6875rem]"
-                                     src={image} alt={title} />
+                                    <WrapperImage className="border-t-0 p-0 lg:p-0" >
+                                        <CardImage
+                                            className="lg:h-115.75 h-70.75"
+                                            src={image} alt={title} />
+                                    </WrapperImage>
                                 </CarouselCard>
                             )
                             )}

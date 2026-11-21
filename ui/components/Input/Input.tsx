@@ -2,6 +2,7 @@
 import { cn } from "cn";
 import type { InputHTMLAttributes } from "react";
 import { useControllerForm } from "../Form/FormAppContext";
+import { themeType } from "./theme";
 
 const themeStyles = {
   light:  ` border-gray-400 text-white placeholder:text-gray-200`,
@@ -9,7 +10,7 @@ const themeStyles = {
 };
 
 type Input = InputHTMLAttributes<HTMLInputElement> & {
-    theme?: "dark" | "light"
+    theme?: themeType
 }
 
 function Input({ theme = "light", className = "", name = "input", ...props }: Input) {
@@ -41,7 +42,7 @@ function Input({ theme = "light", className = "", name = "input", ...props }: In
     );
 }
 
-function OldInput({ theme = "light", className = "", name = "input", ...props }: Input) {
+function OldInput({ theme = "white", className = "", name = "input", ...props }: Input) {
 
     return (
         <div className="relative w-full">

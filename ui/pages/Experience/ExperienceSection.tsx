@@ -3,7 +3,7 @@ import {
     CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/components/Base/carousel";
-import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating } from "@/ui/components/Card";
+import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating, WrapperImage } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
@@ -51,8 +51,10 @@ async function ExperienceMoreSection() {
                         lg:border-s lg:grid-cols-2 lg:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard className="lg:border-s-0" key={key}>
-                                    <CardImage className="border-t-0" imageClassName="lg:h-90" src={image} alt={title} />
-                                    <CardDetails className="pt-0 lg:pt-0">
+                                    <WrapperImage className="border-t-0" >
+                                          <CardImage className="lg:h-90" src={image} alt={title} />
+                                    </WrapperImage>
+                                   <CardDetails className="pt-0 lg:pt-0">
                                         <H3>{experienceTitle}</H3>
                                         <DetailsRow>
                                             <Metadata>{details}</Metadata>
