@@ -1,32 +1,16 @@
 import "server-only";
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
-import { isLocale, type Locale } from "./locales";
-import type { messages } from "./dictionary-data";
+import dictionaries, {
+  getDictionary,
+  hasLocale,
+  type Dictionary,
+  type Locale,
+} from "./dictionary";
 
-type DeepStringify<T> = {
-  readonly [K in keyof T]: T[K] extends string
-    ? string
-    : DeepStringify<T[K]>;
-};
-
-export type Dictionary = DeepStringify<(typeof messages)["en"]>;
+export { getDictionary, hasLocale };
+export type { Dictionary, Locale };
 export type SectionKey = keyof Dictionary;
-export type { Locale };
-
-const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
-  en: () => import("./dictionary-data").then((module) => module.messages.en),
-  fa: () => import("./dictionary-data").then((module) => module.messages.fa),
-};
-
-export function hasLocale(locale: string): locale is Locale {
-  return isLocale(locale);
-}
-
-export const getDictionary = async (locale: Locale): Promise<Dictionary> => {
-  "use cache";
-  return dictionaries[locale]();
-};
 
 export const getCurrentDictionary = async (): Promise<{
   locale: Locale;

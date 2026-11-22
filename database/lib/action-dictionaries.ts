@@ -1,8 +1,8 @@
-import { Dictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { Locale } from "@/ui/lib/i18n/types";
+import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionary";
+import type { Dictionary, Locale } from "@/ui/lib/i18n/dictionary";
 import { cookies } from "next/headers";
 
- const getCurrentLocale = async (): Promise<Locale> => {
+const getCurrentLocale = async (): Promise<Locale> => {
   const cookieStore = await cookies();
   const localeCookie = cookieStore.get("NEXT_LOCALE")?.value;
   if (localeCookie && hasLocale(localeCookie)) {
@@ -11,7 +11,7 @@ import { cookies } from "next/headers";
   return "en";
 };
 
- const getCurrentActionDictionary = async (): Promise<{
+const getCurrentActionDictionary = async (): Promise<{
   locale: Locale;
   dictionary: Dictionary;
 }> => {
@@ -22,5 +22,5 @@ import { cookies } from "next/headers";
   };
 };
 
-export {getCurrentActionDictionary}
+export { getCurrentActionDictionary };
 export default getCurrentLocale;
