@@ -56,6 +56,7 @@ const searchSchema = z.preprocess(
         adults: data.a ?? guests.adults ?? 0,
         children: data.c ?? guests.children ?? 0,
       },
+      category: data.category,
       page: data.page,
       dateRange:
         typeof data.from === "string" && typeof data.to === "string"
@@ -66,6 +67,7 @@ const searchSchema = z.preprocess(
   z.looseObject({
     where: whereSchema,
     guests: guestsSchema,
+    category: z.coerce.number().int().positive().optional(),
     dateRange: z
       .object({
         start: dateFromUrlOrForm,
@@ -84,6 +86,7 @@ const searchOutputSchema = z
   .looseObject({
     where: whereSchema,
     guests: guestsSchema,
+    category: z.coerce.number().int().positive().optional(),
     dateRange: z
       .object({
         start: z.instanceof(CalendarDate).transform((date) =>
@@ -102,6 +105,7 @@ const searchOutputSchema = z
       result.where = data.where;
     }
 
+    if (data.category !== undefined) result.category = data.category;
     if (data.guests?.adults) result.a = data.guests.adults;
     if (data.guests?.children) result.c = data.guests.children;
 

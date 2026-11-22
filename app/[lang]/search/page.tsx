@@ -52,7 +52,7 @@ async function SearchPage({
 }: PageProps<"/[lang]/search">) {
   const query = await searchParams
   const {
-    dateRange, guests: { adults = 0, children = 0 } = {}, where, page
+    dateRange, guests: { adults = 0, children = 0 } = {}, where, category, page
   } = searchParamsToValues(query, searchSchema)
   const { start, end } = dateRange ?? {}
   const timeZone = getLocalTimeZone()
@@ -60,6 +60,7 @@ async function SearchPage({
     pagination: { page },
     spotCount: children + adults,
     cities: where,
+    category,
     language: await getCurrentLocale(),
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
