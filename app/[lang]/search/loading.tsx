@@ -1,4 +1,4 @@
-import ResultCardSkeleton from "@/ui/features/ResultCardSkeleton/ResultCardSkeleton"
+import ResultCardSkeleton from "@/ui/features/Skeleton/ResultCardSkeleton"
 import { Skeleton } from "@/ui/components/Base/skeleton"
 
 const resultPlaceholders = Array.from({ length: 10 })

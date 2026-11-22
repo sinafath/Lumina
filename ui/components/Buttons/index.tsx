@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { BigArrow, PureSmallArrow } from "@/ui/components/Icons";
+import { Spinner } from "@/ui/components/Base/spinner";
 import { ComponentProps, ReactNode, } from "react";
 import NextLink from "next/link";
 
@@ -12,6 +13,7 @@ type ButtonProps = ComponentProps<"button"> & {
     size?: keyof typeof arrowButtonStyles.size;
     icon?: ReactNode
     hasArrowIcon?: boolean
+    loading?: boolean
 };
 
 const arrowButtonStyles = {
@@ -79,6 +81,7 @@ function Button({
     fullWidth = false,
     icon,
     hasArrowIcon = false,
+    loading = false,
     ...props
 }: ButtonProps) {
     return (
@@ -88,11 +91,16 @@ function Button({
                 className,
             )}
             {...props}
-
+            disabled={loading || props.disabled}
         >
             {children}
-            {hasArrowIcon && getIcon(size)}
-            {!hasArrowIcon && icon}
+            {loading ? (
+                <Spinner />
+            ) : hasArrowIcon ? (
+                getIcon(size)
+            ) : (
+                icon
+            )}
         </button>
     )
 }
@@ -105,6 +113,7 @@ function Link({
     fullWidth = false,
     icon,
     hasArrowIcon = false,
+    loading = false,
     ...props
 }: LinkProps) {
     return (
@@ -116,8 +125,13 @@ function Link({
             {...props}
         >
             {children}
-            {hasArrowIcon && getIcon(size)}
-            {!hasArrowIcon && icon}
+            {loading ? (
+                <Spinner />
+            ) : hasArrowIcon ? (
+                getIcon(size)
+            ) : (
+                icon
+            )}
         </NextLink>
     )
 }

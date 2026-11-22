@@ -6,7 +6,7 @@ type H3Props = hasChildren & {
 };
 
 function H3({ children, className }: H3Props) {
-    return <h3 className={cn("text-lg text-white md:text-xl", className)}>{children}</h3>;
+    return <h3 className={cn("text-lg truncate text-white md:text-xl", className)}>{children}</h3>;
 }
 
 export type {H3Props};

@@ -14,7 +14,7 @@ import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
 import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Suspense } from "react";
-import FormSearchSkeleton from "../Home/FormSearchSkeleton";
+import SearchFormSkeleton from "../../features/Skeleton/SearchFormSkeleton";
 async function SearchButton() {
   const {
     dictionary: {
@@ -28,7 +28,7 @@ async function SearchButton() {
         {searchSummary}
         <PureSmallArrow className="fill-primary-200" />
       </ToggleFormButton>
-      <Suspense fallback={<FormSearchSkeleton/>}>
+      <Suspense fallback={<SearchFormSkeleton/>}>
       <FormSearchPage
         className="xl:flex-col">
         <CloseRow>
