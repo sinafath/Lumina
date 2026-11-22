@@ -3,7 +3,7 @@
 import { getLocalTimeZone, today } from "@internationalized/date"
 import { RangeCalendar } from "@/ui/components/Base/calendar"
 import { useCalendar } from "./CalendarProvider"
-import { toGregorian, toPersian } from "@/ui/lib/date/toCalendar"
+import { toGregorian, toPersian } from "@/ui/lib/localization/toCalendar"
 
 function FutureRangeCalendar() {
   const {calendar}=useCalendar()

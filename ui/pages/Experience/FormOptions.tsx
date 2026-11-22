@@ -8,10 +8,11 @@ async function FormOptionsContent() {
   const {
     locale,
     dictionary: {
-      common: { moreOptions, price, experienceType },
+      common: { moreOptions, price, priceItems, experienceType },
     },
   } = await getCurrentDictionary();
-  const categories = await listCategories({ language: locale });
+  const categories =
+    await listCategories({ language: locale });
 
   return (
     <FormSearchPage syncOnChange className={"py-3 bg-primary-200"}>
@@ -21,7 +22,11 @@ async function FormOptionsContent() {
       </CloseRow>
       <Inputs>
         <Select
-          color="black" name="price" placeholder={price} />
+          color="black"
+          name="price"
+          placeholder={price}
+          items={priceItems}
+        />
         <Select
           color="black"
           name="category"

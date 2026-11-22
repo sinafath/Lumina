@@ -3,7 +3,7 @@ import z from "zod";
 import {
   CalendarDate, parseDate
 } from "@internationalized/date";
-import { toGregorian, toPersian } from "@/ui/lib/date/toCalendar";
+import { toGregorian, toPersian } from "@/ui/lib/localization/toCalendar";
 
 
 const dateFromUrlOrForm = z.union([
@@ -57,6 +57,7 @@ const searchSchema = z.preprocess(
         children: data.c ?? guests.children ?? 0,
       },
       category: data.category,
+      price: data.price,
       page: data.page,
       dateRange:
         typeof data.from === "string" && typeof data.to === "string"
@@ -68,6 +69,7 @@ const searchSchema = z.preprocess(
     where: whereSchema,
     guests: guestsSchema,
     category: z.coerce.number().int().positive().optional(),
+    price: z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
     dateRange: z
       .object({
         start: dateFromUrlOrForm,
@@ -87,6 +89,7 @@ const searchOutputSchema = z
     where: whereSchema,
     guests: guestsSchema,
     category: z.coerce.number().int().positive().optional(),
+    price: z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
     dateRange: z
       .object({
         start: z.instanceof(CalendarDate).transform((date) =>
@@ -106,6 +109,7 @@ const searchOutputSchema = z
     }
 
     if (data.category !== undefined) result.category = data.category;
+    if (data.price !== undefined) result.price = data.price;
     if (data.guests?.adults) result.a = data.guests.adults;
     if (data.guests?.children) result.c = data.guests.children;
 

@@ -9,7 +9,7 @@ import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema";
 import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
-import formatRelativeTime from "@/ui/lib/date/formatRelativeTime";
+import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 async function Experience({ id, createdAt }:
   { id: number, createdAt: Date }) {
@@ -52,7 +52,7 @@ async function SearchPage({
 }: PageProps<"/[lang]/search">) {
   const query = await searchParams
   const {
-    dateRange, guests: { adults = 0, children = 0 } = {}, where, category, page
+    dateRange, guests: { adults = 0, children = 0 } = {}, where, category, price, page
   } = searchParamsToValues(query, searchSchema)
   const { start, end } = dateRange ?? {}
   const timeZone = getLocalTimeZone()
@@ -61,6 +61,7 @@ async function SearchPage({
     spotCount: children + adults,
     cities: where,
     category,
+    price,
     language: await getCurrentLocale(),
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),

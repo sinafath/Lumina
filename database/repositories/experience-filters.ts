@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Language, Prisma } from "@/database/generated/prisma/client";
 
 const MAX_PAGE_SIZE = 100;
+const priceRangeSchema = z.enum(["0-50", "50-100", "100-150", "more-than-150"]);
 
 const paginationSchema = z.object({
   page: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).default(1),
@@ -22,6 +23,7 @@ const listExperiencesFilterSchema = z
     spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
     cities: z.array(z.string().trim().min(1)).optional(),
     category: z.number().int().positive().optional(),
+    price: priceRangeSchema.optional(),
   })
   .refine(
     ({ startDate, endDate }) =>
@@ -99,6 +101,21 @@ function buildCategoryFilter(
   return { categories: { some: { id: category } } };
 }
 
+function buildPriceFilter(
+  price?: z.output<typeof priceRangeSchema>,
+): Prisma.ExperienceWhereInput | undefined {
+  if (!price) return undefined;
+
+  const amountCents = {
+    "0-50": { gte: 0, lte: 5_000 },
+    "50-100": { gt: 5_000, lte: 10_000 },
+    "100-150": { gt: 10_000, lte: 15_000 },
+    "more-than-150": { gt: 15_000 },
+  }[price];
+
+  return { prices: { some: { amountCents } } };
+}
+
 export async function listExperiencesFilter(
   args: ListExperiencesFilterArgs,
 ) {
@@ -110,12 +127,14 @@ export async function listExperiencesFilter(
     spotCount,
     cities,
     category,
+    price,
   } = listExperiencesFilterSchema.parse(args);
   const skip = (page - 1) * pageSize;
   const filters = [
     buildAvailabilityFilter({ startDate, endDate, spotCount }),
     buildCityFilter(cities),
     buildCategoryFilter(category),
+    buildPriceFilter(price),
     buildLanguageFilter(language),
   ].filter(
     (filter): filter is Prisma.ExperienceWhereInput =>

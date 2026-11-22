@@ -16,7 +16,7 @@ export type SelectDemoProps = {
   color?: themeType;
   placeholder: string;
   name: string;
-  items?: {
+  items?: readonly {
     label: string;
     value: string;
   }[];

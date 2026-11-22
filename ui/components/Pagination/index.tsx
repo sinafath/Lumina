@@ -9,6 +9,7 @@ import {
 } from "@/ui/components/Base/pagination"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 import type { listExperiencesFilter } from "@/database/repositories"
+import toPersianNumerals from "@/ui/lib/localization/toPersianNumerals"
 
 type PaginationProps = {
   pagination: Awaited<ReturnType<typeof listExperiencesFilter>>["pagination"]
@@ -17,14 +18,7 @@ type PaginationProps = {
 
 type PageItem = number | "ellipsis"
 
-function toPersianNumerals(num: number): string {
-  const persianNumerals = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]
-  return num
-    .toString()
-    .split("")
-    .map((digit) => persianNumerals[parseInt(digit, 10)])
-    .join("")
-}
+
 
 function getPageItems(page: number, totalPages: number): PageItem[] {
   if (totalPages <= 5) {
