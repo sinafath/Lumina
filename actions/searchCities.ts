@@ -15,6 +15,7 @@ export async function searchCities(
   query = "",
 ): Promise<SearchItemsResult> {
   const { locale, dictionary } = await getCurrentActionDictionary();
+  console.log({locale})
   try {
     const { data, success } = searchItemsInputSchema.shape.query.safeParse(query);
     if (!success) {
