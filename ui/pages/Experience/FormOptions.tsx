@@ -8,7 +8,7 @@ async function FormOptionsContent() {
   const {
     locale,
     dictionary: {
-      common: { moreOptions, price, priceItems, experienceType },
+      common: { moreOptions, none, price, priceItems, experienceType },
     },
   } = await getCurrentDictionary();
   const categories =
@@ -31,12 +31,13 @@ async function FormOptionsContent() {
           color="black"
           name="category"
           placeholder={experienceType}
-          items={
-            categories.map(({ id, translations: [{ name }] }) => ({
+          items={[
+            { label: none, value: "none" },
+            ...categories.map(({ id, translations: [{ name }] }) => ({
               label: name,
               value: String(id),
-            }))
-          }
+            })),
+          ]}
         />
       </Inputs>
     </FormSearchPage>

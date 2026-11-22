@@ -33,6 +33,8 @@ const whereFromUrl = (value: unknown): string[] | undefined => {
 };
 
 const whereSchema = z.array(z.string()).optional();
+const withoutFilter = (value: unknown) =>
+  value === "none" ? undefined : value;
 
 const guestsSchema = z
   .object({
@@ -68,8 +70,14 @@ const searchSchema = z.preprocess(
   z.looseObject({
     where: whereSchema,
     guests: guestsSchema,
-    category: z.coerce.number().int().positive().optional(),
-    price: z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
+    category: z.preprocess(
+      withoutFilter,
+      z.coerce.number().int().positive().optional(),
+    ),
+    price: z.preprocess(
+      withoutFilter,
+      z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
+    ),
     dateRange: z
       .object({
         start: dateFromUrlOrForm,
@@ -88,8 +96,14 @@ const searchOutputSchema = z
   .looseObject({
     where: whereSchema,
     guests: guestsSchema,
-    category: z.coerce.number().int().positive().optional(),
-    price: z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
+    category: z.preprocess(
+      withoutFilter,
+      z.coerce.number().int().positive().optional(),
+    ),
+    price: z.preprocess(
+      withoutFilter,
+      z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
+    ),
     dateRange: z
       .object({
         start: z.instanceof(CalendarDate).transform((date) =>

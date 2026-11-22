@@ -96,7 +96,9 @@ export const messages = {
       when: "When",
       guests: "Guests",
       price: "Price",
+      none: "None",
       priceItems: [
+        { label: "None", value: "none" },
         { label: "0-50", value: "0-50" },
         { label: "50-100", value: "50-100" },
         { label: "100-150", value: "100-150" },
@@ -314,7 +316,9 @@ export const messages = {
       when: "چه زمانی",
       guests: "تعداد مهمانان",
       price: "قیمت",
+      none: "هیچ‌کدام",
       priceItems: [
+        { label: "هیچ‌کدام", value: "none" },
         { label: "۰-۵۰", value: "0-50" },
         { label: "۵۰-۱۰۰", value: "50-100" },
         { label: "۱۰۰-۱۵۰", value: "100-150" },
