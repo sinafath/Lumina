@@ -50,7 +50,11 @@ function Select({ color = "white", placeholder, name, items = [] }: SelectDemoPr
     <SelectBase
       name={field.name}
       placeholder={placeholder}
-      selectedKey={field.value == null || field.value === "" ? null : String(field.value)}
+      selectedKey={
+        field.value == null || field.value === "" || field.value === "none"
+          ? null
+          : String(field.value)
+      }
       onSelectionChange={(key) => field.onChange(String(key))}
       onBlur={field.onBlur}
       aria-invalid={!!error}
