@@ -70,10 +70,7 @@ const searchSchema = z.preprocess(
   z.looseObject({
     where: whereSchema,
     guests: guestsSchema,
-    category: z.preprocess(
-      withoutFilter,
-      z.coerce.number().int().positive().optional(),
-    ),
+    category: z.preprocess(withoutFilter, z.string().trim().min(1).optional()),
     price: z.preprocess(
       withoutFilter,
       z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
@@ -96,10 +93,7 @@ const searchOutputSchema = z
   .looseObject({
     where: whereSchema,
     guests: guestsSchema,
-    category: z.preprocess(
-      withoutFilter,
-      z.coerce.number().int().positive().optional(),
-    ),
+    category: z.preprocess(withoutFilter, z.string().trim().min(1).optional()),
     price: z.preprocess(
       withoutFilter,
       z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),

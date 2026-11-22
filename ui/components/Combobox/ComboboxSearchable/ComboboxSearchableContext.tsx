@@ -6,7 +6,8 @@ import type { SearchItemsResult } from "./acctionType";
 import { useAsyncList } from "react-aria-components/useAsyncList";
 
 export type ComboboxItemData = {
-  name: string;
+  value: string;
+  label: string;
 };
 
 type ActionType = (query?: string) => Promise<SearchItemsResult>;
@@ -41,7 +42,7 @@ function ComboboxSearchableProvider({
         throw new Error(result.error);
       }
       return {
-        items: result.items.map((name) => ({ name })),
+        items: result.items,
       };
     },
     

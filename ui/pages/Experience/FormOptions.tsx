@@ -11,8 +11,7 @@ async function FormOptionsContent() {
       common: { moreOptions, none, price, priceItems, experienceType },
     },
   } = await getCurrentDictionary();
-  const categories =
-    await listCategories({ language: locale });
+  const categories = await listCategories();
 
   return (
     <FormSearchPage syncOnChange className={"py-3 bg-primary-200"}>
@@ -33,10 +32,19 @@ async function FormOptionsContent() {
           placeholder={experienceType}
           items={[
             { label: none, value: "none" },
-            ...categories.map(({ id, translations: [{ name }] }) => ({
-              label: name,
-              value: String(id),
-            })),
+            ...categories.flatMap(({ translations }) => {
+              const englishName = translations.find(
+                ({ language }) => language === "en",
+              )?.name;
+              if (!englishName) return [];
+
+              return [{
+                label:
+                  translations.find(({ language }) => language === locale)
+                    ?.name ?? englishName,
+                value: englishName,
+              }];
+            }),
           ]}
         />
       </Inputs>

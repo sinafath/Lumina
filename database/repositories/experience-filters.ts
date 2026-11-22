@@ -22,7 +22,7 @@ const listExperiencesFilterSchema = z
     endDate: z.date().optional(),
     spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
     cities: z.array(z.string().trim().min(1)).optional(),
-    category: z.number().int().positive().optional(),
+    category: z.string().trim().min(1).optional(),
     price: priceRangeSchema.optional(),
   })
   .refine(
@@ -94,11 +94,19 @@ function buildLanguageFilter(
 }
 
 function buildCategoryFilter(
-  category?: number,
+  category?: string,
 ): Prisma.ExperienceWhereInput | undefined {
   if (category === undefined) return undefined;
 
-  return { categories: { some: { id: category } } };
+  return {
+    categories: {
+      some: {
+        translations: {
+          some: { language: "en", name: category },
+        },
+      },
+    },
+  };
 }
 
 function buildPriceFilter(

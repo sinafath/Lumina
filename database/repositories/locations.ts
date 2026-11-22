@@ -41,7 +41,7 @@ export async function getCities(query: string, language: Language) {
       },
     },
     include: {
-      translations: { where: { language } },
+      translations: { where: { language: { in: [language, "en"] } } },
     },
   });
 }

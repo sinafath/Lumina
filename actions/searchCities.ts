@@ -8,7 +8,7 @@ import z from "zod";
 });
 
 type SearchItemsResult =
-  | { ok: true; items: string[] }
+  | { ok: true; items: { value: string; label: string }[] }
   | { ok: false; error: string };
 
 export async function searchCities(
@@ -28,8 +28,15 @@ export async function searchCities(
     return {
       ok: true,
       items: cities
-        .map((city) => city.translations[0]?.name)
-        .filter((name): name is string => Boolean(name)),
+        .flatMap((city) => {
+          const value = city.translations.find(
+            ({ language }) => language === "en",
+          )?.name;
+          const label = city.translations.find(
+            ({ language }) => language === locale,
+          )?.name;
+          return value && label ? [{ value, label }] : [];
+        }),
     };
   } catch (error) {
     console.error("searchItems failed", {

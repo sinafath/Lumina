@@ -3,8 +3,8 @@ import { ComboboxChip, ComboboxChipList as ComboboxChipListBase } from "@/ui/com
 
  function ComboboxChipList() {
   return (
-    <ComboboxChipListBase<{ name: string }>>
-      {(value) => <ComboboxChip id={value.name}>{value.name}</ComboboxChip>}
+    <ComboboxChipListBase<{ value: string; label: string }>>
+      {(value) => <ComboboxChip id={value.value}>{value.label}</ComboboxChip>}
     </ComboboxChipListBase>
   )
 }

@@ -33,15 +33,15 @@ function SearchableComboboxList({
     list.loadingState === "loading" ||
     list.loadingState === "filtering";
   const items = [...list.items];
-  const availableNames = new Set(items.map((item) => item.name));
-  const selectedNames = Array.isArray(value)
+  const availableValues = new Set(items.map((item) => item.value));
+  const selectedValues = Array.isArray(value)
     ? value.filter((item): item is string => typeof item === "string")
     : [];
 
-  for (const name of selectedNames) {
-    if (!availableNames.has(name)) {
-      items.push({ name });
-      availableNames.add(name);
+  for (const selectedValue of selectedValues) {
+    if (!availableValues.has(selectedValue)) {
+      items.push({ value: selectedValue, label: selectedValue });
+      availableValues.add(selectedValue);
     }
   }
 
@@ -71,12 +71,12 @@ function SearchableComboboxList({
     >
       {items.map((item) => (
         <ComboboxItem
-          key={item.name}
-          id={item.name}
+          key={item.value}
+          id={item.value}
           value={item}
-          textValue={item.name}
+          textValue={item.label}
         >
-          {item.name}
+          {item.label}
           
         </ComboboxItem>
       ))}

@@ -24,6 +24,7 @@ export {
     PiCheck,
     PiDotsThree,
     PiMagnifyingGlass as SearchIcon,
+    PiSpinnerGap as SpinnerIcon,
     PiX as XIcon,
 } from "react-icons/pi";
 export { FcGoogle as GoogleIcon } from "react-icons/fc";
