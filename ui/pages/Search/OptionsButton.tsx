@@ -6,6 +6,7 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import FormOptions from "../Experience/FormOptions";
 import { Suspense } from "react";
 import FormOptionsSkeleton from "../../features/Skeleton/FormOptionsSkeleton";
+import FormOptionsErrorBoundary from "../Experience/FormOptionsErrorBoundary";
 
 async function OptionsButton() {
     const {
@@ -22,7 +23,9 @@ async function OptionsButton() {
                 <PureSmallArrow className={"fill-black"} />
             </ToggleFormButton>
             <Suspense fallback={<FormOptionsSkeleton />}>
-                <FormOptions />
+                <FormOptionsErrorBoundary>
+                    <FormOptions />
+                </FormOptionsErrorBoundary>
             </Suspense>
         </ToggleProvider>
     )
