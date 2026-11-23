@@ -35,7 +35,6 @@ export async function getExperienceById(id: number, language: Language) {
   });
 }
 
-
 export async function getExperienceCardDataById(
   experienceId: number,
   language: Language,

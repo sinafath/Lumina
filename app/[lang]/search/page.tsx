@@ -22,7 +22,7 @@ async function Experience({ id, createdAt }:
       <CardDetails>
         <DetailsRow>
           <H3>{translation?.title}</H3>
-          {review && <Rating>{review.rating}</Rating>}
+          {review && <Rating>★ {review.rating} (33)</Rating>}
         </DetailsRow>
         <DetailsRow>
           {price && <ParagraphGray>
