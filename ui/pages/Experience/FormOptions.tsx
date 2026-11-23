@@ -4,7 +4,7 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
 import CategorySelect from "@/ui/features/CategorySelect/CategorySelect";
 
-async function FormOptionsContent() {
+async function FormOptions() {
   const {
     dictionary: {
       common: { moreOptions, price, priceItems },
@@ -30,4 +30,4 @@ async function FormOptionsContent() {
   );
 }
 
-export default FormOptionsContent;
+export default FormOptions;

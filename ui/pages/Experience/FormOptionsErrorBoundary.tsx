@@ -28,7 +28,7 @@ function FormOptionsErrorFallback({
       className="flex w-full flex-col gap-3 border-b border-gray-400 bg-primary-200 p-4 text-black"
     >
       <p className="font-medium">{common.searchFailureTitle}</p>
-      <p className="text-sm text-gray-700">{common.searchFailureDescription}</p>
+      <p className="text-sm text-gray-900">{common.searchFailureDescription}</p>
       <Button
         type="button"
         theme="outline"

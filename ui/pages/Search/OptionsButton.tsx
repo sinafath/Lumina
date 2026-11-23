@@ -23,9 +23,7 @@ async function OptionsButton() {
                 <PureSmallArrow className={"fill-black"} />
             </ToggleFormButton>
             <Suspense fallback={<FormOptionsSkeleton />}>
-                <FormOptionsErrorBoundary>
                     <FormOptions />
-                </FormOptionsErrorBoundary>
             </Suspense>
         </ToggleProvider>
     )
