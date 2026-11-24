@@ -43,6 +43,7 @@ export async function getExperienceCardDataById(
   const experience = await prisma.experience.findUnique({
     where: { id: experienceId },
     select: {
+      slug: true,
       translations: {
         where: { language },
         select: { title: true },
@@ -72,11 +73,11 @@ export async function getExperienceCardDataById(
           },
         },
       },
+      _count: {
+        select: { reviews: true },
+      },
       reviews: {
-        where: { language },
-        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         select: { rating: true },
-        take: 1,
       },
     },
   });
@@ -84,11 +85,20 @@ export async function getExperienceCardDataById(
   if (!experience) return null;
 
   return {
+    slug: experience.slug,
     translation: experience.translations[0] ?? null,
     price: experience.prices[0] ?? null,
     city:
       experience.location?.translations[0]?.city?.translations[0] ?? null,
-    review: experience.reviews[0] ?? null,
+    review:
+      experience._count.reviews > 0
+        ? {
+            averageRating:
+              experience.reviews.reduce((sum, r) => sum + r.rating, 0) /
+              experience._count.reviews,
+            count: experience._count.reviews,
+          }
+        : null,
   };
 }
 
@@ -130,6 +140,71 @@ export async function getReviewByExperienceId(
   return prisma.review.findFirst({
     where: { experienceId, language },
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+  });
+}
+
+export async function listExperienceSlugs() {
+  const experiences = await prisma.experience.findMany({
+    where: { published: true },
+    select: { slug: true },
+  });
+  return experiences.map((e) => e.slug);
+}
+
+export async function getExperiencePageDataBySlug(
+  slug: string,
+  language: Language,
+) {
+  return prisma.experience.findUnique({
+    where: { slug },
+    select: {
+      id: true,
+      slug: true,
+      translations: {
+        where: { language },
+        select: { title: true, description: true },
+        take: 1,
+      },
+      images: {
+        select: { id: true, url: true, alt: true },
+      },
+      location: {
+        select: {
+          translations: {
+            where: { language },
+            select: { name: true, country: true, city: { select: { translations: { where: { language }, select: { name: true }, take: 1 } } } },
+            take: 1,
+          },
+        },
+      },
+      reviews: {
+        select: { id: true, rating: true, title: true, body: true, createdAt: true, user: { select: { profile: { select: { name: true } } } } },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      },
+      features: {
+        select: {
+          feature: {
+            select: {
+              id: true,
+              icon: true,
+              translations: { where: { language }, select: { description: true }, take: 1 },
+            },
+          },
+        },
+      },
+      timeline: {
+        select: {
+          id: true,
+          position: true,
+          translations: { where: { language }, select: { time: true, description: true }, take: 1 },
+        },
+        orderBy: { position: "asc" },
+      },
+      prices: {
+        select: { amountCents: true, currency: true },
+        take: 1,
+      },
+    },
   });
 }
 

@@ -5,7 +5,7 @@ type EmptyProps = {
 };
 
  function Empty({ className }: EmptyProps) {
-    return <div className={cn(" xl:flex-[1_1_0%]", className)} />;
+    return <div className={cn("xl:col-span-1", className)} />;
 }
 
 export default Empty;

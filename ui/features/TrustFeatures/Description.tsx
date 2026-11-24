@@ -6,7 +6,7 @@ type DescriptionProps = {
 };
 
 async function Description({ children, className = "" }: DescriptionProps) {
-    return <p className={cn("text-gray-200", className)}>{children}</p>;
+    return <p className={cn("text-gray-200 line-clamp-2", className)}>{children}</p>;
 }
 
 export default Description;

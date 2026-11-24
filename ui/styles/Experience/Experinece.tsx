@@ -9,7 +9,7 @@ type ExperienceContainerProps = hasChildren & {
 function ExperienceSection({ children,className }: ExperienceContainerProps) {
     return (
         <section className={cn(`flex flex-col-reverse w-full pt-5
-         lg:py-5 items-center xl:items-start gap-5 xl:flex-row`,className)}>
+         lg:py-5 items-center xl:items-start  xl:grid  xl:grid-cols-3  gap-5 xl:flex-row`,className)}>
             {children}
         </section>
     );
@@ -17,7 +17,7 @@ function ExperienceSection({ children,className }: ExperienceContainerProps) {
 
 function ExperienceArticle({ children }: hasChildren) {
     return (
-        <article className="flex flex-col gap-5 w-full xl:flex-[2_1_0%]">
+        <article className="flex flex-col xl:col-span-2   gap-5 w-full">
             {children}
         </article>
     );

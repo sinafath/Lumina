@@ -27,7 +27,7 @@ const experiences = [
     },
 ];
 
-async function ExperienceMoreSection() {
+async function ExperienceMoreSection({id}:{id:number}) {
     const {
         dictionary: {
             experience: {
@@ -38,10 +38,10 @@ async function ExperienceMoreSection() {
     } = await getCurrentDictionary();
 
     return (
-        <section className="w-full mt-5 lg:mt-0 gap-5 lg:mb-5 xl:flex">
+        <section className="w-full mt-5  lg:mt-0 gap-5 lg:mb-5 xl:grid xl:grid-cols-3">
             <Empty />
             <CarouselProviderServer>
-                <Cards className="xl:flex-[2_1_0%]">
+                <Cards className=" xl:col-span-2">
                     <SectionHeader className="lg:border-s">
                         <ParagraphSmall>{seeMore}</ParagraphSmall>
                         <MoreLink href="/experience/private-sunset-yacht" />

@@ -40,7 +40,12 @@ function ExperienceSection() {
             <CarouselProviderServer>
                 <Cards>
                     <Carousel >
-                        <CarouselContent className="lg:gap-5 lg:grid lg:grid-cols-4 lg:w-full">
+                        <CarouselContent
+                            className="
+                         lg:gap-5 
+                         lg:grid
+                         lg:grid-cols-4 l
+                         g:w-full">
                             {experiences.map(({ title, details, image, rating }, key) => (
                                 <CarouselCard key={key}>
                                     <CardDetails>

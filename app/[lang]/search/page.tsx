@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CardDetails, CardImage, WrapperImage, DetailsRow, Rating } from "@/ui/components/Card";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
@@ -11,39 +12,42 @@ import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
-async function Experience({ id, createdAt }:
-  { id: number, createdAt: Date }) {
+
+async function Experience({ id, createdAt, slug }:
+  { id: number; createdAt: Date; slug?: string }) {
   const locale = await getCurrentLocale()
   const { translation, price, city, review } =
     await getExperienceCardDataById(
       id, locale) ?? {}
   return (
-    <article className="border w-full border-gray-400">
-      <CardDetails>
-        <DetailsRow>
-          <H3>{translation?.title}</H3>
-          {review && <Rating>★ {review.rating} (33)</Rating>}
-        </DetailsRow>
-        <DetailsRow>
-          {price && <ParagraphGray>
-            {new Intl.NumberFormat(locale, {
-              style: "currency",
-              currency: price.currency,
-            }).format(price.amountCents / 100)}
-          </ParagraphGray>}
-          <ParagraphGray>
-            {city ? `${city.name} · ` : ""}
-            {formatRelativeTime(createdAt, locale)}
-          </ParagraphGray>
-        </DetailsRow>
-      </CardDetails>
-      <WrapperImage>
-        {translation && <CardImage
-          src="/amein-shareef77-HlIH5xlq_ig-unsplash 1.png"
-          alt={translation?.title}
-        />}
-      </WrapperImage>
-    </article>
+    <Link href={`/${locale}/experience/${slug}`}>
+      <article className="border w-full border-gray-400">
+        <CardDetails>
+          <DetailsRow>
+            <H3 className="truncate">{translation?.title}</H3>
+            {review && <Rating>★ {review.averageRating.toFixed(1)} ({review.count})</Rating>}
+          </DetailsRow>
+          <DetailsRow>
+            {price && <ParagraphGray>
+              {new Intl.NumberFormat(locale, {
+                style: "currency",
+                currency: price.currency,
+              }).format(price.amountCents / 100)}
+            </ParagraphGray>}
+            <ParagraphGray>
+              {city ? `${city.name} · ` : ""}
+              {formatRelativeTime(createdAt, locale)}
+            </ParagraphGray>
+          </DetailsRow>
+        </CardDetails>
+        <WrapperImage>
+          {translation && <CardImage
+            src="/amein-shareef77-HlIH5xlq_ig-unsplash 1.png"
+            alt={translation?.title}
+          />}
+        </WrapperImage>
+      </article>
+    </Link>
   )
 }
 

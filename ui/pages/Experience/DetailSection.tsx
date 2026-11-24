@@ -21,20 +21,32 @@ import {
 } from "@/ui/styles/Experience/DetailSection";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
-async function DetailSection() {
+type DetailSectionProps = {
+    title: string;
+    locationDuration: string;
+    images: { id: number; url: string; alt: string | null }[];
+    preview: string;
+    remainingDescription: string;
+};
+
+async function DetailSection({
+    title,
+    locationDuration,
+    images,
+    preview,
+    remainingDescription,
+}: DetailSectionProps) {
     const {
         dictionary: {
             common: { image3 },
             experience: {
-                title,
-                locationDuration,
-                discoverCopy,
-                remainingCopy,
                 more,
                 less,
             },
         },
     } = await getCurrentDictionary();
+
+    const displayImages = images.length > 0 ? images : [{ id: 0, url: "/Image2.png", alt: image3 }];
 
     return (
         <DetailSectionContainer>
@@ -45,14 +57,14 @@ async function DetailSection() {
                         <CarouselViewport>
                             <Carousel opts={{ loop: true, align: "start" }}>
                                 <CarouselContent>
-                                    {[1, 2, 3].map((_, key) => (
-                                        <CarouselItem as="article" key={key}>
+                                    {displayImages.map((img, key) => (
+                                        <CarouselItem as="article" key={img.id || key}>
                                             <ImageFrame>
                                                 <Image
-                                                    src="/Image2.png"
+                                                    src={img.url}
                                                     fill
                                                     objectFit="cover"
-                                                    alt={image3}
+                                                    alt={img.alt ?? image3}
                                                 />
                                             </ImageFrame>
                                         </CarouselItem>
@@ -72,8 +84,8 @@ async function DetailSection() {
                 <H1>{title}</H1>
                 <ParagraphSmall>{locationDuration}</ParagraphSmall>
                 <ExperienceDescription
-                    preview={discoverCopy}
-                    remainingDescription={remainingCopy}
+                    preview={preview}
+                    remainingDescription={remainingDescription}
                     labels={{
                         more,
                         less,
