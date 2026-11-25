@@ -209,23 +209,26 @@ export async function getExperiencePageDataBySlug(
 }
 
 export async function getSimilarExperiencesByCategory(
-  experienceId: number,
+  slug: string,
   language: Language,
   take: number = 4,
 ) {
   const currentExperience = await prisma.experience.findUnique({
-    where: { id: experienceId },
+    where: { slug },
     select: {
+      id: true,
       categories: {
         select: { id: true },
       },
     },
   });
 
-  const categoryIds = currentExperience?.categories.map((c) => c.id) ?? [];
+  if (!currentExperience) return [];
+
+  const categoryIds = currentExperience.categories.map((c) => c.id);
 
   const where: Prisma.ExperienceWhereInput = {
-    id: { not: experienceId },
+    id: { not: currentExperience.id },
     published: true,
     ...(categoryIds.length > 0
       ? { categories: { some: { id: { in: categoryIds } } } }

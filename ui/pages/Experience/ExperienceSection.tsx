@@ -14,7 +14,7 @@ import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { getSimilarExperiencesByCategory } from "@/database/repositories";
 
-async function ExperienceMoreSection({ id }: { id: number }) {
+async function ExperienceMoreSection({ slug }: { slug: string }) {
     const {
         dictionary: {
             experience: {
@@ -24,7 +24,7 @@ async function ExperienceMoreSection({ id }: { id: number }) {
         locale,
     } = await getCurrentDictionary();
 
-    const experiences = await getSimilarExperiencesByCategory(id, locale);
+    const experiences = await getSimilarExperiencesByCategory(slug, locale);
     if (!experiences.length) return null;
 
     return (
