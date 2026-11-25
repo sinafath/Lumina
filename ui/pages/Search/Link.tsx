@@ -6,7 +6,9 @@ import type { ComponentProps } from "react";
 
 const SEARCH_PARAMS_KEYS = ["a", "c", "from", "to"] as const;
 
-type LinkProps = ComponentProps<typeof NextLink>;
+type LinkProps = ComponentProps<typeof NextLink> & {
+    href: string
+};
 
 function Link({ href, children, ...props }: LinkProps) {
     const searchParams = useSearchParams();
@@ -20,18 +22,9 @@ function Link({ href, children, ...props }: LinkProps) {
             if (val) {
                 params.set(key, val);
             }
-        }
-        const query = params.toString();
-        if (query) {
-            if (typeof href === "string") {
-                updatedHref = `${href}?${query}`;
-            } else if (typeof href === "object" && href !== null) {
-                updatedHref = {
-                    ...href,
-                    query
-                };
-            }
-        }
+        } 
+        updatedHref = `${href}?${params.toString()}`;
+
     }
 
     return (
