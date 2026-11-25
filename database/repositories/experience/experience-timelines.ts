@@ -1,4 +1,4 @@
-import prisma from "../prisma/prisma";
+import prisma from "../../prisma/prisma";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
 
 type ListExperienceTimelinesArgs = Omit<Prisma.ExperienceTimelineFindManyArgs, "where"> & {

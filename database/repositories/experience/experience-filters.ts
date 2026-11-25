@@ -1,5 +1,5 @@
 
-import prisma from "../prisma/prisma";
+import prisma from "../../prisma/prisma";
 import { z } from "zod";
 import { Language, Prisma } from "@/database/generated/prisma/client";
 

@@ -12,7 +12,7 @@ async function HostForm() {
   } = await getCurrentDictionary();
 
   return (
-    <section className="host-form w-full  border border-gray-400 p-3 ">
+    <section className="host-form w-full flex flex-col border border-gray-400 p-3 ">
         <H2>{title}</H2>
         <form className="mt-4 flex flex-col gap-5">
           <div className="flex gap-5 xl:gap-2 flex-col xl:flex-row">
