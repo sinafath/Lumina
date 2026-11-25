@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CardDetails, CardImage, WrapperImage, DetailsRow, Rating } from "@/ui/components/Card";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
@@ -12,6 +11,7 @@ import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import Link from "@/ui/pages/Search/Link";
 
 async function Experience({ id, createdAt, slug }:
   { id: number; createdAt: Date; slug?: string }) {
