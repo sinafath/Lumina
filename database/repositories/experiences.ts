@@ -208,6 +208,107 @@ export async function getExperiencePageDataBySlug(
   });
 }
 
+export async function getSimilarExperiencesByCategory(
+  experienceId: number,
+  language: Language,
+  take: number = 4,
+) {
+  const currentExperience = await prisma.experience.findUnique({
+    where: { id: experienceId },
+    select: {
+      categories: {
+        select: { id: true },
+      },
+    },
+  });
+
+  const categoryIds = currentExperience?.categories.map((c) => c.id) ?? [];
+
+  const where: Prisma.ExperienceWhereInput = {
+    id: { not: experienceId },
+    published: true,
+    ...(categoryIds.length > 0
+      ? { categories: { some: { id: { in: categoryIds } } } }
+      : {}),
+  };
+
+  const experiences = await prisma.experience.findMany({
+    where,
+    take,
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    select: {
+      id: true,
+      slug: true,
+      translations: {
+        where: { language },
+        select: { title: true },
+        take: 1,
+      },
+      images: {
+        select: { url: true, alt: true },
+        take: 1,
+      },
+      location: {
+        select: {
+          translations: {
+            where: { language },
+            select: {
+              name: true,
+              city: {
+                select: {
+                  translations: {
+                    where: { language },
+                    select: { name: true },
+                    take: 1,
+                  },
+                },
+              },
+            },
+            take: 1,
+          },
+        },
+      },
+      _count: {
+        select: { reviews: true },
+      },
+      reviews: {
+        select: { rating: true },
+      },
+    },
+  });
+
+  return experiences.map((exp) => {
+    const translation = exp.translations[0];
+    const image =
+      exp.images[0]?.url ??
+      "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png";
+    const cityName =
+      exp.location?.translations[0]?.city?.translations[0]?.name ??
+      exp.location?.translations[0]?.name ??
+      "";
+    const reviewCount = exp._count.reviews;
+    const averageRating =
+      reviewCount > 0
+        ? exp.reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount
+        : null;
+
+    return {
+      id: exp.id,
+      slug: exp.slug,
+      title: translation?.title ?? "",
+      details: cityName,
+      image,
+      review:
+        reviewCount > 0
+          ? {
+              averageRating: averageRating!,
+              count: reviewCount,
+            }
+          : null,
+    };
+  });
+}
+
 export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]) {
   return prisma.experience.create({
     data,

@@ -36,7 +36,7 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
     return (
         <main className="w-full">
             <ExperienceSection>
-                <Aside className="md:mt-0">
+                <Aside className="md:mt-0 md:block">
                     <Sidebar />
                 </Aside>
                 <ExperienceArticle>

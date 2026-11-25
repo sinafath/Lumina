@@ -4,6 +4,8 @@ import { DetailsRow, Rating } from "@/ui/components/Card";
 import  { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
+import GuestInput from "@/ui/features/GuestInput/GuestInput";
+import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 
 async function SideBar() {
     const {
@@ -19,7 +21,7 @@ async function SideBar() {
 
     return (
         <FormSearchPage
-            className={"xl:flex-col border-t gap-4  bg-transparent xl:gap-5 lg:flex-col"}>
+            className={"xl:flex-col border-t gap-4 flex bg-transparent xl:gap-5 lg:flex-col"}>
             <div className="flex flex-col gap-1">
                 <h2 className="text-2xl text-white md:text-[1.75rem]">{experienceTitle}</h2>
                 <DetailsRow>
@@ -28,9 +30,9 @@ async function SideBar() {
                 </DetailsRow>
             </div>
             <Inputs>
-                {[when, guests].map((label) => (
-                    <Input key={label} placeholder={label} name={label} />
-                ))}
+                     <DatePickerRange placeholder={when} />
+                  <GuestInput   />
+
             </Inputs>
             <Button
                 hasArrowIcon

@@ -14,7 +14,7 @@ type CommentProps = {
 
 function Comment({ name, quote, date }: CommentProps) {
   return (
-    <Card>
+    <Card className="lg:mx-0 lg:border-b-0 lg:border-s-0">
       <Identity>
         <ParagraphSmall>{name}</ParagraphSmall>
       </Identity>
