@@ -182,6 +182,8 @@ export const messages = {
     },
     experience: {
       title: "Private Sunset Yacht",
+      notFoundTitle: "Experience not found",
+      notFoundDescription: "The experience you're looking for may have been removed or the link may be incorrect.",
       locationDuration: "Dubai • 4 hours",
       more: "more",
       less: "less",
@@ -402,6 +404,8 @@ export const messages = {
     },
     experience: {
       title: "گشت خصوصی با قایق تفریحی هنگام غروب",
+      notFoundTitle: "تجربه پیدا نشد",
+      notFoundDescription: "ممکن است تجربه‌ای که به‌دنبال آن هستید حذف شده باشد یا پیوند آن نادرست باشد.",
       locationDuration: "دبی • ۴ ساعت",
       more: "بیشتر",
       less: "کمتر",

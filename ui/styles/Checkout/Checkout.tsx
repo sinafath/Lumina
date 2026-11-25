@@ -8,7 +8,7 @@ function CheckoutExperience({
 }: ComponentProps<typeof ExperienceSection>) {
     return (
         <ExperienceSection
-            className={cn("xl:flex-row-reverse mb-5 xl:mb-0 pt-4", className)}
+            className={cn("xl:grid xl:grid-cols-3  mb-5 xl:mb-0 pt-4", className)}
             {...props}
         />
     );

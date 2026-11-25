@@ -1,37 +1,64 @@
-import { Input } from "@/ui/components/Input";
-import  Inputs  from "@/ui/features/Forms/Inputs"
+import Inputs from "@/ui/features/Forms/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
-import  { Button } from "@/ui/components/Buttons";
+import { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
+import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { notFound } from "next/navigation";
 
-async function SideBar() {
+async function SideBar({ slug }: { slug: string }) {
     const {
+        locale,
         dictionary: {
-            common: { when, guests },
+            common: { when },
             experience: {
-                title: experienceTitle,
                 fromPrice,
                 book,
             },
         },
     } = await getCurrentDictionary();
+    const experience = await getExperienceCardDataBySlug(slug, locale);
+    if (!experience?.translation) notFound();
+
+    const numberFormatter = new Intl.NumberFormat(locale);
+    const ratingFormatter = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+    });
+
+    const formattedPrice = experience.price
+        ? new Intl.NumberFormat(locale, {
+            style: "currency",
+            currency: experience.price.currency,
+        }).format(experience.price.amountCents / 100)
+        : null;
 
     return (
-        <FormSearchPage
+        <FormSearchPage syncOnChange
             className={"xl:flex-col border-t gap-4 flex bg-transparent xl:gap-5 lg:flex-col"}>
             <div className="flex flex-col gap-1">
-                <h2 className="text-2xl text-white md:text-[1.75rem]">{experienceTitle}</h2>
+                <h2 className="text-2xl text-white truncate">{experience.
+                    translation.title}</h2>
                 <DetailsRow>
-                    <Rating>★ 4.98 (33)</Rating>
-                    <p className="text-gray-400">{fromPrice}</p>
+                    {experience.review && (
+                        <Rating>★
+                            {`${ratingFormatter.format(
+                                experience.
+                                    review.averageRating)} (${numberFormatter.
+                                        format(experience.review.count)})`
+                            }
+                        </Rating>
+                    )}
+                    {formattedPrice && (
+                        <p className="text-gray-400">{fromPrice} {formattedPrice}</p>
+                    )}
                 </DetailsRow>
             </div>
             <Inputs>
-                     <DatePickerRange placeholder={when} />
-                  <GuestInput   />
+                <DatePickerRange placeholder={when} />
+                <GuestInput />
 
             </Inputs>
             <Button

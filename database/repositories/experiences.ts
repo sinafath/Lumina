@@ -35,13 +35,13 @@ export async function getExperienceById(id: number, language: Language) {
   });
 }
 
-export async function getExperienceCardDataById(
-  experienceId: number,
+async function getExperienceCardData(
+  where: Prisma.ExperienceWhereUniqueInput,
   language: Language,
-  currency: string ="USD",
+  currency: string = "USD",
 ) {
   const experience = await prisma.experience.findUnique({
-    where: { id: experienceId },
+    where,
     select: {
       slug: true,
       translations: {
@@ -100,6 +100,22 @@ export async function getExperienceCardDataById(
           }
         : null,
   };
+}
+
+export async function getExperienceCardDataById(
+  experienceId: number,
+  language: Language,
+  currency: string = "USD",
+) {
+  return getExperienceCardData({ id: experienceId }, language, currency);
+}
+
+export async function getExperienceCardDataBySlug(
+  slug: string,
+  language: Language,
+  currency: string = "USD",
+) {
+  return getExperienceCardData({ slug }, language, currency);
 }
 
 export async function getCityByExperienceId(

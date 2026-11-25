@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import { Suspense } from "react";
 import {
     ExperienceSection,
     Aside,
     Sidebar,
     ExperienceMoreSection,
 } from "@/ui/pages/Experience";
+import ExperienceSidebarSkeleton from "@/ui/features/Skeleton/ExperienceSidebarSkeleton";
 import "@/ui/components/Layout/Footer/footer.css";
 
 async function ExperienceLayout({
@@ -17,7 +18,9 @@ async function ExperienceLayout({
         <main className="w-full">
             <ExperienceSection>
                 <Aside className="md:mt-0 md:block">
-                    <Sidebar />
+                    <Suspense fallback={<ExperienceSidebarSkeleton />}>
+                        <Sidebar slug={slug} />
+                    </Suspense>
                 </Aside>
                 {children}
             </ExperienceSection>
