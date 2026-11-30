@@ -1,4 +1,8 @@
 import prisma from "../../prisma/prisma";
+import {
+  REPOSITORY_CACHE_TAGS,
+  revalidateRepositoryCache,
+} from "../../lib/cache-tags";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
 
 type ListExperienceTimelinesArgs = Omit<Prisma.ExperienceTimelineFindManyArgs, "where"> & {
@@ -31,13 +35,19 @@ export async function getExperienceTimelineById(id: number, language?: Language)
 }
 
 export async function createExperienceTimeline(data: Prisma.ExperienceTimelineCreateArgs["data"]) {
-  return prisma.experienceTimeline.create({ data });
+  const timeline = await prisma.experienceTimeline.create({ data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return timeline;
 }
 
 export async function updateExperienceTimeline(id: number, data: Prisma.ExperienceTimelineUpdateArgs["data"]) {
-  return prisma.experienceTimeline.update({ where: { id }, data });
+  const timeline = await prisma.experienceTimeline.update({ where: { id }, data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return timeline;
 }
 
 export async function deleteExperienceTimeline(id: number) {
-  return prisma.experienceTimeline.delete({ where: { id } });
+  const timeline = await prisma.experienceTimeline.delete({ where: { id } });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return timeline;
 }

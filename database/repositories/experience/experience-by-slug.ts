@@ -1,11 +1,15 @@
 import prisma from "../../prisma/prisma";
+import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
+import { REPOSITORY_CACHE_TAGS } from "../../lib/cache-tags";
 
 export async function getExperienceCardData(
   where: Prisma.ExperienceWhereUniqueInput,
   language: Language,
   currency: string = "USD",
 ) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
   const experience = await prisma.experience.findUnique({
     where,
     select: {
@@ -59,11 +63,11 @@ export async function getExperienceCardData(
     review:
       experience._count.reviews > 0
         ? {
-            averageRating:
-              experience.reviews.reduce((sum, r) => sum + r.rating, 0) /
-              experience._count.reviews,
-            count: experience._count.reviews,
-          }
+          averageRating:
+            experience.reviews.reduce((sum, r) => sum + r.rating, 0) /
+            experience._count.reviews,
+          count: experience._count.reviews,
+        }
         : null,
   };
 }
@@ -73,6 +77,8 @@ export async function getExperienceCardDataBySlug(
   language: Language,
   currency: string = "USD",
 ) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
   return getExperienceCardData({ slug }, language, currency);
 }
 
@@ -80,6 +86,8 @@ export async function getExperiencePageDataBySlug(
   slug: string,
   language: Language,
 ) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
   return prisma.experience.findUnique({
     where: { slug },
     select: {
@@ -97,19 +105,19 @@ export async function getExperiencePageDataBySlug(
         select: {
           translations: {
             where: { language },
+            select: {
+              name: true,
+              country: true,
+              city: {
                 select: {
-                  name: true,
-                  country: true,
-                  city: {
-                    select: {
-                      translations: {
-                        where: { language },
-                        select: { name: true },
-                        take: 1,
-                      },
-                    },
+                  translations: {
+                    where: { language },
+                    select: { name: true },
+                    take: 1,
                   },
                 },
+              },
+            },
             take: 1,
           },
         },

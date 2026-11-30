@@ -1,6 +1,15 @@
 import prisma from "../../prisma/prisma";
+import { cacheTag, revalidateTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
 import { getExperienceCardData } from "./experience-by-slug";
+import {
+  cacheById,
+  cacheExperiencesById,
+  REPOSITORY_CACHE_TAGS,
+  revalidateById,
+  revalidateExperiencesById,
+  revalidateRepositoryCache,
+} from "../../lib/cache-tags";
 export { listExperiencesFilter } from "./experience-filters";
 
 type ListExperiencesArgs = Pick<
@@ -22,8 +31,8 @@ export async function listExperiences({
     skip,
     where: language
       ? {
-          AND: [where ?? {}, { translations: { some: { language } } }],
-        }
+        AND: [where ?? {}, { translations: { some: { language } } }],
+      }
       : where,
     orderBy,
   });
@@ -41,6 +50,9 @@ export async function getExperienceCardDataById(
   language: Language,
   currency: string = "USD",
 ) {
+  "use cache";
+  cacheExperiencesById(experienceId)
+  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
   return getExperienceCardData({ id: experienceId }, language, currency);
 }
 
@@ -48,6 +60,8 @@ export async function getCityByExperienceId(
   experienceId: number,
   language: Language,
 ) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
   const experience = await prisma.experience.findUnique({
     where: { id: experienceId },
     select: {
@@ -86,6 +100,8 @@ export async function getReviewByExperienceId(
 }
 
 export async function listExperienceSlugs() {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.experiences);
   const experiences = await prisma.experience.findMany({
     where: { published: true },
     select: { slug: true },
@@ -94,18 +110,42 @@ export async function listExperienceSlugs() {
 }
 
 export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]) {
-  return prisma.experience.create({
+  const experience = await prisma.experience.create({
     data,
   });
+  const { slug} = experience
+  revalidateExperiencesById(experience.id)
+  revalidateTag(slug, "max")
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.experiences,
+    REPOSITORY_CACHE_TAGS.cities,
+  );
+  return experience;
 }
 
 export async function updateExperience(id: number, data: Prisma.ExperienceUpdateArgs["data"]) {
-  return prisma.experience.update({
+  const experience = await prisma.experience.update({
     where: { id },
     data,
   });
+  const { slug } = experience
+  revalidateExperiencesById(experience.id)
+  revalidateTag(slug, "max")
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.experiences,
+    REPOSITORY_CACHE_TAGS.cities,
+  );
+  return experience;
 }
 
 export async function deleteExperience(id: number) {
-  return prisma.experience.delete({ where: { id } });
+  const experience = await prisma.experience.delete({ where: { id } });
+  const { slug, id: idNumber } = experience
+  revalidateExperiencesById(experience.id)
+  revalidateTag(slug, "max")
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.experiences,
+    REPOSITORY_CACHE_TAGS.cities,
+  );
+  return experience;
 }

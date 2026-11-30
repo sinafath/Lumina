@@ -1,11 +1,19 @@
 import prisma from "../../prisma/prisma";
+import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
+import { REPOSITORY_CACHE_TAGS } from "../../lib/cache-tags";
 
 export async function getSimilarExperiencesByCategory(
   slug: string,
   language: Language,
   take: number = 4,
 ) {
+  "use cache";
+  cacheTag(
+    REPOSITORY_CACHE_TAGS.experiences,
+    REPOSITORY_CACHE_TAGS.categories,
+    REPOSITORY_CACHE_TAGS.cities,
+  );
   const currentExperience = await prisma.experience.findUnique({
     where: { slug },
     select: {

@@ -1,5 +1,10 @@
 import prisma from "../prisma/prisma";
+import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
+import {
+  REPOSITORY_CACHE_TAGS,
+  revalidateRepositoryCache,
+} from "../lib/cache-tags";
 
 type ListLocationsArgs = Omit<Prisma.LocationFindManyArgs, "where"> & {
   language?: Language;
@@ -31,6 +36,8 @@ export async function getLocationById(id: number, language?: Language) {
 }
 
 export async function getCities(query: string, language: Language) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.cities);
   return prisma.city.findMany({
     where: {
       translations: {
@@ -47,13 +54,28 @@ export async function getCities(query: string, language: Language) {
 }
 
 export async function createLocation(data: Prisma.LocationCreateArgs["data"]) {
-  return prisma.location.create({ data });
+  const location = await prisma.location.create({ data });
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.cities,
+    REPOSITORY_CACHE_TAGS.experiences,
+  );
+  return location;
 }
 
 export async function updateLocation(id: number, data: Prisma.LocationUpdateArgs["data"]) {
-  return prisma.location.update({ where: { id }, data });
+  const location = await prisma.location.update({ where: { id }, data });
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.cities,
+    REPOSITORY_CACHE_TAGS.experiences,
+  );
+  return location;
 }
 
 export async function deleteLocation(id: number) {
-  return prisma.location.delete({ where: { id } });
+  const location = await prisma.location.delete({ where: { id } });
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.cities,
+    REPOSITORY_CACHE_TAGS.experiences,
+  );
+  return location;
 }

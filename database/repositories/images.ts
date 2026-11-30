@@ -1,4 +1,8 @@
 import prisma from "../prisma/prisma";
+import {
+  REPOSITORY_CACHE_TAGS,
+  revalidateRepositoryCache,
+} from "../lib/cache-tags";
 import type { Prisma } from "@/database/generated/prisma/client";
 
 export async function listImages(args: Prisma.ImageFindManyArgs = {}) {
@@ -10,13 +14,19 @@ export async function getImageById(id: number) {
 }
 
 export async function createImage(data: Prisma.ImageCreateArgs["data"]) {
-  return prisma.image.create({ data });
+  const image = await prisma.image.create({ data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return image;
 }
 
 export async function updateImage(id: number, data: Prisma.ImageUpdateArgs["data"]) {
-  return prisma.image.update({ where: { id }, data });
+  const image = await prisma.image.update({ where: { id }, data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return image;
 }
 
 export async function deleteImage(id: number) {
-  return prisma.image.delete({ where: { id } });
+  const image = await prisma.image.delete({ where: { id } });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return image;
 }

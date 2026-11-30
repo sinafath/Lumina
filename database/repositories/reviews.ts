@@ -1,4 +1,8 @@
 import prisma from "../prisma/prisma";
+import {
+  REPOSITORY_CACHE_TAGS,
+  revalidateRepositoryCache,
+} from "../lib/cache-tags";
 import type { Prisma } from "@/database/generated/prisma/client";
 
 export async function listReviews(args: Prisma.ReviewFindManyArgs = {}) {
@@ -10,13 +14,19 @@ export async function getReviewById(id: number) {
 }
 
 export async function createReview(data: Prisma.ReviewCreateArgs["data"]) {
-  return prisma.review.create({ data });
+  const review = await prisma.review.create({ data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return review;
 }
 
 export async function updateReview(id: number, data: Prisma.ReviewUpdateArgs["data"]) {
-  return prisma.review.update({ where: { id }, data });
+  const review = await prisma.review.update({ where: { id }, data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return review;
 }
 
 export async function deleteReview(id: number) {
-  return prisma.review.delete({ where: { id } });
+  const review = await prisma.review.delete({ where: { id } });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return review;
 }

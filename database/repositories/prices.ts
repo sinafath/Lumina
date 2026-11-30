@@ -1,4 +1,8 @@
 import prisma from "../prisma/prisma";
+import {
+  REPOSITORY_CACHE_TAGS,
+  revalidateRepositoryCache,
+} from "../lib/cache-tags";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
 
 export async function listPrices(args: Prisma.PriceFindManyArgs = {}) {
@@ -10,13 +14,19 @@ export async function getPriceById(id: number) {
 }
 
 export async function createPrice(data: Prisma.PriceCreateArgs["data"]) {
-  return prisma.price.create({ data });
+  const price = await prisma.price.create({ data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return price;
 }
 
 export async function updatePrice(id: number, data: Prisma.PriceUpdateArgs["data"]) {
-  return prisma.price.update({ where: { id }, data });
+  const price = await prisma.price.update({ where: { id }, data });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return price;
 }
 
 export async function deletePrice(id: number) {
-  return prisma.price.delete({ where: { id } });
+  const price = await prisma.price.delete({ where: { id } });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return price;
 }

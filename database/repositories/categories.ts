@@ -1,5 +1,10 @@
 import prisma from "../prisma/prisma";
+import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
+import {
+  REPOSITORY_CACHE_TAGS,
+  revalidateRepositoryCache,
+} from "../lib/cache-tags";
 
 type ListCategoriesArgs = Omit<Prisma.CategoryFindManyArgs, "where"> & {
   language?: Language;
@@ -7,6 +12,8 @@ type ListCategoriesArgs = Omit<Prisma.CategoryFindManyArgs, "where"> & {
 };
 
 export async function listCategories({ language, where, ...args }: ListCategoriesArgs = {}) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.categories);
   return prisma.category.findMany({
     ...args,
     where: language
@@ -33,13 +40,28 @@ export async function getCategoryById(id: number, language?: Language) {
 }
 
 export async function createCategory(data: Prisma.CategoryCreateArgs["data"]) {
-  return prisma.category.create({ data });
+  const category = await prisma.category.create({ data });
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.categories,
+    REPOSITORY_CACHE_TAGS.experiences,
+  );
+  return category;
 }
 
 export async function updateCategory(id: number, data: Prisma.CategoryUpdateArgs["data"]) {
-  return prisma.category.update({ where: { id }, data });
+  const category = await prisma.category.update({ where: { id }, data });
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.categories,
+    REPOSITORY_CACHE_TAGS.experiences,
+  );
+  return category;
 }
 
 export async function deleteCategory(id: number) {
-  return prisma.category.delete({ where: { id } });
+  const category = await prisma.category.delete({ where: { id } });
+  revalidateRepositoryCache(
+    REPOSITORY_CACHE_TAGS.categories,
+    REPOSITORY_CACHE_TAGS.experiences,
+  );
+  return category;
 }
