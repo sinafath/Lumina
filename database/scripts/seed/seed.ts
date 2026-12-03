@@ -36,7 +36,6 @@ async function main() {
 
   console.log(`🚀 Seeding ${experiencesData.length} AI-generated experiences...`);
 
-  // ۱. ساخت یا دریافت Host
   const host = await prisma.user.upsert({
     where: { email: "main-host@example.com" },
     update: {},
@@ -47,7 +46,6 @@ async function main() {
     },
   });
 
-  // ساخت یا دریافت کاربران تستی برای Review
   const reviewer1 = await prisma.user.upsert({
     where: { email: "sarah.dev@example.com" },
     update: {},
@@ -80,10 +78,7 @@ async function main() {
     photography: "عکاسی",
     water: "ورزش‌های آبی",
   };
-
-  // ۲. استخراج و ایجاد/آپدیت دسته‌بندی‌های یکتا به همراه ترجمه‌ها
   const uniqueCategories = Array.from(new Set(experiencesData.map((item) => item.category)));
-
   for (const catSlug of uniqueCategories) {
     const formattedNameEn = catSlug.charAt(0).toUpperCase() + catSlug.slice(1);
     const formattedNameFa = categoryTranslationsFa[catSlug] || formattedNameEn;
@@ -102,18 +97,7 @@ async function main() {
       },
     });
   }
-
-  // ۳. ساخت یا پیدا کردن City (هماهنگ با دبی)
-  let city = await prisma.city.findFirst({
-    where: {
-      translations: {
-        some: { name: "Dubai" },
-      },
-    },
-  });
-
-  if (!city) {
-    city = await prisma.city.create({
+  let city = await prisma.city.create({
       data: {
         translations: {
           create: [
@@ -123,9 +107,7 @@ async function main() {
         },
       },
     });
-  }
 
-  // تابع کمکی برای تولید تاریخ تصادفی در ۳ ماه آینده (بین ۰ تا ۹۰ روز بعد)
   const getRandomFutureDate = (startOffsetDays = 0, maxOffsetDays = 90) => {
     const randomDays = startOffsetDays + Math.floor(Math.random() * (maxOffsetDays - startOffsetDays));
     const date = new Date();
@@ -133,7 +115,6 @@ async function main() {
     return date;
   };
 
-  // ۴. اینسرت یا آپدیت کردن تجربه‌ها همراه با اتصال دسته‌بندی، Availability تصادفی و سایر روابط
   for (let i = 0; i < experiencesData.length; i++) {
     const item = experiencesData[i];
     const generatedSlug = `${item.slug}-${i + 1}`;
@@ -152,19 +133,17 @@ async function main() {
       },
     });
 
-    // تولید چند بازه زمانی مختلف (بین ۱ تا ۳ بازه Availability تصادفی برای هر تجربه)
     const availabilitiesToCreate = [];
     const availabilityCount = Math.floor(Math.random() * 3) + 1;
     
     for (let a = 0; a < availabilityCount; a++) {
       const avStart = getRandomFutureDate(a * 30, (a + 1) * 30);
       const avEnd = new Date(avStart);
-      avEnd.setDate(avEnd.getDate() + Math.floor(Math.random() * 21) + 10); // بازه تصادفی ۱۰ تا ۳۰ روزه
-      
+      avEnd.setDate(avEnd.getDate() + Math.floor(Math.random() * 21) + 10);
       availabilitiesToCreate.push({
         startDate: avStart,
         endDate: avEnd,
-        spotCount: Math.floor(Math.random() * 15) + 5, // ظرفیت رندوم بین ۵ تا ۲۰ نفر
+        spotCount: Math.floor(Math.random() * 15) + 5, 
       });
     }
 
@@ -199,7 +178,6 @@ async function main() {
             },
           ],
         },
-        // درج بازه‌های Availability تصادفی (۱۰ تا ۳۰ روزه) در ۳ ماه آینده
         availability: {
           create: availabilitiesToCreate,
         },

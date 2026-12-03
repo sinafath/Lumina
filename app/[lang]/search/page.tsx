@@ -70,7 +70,7 @@ async function SearchPage({
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
-
+  
   if (experiences.length === 0) notFound()
 
   return (
