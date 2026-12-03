@@ -99,6 +99,82 @@ export async function getReviewByExperienceId(
   });
 }
 
+export async function getLatestExperiences(language: Language, take: number = 4) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
+  const experiences = await prisma.experience.findMany({
+    where: { published: true, translations: { some: { language } } },
+    take,
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    select: {
+      id: true,
+      slug: true,
+      translations: {
+        where: { language },
+        select: { title: true },
+        take: 1,
+      },
+      images: {
+        select: { url: true },
+        take: 1,
+      },
+      location: {
+        select: {
+          translations: {
+            where: { language },
+            select: {
+              name: true,
+              city: {
+                select: {
+                  translations: {
+                    where: { language },
+                    select: { name: true },
+                    take: 1,
+                  },
+                },
+              },
+            },
+            take: 1,
+          },
+        },
+      },
+      _count: {
+        select: { reviews: true },
+      },
+      reviews: {
+        select: { rating: true },
+      },
+    },
+  });
+
+  return experiences.map((experience) => {
+    const reviewCount = experience._count.reviews;
+    const averageRating =
+      reviewCount > 0
+        ? experience.reviews.reduce((sum, review) => sum + review.rating, 0) /
+        reviewCount
+        : null;
+    const cityName =
+      experience.location?.translations[0]?.city?.translations[0]?.name ??
+      experience.location?.translations[0]?.name ??
+      "";
+
+    return {
+      id: experience.id,
+      slug: experience.slug,
+      title: experience.translations[0]?.title ?? "",
+      details: cityName,
+      image:
+        experience.images[0]?.url ??
+        "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
+      rating:
+        averageRating !== null
+          ? `★ ${averageRating.toFixed(2)} (${reviewCount})`
+          : undefined,
+    };
+  });
+}
+
 export async function listExperienceSlugs() {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.experiences);

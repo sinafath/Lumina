@@ -1,13 +1,16 @@
 import { Main } from "@/ui/components/Layout";
 import {
-    AsSeenIn, ExperienceSection,
+    AsSeenIn, ExperienceItem, ExperienceSection,
     FeaturedExperienceSection, Hero,
     ImageHero, FormSearchPage,
     Testimonial, TravelerTrustMessage,
     TrustFeature
 } from "@/ui/pages/Home";
+import { getLatestExperiences } from "@/database/repositories";
+import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 
-function HomePage() {
+async function HomePage() {
+    const experiences = await getLatestExperiences(await getCurrentLocale());
     return (
         <Main>
             <section className="col w-full">
@@ -17,7 +20,11 @@ function HomePage() {
                 <AsSeenIn />
                 <TravelerTrustMessage />
             </section>
-            <ExperienceSection />
+            <ExperienceSection>
+                {experiences.map((experience, key) => (
+                    <ExperienceItem key={key} {...experience} />
+                ))}
+            </ExperienceSection>
             <FeaturedExperienceSection />
             <div className="w-full flex flex-col lg:flex-row gap-5">
                 <Testimonial />

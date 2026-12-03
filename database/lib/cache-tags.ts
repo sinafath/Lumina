@@ -1,6 +1,6 @@
 import { cacheTag, revalidateTag } from "next/cache";
 
-export const REPOSITORY_CACHE_TAGS = {
+ const REPOSITORY_CACHE_TAGS = {
   experiences: "experiences",
   categories: "categories",
   cities: "cities",
@@ -14,10 +14,17 @@ const revalidateExperiencesById= (id:number)=>  revalidateById(REPOSITORY_CACHE_
 type RepositoryCacheTag =
   (typeof REPOSITORY_CACHE_TAGS)[keyof typeof REPOSITORY_CACHE_TAGS];
 
- function revalidateRepositoryCache(...tags: RepositoryCacheTag[]) {
+function revalidateRepositoryCache(...tags: RepositoryCacheTag[]) {
   for (const tag of tags) {
     revalidateTag(tag, "max");
   }
 }
 
-export {cacheExperiencesById,revalidateExperiencesById,revalidateById,revalidateRepositoryCache,cacheById}
+export {
+  REPOSITORY_CACHE_TAGS,
+  cacheExperiencesById,
+  revalidateExperiencesById,
+  revalidateById,
+  revalidateRepositoryCache,
+  cacheById
+}
