@@ -1,40 +1,126 @@
 import { Language, Role, PricePeriod } from "../../generated/prisma/client";
-import experiencesData from "./experiences.json";
+import dubaiExperiences from "./dubai.json";
+import istanbulExperiences from "./istanbul.json";
+import kishExperiences from "./kish.json";
+import parisExperiences from "./paris.json";
+import tehranExperiences from "./tehran.json";
 import prisma from "../../prisma/prisma";
 
+type ExperienceSeed = (typeof dubaiExperiences)[number];
+
+const cityData: {
+  nameEn: string;
+  nameFa: string;
+  lat: number;
+  lng: number;
+  experiences: ExperienceSeed[];
+}[] = [
+  {
+    nameEn: "Dubai",
+    nameFa: "دبی",
+    lat: 25.2048,
+    lng: 55.2708,
+    experiences: dubaiExperiences,
+  },
+  {
+    nameEn: "Tehran",
+    nameFa: "تهران",
+    lat: 35.6892,
+    lng: 51.389,
+    experiences: tehranExperiences,
+  },
+  {
+    nameEn: "Istanbul",
+    nameFa: "استانبول",
+    lat: 41.0082,
+    lng: 28.9784,
+    experiences: istanbulExperiences,
+  },
+  {
+    nameEn: "Kish",
+    nameFa: "کیش",
+    lat: 26.532,
+    lng: 53.973,
+    experiences: kishExperiences,
+  },
+  {
+    nameEn: "Paris",
+    nameFa: "پاریس",
+    lat: 48.8566,
+    lng: 2.3522,
+    experiences: parisExperiences,
+  },
+];
+
 async function main() {
-  const existingRecordCounts = await Promise.all([
-    prisma.user.count(),
-    prisma.profile.count(),
-    prisma.experience.count(),
-    prisma.experienceFeature.count(),
-    prisma.experienceFeatureAssignment.count(),
-    prisma.experienceFeatureTranslation.count(),
-    prisma.experienceTimeline.count(),
-    prisma.experienceTimelineTranslation.count(),
-    prisma.image.count(),
-    prisma.location.count(),
-    prisma.city.count(),
-    prisma.cityTranslation.count(),
-    prisma.locationTranslation.count(),
-    prisma.booking.count(),
-    prisma.bookmark.count(),
-    prisma.review.count(),
-    prisma.category.count(),
-    prisma.categoryTranslation.count(),
-    prisma.tag.count(),
-    prisma.tagTranslation.count(),
-    prisma.price.count(),
-    prisma.availability.count(),
-    prisma.payment.count(),
-  ]);
+  const cityExperiences = cityData.flatMap((city, cityIndex) =>
+    city.experiences.map((item) => ({ item, cityIndex })),
+  );
+  const experiencesData = cityExperiences.map(({ item }) => item);
+  const existingRecordCounts = [
+    await prisma.user.count(),
+    await prisma.profile.count(),
+    await prisma.experience.count(),
+    await prisma.experienceFeature.count(),
+    await prisma.experienceFeatureAssignment.count(),
+    await prisma.experienceFeatureTranslation.count(),
+    await prisma.experienceTimeline.count(),
+    await prisma.experienceTimelineTranslation.count(),
+    await prisma.image.count({ where: { categoryId: null } }),
+    await prisma.location.count(),
+    await prisma.city.count(),
+    await prisma.cityTranslation.count(),
+    await prisma.locationTranslation.count(),
+    await prisma.booking.count(),
+    await prisma.bookmark.count(),
+    await prisma.review.count(),
+    await prisma.tag.count(),
+    await prisma.tagTranslation.count(),
+    await prisma.price.count(),
+    await prisma.availability.count(),
+    await prisma.payment.count(),
+  ];
 
   if (existingRecordCounts.some((count) => count > 0)) {
-    console.log("Database is not empty; skipping seed.");
-    return;
+    if (process.env.RESET_DATABASE !== "true") {
+      console.log(
+        "Database contains data; set RESET_DATABASE=true to clear all data except categories and category images before seeding.",
+      );
+      return;
+    }
+
+    console.log("Clearing all database data except categories and category images...");
+    await prisma.$transaction([
+      prisma.payment.deleteMany(),
+      prisma.booking.deleteMany(),
+      prisma.bookmark.deleteMany(),
+      prisma.review.deleteMany(),
+      prisma.availability.deleteMany(),
+      prisma.price.deleteMany(),
+      prisma.experienceFeatureAssignment.deleteMany(),
+      prisma.experienceTimelineTranslation.deleteMany(),
+      prisma.experienceTimeline.deleteMany(),
+      prisma.experienceTranslation.deleteMany(),
+      prisma.profile.deleteMany(),
+      prisma.image.updateMany({
+        where: { categoryId: { not: null }, experienceId: { not: null } },
+        data: { experienceId: null },
+      }),
+      prisma.image.deleteMany({ where: { categoryId: null } }),
+      prisma.experience.deleteMany(),
+      prisma.experienceFeatureTranslation.deleteMany(),
+      prisma.experienceFeature.deleteMany(),
+      prisma.locationTranslation.deleteMany(),
+      prisma.location.deleteMany(),
+      prisma.cityTranslation.deleteMany(),
+      prisma.city.deleteMany(),
+      prisma.tagTranslation.deleteMany(),
+      prisma.tag.deleteMany(),
+      prisma.user.deleteMany(),
+    ], { timeout: 120_000 });
   }
 
-  console.log(`🚀 Seeding ${experiencesData.length} AI-generated experiences...`);
+  console.log(`🚀 Seeding ${experiencesData.length} city experiences...`);
 
   const host = await prisma.user.upsert({
     where: { email: "main-host@example.com" },
@@ -78,7 +164,9 @@ async function main() {
     photography: "عکاسی",
     water: "ورزش‌های آبی",
   };
-  const uniqueCategories = Array.from(new Set(experiencesData.map((item) => item.category)));
+  const uniqueCategories = Array.from(
+    new Set(experiencesData.map((item) => item.category)),
+  );
   for (const catSlug of uniqueCategories) {
     const formattedNameEn = catSlug.charAt(0).toUpperCase() + catSlug.slice(1);
     const formattedNameFa = categoryTranslationsFa[catSlug] || formattedNameEn;
@@ -97,16 +185,20 @@ async function main() {
       },
     });
   }
-  let city = await prisma.city.create({
-      data: {
-        translations: {
-          create: [
-            { language: Language.en, name: "Dubai" },
-            { language: Language.fa, name: "دبی" },
-          ],
+  const cities = await Promise.all(
+    cityData.map((item) =>
+      prisma.city.create({
+        data: {
+          translations: {
+            create: [
+              { language: Language.en, name: item.nameEn },
+              { language: Language.fa, name: item.nameFa },
+            ],
+          },
         },
-      },
-    });
+      }),
+    ),
+  );
 
   const getRandomFutureDate = (startOffsetDays = 0, maxOffsetDays = 90) => {
     const randomDays = startOffsetDays + Math.floor(Math.random() * (maxOffsetDays - startOffsetDays));
@@ -115,14 +207,16 @@ async function main() {
     return date;
   };
 
-  for (let i = 0; i < experiencesData.length; i++) {
-    const item = experiencesData[i];
+  for (let i = 0; i < cityExperiences.length; i++) {
+    const { item, cityIndex } = cityExperiences[i];
     const generatedSlug = `${item.slug}-${i + 1}`;
+    const city = cities[cityIndex];
+    const cityCoordinates = cityData[cityIndex];
 
     const location = await prisma.location.create({
       data: {
-        lat: 25.2048 + (Math.random() - 0.5) * 0.1,
-        lng: 55.2708 + (Math.random() - 0.5) * 0.1,
+        lat: cityCoordinates.lat + (Math.random() - 0.5) * 0.1,
+        lng: cityCoordinates.lng + (Math.random() - 0.5) * 0.1,
         cityId: city.id,
         translations: {
           create: [
@@ -219,7 +313,7 @@ async function main() {
     });
   }
 
-  console.log(`✅ All ${experiencesData.length} experiences with random 3-month availabilities seeded successfully!`);
+  console.log(`✅ All ${experiencesData.length} city experiences with random 3-month availabilities seeded successfully!`);
 }
 
 main()

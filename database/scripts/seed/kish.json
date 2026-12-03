@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "kish-coral-reef-snorkel",
+    "enTitle": "Kish Coral Reef Snorkeling",
+    "faTitle": "اسنورکلینگ در آب‌های مرجانی کیش",
+    "enDesc": "Join a small group for a guided swim in clear Gulf waters, with time to observe the reef and learn simple ways to protect marine life.",
+    "faDesc": "در گروهی کوچک همراه راهنما در آب‌های زلال خلیج شنا کنید، از مرجان‌ها دیدن کنید و با راه‌های ساده حفاظت از آبزیان آشنا شوید.",
+    "priceCents": 16500,
+    "category": "water",
+    "timelineEn": [
+      { "time": "8:00 AM", "description": "Meet at the beach, check equipment, and review water safety." },
+      { "time": "8:30 AM", "description": "Snorkel with a guide and observe the reef from a respectful distance." },
+      { "time": "10:00 AM", "description": "Return to shore and enjoy refreshments." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۰۰", "description": "در ساحل دیدار کنید، تجهیزات را بررسی کنید و نکات ایمنی را بشنوید." },
+      { "time": "۰۸:۳۰", "description": "همراه راهنما اسنورکلینگ کنید و از فاصله مناسب مرجان‌ها را ببینید." },
+      { "time": "۱۰:۰۰", "description": "به ساحل بازگردید و نوشیدنی میل کنید." }
+    ]
+  },
+  {
+    "slug": "kish-island-cycle-sunset",
+    "enTitle": "Kish Island Sunset Cycling",
+    "faTitle": "دوچرخه‌سواری هنگام غروب در کیش",
+    "enDesc": "Cycle an easy section of Kish's coastal path with a local guide, stopping for sea views and a relaxed sunset break.",
+    "faDesc": "بخشی آسان از مسیر ساحلی کیش را با راهنمای محلی دوچرخه‌سواری کنید و برای تماشای دریا و استراحت هنگام غروب توقف کنید.",
+    "priceCents": 9000,
+    "category": "adventure",
+    "timelineEn": [
+      { "time": "5:00 PM", "description": "Meet at the cycle rental point and adjust your bike." },
+      { "time": "5:30 PM", "description": "Follow the coastal route with breaks at scenic viewpoints." },
+      { "time": "6:45 PM", "description": "Pause for sunset before returning to the starting point." }
+    ],
+    "timelineFa": [
+      { "time": "۱۷:۰۰", "description": "در محل کرایه دوچرخه دیدار کنید و دوچرخه را تنظیم کنید." },
+      { "time": "۱۷:۳۰", "description": "در مسیر ساحلی حرکت کنید و در نقاط دیدنی توقف کنید." },
+      { "time": "۱۸:۴۵", "description": "برای تماشای غروب مکث کنید و سپس به نقطه آغاز بازگردید." }
+    ]
+  },
+  {
+    "slug": "kish-pearl-diving-heritage",
+    "enTitle": "Pearl Diving Heritage of Kish",
+    "faTitle": "میراث صید مروارید در کیش",
+    "enDesc": "Hear stories of the island's seafaring past, see traditional diving tools, and learn how pearl diving shaped life along the Gulf.",
+    "faDesc": "داستان‌های دریانوردی جزیره را بشنوید، ابزارهای سنتی غواصی را ببینید و با تأثیر صید مروارید بر زندگی ساحلی خلیج آشنا شوید.",
+    "priceCents": 11500,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet your guide and view examples of traditional diving equipment." },
+      { "time": "10:30 AM", "description": "Explore the shoreline and hear accounts of pearl trading." },
+      { "time": "11:30 AM", "description": "Discuss island crafts and finish with a local refreshment." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "با راهنما دیدار کنید و نمونه‌هایی از ابزار غواصی سنتی را ببینید." },
+      { "time": "۱۰:۳۰", "description": "در ساحل قدم بزنید و داستان‌هایی از دادوستد مروارید بشنوید." },
+      { "time": "۱۱:۳۰", "description": "درباره صنایع‌دستی جزیره گفت‌وگو کنید و نوشیدنی محلی میل کنید." }
+    ]
+  },
+  {
+    "slug": "kish-coastal-kayak-paddle",
+    "enTitle": "Kish Coastal Kayak Paddle",
+    "faTitle": "قایق‌سواری کایاک در ساحل کیش",
+    "enDesc": "Paddle a sheltered section of Kish's coastline with an instructor, take breaks to enjoy the sea views, and learn basic kayak handling.",
+    "faDesc": "همراه مربی در بخشی آرام از ساحل کیش کایاک‌سواری کنید، برای تماشای دریا توقف کنید و با اصول پایه هدایت کایاک آشنا شوید.",
+    "priceCents": 14000,
+    "category": "water",
+    "timelineEn": [
+      { "time": "8:00 AM", "description": "Meet your instructor, fit a life jacket, and review paddling basics." },
+      { "time": "8:30 AM", "description": "Paddle along the sheltered coast with a guide nearby." },
+      { "time": "9:45 AM", "description": "Return to the beach and share a cool drink." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۰۰", "description": "با مربی دیدار کنید، جلیقه نجات بپوشید و اصول پارو زدن را مرور کنید." },
+      { "time": "۰۸:۳۰", "description": "همراه راهنما در امتداد ساحل آرام پارو بزنید." },
+      { "time": "۰۹:۴۵", "description": "به ساحل بازگردید و نوشیدنی خنکی میل کنید." }
+    ]
+  },
+  {
+    "slug": "kish-sunset-dhow-cruise",
+    "enTitle": "Kish Sunset Dhow Cruise",
+    "faTitle": "گشت غروب با لنج در کیش",
+    "enDesc": "Sail on a traditional-style dhow along Kish's shoreline as the sun sets, with a guide sharing stories about seafaring and island life.",
+    "faDesc": "هنگام غروب با لنجی به سبک سنتی در امتداد ساحل کیش حرکت کنید و داستان‌هایی درباره دریانوردی و زندگی جزیره بشنوید.",
+    "priceCents": 19000,
+    "category": "sailing",
+    "timelineEn": [
+      { "time": "5:30 PM", "description": "Board at the harbor and meet the crew." },
+      { "time": "6:00 PM", "description": "Cruise along the coast while the guide shares local maritime stories." },
+      { "time": "7:00 PM", "description": "Watch the changing colors of sunset before returning to port." }
+    ],
+    "timelineFa": [
+      { "time": "۱۷:۳۰", "description": "در بندر سوار شوید و با خدمه آشنا شوید." },
+      { "time": "۱۸:۰۰", "description": "در امتداد ساحل حرکت کنید و داستان‌های دریایی محلی را بشنوید." },
+      { "time": "۱۹:۰۰", "description": "تغییر رنگ آسمان هنگام غروب را تماشا کنید و به بندر بازگردید." }
+    ]
+  },
+  {
+    "slug": "kish-geological-coast-walk",
+    "enTitle": "Kish Geological Coast Walk",
+    "faTitle": "پیاده‌روی زمین‌شناسی در ساحل کیش",
+    "enDesc": "Join a nature guide to notice the island's coastal rock formations, shells, and changing shoreline while learning to leave the habitat undisturbed.",
+    "faDesc": "همراه راهنمای طبیعت به سازندهای سنگی، صدف‌ها و شکل‌های گوناگون ساحل جزیره توجه کنید و درباره حفظ زیستگاه بیاموزید.",
+    "priceCents": 9500,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "7:00 AM", "description": "Meet at the coast and receive a short introduction to the route." },
+      { "time": "7:30 AM", "description": "Walk slowly along selected shoreline features with the guide." },
+      { "time": "9:00 AM", "description": "Review observations and finish with a light refreshment." }
+    ],
+    "timelineFa": [
+      { "time": "۰۷:۰۰", "description": "در ساحل دیدار کنید و توضیح کوتاهی درباره مسیر بشنوید." },
+      { "time": "۰۷:۳۰", "description": "همراه راهنما در امتداد بخش‌های منتخب ساحل قدم بزنید." },
+      { "time": "۰۹:۰۰", "description": "مشاهدات را مرور کنید و با پذیرایی سبکی گشت را به پایان برسانید." }
+    ]
+  },
+  {
+    "slug": "kish-green-tree-complex-walk",
+    "enTitle": "Kish Green Tree Complex Walk",
+    "faTitle": "پیاده‌روی در مجموعه درخت سبز کیش",
+    "enDesc": "Explore a shaded garden area with a local guide, hearing about the island's plant life and the care taken to protect its older trees.",
+    "faDesc": "همراه راهنمای محلی در فضای باغی و سایه‌دار قدم بزنید و درباره پوشش گیاهی جزیره و مراقبت از درختان کهنسال بشنوید.",
+    "priceCents": 7000,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "8:30 AM", "description": "Meet at the garden entrance and learn about the walking route." },
+      { "time": "9:00 AM", "description": "Explore the paths and identify a few plants and shade trees." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۳۰", "description": "در ورودی باغ دیدار کنید و با مسیر پیاده‌روی آشنا شوید." },
+      { "time": "۰۹:۰۰", "description": "در مسیرها قدم بزنید و چند گیاه و درخت سایه‌دار را بشناسید." }
+    ]
+  },
+  {
+    "slug": "kish-kariz-underground-city",
+    "enTitle": "Kariz Underground City Visit",
+    "faTitle": "بازدید از شهر زیرزمینی کاریز",
+    "enDesc": "Learn how the island's historic water system worked on a guided visit through Kariz's underground passages and displays.",
+    "faDesc": "در بازدیدی راهنمایی‌شده از گذرها و بخش‌های دیدنی کاریز، با شیوه کار سامانه تاریخی آب جزیره آشنا شوید.",
+    "priceCents": 10500,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet at the entrance and hear an introduction to the qanat system." },
+      { "time": "10:30 AM", "description": "Walk through the underground route and explore its exhibits." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "در ورودی دیدار کنید و توضیحی درباره سامانه قنات بشنوید." },
+      { "time": "۱۰:۳۰", "description": "در مسیر زیرزمینی قدم بزنید و بخش‌های دیدنی را بررسی کنید." }
+    ]
+  },
+  {
+    "slug": "kish-local-seafood-cooking",
+    "enTitle": "Kish Gulf Seafood Cooking Class",
+    "faTitle": "کلاس آشپزی غذاهای دریایی خلیج در کیش",
+    "enDesc": "Prepare a simple Gulf-inspired seafood dish with a local cook, learning about ingredient choices and sharing the meal afterward.",
+    "faDesc": "با همراهی آشپزی محلی غذایی ساده با الهام از خوراک خلیج آماده کنید، با انتخاب مواد اولیه آشنا شوید و سپس غذا را میل کنید.",
+    "priceCents": 17000,
+    "category": "food",
+    "timelineEn": [
+      { "time": "11:00 AM", "description": "Meet your host and review the seafood and other ingredients." },
+      { "time": "11:30 AM", "description": "Cook together and enjoy the finished dish at the table." }
+    ],
+    "timelineFa": [
+      { "time": "۱۱:۰۰", "description": "با میزبان دیدار کنید و مواد دریایی و دیگر مواد اولیه را بررسی کنید." },
+      { "time": "۱۱:۳۰", "description": "با هم آشپزی کنید و غذای آماده‌شده را سر میز میل کنید." }
+    ]
+  },
+  {
+    "slug": "kish-glass-bottom-boat",
+    "enTitle": "Kish Glass-Bottom Boat Ride",
+    "faTitle": "گشت با قایق کف‌شیشه‌ای در کیش",
+    "enDesc": "View the shallow coastal waters from a glass-bottom boat with a guide explaining local marine habitats and responsible wildlife viewing.",
+    "faDesc": "از قایق کف‌شیشه‌ای آب‌های کم‌عمق ساحلی را ببینید و درباره زیستگاه‌های دریایی و تماشای مسئولانه آبزیان بشنوید.",
+    "priceCents": 12500,
+    "category": "water",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Board at the harbor and review basic safety guidance." },
+      { "time": "9:30 AM", "description": "Cruise over clear shallows and observe marine life from the viewing deck." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "در بندر سوار شوید و نکته‌های پایه ایمنی را بشنوید." },
+      { "time": "۰۹:۳۰", "description": "از روی آب‌های زلال عبور کنید و از بخش تماشا آبزیان را ببینید." }
+    ]
+  },
+  {
+    "slug": "kish-sunrise-beach-yoga",
+    "enTitle": "Kish Sunrise Beach Yoga",
+    "faTitle": "یوگای ساحلی هنگام طلوع در کیش",
+    "enDesc": "Start the day with a gentle, beginner-friendly yoga session on the beach, led by an instructor and adapted to the group's pace.",
+    "faDesc": "روز را با جلسه‌ای آرام و مناسب افراد تازه‌کار از یوگا در ساحل آغاز کنید؛ مربی تمرین‌ها را با توان گروه هماهنگ می‌کند.",
+    "priceCents": 8000,
+    "category": "wellness",
+    "timelineEn": [
+      { "time": "6:00 AM", "description": "Meet by the beach and find a comfortable place for your mat." },
+      { "time": "6:15 AM", "description": "Practice gentle movement and breathing as the sun rises." }
+    ],
+    "timelineFa": [
+      { "time": "۰۶:۰۰", "description": "کنار ساحل دیدار کنید و جای مناسبی برای زیرانداز پیدا کنید." },
+      { "time": "۰۶:۱۵", "description": "هم‌زمان با طلوع، حرکات آرام و تمرین تنفس انجام دهید." }
+    ]
+  },
+  {
+    "slug": "kish-coastal-stargazing",
+    "enTitle": "Kish Coastal Stargazing Evening",
+    "faTitle": "تماشای ستارگان در ساحل کیش",
+    "enDesc": "Spend an evening learning basic sky navigation from a local guide, with time to observe the stars from a quiet coastal spot.",
+    "faDesc": "عصری را با آموختن روش‌های پایه یافتن اجرام آسمانی از راهنمای محلی بگذرانید و از نقطه‌ای آرام در ساحل ستاره‌ها را تماشا کنید.",
+    "priceCents": 9500,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "8:00 PM", "description": "Meet after sunset and learn how to use a simple sky chart." },
+      { "time": "8:30 PM", "description": "Observe visible constellations and share questions with the guide." }
+    ],
+    "timelineFa": [
+      { "time": "۲۰:۰۰", "description": "پس از غروب دیدار کنید و روش استفاده از نقشه ساده آسمان را بیاموزید." },
+      { "time": "۲۰:۳۰", "description": "صورت‌های فلکی قابل مشاهده را تماشا کنید و پرسش‌هایتان را مطرح کنید." }
+    ]
+  },
+  {
+    "slug": "kish-handicraft-market-visit",
+    "enTitle": "Kish Handicraft Market Visit",
+    "faTitle": "بازدید از بازار صنایع‌دستی کیش",
+    "enDesc": "Browse local craft stalls with a guide, learn about island-made objects, and meet makers when their workshops are open.",
+    "faDesc": "همراه راهنما از غرفه‌های صنایع‌دستی دیدن کنید، با محصولات ساخته‌شده در جزیره آشنا شوید و در صورت باز بودن کارگاه‌ها با سازندگان دیدار کنید.",
+    "priceCents": 6500,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "4:00 PM", "description": "Meet near the market and get a short introduction to local crafts." },
+      { "time": "4:30 PM", "description": "Browse selected stalls and talk with local makers." }
+    ],
+    "timelineFa": [
+      { "time": "۱۶:۰۰", "description": "نزدیک بازار دیدار کنید و با صنایع‌دستی محلی آشنا شوید." },
+      { "time": "۱۶:۳۰", "description": "از غرفه‌های منتخب دیدن کنید و با سازندگان محلی گفت‌وگو کنید." }
+    ]
+  },
+  {
+    "slug": "kish-coastal-horseback-ride",
+    "enTitle": "Kish Coastal Horseback Ride",
+    "faTitle": "اسب‌سواری در مسیر ساحلی کیش",
+    "enDesc": "Take a guided ride at a calm pace along an approved coastal route, with time to learn basic horse handling before setting out.",
+    "faDesc": "در مسیری مجاز و ساحلی با سرعتی آرام و همراه راهنما اسب‌سواری کنید و پیش از حرکت با اصول پایه کار با اسب آشنا شوید.",
+    "priceCents": 18500,
+    "category": "adventure",
+    "timelineEn": [
+      { "time": "7:00 AM", "description": "Meet the stable team and receive a brief safety and riding introduction." },
+      { "time": "7:30 AM", "description": "Ride along the designated route with the guide leading the group." }
+    ],
+    "timelineFa": [
+      { "time": "۰۷:۰۰", "description": "با تیم اصطبل دیدار کنید و نکته‌های ایمنی و سواری را بشنوید." },
+      { "time": "۰۷:۳۰", "description": "همراه راهنما در مسیر تعیین‌شده حرکت کنید." }
+    ]
+  }
+]

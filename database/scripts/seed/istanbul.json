@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "istanbul-bosphorus-ferry-walk",
+    "enTitle": "Bosphorus Ferry and Old City Walk",
+    "faTitle": "گشت با کشتی در بسفر و پیاده‌روی در شهر قدیم",
+    "enDesc": "Cross the Bosphorus on a public ferry, then explore historic streets with a local guide and learn how the water shapes daily life in Istanbul.",
+    "faDesc": "با کشتی عمومی از بسفر بگذرید و سپس همراه راهنمای محلی در خیابان‌های تاریخی قدم بزنید و با نقش آب در زندگی استانبول آشنا شوید.",
+    "priceCents": 13500,
+    "category": "sightseeing",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Meet near Eminonu pier and get oriented to the ferry route." },
+      { "time": "9:30 AM", "description": "Ride across the Bosphorus and enjoy views from the deck." },
+      { "time": "10:30 AM", "description": "Walk through nearby historic lanes and finish with local tea." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "نزدیک اسکله امینونو با راهنما دیدار کنید و با مسیر کشتی آشنا شوید." },
+      { "time": "۰۹:۳۰", "description": "با کشتی از بسفر بگذرید و از عرشه چشم‌انداز را تماشا کنید." },
+      { "time": "۱۰:۳۰", "description": "در گذرهای تاریخی اطراف قدم بزنید و با چای محلی گشت را به پایان برسانید." }
+    ]
+  },
+  {
+    "slug": "istanbul-kadikoy-food-stroll",
+    "enTitle": "Kadikoy Neighborhood Food Stroll",
+    "faTitle": "گشت خوراکی در محله کادیکوی",
+    "enDesc": "Explore Kadikoy's market streets with a neighborhood guide, sampling everyday Turkish bites and hearing how local favorites are made.",
+    "faDesc": "همراه راهنمای محلی در خیابان‌های بازار کادیکوی بگردید، خوراکی‌های روزمره ترکی را بچشید و با شیوه تهیه خوراکی‌های محبوب آشنا شوید.",
+    "priceCents": 9500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "11:00 AM", "description": "Meet at the neighborhood market and learn about its seasonal stalls." },
+      { "time": "11:30 AM", "description": "Sample savory pastries, olives, and a freshly prepared local snack." },
+      { "time": "1:00 PM", "description": "Finish with tea and recommendations for independent shops." }
+    ],
+    "timelineFa": [
+      { "time": "۱۱:۰۰", "description": "در بازار محله دیدار کنید و با غرفه‌های فصلی آشنا شوید." },
+      { "time": "۱۱:۳۰", "description": "بورک، زیتون و خوراکی تازه محلی را امتحان کنید." },
+      { "time": "۱۳:۰۰", "description": "گشت را با چای و پیشنهادهایی برای فروشگاه‌های مستقل به پایان برسانید." }
+    ]
+  },
+  {
+    "slug": "istanbul-galata-photo-walk",
+    "enTitle": "Galata Streets Photography Walk",
+    "faTitle": "پیاده‌روی عکاسی در خیابان‌های گالاتا",
+    "enDesc": "Learn to frame Istanbul's layered streets, doorways, and waterfront light on a relaxed photo walk led by a local photographer.",
+    "faDesc": "در پیاده‌رویی آرام با راهنمایی عکاس محلی، قاب‌بندی خیابان‌ها، درگاه‌ها و نور ساحل استانبول را تمرین کنید.",
+    "priceCents": 10000,
+    "category": "photography",
+    "timelineEn": [
+      { "time": "4:00 PM", "description": "Meet in Galata and review simple composition tips." },
+      { "time": "4:30 PM", "description": "Photograph side streets, architectural details, and changing light." },
+      { "time": "6:00 PM", "description": "Share favorite frames and finish near the waterfront." }
+    ],
+    "timelineFa": [
+      { "time": "۱۶:۰۰", "description": "در گالاتا دیدار کنید و چند نکته ساده درباره ترکیب‌بندی بیاموزید." },
+      { "time": "۱۶:۳۰", "description": "از کوچه‌ها، جزئیات معماری و نور در حال تغییر عکس بگیرید." },
+      { "time": "۱۸:۰۰", "description": "عکس‌های محبوب خود را مرور کنید و نزدیک ساحل گشت را تمام کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-spice-market-tasting",
+    "enTitle": "Spice Market Tasting Walk",
+    "faTitle": "گشت و چشیدن خوراکی در بازار ادویه",
+    "enDesc": "Discover the aromas and everyday ingredients of Istanbul's spice market with a local guide, sampling a few small bites along the way.",
+    "faDesc": "همراه راهنمای محلی با عطرها و مواد خوراکی روزمره بازار ادویه استانبول آشنا شوید و در مسیر چند مزه کوچک را امتحان کنید.",
+    "priceCents": 10500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet outside the market and learn how to navigate its busy lanes." },
+      { "time": "10:30 AM", "description": "Explore spice stalls and sample seasonal local treats." },
+      { "time": "11:45 AM", "description": "Finish with Turkish tea and tips for shopping at the market." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "بیرون بازار دیدار کنید و با مسیرهای شلوغ آن آشنا شوید." },
+      { "time": "۱۰:۳۰", "description": "از غرفه‌های ادویه دیدن کنید و خوراکی‌های فصلی محلی را بچشید." },
+      { "time": "۱۱:۴۵", "description": "گشت را با چای ترکی و نکته‌هایی برای خرید در بازار تمام کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-princes-islands-ferry",
+    "enTitle": "Princes' Islands Ferry Escape",
+    "faTitle": "گشت با کشتی در جزایر پرنس",
+    "enDesc": "Take a public ferry to one of the Princes' Islands and explore its calm streets on foot, with time for seaside views and a local snack.",
+    "faDesc": "با کشتی عمومی به یکی از جزایر پرنس بروید و در خیابان‌های آرام آن قدم بزنید؛ برای تماشای دریا و خوردن خوراکی محلی هم وقت خواهید داشت.",
+    "priceCents": 17500,
+    "category": "sightseeing",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Meet at the ferry terminal and review the day's route." },
+      { "time": "10:00 AM", "description": "Sail to the island and walk through its historic neighborhood." },
+      { "time": "12:00 PM", "description": "Pause by the waterfront before returning to the ferry." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "در پایانه کشتی دیدار کنید و با مسیر روز آشنا شوید." },
+      { "time": "۱۰:۰۰", "description": "به جزیره بروید و در محله تاریخی آن قدم بزنید." },
+      { "time": "۱۲:۰۰", "description": "کنار ساحل استراحت کنید و سپس برای بازگشت به کشتی بروید." }
+    ]
+  },
+  {
+    "slug": "istanbul-turkish-coffee-workshop",
+    "enTitle": "Turkish Coffee Brewing Workshop",
+    "faTitle": "کارگاه دم‌آوری قهوه ترکی",
+    "enDesc": "Learn the steps behind Turkish coffee in a neighborhood café, try preparing a cup, and hear about the rituals that accompany serving it.",
+    "faDesc": "در کافه‌ای محلی با مراحل تهیه قهوه ترکی آشنا شوید، دم‌آوری یک فنجان را تمرین کنید و درباره رسم‌های پذیرایی آن بشنوید.",
+    "priceCents": 8000,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "2:00 PM", "description": "Meet the barista and compare coffee grounds and brewing pots." },
+      { "time": "2:30 PM", "description": "Prepare a cup over gentle heat and learn how to serve it." },
+      { "time": "3:15 PM", "description": "Taste the coffee with a small sweet and discuss local customs." }
+    ],
+    "timelineFa": [
+      { "time": "۱۴:۰۰", "description": "با باریستا دیدار کنید و قهوه آسیاب‌شده و جذوه‌ها را ببینید." },
+      { "time": "۱۴:۳۰", "description": "قهوه را روی حرارت ملایم آماده کنید و روش سرو آن را بیاموزید." },
+      { "time": "۱۵:۱۵", "description": "قهوه را همراه شیرینی کوچکی بچشید و درباره رسم‌های محلی گفت‌وگو کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-basilica-cistern-visit",
+    "enTitle": "Basilica Cistern History Visit",
+    "faTitle": "بازدید تاریخی از آب‌انبار باسیلیکا",
+    "enDesc": "Explore the underground cistern with a guide, learning how its columns, water system, and changing uses fit into Istanbul's history.",
+    "faDesc": "همراه راهنما از آب‌انبار زیرزمینی دیدن کنید و درباره ستون‌ها، سامانه آب و کاربردهای تاریخی آن در استانبول بشنوید.",
+    "priceCents": 14500,
+    "category": "sightseeing",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet outside the entrance and get an overview of the visit." },
+      { "time": "10:30 AM", "description": "Walk through the cistern and discuss its engineering and stories." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "بیرون ورودی دیدار کنید و با برنامه بازدید آشنا شوید." },
+      { "time": "۱۰:۳۰", "description": "در آب‌انبار قدم بزنید و درباره مهندسی و داستان‌های آن گفت‌وگو کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-turkish-breakfast-table",
+    "enTitle": "Traditional Turkish Breakfast Table",
+    "faTitle": "صبحانه سنتی ترکی",
+    "enDesc": "Share a relaxed Turkish breakfast with a local host, discover the balance of savory and sweet dishes, and learn a few serving customs.",
+    "faDesc": "همراه میزبان محلی صبحانه‌ای ترکی میل کنید، با ترکیب خوراکی‌های شور و شیرین آشنا شوید و چند رسم پذیرایی را بیاموزید.",
+    "priceCents": 12000,
+    "category": "food",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Meet your host and hear about the dishes on the breakfast table." },
+      { "time": "9:30 AM", "description": "Taste the spread together and learn how locals enjoy the meal." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "با میزبان دیدار کنید و درباره خوراکی‌های سفره صبحانه بشنوید." },
+      { "time": "۰۹:۳۰", "description": "خوراکی‌ها را با هم بچشید و با شیوه صرف صبحانه آشنا شوید." }
+    ]
+  },
+  {
+    "slug": "istanbul-balat-streets-photo-walk",
+    "enTitle": "Balat Colorful Streets Photo Walk",
+    "faTitle": "پیاده‌روی عکاسی در خیابان‌های رنگارنگ بالات",
+    "enDesc": "Photograph Balat's changing streets and storefronts with a local photographer, focusing on respectful portraits and architectural details.",
+    "faDesc": "همراه عکاس محلی از خیابان‌ها و مغازه‌های بالات عکس بگیرید و بر ثبت محترمانه چهره‌ها و جزئیات معماری تمرکز کنید.",
+    "priceCents": 10500,
+    "category": "photography",
+    "timelineEn": [
+      { "time": "3:30 PM", "description": "Meet in Balat and review practical street photography tips." },
+      { "time": "4:00 PM", "description": "Explore the neighborhood and practice framing its colors and details." }
+    ],
+    "timelineFa": [
+      { "time": "۱۵:۳۰", "description": "در بالات دیدار کنید و نکته‌های عکاسی خیابانی را مرور کنید." },
+      { "time": "۱۶:۰۰", "description": "در محله بگردید و قاب‌بندی رنگ‌ها و جزئیات را تمرین کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-hammam-architecture",
+    "enTitle": "Historic Hammam Architecture Walk",
+    "faTitle": "پیاده‌روی و آشنایی با معماری حمام تاریخی",
+    "enDesc": "Learn about the social role and architecture of Istanbul's historic hammams on a guided exterior visit through a central neighborhood.",
+    "faDesc": "در گشتی راهنمایی‌شده در محله‌ای مرکزی، با نقش اجتماعی و معماری حمام‌های تاریخی استانبول آشنا شوید.",
+    "priceCents": 9000,
+    "category": "wellness",
+    "timelineEn": [
+      { "time": "11:00 AM", "description": "Meet your guide and learn the basic layout of a traditional hammam." },
+      { "time": "11:30 AM", "description": "Visit selected historic exteriors and discuss their neighborhood context." }
+    ],
+    "timelineFa": [
+      { "time": "۱۱:۰۰", "description": "با راهنما دیدار کنید و با بخش‌های اصلی یک حمام سنتی آشنا شوید." },
+      { "time": "۱۱:۳۰", "description": "از نمای بیرونی چند حمام تاریخی دیدن کنید و درباره محله آن‌ها بشنوید." }
+    ]
+  },
+  {
+    "slug": "istanbul-bosphorus-sunset-sail",
+    "enTitle": "Bosphorus Sunset Sailing",
+    "faTitle": "قایق‌سواری هنگام غروب در بسفر",
+    "enDesc": "Take a small-group boat ride along the Bosphorus as evening light settles over the city, with a guide pointing out waterfront landmarks.",
+    "faDesc": "در گروهی کوچک هنگام غروب در بسفر قایق‌سواری کنید و با راهنما دیدنی‌های کنار آب را بشناسید.",
+    "priceCents": 21000,
+    "category": "sailing",
+    "timelineEn": [
+      { "time": "5:00 PM", "description": "Board at the waterfront and meet the crew and guide." },
+      { "time": "5:30 PM", "description": "Sail along the strait and watch the changing city light." }
+    ],
+    "timelineFa": [
+      { "time": "۱۷:۰۰", "description": "در ساحل سوار شوید و با خدمه و راهنما آشنا شوید." },
+      { "time": "۱۷:۳۰", "description": "در امتداد تنگه حرکت کنید و تغییر نور شهر را تماشا کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-kadikoy-street-art",
+    "enTitle": "Kadikoy Street Art and Studios",
+    "faTitle": "هنر خیابانی و کارگاه‌های کادیکوی",
+    "enDesc": "Explore public murals and independent creative spaces in Kadikoy with a local arts guide, discussing how the neighborhood supports new work.",
+    "faDesc": "همراه راهنمای هنر محلی از نقاشی‌های دیواری و فضاهای خلاق مستقل کادیکوی دیدن کنید و درباره فعالیت هنری محله گفت‌وگو کنید.",
+    "priceCents": 11500,
+    "category": "art",
+    "timelineEn": [
+      { "time": "2:00 PM", "description": "Meet near the neighborhood center and hear a short introduction." },
+      { "time": "2:30 PM", "description": "Visit public artworks and selected independent creative spaces." }
+    ],
+    "timelineFa": [
+      { "time": "۱۴:۰۰", "description": "نزدیک مرکز محله دیدار کنید و توضیح کوتاهی بشنوید." },
+      { "time": "۱۴:۳۰", "description": "از آثار عمومی و چند فضای خلاق مستقل دیدن کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-waterfront-cycling",
+    "enTitle": "Istanbul Waterfront Cycling Route",
+    "faTitle": "مسیر دوچرخه‌سواری در ساحل استانبول",
+    "enDesc": "Cycle an easy waterfront route with a local leader, taking breaks to enjoy views and learn how the shoreline connects nearby neighborhoods.",
+    "faDesc": "همراه راهنمای محلی در مسیری آسان کنار آب دوچرخه‌سواری کنید و برای تماشای چشم‌انداز و شناخت محله‌های ساحلی توقف کنید.",
+    "priceCents": 13000,
+    "category": "adventure",
+    "timelineEn": [
+      { "time": "8:30 AM", "description": "Meet at the bike point and adjust equipment for the route." },
+      { "time": "9:00 AM", "description": "Ride at a comfortable pace with short scenic stops along the water." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۳۰", "description": "در محل دوچرخه دیدار کنید و تجهیزات را برای مسیر تنظیم کنید." },
+      { "time": "۰۹:۰۰", "description": "با سرعتی مناسب در کنار آب حرکت کنید و در نقاط دیدنی توقف کنید." }
+    ]
+  },
+  {
+    "slug": "istanbul-historic-courtyard-walk",
+    "enTitle": "Historic Courtyard and Fountain Walk",
+    "faTitle": "پیاده‌روی در حیاط‌ها و آب‌نماهای تاریخی",
+    "enDesc": "Follow a compact walking route through historic courtyards and fountains, learning how public spaces have served Istanbul residents over time.",
+    "faDesc": "در مسیری پیاده از حیاط‌ها و آب‌نماهای تاریخی دیدن کنید و درباره نقش فضاهای عمومی در زندگی مردم استانبول بشنوید.",
+    "priceCents": 9500,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet in the old city and get an introduction to the route." },
+      { "time": "10:30 AM", "description": "Visit selected courtyards and fountains and discuss their uses." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "در شهر قدیم دیدار کنید و با مسیر گشت آشنا شوید." },
+      { "time": "۱۰:۳۰", "description": "از حیاط‌ها و آب‌نماهای منتخب دیدن کنید و درباره کاربرد آن‌ها بشنوید." }
+    ]
+  }
+]

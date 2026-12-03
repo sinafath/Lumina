@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "tehran-tajrish-market-breakfast",
+    "enTitle": "Tajrish Market Breakfast Walk",
+    "faTitle": "پیاده‌روی و صبحانه در بازار تجریش",
+    "enDesc": "Start the morning among the lively lanes of Tajrish Bazaar, sample seasonal produce, and share a traditional Iranian breakfast with a local host.",
+    "faDesc": "صبح را در گذرهای پرجنب‌وجوش بازار تجریش آغاز کنید، محصولات فصلی را بچشید و با همراهی میزبان محلی صبحانه‌ای سنتی میل کنید.",
+    "priceCents": 8500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "8:30 AM", "description": "Meet your host at Tajrish Square and explore the market entrance." },
+      { "time": "9:00 AM", "description": "Taste fresh bread, cheese, herbs, and seasonal market snacks." },
+      { "time": "10:00 AM", "description": "Sit down for breakfast and hear stories about neighborhood food traditions." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۳۰", "description": "در میدان تجریش با میزبان خود دیدار کنید و وارد بازار شوید." },
+      { "time": "۰۹:۰۰", "description": "نان تازه، پنیر، سبزی و خوراکی‌های فصلی بازار را بچشید." },
+      { "time": "۱۰:۰۰", "description": "صبحانه میل کنید و درباره خوراک و رسم‌های محله بشنوید." }
+    ]
+  },
+  {
+    "slug": "tehran-darband-foothill-hike",
+    "enTitle": "Darband Foothill Hike",
+    "faTitle": "پیاده‌روی در دامنه‌های دربند",
+    "enDesc": "Follow a local guide along a gentle mountain path above northern Tehran, pausing for tea and wide views of the city.",
+    "faDesc": "همراه راهنمای محلی در مسیری آرام در دامنه کوه‌های شمال تهران قدم بزنید و برای نوشیدن چای و تماشای چشم‌انداز شهر توقف کنید.",
+    "priceCents": 14500,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "7:30 AM", "description": "Meet near the Darband trail entrance and check your walking gear." },
+      { "time": "8:00 AM", "description": "Climb at a relaxed pace with breaks for mountain views." },
+      { "time": "10:00 AM", "description": "Enjoy tea at a hillside stop before returning downhill." }
+    ],
+    "timelineFa": [
+      { "time": "۰۷:۳۰", "description": "نزدیک ورودی مسیر دربند با راهنما دیدار کنید و وسایل پیاده‌روی را بررسی کنید." },
+      { "time": "۰۸:۰۰", "description": "با سرعتی آرام بالا بروید و برای تماشای کوه و شهر توقف کنید." },
+      { "time": "۱۰:۰۰", "description": "در استراحتگاهی در دامنه چای بنوشید و سپس بازگردید." }
+    ]
+  },
+  {
+    "slug": "tehran-art-and-calligraphy",
+    "enTitle": "Persian Art and Calligraphy Studio",
+    "faTitle": "کارگاه هنر و خوشنویسی ایرانی",
+    "enDesc": "Visit a small Tehran studio to learn about Persian calligraphy, see traditional materials, and create a simple keepsake with an artist.",
+    "faDesc": "به کارگاهی کوچک در تهران بروید، با خوشنویسی فارسی و ابزارهای سنتی آشنا شوید و با راهنمایی هنرمند یادگاری ساده‌ای بسازید.",
+    "priceCents": 12000,
+    "category": "art",
+    "timelineEn": [
+      { "time": "2:00 PM", "description": "Meet the artist and see examples of different Persian scripts." },
+      { "time": "2:30 PM", "description": "Practice basic strokes using pen, ink, and paper." },
+      { "time": "3:30 PM", "description": "Finish a small piece to take home and talk about the craft." }
+    ],
+    "timelineFa": [
+      { "time": "۱۴:۰۰", "description": "با هنرمند دیدار کنید و نمونه‌هایی از خط‌های فارسی را ببینید." },
+      { "time": "۱۴:۳۰", "description": "حرکت‌های پایه را با قلم، مرکب و کاغذ تمرین کنید." },
+      { "time": "۱۵:۳۰", "description": "اثر کوچکی برای یادگاری آماده کنید و درباره این هنر گفت‌وگو کنید." }
+    ]
+  },
+  {
+    "slug": "tehran-national-museum-visit",
+    "enTitle": "National Museum of Iran Highlights",
+    "faTitle": "دیدار از بخش‌های برجسته موزه ملی ایران",
+    "enDesc": "Explore selected galleries with a local guide and follow a concise introduction to the objects and eras represented in Iran's national collection.",
+    "faDesc": "همراه راهنمای محلی از چند گالری منتخب دیدن کنید و با توضیحی کوتاه درباره آثار و دوره‌های تاریخی مجموعه ملی ایران آشنا شوید.",
+    "priceCents": 11000,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet at the museum entrance and get an overview of the visit." },
+      { "time": "10:30 AM", "description": "Explore selected collections and discuss their historical context." },
+      { "time": "12:00 PM", "description": "Finish with time for questions and suggestions for nearby museums." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "در ورودی موزه دیدار کنید و با برنامه بازدید آشنا شوید." },
+      { "time": "۱۰:۳۰", "description": "از مجموعه‌های منتخب دیدن کنید و درباره زمینه تاریخی آن‌ها گفت‌وگو کنید." },
+      { "time": "۱۲:۰۰", "description": "با فرصت پرسش و پیشنهادهایی برای موزه‌های نزدیک بازدید را تمام کنید." }
+    ]
+  },
+  {
+    "slug": "tehran-sa-adabad-gardens",
+    "enTitle": "Saadabad Palace Gardens Walk",
+    "faTitle": "پیاده‌روی در باغ‌های سعدآباد",
+    "enDesc": "Walk shaded paths through the Saadabad complex with a guide, learning about its architecture, gardens, and changing role in Tehran's history.",
+    "faDesc": "همراه راهنما در مسیرهای سایه‌دار مجموعه سعدآباد قدم بزنید و درباره معماری، باغ‌ها و نقش تاریخی این مجموعه در تهران بشنوید.",
+    "priceCents": 13500,
+    "category": "sightseeing",
+    "timelineEn": [
+      { "time": "9:00 AM", "description": "Meet at the main entrance and plan a relaxed route through the grounds." },
+      { "time": "9:30 AM", "description": "Visit selected outdoor landmarks and hear stories about the complex." },
+      { "time": "11:00 AM", "description": "Pause in the gardens and get tips for exploring the museums independently." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۰۰", "description": "در ورودی اصلی دیدار کنید و مسیر آرامی برای گشت انتخاب کنید." },
+      { "time": "۰۹:۳۰", "description": "از بخش‌های بیرونی منتخب دیدن کنید و داستان‌های مجموعه را بشنوید." },
+      { "time": "۱۱:۰۰", "description": "در باغ استراحت کنید و برای بازدید مستقل از موزه‌ها راهنمایی بگیرید." }
+    ]
+  },
+  {
+    "slug": "tehran-persian-tea-tasting",
+    "enTitle": "Persian Tea and Sweets Tasting",
+    "faTitle": "چشیدن چای و شیرینی‌های ایرانی",
+    "enDesc": "Join a small tasting hosted by a tea enthusiast, compare regional tea styles, and sample traditional sweets in a relaxed Tehran setting.",
+    "faDesc": "در دورهمی کوچکی با میزبانی علاقه‌مند به چای، شیوه‌های مختلف دم‌کردن چای را مقایسه کنید و شیرینی‌های سنتی را بچشید.",
+    "priceCents": 7500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "4:00 PM", "description": "Meet your host and learn how tea is prepared for the tasting." },
+      { "time": "4:30 PM", "description": "Taste several teas alongside a selection of traditional sweets." },
+      { "time": "5:30 PM", "description": "Share favorites and learn a few serving customs." }
+    ],
+    "timelineFa": [
+      { "time": "۱۶:۰۰", "description": "با میزبان دیدار کنید و با روش آماده‌سازی چای آشنا شوید." },
+      { "time": "۱۶:۳۰", "description": "چند نوع چای را همراه با شیرینی‌های سنتی بچشید." },
+      { "time": "۱۷:۳۰", "description": "درباره انتخاب‌های محبوب و رسم‌های پذیرایی گفت‌وگو کنید." }
+    ]
+  },
+  {
+    "slug": "tehran-golestan-palace-courtyard",
+    "enTitle": "Golestan Palace Courtyard Stories",
+    "faTitle": "داستان‌های حیاط کاخ گلستان",
+    "enDesc": "Explore the palace courtyards with a local guide and learn how Qajar-era design, gardens, and public spaces shaped this historic complex.",
+    "faDesc": "همراه راهنمای محلی در حیاط‌های کاخ قدم بزنید و با تأثیر معماری قاجاری، باغ‌ها و فضاهای عمومی بر این مجموعه تاریخی آشنا شوید.",
+    "priceCents": 12500,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "9:30 AM", "description": "Meet near the entrance and get an introduction to the palace grounds." },
+      { "time": "10:00 AM", "description": "Explore selected courtyards and discuss their design and history." }
+    ],
+    "timelineFa": [
+      { "time": "۰۹:۳۰", "description": "نزدیک ورودی دیدار کنید و با محوطه کاخ آشنا شوید." },
+      { "time": "۱۰:۰۰", "description": "از حیاط‌های منتخب دیدن کنید و درباره طراحی و تاریخ آن‌ها گفت‌وگو کنید." }
+    ]
+  },
+  {
+    "slug": "tehran-grand-bazaar-craft-lanes",
+    "enTitle": "Grand Bazaar Craft Lanes",
+    "faTitle": "گذرهای صنایع‌دستی بازار بزرگ",
+    "enDesc": "Navigate a quieter route through Tehran's Grand Bazaar, meeting local shopkeepers and learning about traditional crafts and trade.",
+    "faDesc": "در مسیری آرام‌تر از بازار بزرگ تهران بگذرید، با فروشندگان محلی آشنا شوید و درباره صنایع‌دستی و دادوستد سنتی بشنوید.",
+    "priceCents": 9000,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "10:00 AM", "description": "Meet at a market entrance and review the walking route." },
+      { "time": "10:30 AM", "description": "Visit craft lanes and hear how selected goods are made and sold." }
+    ],
+    "timelineFa": [
+      { "time": "۱۰:۰۰", "description": "در یکی از ورودی‌های بازار دیدار کنید و مسیر را مرور کنید." },
+      { "time": "۱۰:۳۰", "description": "از گذرهای صنایع‌دستی دیدن کنید و درباره ساخت و فروش کالاها بشنوید." }
+    ]
+  },
+  {
+    "slug": "tehran-tochal-mountain-view",
+    "enTitle": "Tochal Mountain View Outing",
+    "faTitle": "گشت و تماشای کوهستان در توچال",
+    "enDesc": "Take a scenic outing toward Tochal with a local host, enjoying mountain air and panoramic views while choosing a comfortable walking pace.",
+    "faDesc": "همراه میزبان محلی به سوی توچال بروید، از هوای کوهستان و چشم‌اندازهای گسترده لذت ببرید و با سرعتی مناسب قدم بزنید.",
+    "priceCents": 17500,
+    "category": "nature",
+    "timelineEn": [
+      { "time": "8:00 AM", "description": "Meet at the trail area and check the day's weather and route." },
+      { "time": "8:30 AM", "description": "Walk to scenic viewpoints with breaks for photos and rest." }
+    ],
+    "timelineFa": [
+      { "time": "۰۸:۰۰", "description": "در محدوده مسیر دیدار کنید و وضعیت هوا و مسیر را بررسی کنید." },
+      { "time": "۰۸:۳۰", "description": "با توقف‌هایی برای استراحت و عکاسی به نقاط دیدنی بروید." }
+    ]
+  },
+  {
+    "slug": "tehran-tabiat-bridge-evening",
+    "enTitle": "Tabiat Bridge Evening Walk",
+    "faTitle": "پیاده‌روی عصرگاهی در پل طبیعت",
+    "enDesc": "Walk across Tabiat Bridge at a relaxed pace, hear how the surrounding parks connect, and enjoy the city as evening lights come on.",
+    "faDesc": "با آرامش از پل طبیعت بگذرید، درباره پیوند پارک‌های اطراف بشنوید و روشن شدن چراغ‌های شهر را تماشا کنید.",
+    "priceCents": 6500,
+    "category": "sightseeing",
+    "timelineEn": [
+      { "time": "5:30 PM", "description": "Meet at the park entrance and start with a short introduction." },
+      { "time": "6:00 PM", "description": "Cross the bridge, pause at viewpoints, and finish in the neighboring park." }
+    ],
+    "timelineFa": [
+      { "time": "۱۷:۳۰", "description": "در ورودی پارک دیدار کنید و با معرفی کوتاهی آغاز کنید." },
+      { "time": "۱۸:۰۰", "description": "از پل بگذرید، در نقاط دیدنی مکث کنید و در پارک مجاور گشت را تمام کنید." }
+    ]
+  },
+  {
+    "slug": "tehran-home-cooking-workshop",
+    "enTitle": "Tehran Home Cooking Workshop",
+    "faTitle": "کارگاه آشپزی خانگی در تهران",
+    "enDesc": "Prepare a seasonal Persian dish with a local home cook, learn about its ingredients, and share the meal in a welcoming kitchen.",
+    "faDesc": "با همراهی آشپزی محلی غذایی فصلی ایرانی آماده کنید، با مواد اولیه آن آشنا شوید و در آشپزخانه‌ای صمیمی غذا را میل کنید.",
+    "priceCents": 15500,
+    "category": "food",
+    "timelineEn": [
+      { "time": "11:00 AM", "description": "Meet your host and explore the ingredients for the day's recipe." },
+      { "time": "11:30 AM", "description": "Cook together, then sit down to share the finished meal." }
+    ],
+    "timelineFa": [
+      { "time": "۱۱:۰۰", "description": "با میزبان دیدار کنید و مواد اولیه دستور روز را ببینید." },
+      { "time": "۱۱:۳۰", "description": "با هم آشپزی کنید و سپس غذای آماده‌شده را میل کنید." }
+    ]
+  },
+  {
+    "slug": "tehran-carpet-weaving-introduction",
+    "enTitle": "Persian Carpet Weaving Introduction",
+    "faTitle": "آشنایی با بافت قالی ایرانی",
+    "enDesc": "Visit a small workshop to see the tools and patterns used in Persian carpet weaving, and try a few basic knots with an artisan.",
+    "faDesc": "به کارگاهی کوچک بروید و ابزارها و نقش‌های قالی‌بافی ایرانی را ببینید؛ سپس با راهنمایی هنرمند چند گره پایه را تمرین کنید.",
+    "priceCents": 13000,
+    "category": "art",
+    "timelineEn": [
+      { "time": "2:00 PM", "description": "Meet the artisan and learn how a carpet pattern is planned." },
+      { "time": "2:30 PM", "description": "Try basic weaving knots and see the workshop's current work." }
+    ],
+    "timelineFa": [
+      { "time": "۱۴:۰۰", "description": "با هنرمند دیدار کنید و با روش طراحی نقش قالی آشنا شوید." },
+      { "time": "۱۴:۳۰", "description": "گره‌های پایه را تمرین کنید و کارهای در حال بافت را ببینید." }
+    ]
+  },
+  {
+    "slug": "tehran-modern-architecture-photo-walk",
+    "enTitle": "Tehran Modern Architecture Photo Walk",
+    "faTitle": "پیاده‌روی عکاسی از معماری معاصر تهران",
+    "enDesc": "Notice the details of contemporary facades and public spaces on a guided photo walk, with practical tips for framing city scenes.",
+    "faDesc": "در پیاده‌رویی عکاسی با جزئیات نماهای معاصر و فضاهای عمومی آشنا شوید و نکته‌های کاربردی برای قاب‌بندی منظره‌های شهری بیاموزید.",
+    "priceCents": 9500,
+    "category": "photography",
+    "timelineEn": [
+      { "time": "4:00 PM", "description": "Meet in a central neighborhood and review simple photo techniques." },
+      { "time": "4:30 PM", "description": "Photograph architectural details and compare different viewpoints." }
+    ],
+    "timelineFa": [
+      { "time": "۱۶:۰۰", "description": "در محله‌ای مرکزی دیدار کنید و چند روش ساده عکاسی را مرور کنید." },
+      { "time": "۱۶:۳۰", "description": "از جزئیات معماری عکس بگیرید و زاویه‌های مختلف را مقایسه کنید." }
+    ]
+  },
+  {
+    "slug": "tehran-live-music-culture-evening",
+    "enTitle": "Persian Music and Instruments Evening",
+    "faTitle": "عصر موسیقی و سازهای ایرانی",
+    "enDesc": "Spend an evening learning about Persian musical instruments and listening to a short live demonstration in an intimate cultural setting.",
+    "faDesc": "عصری را به آشنایی با سازهای موسیقی ایرانی و شنیدن اجرای کوتاهی زنده در فضایی فرهنگی و صمیمی اختصاص دهید.",
+    "priceCents": 14000,
+    "category": "culture",
+    "timelineEn": [
+      { "time": "6:00 PM", "description": "Meet the host and see a selection of traditional instruments." },
+      { "time": "6:30 PM", "description": "Listen to a short demonstration and learn about its musical forms." }
+    ],
+    "timelineFa": [
+      { "time": "۱۸:۰۰", "description": "با میزبان دیدار کنید و چند ساز سنتی را ببینید." },
+      { "time": "۱۸:۳۰", "description": "به اجرای کوتاهی گوش دهید و با قالب‌های موسیقی آشنا شوید." }
+    ]
+  }
+]
