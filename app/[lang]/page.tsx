@@ -1,16 +1,18 @@
 import { Main } from "@/ui/components/Layout";
 import {
     AsSeenIn, ExperienceItem, ExperienceSection,
-    FeaturedExperienceSection, Hero,
+    FeaturedCategoryItem, FeaturedCategorySection, Hero,
     ImageHero, FormSearchPage,
     Testimonial, TravelerTrustMessage,
     TrustFeature
 } from "@/ui/pages/Home";
-import { getLatestExperiences } from "@/database/repositories";
+import { getFeaturedCategories, getLatestExperiences } from "@/database/repositories";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 
 async function HomePage() {
-    const experiences = await getLatestExperiences(await getCurrentLocale());
+    const locale = await getCurrentLocale();
+    const experiences = await getLatestExperiences(locale);
+    const featuredCategories = await getFeaturedCategories(locale);
     return (
         <Main>
             <section className="col w-full">
@@ -25,7 +27,11 @@ async function HomePage() {
                     <ExperienceItem key={key} {...experience} />
                 ))}
             </ExperienceSection>
-            <FeaturedExperienceSection />
+            <FeaturedCategorySection>
+                {featuredCategories.map((category) => (
+                    <FeaturedCategoryItem key={category.id} {...category} />
+                ))}
+            </FeaturedCategorySection>
             <div className="w-full flex flex-col lg:flex-row gap-5">
                 <Testimonial />
                 <TrustFeature />

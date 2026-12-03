@@ -17,7 +17,11 @@ const rules = JSON.parse(
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-
+ experimental: {
+    serverActions: {
+      bodySizeLimit: '20mb',
+    },
+  },
   images: {
     remotePatterns: [
       new URL(`${process.env.NEXT_PUBLIC_STORAGE_CDN_URL}/**`),

@@ -27,6 +27,41 @@ export async function listCategories({ language, where, ...args }: ListCategorie
   });
 }
 
+export async function getFeaturedCategories(language: Language, take: number = 4) {
+  "use cache";
+  cacheTag(REPOSITORY_CACHE_TAGS.categories);
+  const categories = await prisma.category.findMany({
+    where: {
+      translations: { some: { language } },
+      experiences: { some: { published: true } },
+    },
+    take,
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      slug: true,
+      translations: {
+        where: { language },
+        select: { name: true },
+        take: 1,
+      },
+      images: {
+        select: { url: true },
+        take: 1,
+      },
+    },
+  });
+
+  return categories.map((category) => ({
+    id: category.id,
+    slug: category.slug,
+    title: category.translations[0]?.name ?? "",
+    image:
+      category.images[0]?.url ??
+      "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
+  }));
+}
+
 export async function getCategoryById(id: number, language?: Language) {
   return prisma.category.findUnique({
     where: {

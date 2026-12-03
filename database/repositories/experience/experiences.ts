@@ -52,7 +52,6 @@ export async function getExperienceCardDataById(
 ) {
   "use cache";
   cacheExperiencesById(experienceId)
-  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
   return getExperienceCardData({ id: experienceId }, language, currency);
 }
 

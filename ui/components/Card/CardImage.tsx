@@ -1,7 +1,7 @@
 import { cn } from "@/ui/lib/utils";
-import Image from "next/image";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { hasChildren } from "@/ui/lib/type";
+import Image from "../Image/Image";
 
 type CardImageProps = {
   src: string;
@@ -14,7 +14,6 @@ type WrapperImage = hasChildren & {
 }
 async function CardImage({ src, alt, className }: CardImageProps) {
   const { dictionary } = await getCurrentDictionary();
-  
   return (
       <Image
         src={src}
