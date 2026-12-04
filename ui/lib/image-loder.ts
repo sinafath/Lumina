@@ -8,7 +8,5 @@ export default function imageLoader({
   src: string;
   width: number;
 }) {
-  const cdnBase = process.env.NEXT_PUBLIC_STORAGE_CDN_URL; 
-  console.log(`${cdnBase}/${src}/${width}.avif`)
-  return `${cdnBase}/${src}/${width}.avif`;
+  return `${process.env.NEXT_PUBLIC_STORAGE_CDN_URL}/${src}/${width}.avif`;
 }
