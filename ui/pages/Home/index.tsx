@@ -1,4 +1,4 @@
-export { default as ImageHero } from "./VideoHero";
+export { default as VideoHero } from "./VideoHero";
 export { default as Hero } from "./Hero";
 export { default as FormSearchPage} from "./FormSearch";
 export { default as AsSeenIn } from "./AsSeenIn";

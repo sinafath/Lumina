@@ -18,6 +18,7 @@ async function getThumbnailDataUrl(
   const response = await fetch(`${cdnBase}/${src}/thumbnail.avif`, {
     cache: "force-cache",
   });
+
   if (!response.ok) {
     throw new Error(
       `Could not load image thumbnail for "${src}": ${response.status} ${response.statusText}`,

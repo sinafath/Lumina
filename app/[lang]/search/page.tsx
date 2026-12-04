@@ -24,7 +24,7 @@ async function Experience({ id, createdAt, slug }:
       <article className="border w-full border-gray-400">
         <CardDetails>
           <DetailsRow>
-            <H3 className="truncate">{translation?.title}</H3>
+            <H3 truncate>{translation?.title}</H3>
             {review && <Rating>★ {review.averageRating.toFixed(1)} ({review.count})</Rating>}
           </DetailsRow>
           <DetailsRow>
