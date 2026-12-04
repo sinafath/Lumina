@@ -3,7 +3,6 @@ import { CardDetails, CardImage, DetailsRow, Rating } from "@/ui/components/Card
 import { Aside } from "@/ui/components/Layout";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
-import { Section } from "@/ui/pages/Search";
 import "@/ui/components/Layout/Footer/footer.css";
 import { SearchButton, OptionsButton } from "@/ui/pages/Destinations";
 import DestinationsLayout from "@/ui/styles/Destinations";

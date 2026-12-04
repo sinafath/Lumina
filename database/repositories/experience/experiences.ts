@@ -164,8 +164,7 @@ export async function getLatestExperiences(language: Language, take: number = 4)
       title: experience.translations[0]?.title ?? "",
       details: cityName,
       image:
-        experience.images[0]?.url ??
-        "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
+        experience.images[0]?.url,
       rating:
         averageRating !== null
           ? `★ ${averageRating.toFixed(2)} (${reviewCount})`

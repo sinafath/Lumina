@@ -5,7 +5,7 @@ export type Experience = {
     title: string;
     details: string;
     rating?: string;
-    image: string;
+    image?: string;
 };
 
 type ExperienceItemProps = Experience;
@@ -20,9 +20,11 @@ function ExperienceItem({ title, details, rating, image }: ExperienceItemProps) 
                     {rating && <Rating>{rating}</Rating>}
                 </DetailsRow>
             </CardDetails>
-            <WrapperImage>
-                <CardImage src={image} alt={title} />
-            </WrapperImage>
+            {image && (
+                <WrapperImage>
+                    <CardImage src={image} alt={title} />
+                </WrapperImage>
+            )}
         </CarouselCard>
     );
 }
