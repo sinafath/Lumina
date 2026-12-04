@@ -6,7 +6,7 @@
     "enDesc": "Cross the Bosphorus on a public ferry, then explore historic streets with a local guide and learn how the water shapes daily life in Istanbul.",
     "faDesc": "با کشتی عمومی از بسفر بگذرید و سپس همراه راهنمای محلی در خیابان‌های تاریخی قدم بزنید و با نقش آب در زندگی استانبول آشنا شوید.",
     "priceCents": 13500,
-    "category": "sightseeing",
+    "category": "water",
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet near Eminonu pier and get oriented to the ferry route." },
       { "time": "9:30 AM", "description": "Ride across the Bosphorus and enjoy views from the deck." },
@@ -25,7 +25,7 @@
     "enDesc": "Explore Kadikoy's market streets with a neighborhood guide, sampling everyday Turkish bites and hearing how local favorites are made.",
     "faDesc": "همراه راهنمای محلی در خیابان‌های بازار کادیکوی بگردید، خوراکی‌های روزمره ترکی را بچشید و با شیوه تهیه خوراکی‌های محبوب آشنا شوید.",
     "priceCents": 9500,
-    "category": "food",
+    "category": "wellness",
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet at the neighborhood market and learn about its seasonal stalls." },
       { "time": "11:30 AM", "description": "Sample savory pastries, olives, and a freshly prepared local snack." },
@@ -63,7 +63,7 @@
     "enDesc": "Discover the aromas and everyday ingredients of Istanbul's spice market with a local guide, sampling a few small bites along the way.",
     "faDesc": "همراه راهنمای محلی با عطرها و مواد خوراکی روزمره بازار ادویه استانبول آشنا شوید و در مسیر چند مزه کوچک را امتحان کنید.",
     "priceCents": 10500,
-    "category": "food",
+    "category": "wellness",
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet outside the market and learn how to navigate its busy lanes." },
       { "time": "10:30 AM", "description": "Explore spice stalls and sample seasonal local treats." },
@@ -82,7 +82,7 @@
     "enDesc": "Take a public ferry to one of the Princes' Islands and explore its calm streets on foot, with time for seaside views and a local snack.",
     "faDesc": "با کشتی عمومی به یکی از جزایر پرنس بروید و در خیابان‌های آرام آن قدم بزنید؛ برای تماشای دریا و خوردن خوراکی محلی هم وقت خواهید داشت.",
     "priceCents": 17500,
-    "category": "sightseeing",
+    "category": "water",
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet at the ferry terminal and review the day's route." },
       { "time": "10:00 AM", "description": "Sail to the island and walk through its historic neighborhood." },
@@ -101,7 +101,7 @@
     "enDesc": "Learn the steps behind Turkish coffee in a neighborhood café, try preparing a cup, and hear about the rituals that accompany serving it.",
     "faDesc": "در کافه‌ای محلی با مراحل تهیه قهوه ترکی آشنا شوید، دم‌آوری یک فنجان را تمرین کنید و درباره رسم‌های پذیرایی آن بشنوید.",
     "priceCents": 8000,
-    "category": "culture",
+    "category": "wellness",
     "timelineEn": [
       { "time": "2:00 PM", "description": "Meet the barista and compare coffee grounds and brewing pots." },
       { "time": "2:30 PM", "description": "Prepare a cup over gentle heat and learn how to serve it." },
@@ -120,7 +120,7 @@
     "enDesc": "Explore the underground cistern with a guide, learning how its columns, water system, and changing uses fit into Istanbul's history.",
     "faDesc": "همراه راهنما از آب‌انبار زیرزمینی دیدن کنید و درباره ستون‌ها، سامانه آب و کاربردهای تاریخی آن در استانبول بشنوید.",
     "priceCents": 14500,
-    "category": "sightseeing",
+    "category": "art",
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet outside the entrance and get an overview of the visit." },
       { "time": "10:30 AM", "description": "Walk through the cistern and discuss its engineering and stories." }
@@ -137,7 +137,7 @@
     "enDesc": "Share a relaxed Turkish breakfast with a local host, discover the balance of savory and sweet dishes, and learn a few serving customs.",
     "faDesc": "همراه میزبان محلی صبحانه‌ای ترکی میل کنید، با ترکیب خوراکی‌های شور و شیرین آشنا شوید و چند رسم پذیرایی را بیاموزید.",
     "priceCents": 12000,
-    "category": "food",
+    "category": "wellness",
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet your host and hear about the dishes on the breakfast table." },
       { "time": "9:30 AM", "description": "Taste the spread together and learn how locals enjoy the meal." }
@@ -188,7 +188,7 @@
     "enDesc": "Take a small-group boat ride along the Bosphorus as evening light settles over the city, with a guide pointing out waterfront landmarks.",
     "faDesc": "در گروهی کوچک هنگام غروب در بسفر قایق‌سواری کنید و با راهنما دیدنی‌های کنار آب را بشناسید.",
     "priceCents": 21000,
-    "category": "sailing",
+    "category": "water",
     "timelineEn": [
       { "time": "5:00 PM", "description": "Board at the waterfront and meet the crew and guide." },
       { "time": "5:30 PM", "description": "Sail along the strait and watch the changing city light." }
@@ -222,7 +222,7 @@
     "enDesc": "Cycle an easy waterfront route with a local leader, taking breaks to enjoy views and learn how the shoreline connects nearby neighborhoods.",
     "faDesc": "همراه راهنمای محلی در مسیری آسان کنار آب دوچرخه‌سواری کنید و برای تماشای چشم‌انداز و شناخت محله‌های ساحلی توقف کنید.",
     "priceCents": 13000,
-    "category": "adventure",
+    "category": "water",
     "timelineEn": [
       { "time": "8:30 AM", "description": "Meet at the bike point and adjust equipment for the route." },
       { "time": "9:00 AM", "description": "Ride at a comfortable pace with short scenic stops along the water." }
@@ -239,7 +239,7 @@
     "enDesc": "Follow a compact walking route through historic courtyards and fountains, learning how public spaces have served Istanbul residents over time.",
     "faDesc": "در مسیری پیاده از حیاط‌ها و آب‌نماهای تاریخی دیدن کنید و درباره نقش فضاهای عمومی در زندگی مردم استانبول بشنوید.",
     "priceCents": 9500,
-    "category": "culture",
+    "category": "art",
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet in the old city and get an introduction to the route." },
       { "time": "10:30 AM", "description": "Visit selected courtyards and fountains and discuss their uses." }

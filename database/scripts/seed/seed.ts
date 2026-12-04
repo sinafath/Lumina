@@ -2,9 +2,10 @@ import { Language, Role, PricePeriod } from "../../generated/prisma/client";
 import dubaiExperiences from "./dubai.json";
 import istanbulExperiences from "./istanbul.json";
 import kishExperiences from "./kish.json";
-import parisExperiences from "./paris.json";
-import tehranExperiences from "./tehran.json";
 import prisma from "../../prisma/prisma";
+
+const allowedCategorySlugs = ["art", "wellness", "photography", "water"] as const;
+const allowedCategorySet = new Set<string>(allowedCategorySlugs);
 
 type ExperienceSeed = (typeof dubaiExperiences)[number];
 
@@ -23,13 +24,6 @@ const cityData: {
     experiences: dubaiExperiences,
   },
   {
-    nameEn: "Tehran",
-    nameFa: "تهران",
-    lat: 35.6892,
-    lng: 51.389,
-    experiences: tehranExperiences,
-  },
-  {
     nameEn: "Istanbul",
     nameFa: "استانبول",
     lat: 41.0082,
@@ -43,16 +37,24 @@ const cityData: {
     lng: 53.973,
     experiences: kishExperiences,
   },
-  {
-    nameEn: "Paris",
-    nameFa: "پاریس",
-    lat: 48.8566,
-    lng: 2.3522,
-    experiences: parisExperiences,
-  },
 ];
 
 async function main() {
+  for (const city of cityData) {
+    if (city.experiences.length !== 14) {
+      throw new Error(`${city.nameEn} must have exactly 14 seeded experiences.`);
+    }
+
+    const invalidCategory = city.experiences.find(
+      (item) => !allowedCategorySet.has(item.category),
+    );
+    if (invalidCategory) {
+      throw new Error(
+        `${city.nameEn} experience "${invalidCategory.slug}" uses unsupported category "${invalidCategory.category}".`,
+      );
+    }
+  }
+
   const cityExperiences = cityData.flatMap((city, cityIndex) =>
     city.experiences.map((item) => ({ item, cityIndex })),
   );
@@ -79,17 +81,22 @@ async function main() {
     await prisma.price.count(),
     await prisma.availability.count(),
     await prisma.payment.count(),
+    await prisma.category.count({
+      where: { slug: { notIn: [...allowedCategorySlugs] } },
+    }),
   ];
 
   if (existingRecordCounts.some((count) => count > 0)) {
     if (process.env.RESET_DATABASE !== "true") {
       console.log(
-        "Database contains data; set RESET_DATABASE=true to clear all data except categories and category images before seeding.",
+        "Database contains data; set RESET_DATABASE=true to clear existing data and remove categories outside the seed set.",
       );
       return;
     }
 
-    console.log("Clearing all database data except categories and category images...");
+    console.log(
+      "Clearing existing data and removing categories outside the seed set...",
+    );
     await prisma.$transaction([
       prisma.payment.deleteMany(),
       prisma.booking.deleteMany(),
@@ -108,6 +115,9 @@ async function main() {
       }),
       prisma.image.deleteMany({ where: { categoryId: null } }),
       prisma.experience.deleteMany(),
+      prisma.category.deleteMany({
+        where: { slug: { notIn: [...allowedCategorySlugs] } },
+      }),
       prisma.experienceFeatureTranslation.deleteMany(),
       prisma.experienceFeature.deleteMany(),
       prisma.locationTranslation.deleteMany(),
@@ -153,12 +163,6 @@ async function main() {
   });
 
   const categoryTranslationsFa: Record<string, string> = {
-    sailing: "قایق‌سواری",
-    culture: "فرهنگی",
-    adventure: "ماجراجویی",
-    sightseeing: "دیدنی‌ها",
-    food: "غذا و خوراک",
-    nature: "طبیعت‌گردی",
     art: "هنر",
     wellness: "سلامتی و یوگا",
     photography: "عکاسی",
@@ -167,6 +171,11 @@ async function main() {
   const uniqueCategories = Array.from(
     new Set(experiencesData.map((item) => item.category)),
   );
+  if (allowedCategorySlugs.some((slug) => !uniqueCategories.includes(slug))) {
+    throw new Error(
+      "Every allowed category must be used by at least one experience.",
+    );
+  }
   for (const catSlug of uniqueCategories) {
     const formattedNameEn = catSlug.charAt(0).toUpperCase() + catSlug.slice(1);
     const formattedNameFa = categoryTranslationsFa[catSlug] || formattedNameEn;

@@ -20,9 +20,11 @@ function FeaturedCategoryItem({ title, slug, image }: FeaturedCategoryItemProps)
                 </DetailsRow>
             </CardDetails>
             <WrapperImage className="border-t-0 p-0 lg:p-0" >
-                <CardImage
-                    className="lg:h-115.75 h-70.75"
-                    src={image} alt={title} />
+                {image && (
+                    <CardImage
+                        className="lg:h-115.75 h-70.75"
+                        src={image} alt={title} />
+                )}
             </WrapperImage>
         </CarouselCard>
     );

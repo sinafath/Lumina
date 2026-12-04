@@ -25,7 +25,7 @@
     "enDesc": "Cycle an easy section of Kish's coastal path with a local guide, stopping for sea views and a relaxed sunset break.",
     "faDesc": "بخشی آسان از مسیر ساحلی کیش را با راهنمای محلی دوچرخه‌سواری کنید و برای تماشای دریا و استراحت هنگام غروب توقف کنید.",
     "priceCents": 9000,
-    "category": "adventure",
+    "category": "wellness",
     "timelineEn": [
       { "time": "5:00 PM", "description": "Meet at the cycle rental point and adjust your bike." },
       { "time": "5:30 PM", "description": "Follow the coastal route with breaks at scenic viewpoints." },
@@ -44,7 +44,7 @@
     "enDesc": "Hear stories of the island's seafaring past, see traditional diving tools, and learn how pearl diving shaped life along the Gulf.",
     "faDesc": "داستان‌های دریانوردی جزیره را بشنوید، ابزارهای سنتی غواصی را ببینید و با تأثیر صید مروارید بر زندگی ساحلی خلیج آشنا شوید.",
     "priceCents": 11500,
-    "category": "culture",
+    "category": "art",
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet your guide and view examples of traditional diving equipment." },
       { "time": "10:30 AM", "description": "Explore the shoreline and hear accounts of pearl trading." },
@@ -82,7 +82,7 @@
     "enDesc": "Sail on a traditional-style dhow along Kish's shoreline as the sun sets, with a guide sharing stories about seafaring and island life.",
     "faDesc": "هنگام غروب با لنجی به سبک سنتی در امتداد ساحل کیش حرکت کنید و داستان‌هایی درباره دریانوردی و زندگی جزیره بشنوید.",
     "priceCents": 19000,
-    "category": "sailing",
+    "category": "water",
     "timelineEn": [
       { "time": "5:30 PM", "description": "Board at the harbor and meet the crew." },
       { "time": "6:00 PM", "description": "Cruise along the coast while the guide shares local maritime stories." },
@@ -101,7 +101,7 @@
     "enDesc": "Join a nature guide to notice the island's coastal rock formations, shells, and changing shoreline while learning to leave the habitat undisturbed.",
     "faDesc": "همراه راهنمای طبیعت به سازندهای سنگی، صدف‌ها و شکل‌های گوناگون ساحل جزیره توجه کنید و درباره حفظ زیستگاه بیاموزید.",
     "priceCents": 9500,
-    "category": "nature",
+    "category": "wellness",
     "timelineEn": [
       { "time": "7:00 AM", "description": "Meet at the coast and receive a short introduction to the route." },
       { "time": "7:30 AM", "description": "Walk slowly along selected shoreline features with the guide." },
@@ -120,7 +120,7 @@
     "enDesc": "Explore a shaded garden area with a local guide, hearing about the island's plant life and the care taken to protect its older trees.",
     "faDesc": "همراه راهنمای محلی در فضای باغی و سایه‌دار قدم بزنید و درباره پوشش گیاهی جزیره و مراقبت از درختان کهنسال بشنوید.",
     "priceCents": 7000,
-    "category": "nature",
+    "category": "wellness",
     "timelineEn": [
       { "time": "8:30 AM", "description": "Meet at the garden entrance and learn about the walking route." },
       { "time": "9:00 AM", "description": "Explore the paths and identify a few plants and shade trees." }
@@ -137,7 +137,7 @@
     "enDesc": "Learn how the island's historic water system worked on a guided visit through Kariz's underground passages and displays.",
     "faDesc": "در بازدیدی راهنمایی‌شده از گذرها و بخش‌های دیدنی کاریز، با شیوه کار سامانه تاریخی آب جزیره آشنا شوید.",
     "priceCents": 10500,
-    "category": "culture",
+    "category": "art",
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet at the entrance and hear an introduction to the qanat system." },
       { "time": "10:30 AM", "description": "Walk through the underground route and explore its exhibits." }
@@ -154,7 +154,7 @@
     "enDesc": "Prepare a simple Gulf-inspired seafood dish with a local cook, learning about ingredient choices and sharing the meal afterward.",
     "faDesc": "با همراهی آشپزی محلی غذایی ساده با الهام از خوراک خلیج آماده کنید، با انتخاب مواد اولیه آشنا شوید و سپس غذا را میل کنید.",
     "priceCents": 17000,
-    "category": "food",
+    "category": "wellness",
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet your host and review the seafood and other ingredients." },
       { "time": "11:30 AM", "description": "Cook together and enjoy the finished dish at the table." }
@@ -205,7 +205,7 @@
     "enDesc": "Spend an evening learning basic sky navigation from a local guide, with time to observe the stars from a quiet coastal spot.",
     "faDesc": "عصری را با آموختن روش‌های پایه یافتن اجرام آسمانی از راهنمای محلی بگذرانید و از نقطه‌ای آرام در ساحل ستاره‌ها را تماشا کنید.",
     "priceCents": 9500,
-    "category": "nature",
+    "category": "photography",
     "timelineEn": [
       { "time": "8:00 PM", "description": "Meet after sunset and learn how to use a simple sky chart." },
       { "time": "8:30 PM", "description": "Observe visible constellations and share questions with the guide." }
@@ -222,7 +222,7 @@
     "enDesc": "Browse local craft stalls with a guide, learn about island-made objects, and meet makers when their workshops are open.",
     "faDesc": "همراه راهنما از غرفه‌های صنایع‌دستی دیدن کنید، با محصولات ساخته‌شده در جزیره آشنا شوید و در صورت باز بودن کارگاه‌ها با سازندگان دیدار کنید.",
     "priceCents": 6500,
-    "category": "culture",
+    "category": "art",
     "timelineEn": [
       { "time": "4:00 PM", "description": "Meet near the market and get a short introduction to local crafts." },
       { "time": "4:30 PM", "description": "Browse selected stalls and talk with local makers." }
@@ -239,7 +239,7 @@
     "enDesc": "Take a guided ride at a calm pace along an approved coastal route, with time to learn basic horse handling before setting out.",
     "faDesc": "در مسیری مجاز و ساحلی با سرعتی آرام و همراه راهنما اسب‌سواری کنید و پیش از حرکت با اصول پایه کار با اسب آشنا شوید.",
     "priceCents": 18500,
-    "category": "adventure",
+    "category": "wellness",
     "timelineEn": [
       { "time": "7:00 AM", "description": "Meet the stable team and receive a brief safety and riding introduction." },
       { "time": "7:30 AM", "description": "Ride along the designated route with the guide leading the group." }
