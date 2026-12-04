@@ -14,7 +14,7 @@ function ExperienceItem({ title, details, rating, image }: ExperienceItemProps) 
     return (
         <CarouselCard>
             <CardDetails>
-                <H3>{title}</H3>
+                <H3 className="truncate">{title}</H3>
                 <DetailsRow>
                     <Metadata>{details}</Metadata>
                     {rating && <Rating>{rating}</Rating>}
