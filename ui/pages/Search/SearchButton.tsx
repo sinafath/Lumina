@@ -6,11 +6,11 @@ import {
   CloseRow,
   Inputs,
 } from "@/ui/features/Forms";
-import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToogleOpenForm";
+import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToogleFormButton";
 
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
-import GuestInput from "@/ui/features/GuestInput/GuestInput";
-import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
+import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
+import CityCombobox from "@/ui/features/Inputs/CityCombobox";
 import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Suspense } from "react";
