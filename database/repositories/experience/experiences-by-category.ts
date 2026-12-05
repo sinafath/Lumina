@@ -6,7 +6,7 @@ import { REPOSITORY_CACHE_TAGS } from "../../lib/cache-tags";
 export async function getSimilarExperiencesByCategory(
   slug: string,
   language: Language,
-  take: number = 4,
+  take: number = 2,
 ) {
   "use cache";
   cacheTag(
