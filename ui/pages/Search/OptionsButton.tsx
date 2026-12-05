@@ -1,7 +1,7 @@
 
 
 import { PureSmallArrow } from "@/ui/components/Icons";
-import { ToggleFormButton, ToggleProvider } from "@/ui/features/Forms";
+import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToogleOpenForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import FormOptions from "../Experience/FormOptions";
 import { Suspense } from "react";

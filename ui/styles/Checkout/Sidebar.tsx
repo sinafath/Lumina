@@ -3,7 +3,7 @@ import { Aside } from "@/ui/components/Layout";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
 import  { Button } from "@/ui/components/Buttons";
-import SearchFiltersForm from "@/ui/features/Forms/FormSearchPage.";
+import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
 
 function CheckoutSidebar({
     className = "",

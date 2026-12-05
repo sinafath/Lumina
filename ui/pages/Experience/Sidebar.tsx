@@ -2,7 +2,7 @@ import Inputs from "@/ui/features/Forms/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import SearchFiltersForm from "@/ui/features/Forms/FormSearchPage.";
+import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { getExperienceCardDataBySlug } from "@/database/repositories";

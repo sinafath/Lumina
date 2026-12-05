@@ -5,13 +5,13 @@ import {
   CloseButton,
   CloseRow,
   Inputs,
-  ToggleFormButton,
-  ToggleProvider,
 } from "@/ui/features/Forms";
+import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToogleOpenForm";
+
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
-import SearchFiltersForm from "@/ui/features/Forms/FormSearchPage.";
+import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Suspense } from "react";
 import SearchFormSkeleton from "../../features/Skeleton/SearchFormSkeleton";
