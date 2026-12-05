@@ -32,7 +32,7 @@ function Combobox({ children, ...props }: ComboboxProps) {
         onInputChange={list.setFilterText}
         isInvalid={!!error}
       >
-        {children}
+        {children}  
       </ComboboxPrimitive>
       {error?.message && (
         <p className="absolute inset-s-0 top-full z-10 mt-1 text-xs text-red-500">

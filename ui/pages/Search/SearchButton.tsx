@@ -11,7 +11,7 @@ import {
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
-import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
+import SearchFiltersForm from "@/ui/features/Forms/FormSearchPage.";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Suspense } from "react";
 import SearchFormSkeleton from "../../features/Skeleton/SearchFormSkeleton";
@@ -29,7 +29,7 @@ async function SearchButton() {
         <PureSmallArrow className="fill-primary-200" />
       </ToggleFormButton>
       <Suspense fallback={<SearchFormSkeleton/>}>
-      <FormSearchPage
+      <SearchFiltersForm
         className="xl:flex-col">
         <CloseRow>
           <CloseButton />
@@ -40,7 +40,7 @@ async function SearchButton() {
           <GuestInput  />
         </Inputs>
         <ButtonForm>{search}</ButtonForm>
-      </FormSearchPage>
+      </SearchFiltersForm>
       </Suspense>
     </ToggleProvider>
   );

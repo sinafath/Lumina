@@ -20,7 +20,7 @@ const homePageFormStyle = cn(
     "md:border-e",
     "lg:flex-row lg:pt-4 lg:pe-5 lg:pb-4 lg:ps-4" 
 );
-function FormHomePage({
+function HomeSearchForm({
     children,
     className,
 }: FormHomePageProps) {
@@ -72,4 +72,4 @@ function FormHomePage({
 }
 export {homePageFormStyle}
 
-export default FormHomePage;
+export default HomeSearchForm;

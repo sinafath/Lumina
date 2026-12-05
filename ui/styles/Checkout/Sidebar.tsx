@@ -3,7 +3,7 @@ import { Aside } from "@/ui/components/Layout";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
 import  { Button } from "@/ui/components/Buttons";
-import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
+import SearchFiltersForm from "@/ui/features/Forms/FormSearchPage.";
 
 function CheckoutSidebar({
     className = "",
@@ -15,9 +15,9 @@ function CheckoutSidebar({
 function CheckoutSidebarPanel({
     className = "",
     ...props
-}: ComponentProps<typeof FormSearchPage>) {
+}: ComponentProps<typeof SearchFiltersForm>) {
     return (
-        <FormSearchPage
+        <SearchFiltersForm
             className={cn(
                 "xl:flex-col border-t gap-4  xl:col-span-2 bg-transparent xl:gap-5 lg:flex-col",
                 className,

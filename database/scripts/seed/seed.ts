@@ -81,21 +81,18 @@ async function main() {
     await prisma.price.count(),
     await prisma.availability.count(),
     await prisma.payment.count(),
-    await prisma.category.count({
-      where: { slug: { notIn: [...allowedCategorySlugs] } },
-    }),
   ];
 
   if (existingRecordCounts.some((count) => count > 0)) {
     if (process.env.RESET_DATABASE !== "true") {
       console.log(
-        "Database contains data; set RESET_DATABASE=true to clear existing data and remove categories outside the seed set.",
+        "Database contains data; set RESET_DATABASE=true to clear seeded data while preserving categories and their images.",
       );
       return;
     }
 
     console.log(
-      "Clearing existing data and removing categories outside the seed set...",
+      "Clearing seeded data while preserving categories and their images...",
     );
     await prisma.$transaction([
       prisma.payment.deleteMany(),
@@ -115,9 +112,6 @@ async function main() {
       }),
       prisma.image.deleteMany({ where: { categoryId: null } }),
       prisma.experience.deleteMany(),
-      prisma.category.deleteMany({
-        where: { slug: { notIn: [...allowedCategorySlugs] } },
-      }),
       prisma.experienceFeatureTranslation.deleteMany(),
       prisma.experienceFeature.deleteMany(),
       prisma.locationTranslation.deleteMany(),
@@ -159,6 +153,26 @@ async function main() {
       email: "alex.trip@example.com",
       role: Role.USER,
       profile: { create: { name: "Alex" } },
+    },
+  });
+
+  const reviewer3 = await prisma.user.upsert({
+    where: { email: "morgan.travels@example.com" },
+    update: {},
+    create: {
+      email: "morgan.travels@example.com",
+      role: Role.USER,
+      profile: { create: { name: "Morgan" } },
+    },
+  });
+
+  const reviewer4 = await prisma.user.upsert({
+    where: { email: "jamie.explores@example.com" },
+    update: {},
+    create: {
+      email: "jamie.explores@example.com",
+      role: Role.USER,
+      profile: { create: { name: "Jamie" } },
     },
   });
 
@@ -221,6 +235,40 @@ async function main() {
     const generatedSlug = `${item.slug}-${i + 1}`;
     const city = cities[cityIndex];
     const cityCoordinates = cityData[cityIndex];
+    const reviewTemplates = [
+      {
+        language: Language.en,
+        body: `Amazing experience! Truly loved the "${item.enTitle}". Highly recommended.`,
+        userId: reviewer1.id,
+      },
+      {
+        language: Language.fa,
+        body: `تجربه فوق‌العاده‌ای بود! «${item.faTitle}» ارزش وقت گذاشتن را داشت.`,
+        userId: reviewer2.id,
+      },
+      {
+        language: Language.en,
+        body: `A memorable time exploring "${item.enTitle}". I would gladly do it again.`,
+        userId: reviewer3.id,
+      },
+      {
+        language: Language.fa,
+        body: `از شرکت در «${item.faTitle}» لذت بردم و آن را پیشنهاد می‌کنم.`,
+        userId: reviewer4.id,
+      },
+    ];
+    for (let reviewIndex = reviewTemplates.length - 1; reviewIndex > 0; reviewIndex--) {
+      const randomIndex = Math.floor(Math.random() * (reviewIndex + 1));
+      const currentReview = reviewTemplates[reviewIndex];
+      const randomReview = reviewTemplates[randomIndex];
+      reviewTemplates[reviewIndex] = randomReview;
+      reviewTemplates[randomIndex] = currentReview;
+    }
+    const reviewCount = Math.floor(Math.random() * (reviewTemplates.length + 1));
+    const reviewsToCreate = reviewTemplates.slice(0, reviewCount).map((review) => ({
+      ...review,
+      rating: Math.floor(Math.random() * 5) + 1,
+    }));
 
     const location = await prisma.location.create({
       data: {
@@ -305,21 +353,14 @@ async function main() {
           })),
         },
         reviews: {
-          create: [
-            {
-              rating: 5,
-              body: `Amazing experience! Truly loved the "${item.enTitle}". Highly recommended.`,
-              userId: reviewer1.id,
-            },
-            {
-              rating: 4,
-              body: `تجربه فوق‌العاده‌ای بود! «${item.faTitle}» ارزش وقت گذاشتن را داشت.`,
-              userId: reviewer2.id,
-            },
-          ],
+          create: reviewsToCreate,
         },
       },
     });
+
+    console.log(
+      `Added experience ${i + 1}/${cityExperiences.length}: ${cityData[cityIndex].nameEn} - ${item.enTitle} (${generatedSlug})`,
+    );
   }
 
   console.log(`✅ All ${experiencesData.length} city experiences with random 3-month availabilities seeded successfully!`);

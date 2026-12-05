@@ -4,7 +4,7 @@ import { Button } from "@/ui/components/Buttons";
 import RangeDatePicker from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/CityCombobox/CityCombobox";
-import FormSearchHome from "@/ui/features/Forms/FormHomePage";
+import HomeSearchForm from "@/ui/features/Forms/HomeSearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function FormSearch() {
@@ -14,7 +14,7 @@ async function FormSearch() {
     },
   } =  await getCurrentDictionary();
   return (
-    <FormSearchHome>
+    <HomeSearchForm>
       <Inputs className="lg:grid lg:grid-cols-3">
         <CityCombobox name="where" placeholder={where} />
         <RangeDatePicker placeholder={when} />
@@ -23,7 +23,7 @@ async function FormSearch() {
       <Button hasArrowIcon className="self-end">
         {search}
       </Button>
-    </FormSearchHome>
+    </HomeSearchForm>
   );
 }
 

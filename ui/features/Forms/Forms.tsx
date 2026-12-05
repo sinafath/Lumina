@@ -1,7 +1,7 @@
 
 import { cn } from "cn";
 import { hasChildren } from "@/ui/lib/type";
-import { homePageFormStyle } from "./FormHomePage";
+import { homePageFormStyle } from "./HomeSearchForm";
 
 
 function SimpleFormSearchContainer({ className,children, ...props }: hasChildren &{className:string}) {

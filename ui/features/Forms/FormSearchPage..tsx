@@ -5,10 +5,10 @@ import FormUrlBase from "@/ui/components/Form/FormUrl";
 import { useOptionalToggle } from "./ToogleForm/ToggleContext";
 import { searchOutputSchema, searchSchema } from "./schema";
 import { ComponentProps } from "react";
-import { homePageFormStyle } from "./FormHomePage";
+import { homePageFormStyle } from "./HomeSearchForm";
 type FormUrldProps = Omit<ComponentProps<typeof FormUrlBase>, "schema">
 
-function FormSearchPage({ className, ...props }: FormUrldProps) {
+function SearchFiltersForm({ className, ...props }: FormUrldProps) {
     const context = useOptionalToggle();
     return <FormUrlBase
         className={cn(
@@ -21,4 +21,4 @@ function FormSearchPage({ className, ...props }: FormUrldProps) {
         {...props} />
 }
 
-export default FormSearchPage
+export default SearchFiltersForm

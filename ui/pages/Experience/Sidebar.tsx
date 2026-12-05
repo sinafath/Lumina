@@ -2,7 +2,7 @@ import Inputs from "@/ui/features/Forms/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import FormSearchPage from "@/ui/features/Forms/FormSearchPage.";
+import SearchFiltersForm from "@/ui/features/Forms/FormSearchPage.";
 import GuestInput from "@/ui/features/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
@@ -36,7 +36,7 @@ async function SideBar({ slug }: { slug: string }) {
         : null;
 
     return (
-        <FormSearchPage syncOnChange
+        <SearchFiltersForm syncOnChange
             className={"xl:flex-col border-t gap-4 flex bg-transparent xl:gap-5 lg:flex-col"}>
             <div className="flex flex-col gap-1">
                 <h2 className="text-2xl text-white truncate">{experience.
@@ -67,7 +67,7 @@ async function SideBar({ slug }: { slug: string }) {
             >
                 {book}
             </Button>
-        </FormSearchPage>
+        </SearchFiltersForm>
     );
 }
 
