@@ -2,7 +2,7 @@ import { Main } from "@/ui/components/Layout";
 import {
     AsSeenIn, ExperienceItem, ExperienceSection,
     FeaturedCategoryItem, FeaturedCategorySection, Hero,
-    VideoHero, HomeSearchForm,
+    VideoHero, FormSearch,
     Testimonial, TravelerTrustMessage,
     TrustFeature
 } from "@/ui/pages/Home";
@@ -17,7 +17,7 @@ async function HomePage() {
         <Main>
             <section className="col w-full">
                 <Hero image={<VideoHero />}>
-                    <HomeSearchForm />
+                    <FormSearch />
                 </Hero>
                 <AsSeenIn />
                 <TravelerTrustMessage />

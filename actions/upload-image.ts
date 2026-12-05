@@ -7,9 +7,13 @@ import s3 from "@/database/lib/storage";
 
 const TARGET_WIDTHS = [384, 640, 1080, 1920];
 const THUMBNAIL_WIDTH = 320;
+const MAX_UPLOAD_SIZE_BYTES = 19_000_000;
 
 async function uploadImage(file: File) {
   if (!file) throw new Error("No file provided");
+  if (file.size > MAX_UPLOAD_SIZE_BYTES) {
+    throw new Error("Image must be smaller than 19 MB");
+  }
 
   const imageId = randomUUID();
   const storageKey = `uploads/${imageId}`;
