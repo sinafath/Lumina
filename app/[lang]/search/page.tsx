@@ -16,7 +16,7 @@ import Link from "@/ui/pages/Search/Link";
 async function Experience({ id, createdAt, slug }:
   { id: number; createdAt: Date; slug?: string }) {
   const locale = await getCurrentLocale()
-  const { translation, price, city, review } =
+  const { translation, price, city, review, image } =
     await getExperienceCardDataById(
       id, locale) ?? {}
   return (
@@ -41,9 +41,9 @@ async function Experience({ id, createdAt, slug }:
           </DetailsRow>
         </CardDetails>
         <WrapperImage>
-          {translation && <CardImage
-            src="/amein-shareef77-HlIH5xlq_ig-unsplash 1.png"
-            alt={translation?.title}
+          {translation && image && <CardImage
+            src={image.url}
+            alt={image.alt ?? translation.title}
           />}
         </WrapperImage>
       </article>

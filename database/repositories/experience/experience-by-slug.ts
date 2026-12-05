@@ -24,6 +24,10 @@ export async function getExperienceCardData(
         select: { amountCents: true, currency: true },
         take: 1,
       },
+      images: {
+        select: { url: true, alt: true },
+        take: 1,
+      },
       location: {
         select: {
           translations: {
@@ -58,6 +62,7 @@ export async function getExperienceCardData(
     slug: experience.slug,
     translation: experience.translations[0] ?? null,
     price: experience.prices[0] ?? null,
+    image: experience.images[0] ?? null,
     city:
       experience.location?.translations[0]?.city?.translations[0] ?? null,
     review:

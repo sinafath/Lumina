@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { H1 } from "@/ui/components/Titltes";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import ExperienceDescription from "./ExperienceDescription";
@@ -20,6 +19,7 @@ import {
     Previous,
 } from "@/ui/styles/Experience/DetailSection";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import Image from "@/ui/components/Image/Image";
 
 type DetailSectionProps = {
     title: string;
