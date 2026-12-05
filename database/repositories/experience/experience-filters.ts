@@ -101,9 +101,14 @@ function buildCategoryFilter(
   return {
     categories: {
       some: {
-        translations: {
-          some: { language: "en", name: category },
-        },
+        OR: [
+          { slug: category },
+          {
+            translations: {
+              some: { language: "en", name: category },
+            },
+          },
+        ],
       },
     },
   };
