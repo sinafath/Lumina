@@ -35,10 +35,6 @@ async function Image({
   src,
   ...props
 }: ComponentProps<typeof NextImage>) {
-  if (src === "") {
-    return null;
-  }
-
   const thumbnailDataURL =
     typeof src === "string" ? await getThumbnailDataUrl(src) : undefined;
   const generatedBlurDataURL = blurDataURL ?? thumbnailDataURL;
