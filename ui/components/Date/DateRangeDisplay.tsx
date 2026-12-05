@@ -4,6 +4,7 @@ import { getLocalTimeZone } from "@internationalized/date"
 import { useCalendar } from "./CalendarProvider"
 import type { ReactNode } from "react"
 import { useDate } from "./DateProvider"
+import { useDictionary } from "@/ui/lib/hooks/useDictionary"
 
 type DateRangeDisplayProps = {
   children: ReactNode
@@ -11,16 +12,30 @@ type DateRangeDisplayProps = {
 
 export function DateRangeDisplay({ children }: DateRangeDisplayProps) {
   const {locale, calendar } = useCalendar()
-  const { value } = useDate()
-  if (!value?.start || !value.end) {
-    return <span className="text-base">{children}</span>
-  }
-
+  const { value, pendingStart } = useDate()
+  const { dictionary } = useDictionary()
   const fmt = new Intl.DateTimeFormat(locale, {
     calendar,
     month: "short",
     day: "numeric",
   })
+
+  if (!value?.start || !value.end) {
+    const start = value?.start ?? pendingStart
+
+    return (
+      <>
+        <span className="text-md md:hidden">
+          {start
+            ? fmt.format(start.toDate(getLocalTimeZone()))
+            : dictionary.common.checkIn}
+          {" · "}
+          {dictionary.common.checkOut}
+        </span>
+        <span className="hidden text-base md:inline">{children}</span>
+      </>
+    )
+  }
 
   function formatRangeNoYear(start: Date, end: Date) {
     const a = fmt.format(start)

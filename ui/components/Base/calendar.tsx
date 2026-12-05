@@ -116,6 +116,8 @@ function CalendarInner({
   ) => React.ReactNode
   isRange?: boolean
 }) {
+  const { value, setPendingStart } = useDate()
+
   return (
     <div className="relative flex flex-col gap-4 md:flex-row">
       <header className="absolute inset-x-0 top-0 flex w-full items-center justify-between gap-2">
@@ -171,6 +173,11 @@ function CalendarInner({
                 >
                   {(renderProps) => (
                     <div
+                      onClick={() => {
+                        if (!value?.start || !value.end) {
+                          setPendingStart(date)
+                        }
+                      }}
                       data-selected-single={renderProps.isSelected && !isRange}
                       data-range-start={renderProps.isSelectionStart && isRange}
                       data-range-end={renderProps.isSelectionEnd && isRange}
