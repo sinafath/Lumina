@@ -13,10 +13,16 @@ import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import type { ReactNode } from "react";
 
-async function Comments({ children }: { children: ReactNode }) {
+async function Comments({
+  children,
+  reviewCount,
+}: {
+  children: ReactNode;
+  reviewCount: number;
+}) {
   const {
     dictionary: {
-      experience: { comments },
+      experience: { comments, noReviews },
     },
   } = await getCurrentDictionary();
 
@@ -29,20 +35,24 @@ async function Comments({ children }: { children: ReactNode }) {
             <MoreLink href="/experience/private-sunset-yacht" />
           </SectionHeader>
 
-          <Carousel>
-            <CarouselContent
-              className="
-                gap-0
-                lg:grid-rows-none
-                lg:grid-cols-2
-              "
-            >
-              {children}
-            </CarouselContent>
-          </Carousel>
+          {reviewCount === 0 ? (
+            <p className="py-8 text-center border-e border-t border-gray-400 text-gray-400">{noReviews}</p>
+          ) : (
+            <Carousel>
+              <CarouselContent
+                className={`
+                  gap-0
+                  lg:grid-rows-none
+                  ${reviewCount === 1 ? "lg:grid-cols-1" : "lg:grid-cols-2"}
+                `}
+              >
+                {children}
+              </CarouselContent>
+            </Carousel>
+          )}
         </Cards>
 
-        <Pagination />
+        {reviewCount > 1 && <Pagination />}
       </CarouselProviderServer>
     </section>
   );

@@ -34,13 +34,13 @@ async function ExperienceMoreSection({ slug }: { slug: string }) {
                 <Cards className="xl:col-span-2">
                     <SectionHeader className="lg:border-s">
                         <ParagraphSmall>{seeMore}</ParagraphSmall>
-                        <MoreLink href={experiences[0] ? `/experience/${experiences[0].slug}` : "/search"} />
+                        <MoreLink href={"/search"} />
                     </SectionHeader>
                     <Carousel>
                         <CarouselContent className="lg:grid lg:border-s-gray-400 lg:border-s lg:grid-cols-2 lg:w-full">
                             {experiences.map((exp) => (
                                 <CarouselCard className="lg:border-s-0" key={exp.id}>
-                                    <Link href={`/${locale}/experience/${exp.slug}`}>
+                                    <Link href={`/experience/${exp.slug}`}>
                                         <WrapperImage className="border-t-0">
                                             <CardImage className="lg:h-90" src={exp.image} alt={exp.title} />
                                         </WrapperImage>

@@ -14,11 +14,9 @@ export type Experience = {
 type ExperienceItemProps = Experience;
 
 async function ExperienceItem({ title, slug, details, rating, image }: ExperienceItemProps) {
-    const locale = await getCurrentLocale();
-
     return (
         <CarouselCard>
-            <Link href={`/${locale}/experience/${slug}`} className="block">
+            <Link href={`/experience/${slug}`} className="block">
                 <CardDetails>
                     <H3 truncate>{title}</H3>
                     <DetailsRow>

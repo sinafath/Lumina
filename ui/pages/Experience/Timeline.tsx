@@ -7,21 +7,27 @@ import {
 import Pagination from "../../features/Pagination/Pagination";
 import type { ReactNode } from "react";
 
-async function Timeline({ children }: { children: ReactNode }) {
+type TimelineProps = {
+  children: ReactNode;
+  timelineCount: number;
+}
+async function Timeline({
+  children,
+  timelineCount,
+}: TimelineProps) {
     return (
         <FeatureSection>
             <CarouselProviderServer>     
-            <Previous className="rounded-none  h-[stetch]"/>
+            <Previous className={timelineCount <= 2 ? "lg:hidden border-s" :"rounded-none h-[stetch]"}/>
                 <CardsFrame className="border-solid">
-                    <Carousel breakpoints={false} align={"start"}>
-                        <CarouselContent className="lg:-ms-1">
+                    <Carousel  breakpoints={timelineCount <= 2 ? true :false} align={"start"}>
+                        <CarouselContent className={timelineCount <= 2 ? "ms-0":"lg:-ms-1"}>
                             {children}
                         </CarouselContent>
                     </Carousel>
                 </CardsFrame>
                 <Pagination />
-                
-            <Next className="rounded-none h-[stetch] "/>
+            <Next className={timelineCount <= 2 ? "lg:hidden border-e" :"rounded-none h-[stetch] "}/>
             </CarouselProviderServer>
         </FeatureSection>
     );

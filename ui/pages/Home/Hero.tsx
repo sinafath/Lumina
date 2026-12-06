@@ -1,4 +1,4 @@
-import { Button } from "@/ui/components/Buttons";
+import {  Link } from "@/ui/components/Buttons";
 import { Container, HeroTextContent, ContentColumn, ParagraphBig, H1 } from "../../styles/Home/Hero";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
@@ -21,9 +21,9 @@ async function Hero({ children, image }: { children?: React.ReactNode, image?: R
                     <ParagraphBig>
                         {experiencesCopy}
                     </ParagraphBig>
-                    <Button hasArrowIcon size="big">
+                    <Link href={"/search"} hasArrowIcon size="big">
                         {explore}
-                    </Button>
+                    </Link>
                 </HeroTextContent>
             </ContentColumn>
             {image}

@@ -5,6 +5,7 @@ import type { ComponentProps } from "react";
 import { useCarouselContext } from "./CarouselContext";
 import { ChevronRightIcon } from "@/ui/components/Icons";
 
+
 function Next({ className, onClick, ...props }: ComponentProps<"button">) {
     const { scrollNext, canScrollNext } = useCarouselContext();
 

@@ -51,7 +51,7 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
                         description={description} />
                 )}
             </TrustFeature>
-            <Comments>
+            <Comments reviewCount={reviews.length}>
                 {reviews.map(({ id, createdAt, body, user }) => (
                     <Comment
                         key={id}
@@ -64,13 +64,14 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
                     />
                 ))}
             </Comments>
-            <Timeline>
+            <Timeline timelineCount={timeline.length}>
                 {timeline.map(({ translations:
                     [{ description, time }] = [], id }) =>
                     <TimelineItem
                         key={id}
                         time={time ?? ""}
                         description={description ?? ""}
+                        timelineCount={timeline.length}
                     />
                 )}
             </Timeline>

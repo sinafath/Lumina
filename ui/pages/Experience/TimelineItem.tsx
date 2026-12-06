@@ -5,11 +5,14 @@ import { TimeLineCard } from "@/ui/styles/Experience/Timeline";
 type TimelineItemProps = {
   time: string;
   description: string;
+  timelineCount: number
 };
 
-function TimelineItem({ time, description }: TimelineItemProps) {
+function TimelineItem({ time, description, timelineCount }: TimelineItemProps) {
   return (
-    <TimeLineCard>
+    <TimeLineCard className={timelineCount <= 2 ? `lg:border-e
+                  lg:border-s
+                lg:basis-1/2`: ""}>
       <H3 className="min-w-fit">{time}</H3>
       <Description>{description}</Description>
     </TimeLineCard>
