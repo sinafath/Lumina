@@ -4,36 +4,37 @@ import { Aside } from "@/ui/components/Layout";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titltes";
 import "@/ui/components/Layout/Footer/footer.css";
-import { SearchButton, OptionsButton } from "@/ui/pages/Destinations";
+import { WhereInput, RegionInput } from "@/ui/pages/Destinations";
 import DestinationsLayout from "@/ui/styles/Destinations";
+import { Section } from "@/ui/pages/Checkout";
 
-const experiences = [
+const destinations = [
     {
         title: "Private Sunset Yacht",
-        details: "Dubai • 4 hours",
+        details: "Vineyards, private villas & chef’s tables",
         price: "From €2,850",
-        rating: "★ 4.98 (33)",
+        rating: "24 experiences",
         image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
     },
     {
         title: "Private Sunset Yacht",
-        details: "Dubai • 4 hours",
+        details: "Vineyards, private villas & chef’s tables",
         price: "From €2,850",
-        rating: "★ 4.98 (33)",
+        rating: "24 experiences",
         image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
     },
     {
         title: "Private Sunset Yacht",
-        details: "Dubai • 4 hours",
+        details: "Vineyards, private villas & chef’s tables",
         price: "From €2,850",
-        rating: "★ 4.98 (33)",
+        rating: "24 experiences",
         image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
     },
     {
         title: "Private Sunset Yacht",
-        details: "Dubai • 4 hours",
+        details: "Vineyards, private villas & chef’s tables",
         price: "From €2,850",
-        rating: "★ 4.98 (33)",
+        rating: "24 experiences",
         image: "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
     },
 ];
@@ -69,11 +70,11 @@ async function DestinationsPage() {
             <DestinationHero />
             <DestinationsLayout>
                 <Aside>
-                    <SearchButton />
-                    <OptionsButton />
+                    <WhereInput />
+                    <RegionInput />
                 </Aside>
                 <Section className="md:grid md:grid-cols-2">
-                    {experiences.map(({ title, details, image, rating }, key) => (
+                    {destinations.map(({ title, details, image, rating }, key) => (
                         <article className="border w-full border-gray-400" key={key}>
                             <CardDetails>
                                 <DetailsRow>

@@ -7,6 +7,10 @@
     "faDesc": "با کشتی عمومی از بسفر بگذرید و سپس همراه راهنمای محلی در خیابان‌های تاریخی قدم بزنید و با نقش آب در زندگی استانبول آشنا شوید.",
     "priceCents": 13500,
     "category": "water",
+    "features": [
+      { "icon": "PiSailboat", "descriptionEn": "Cross the Bosphorus by public ferry", "descriptionFa": "عبور از بسفر با کشتی عمومی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet near Eminonu pier and get oriented to the ferry route." },
       { "time": "9:30 AM", "description": "Ride across the Bosphorus and enjoy views from the deck." },
@@ -26,6 +30,10 @@
     "faDesc": "همراه راهنمای محلی در خیابان‌های بازار کادیکوی بگردید، خوراکی‌های روزمره ترکی را بچشید و با شیوه تهیه خوراکی‌های محبوب آشنا شوید.",
     "priceCents": 9500,
     "category": "wellness",
+    "features": [
+      { "icon": "PiForkKnife", "descriptionEn": "Taste everyday Turkish bites in Kadikoy", "descriptionFa": "چشیدن خوراکی‌های روزمره ترکی در کادیکوی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet at the neighborhood market and learn about its seasonal stalls." },
       { "time": "11:30 AM", "description": "Sample savory pastries, olives, and a freshly prepared local snack." },
@@ -45,6 +53,10 @@
     "faDesc": "در پیاده‌رویی آرام با راهنمایی عکاس محلی، قاب‌بندی خیابان‌ها، درگاه‌ها و نور ساحل استانبول را تمرین کنید.",
     "priceCents": 10000,
     "category": "photography",
+    "features": [
+      { "icon": "PiCamera", "descriptionEn": "Practice street photography with a local photographer", "descriptionFa": "تمرین عکاسی خیابانی با عکاس محلی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "4:00 PM", "description": "Meet in Galata and review simple composition tips." },
       { "time": "4:30 PM", "description": "Photograph side streets, architectural details, and changing light." },
@@ -64,6 +76,10 @@
     "faDesc": "همراه راهنمای محلی با عطرها و مواد خوراکی روزمره بازار ادویه استانبول آشنا شوید و در مسیر چند مزه کوچک را امتحان کنید.",
     "priceCents": 10500,
     "category": "wellness",
+    "features": [
+      { "icon": "PiPlant", "descriptionEn": "Explore spice stalls and sample local treats", "descriptionFa": "بازدید از غرفه‌های ادویه و چشیدن خوراکی‌های محلی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet outside the market and learn how to navigate its busy lanes." },
       { "time": "10:30 AM", "description": "Explore spice stalls and sample seasonal local treats." },
@@ -83,6 +99,10 @@
     "faDesc": "با کشتی عمومی به یکی از جزایر پرنس بروید و در خیابان‌های آرام آن قدم بزنید؛ برای تماشای دریا و خوردن خوراکی محلی هم وقت خواهید داشت.",
     "priceCents": 17500,
     "category": "water",
+    "features": [
+      { "icon": "PiSailboat", "descriptionEn": "Ferry to a Princes' Island for a seaside walk", "descriptionFa": "رفتن با کشتی به جزایر پرنس و پیاده‌روی کنار دریا" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet at the ferry terminal and review the day's route." },
       { "time": "10:00 AM", "description": "Sail to the island and walk through its historic neighborhood." },
@@ -102,6 +122,10 @@
     "faDesc": "در کافه‌ای محلی با مراحل تهیه قهوه ترکی آشنا شوید، دم‌آوری یک فنجان را تمرین کنید و درباره رسم‌های پذیرایی آن بشنوید.",
     "priceCents": 8000,
     "category": "wellness",
+    "features": [
+      { "icon": "PiCoffee", "descriptionEn": "Brew Turkish coffee with a neighborhood barista", "descriptionFa": "دم‌آوری قهوه ترکی با باریستای محلی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "2:00 PM", "description": "Meet the barista and compare coffee grounds and brewing pots." },
       { "time": "2:30 PM", "description": "Prepare a cup over gentle heat and learn how to serve it." },
@@ -121,6 +145,10 @@
     "faDesc": "همراه راهنما از آب‌انبار زیرزمینی دیدن کنید و درباره ستون‌ها، سامانه آب و کاربردهای تاریخی آن در استانبول بشنوید.",
     "priceCents": 14500,
     "category": "art",
+    "features": [
+      { "icon": "PiBuildings", "descriptionEn": "Discover the history and engineering of the Basilica Cistern", "descriptionFa": "آشنایی با تاریخ و مهندسی آب‌انبار باسیلیکا" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet outside the entrance and get an overview of the visit." },
       { "time": "10:30 AM", "description": "Walk through the cistern and discuss its engineering and stories." }
@@ -138,6 +166,10 @@
     "faDesc": "همراه میزبان محلی صبحانه‌ای ترکی میل کنید، با ترکیب خوراکی‌های شور و شیرین آشنا شوید و چند رسم پذیرایی را بیاموزید.",
     "priceCents": 12000,
     "category": "wellness",
+    "features": [
+      { "icon": "PiForkKnife", "descriptionEn": "Share a traditional Turkish breakfast with a local host", "descriptionFa": "صرف صبحانه سنتی ترکی همراه با میزبان محلی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet your host and hear about the dishes on the breakfast table." },
       { "time": "9:30 AM", "description": "Taste the spread together and learn how locals enjoy the meal." }
@@ -155,6 +187,10 @@
     "faDesc": "همراه عکاس محلی از خیابان‌ها و مغازه‌های بالات عکس بگیرید و بر ثبت محترمانه چهره‌ها و جزئیات معماری تمرکز کنید.",
     "priceCents": 10500,
     "category": "photography",
+    "features": [
+      { "icon": "PiCamera", "descriptionEn": "Photograph Balat's colorful streets and architecture", "descriptionFa": "عکاسی از خیابان‌های رنگارنگ و معماری بالات" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "3:30 PM", "description": "Meet in Balat and review practical street photography tips." },
       { "time": "4:00 PM", "description": "Explore the neighborhood and practice framing its colors and details." }
@@ -172,6 +208,10 @@
     "faDesc": "در گشتی راهنمایی‌شده در محله‌ای مرکزی، با نقش اجتماعی و معماری حمام‌های تاریخی استانبول آشنا شوید.",
     "priceCents": 9000,
     "category": "wellness",
+    "features": [
+      { "icon": "PiBuildings", "descriptionEn": "Learn about historic hammam architecture and community life", "descriptionFa": "آشنایی با معماری حمام‌های تاریخی و زندگی اجتماعی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet your guide and learn the basic layout of a traditional hammam." },
       { "time": "11:30 AM", "description": "Visit selected historic exteriors and discuss their neighborhood context." }
@@ -189,6 +229,10 @@
     "faDesc": "در گروهی کوچک هنگام غروب در بسفر قایق‌سواری کنید و با راهنما دیدنی‌های کنار آب را بشناسید.",
     "priceCents": 21000,
     "category": "water",
+    "features": [
+      { "icon": "PiSailboat", "descriptionEn": "Small-group Bosphorus cruise in the evening light", "descriptionFa": "گشت گروهی کوچک در بسفر هنگام غروب" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "5:00 PM", "description": "Board at the waterfront and meet the crew and guide." },
       { "time": "5:30 PM", "description": "Sail along the strait and watch the changing city light." }
@@ -206,6 +250,10 @@
     "faDesc": "همراه راهنمای هنر محلی از نقاشی‌های دیواری و فضاهای خلاق مستقل کادیکوی دیدن کنید و درباره فعالیت هنری محله گفت‌وگو کنید.",
     "priceCents": 11500,
     "category": "art",
+    "features": [
+      { "icon": "PiPalette", "descriptionEn": "Explore Kadikoy murals and independent art spaces", "descriptionFa": "بازدید از نقاشی‌های دیواری و فضاهای هنری مستقل کادیکوی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "2:00 PM", "description": "Meet near the neighborhood center and hear a short introduction." },
       { "time": "2:30 PM", "description": "Visit public artworks and selected independent creative spaces." }
@@ -223,6 +271,10 @@
     "faDesc": "همراه راهنمای محلی در مسیری آسان کنار آب دوچرخه‌سواری کنید و برای تماشای چشم‌انداز و شناخت محله‌های ساحلی توقف کنید.",
     "priceCents": 13000,
     "category": "water",
+    "features": [
+      { "icon": "PiBicycle", "descriptionEn": "Easy-paced cycling along Istanbul's waterfront", "descriptionFa": "دوچرخه‌سواری آرام در امتداد ساحل استانبول" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "8:30 AM", "description": "Meet at the bike point and adjust equipment for the route." },
       { "time": "9:00 AM", "description": "Ride at a comfortable pace with short scenic stops along the water." }
@@ -240,6 +292,10 @@
     "faDesc": "در مسیری پیاده از حیاط‌ها و آب‌نماهای تاریخی دیدن کنید و درباره نقش فضاهای عمومی در زندگی مردم استانبول بشنوید.",
     "priceCents": 9500,
     "category": "art",
+    "features": [
+      { "icon": "PiBuildings", "descriptionEn": "Walk through historic courtyards and fountains", "descriptionFa": "پیاده‌روی میان حیاط‌ها و آب‌نماهای تاریخی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet in the old city and get an introduction to the route." },
       { "time": "10:30 AM", "description": "Visit selected courtyards and fountains and discuss their uses." }

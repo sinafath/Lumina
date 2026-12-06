@@ -8,8 +8,8 @@ import {
 } from "react-hook-form";
 import { cn } from "cn";
 import { FormAppProvider } from "@/ui/components/Form/FormAppContext";
-import { searchOutputSchema } from "./schema";
 import buildFormUrl from "@/ui/components/Form/buildFormUrl";
+import { searchOutputSchema } from "../schema/searchSchema";
 
 interface FormHomePageProps {
     children: ReactNode;

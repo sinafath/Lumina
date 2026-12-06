@@ -2,8 +2,8 @@
 "use client"
 import { cn } from "cn";
 import FormUrlBase from "@/ui/components/Form/FormUrl";
-import { useOptionalToggle } from "../ToogleFormButton/ToggleContext";
-import { searchOutputSchema, searchSchema } from "./schema";
+import { useOptionalToggle } from "../../ToogleFormButton/ToggleContext";
+import { searchOutputSchema, searchSchema } from "../schema/searchSchema";
 import { ComponentProps } from "react";
 import { homePageFormStyle } from "./HomeSearchForm";
 type FormUrldProps = Omit<ComponentProps<typeof FormUrlBase>, "schema">

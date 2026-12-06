@@ -9,12 +9,17 @@ import {
     FeatureItem,
 } from "@/ui/pages/Experience";
 import "@/ui/components/Layout/Footer/footer.css";
+import { PiIcons } from "@/ui/components/Icons";
 import { notFound } from "next/navigation";
 import {
     listExperienceSlugs,
     getExperiencePageDataBySlug,
 } from "@/database/repositories";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+
+function isPiIcon(icon: string | null): icon is keyof typeof PiIcons {
+    return icon !== null && Object.prototype.hasOwnProperty.call(PiIcons, icon);
+}
 
 export async function generateStaticParams() {
     const slugs = await listExperienceSlugs();
@@ -35,7 +40,7 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
         translations: [{ description, title }],
     } = experience;
     const { translations: [{ name }] = [] } = location ?? {};
-
+    console.log("features", features);
     return (
         <ExperienceArticle>
             <DetailSection
@@ -46,9 +51,10 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
                 remainingDescription={description.slice(200)}
             />
             <TrustFeature>
-                {features.map(({ feature: { translations: [{ description }] = [], id } }) =>
+                {features.map(({ feature: { translations: [{ description } = {}] = [], id, icon } }) =>
                     <FeatureItem key={id}
-                        description={description} />
+                        description={description ?? ""}
+                        icon={isPiIcon(icon) ? icon : undefined} />
                 )}
             </TrustFeature>
             <Comments reviewCount={reviews.length}>

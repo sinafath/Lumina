@@ -150,6 +150,7 @@ model City {
   translations    CityTranslation[]
   locations       LocationTranslation[]
   locationRecords Location[]            @relation("LocationCity")
+  regions         Region[]
 }
 
 model CityTranslation {
@@ -160,6 +161,27 @@ model CityTranslation {
   cityId   Int
 
   @@unique([cityId, language])
+}
+
+model Region {
+  id           Int                 @id @default(autoincrement())
+  slug         String
+  city         City                @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  cityId       Int
+  translations RegionTranslation[]
+  createdAt    DateTime            @default(now())
+
+  @@unique([cityId, slug])
+}
+
+model RegionTranslation {
+  id       Int      @id @default(autoincrement())
+  language Language @default(en)
+  name     String
+  region   Region   @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  regionId Int
+
+  @@unique([regionId, language])
 }
 
 model LocationTranslation {

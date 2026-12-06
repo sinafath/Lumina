@@ -58,4 +58,5 @@ function OldInput({ theme = "white", className = "", name = "input", ...props }:
         </div>
     );
 }
+export default Input;
 export {OldInput as Input}

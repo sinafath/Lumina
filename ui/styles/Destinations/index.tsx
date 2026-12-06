@@ -13,7 +13,7 @@ function DestinationsLayout({
     return (
         <section
             className={cn(
-                "flex w-full flex-col items-center gap-5 xl:flex-row xl:items-start xl:py-5",
+                "flex w-full flex-col xl:grid xl:grid-cols-3 items-center gap-5 xl:flex-row xl:items-start xl:py-5",
                 className,
             )}
         >

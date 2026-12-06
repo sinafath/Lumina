@@ -11,7 +11,7 @@ import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToogleFormButton
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/Inputs/CityCombobox";
-import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
+import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Suspense } from "react";
 import SearchFormSkeleton from "../../features/Skeleton/SearchFormSkeleton";

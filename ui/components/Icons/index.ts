@@ -28,3 +28,4 @@ export {
     PiX as XIcon,
 } from "react-icons/pi";
 export { FcGoogle as GoogleIcon } from "react-icons/fc";
+export * as PiIcons from "react-icons/pi"

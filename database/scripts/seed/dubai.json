@@ -7,6 +7,10 @@
     "faDesc": "با قایقی تفریحی و کاپیتانی اختصاصی در امتداد ساحل دبی حرکت کنید، از بشقاب دریایی لذت ببرید و غروب شهر را تماشا کنید.",
     "priceCents": 285000,
     "category": "water",
+    "features": [
+      { "icon": "PiSailboat", "descriptionEn": "Private yacht cruise with a dedicated captain", "descriptionFa": "گشت خصوصی با قایق تفریحی و کاپیتان اختصاصی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "4:30 PM", "description": "Meet your captain at the marina and settle aboard your private yacht." },
       { "time": "5:00 PM", "description": "Cruise past the shoreline with refreshments and a seafood platter." },
@@ -26,6 +30,10 @@
     "faDesc": "با راهنمای محلی در محله‌های تاریخی کنار خور قدم بزنید، با عبره از آب بگذرید و بازارهای سنتی شهر را کشف کنید.",
     "priceCents": 9500,
     "category": "art",
+    "features": [
+      { "icon": "PiMapPin", "descriptionEn": "Explore Old Dubai and cross the creek by abra", "descriptionFa": "بازدید از دبی قدیم و عبور از خور با عبره" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet your guide in Al Fahidi and walk through its heritage lanes." },
       { "time": "10:30 AM", "description": "Ride a traditional abra across Dubai Creek." },
@@ -45,6 +53,10 @@
     "faDesc": "با خودروی چهارچرخ محرک خصوصی به میان تپه‌های شنی بروید، در ساعت طلایی عکس بگیرید و شامی آرام زیر آسمان کویر میل کنید.",
     "priceCents": 39500,
     "category": "wellness",
+    "features": [
+      { "icon": "PiSunHorizon", "descriptionEn": "Private 4x4 desert drive and dinner under the stars", "descriptionFa": "گشت خصوصی با خودروی چهارچرخ محرک و شام زیر ستارگان" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "3:30 PM", "description": "Depart Dubai with your private desert guide." },
       { "time": "5:00 PM", "description": "Explore the dunes and stop for sunset photographs." },
@@ -64,6 +76,10 @@
     "faDesc": "روز را بالاتر از ابرها آغاز کنید؛ با ورود زودهنگام به سکوی تماشا، طلوع را ببینید و صبحانه‌ای با چشم‌انداز دبی میل کنید.",
     "priceCents": 17500,
     "category": "photography",
+    "features": [
+      { "icon": "PiSunHorizon", "descriptionEn": "Early access to watch sunrise from the Burj Khalifa", "descriptionFa": "ورود زودهنگام برای تماشای طلوع از برج خلیفه" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "5:30 AM", "description": "Meet your host at Dubai Mall for early entry." },
       { "time": "6:00 AM", "description": "Watch the city brighten from the observation deck." },
@@ -83,6 +99,10 @@
     "faDesc": "در خانه یک آشپز محلی غذاهای منطقه‌ای آماده کنید، با مواد اولیه اماراتی آشنا شوید و دور سفره‌ای صمیمی غذا بخورید.",
     "priceCents": 12500,
     "category": "wellness",
+    "features": [
+      { "icon": "PiCookingPot", "descriptionEn": "Prepare and share regional Emirati dishes", "descriptionFa": "آماده‌کردن و خوردن غذاهای محلی اماراتی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Welcome your host and explore the ingredients and spices." },
       { "time": "11:30 AM", "description": "Prepare a selection of Emirati dishes together." },
@@ -102,6 +122,10 @@
     "faDesc": "با راهنمای طبیعت‌شناس در مسیرهای آرام جنگل حرا پارو بزنید و پرندگان و جانوران دریایی ساحل ابوظبی را تماشا کنید.",
     "priceCents": 8900,
     "category": "water",
+    "features": [
+      { "icon": "PiWaves", "descriptionEn": "Paddle calm mangrove channels with a naturalist", "descriptionFa": "پارو زدن در مسیرهای آرام حرا همراه با راهنمای طبیعت‌شناس" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "8:00 AM", "description": "Meet your guide for a safety briefing and equipment fitting." },
       { "time": "8:30 AM", "description": "Kayak through the mangrove channels at an easy pace." },
@@ -121,6 +145,10 @@
     "faDesc": "در بازدیدی راهنمایی‌شده و گروهی کوچک، معماری شاخص موزه و آثاری منتخب از تمدن‌های گوناگون را بشناسید.",
     "priceCents": 14500,
     "category": "art",
+    "features": [
+      { "icon": "PiPalette", "descriptionEn": "Explore the Louvre's architecture and selected collections", "descriptionFa": "بازدید از معماری لوور و مجموعه‌ای از آثار منتخب" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet your art guide beneath the museum's iconic dome." },
       { "time": "10:15 AM", "description": "Explore a curated route through the galleries and collections." },
@@ -140,6 +168,10 @@
     "faDesc": "در پروازی دیدنی با خدمه حرفه‌ای، ساحل دبی، پالم جمیرا و آسمان‌خراش‌های شاخص شهر را از بالا ببینید.",
     "priceCents": 23500,
     "category": "photography",
+    "features": [
+      { "icon": "PiCamera", "descriptionEn": "Scenic helicopter views over Palm Jumeirah and Dubai", "descriptionFa": "تماشای چشم‌انداز پالم جمیرا و دبی از هلیکوپتر" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Check in at the helipad and attend the safety briefing." },
       { "time": "9:30 AM", "description": "Take off for an aerial route over Palm Jumeirah and the coast." },
@@ -159,6 +191,10 @@
     "faDesc": "همراه راهنمای کوهستان در مسیری خوش‌منظره از جبل جیس پیاده‌روی کنید و از چشم‌اندازهای وسیع و پیک‌نیک کوهستانی لذت ببرید.",
     "priceCents": 11900,
     "category": "wellness",
+    "features": [
+      { "icon": "PiPersonSimpleHike", "descriptionEn": "Guided Jebel Jais hike with panoramic viewpoints", "descriptionFa": "پیاده‌روی با راهنما در جبل جیس و تماشای چشم‌اندازهای گسترده" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "6:30 AM", "description": "Meet your guide at the trailhead and check your hiking gear." },
       { "time": "7:00 AM", "description": "Hike the marked route with breaks at scenic viewpoints." },
@@ -178,6 +214,10 @@
     "faDesc": "با طراحان مستقل دیدار کنید، به استودیوهای خلاق سر بزنید و با مسیر تبدیل ایده‌های محلی به آثار نهایی آشنا شوید.",
     "priceCents": 7800,
     "category": "art",
+    "features": [
+      { "icon": "PiPalette", "descriptionEn": "Visit independent design studios and meet local makers", "descriptionFa": "بازدید از استودیوهای طراحی مستقل و دیدار با سازندگان محلی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "2:00 PM", "description": "Meet your design host and get an introduction to the district." },
       { "time": "2:30 PM", "description": "Visit two working studios and speak with their makers." },
@@ -197,6 +237,10 @@
     "faDesc": "با همراهی میزبانی آگاه، قهوه‌ها و خرماهای منطقه را بچشید و با آیین پذیرایی و رسم‌های هر سرو آشنا شوید.",
     "priceCents": 6500,
     "category": "wellness",
+    "features": [
+      { "icon": "PiCoffee", "descriptionEn": "Taste Arabic coffee and dates with a local host", "descriptionFa": "چشیدن قهوه عربی و خرما همراه با میزبان محلی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "4:00 PM", "description": "Welcome your host with a traditional cup of Arabic coffee." },
       { "time": "4:15 PM", "description": "Taste a flight of dates paired with regional coffee styles." },
@@ -216,6 +260,10 @@
     "faDesc": "صبح را با تمرین خصوصی یوگا برای همه سطوح در کنار آب آغاز کنید و پس از آن از چای و میوه تازه لذت ببرید.",
     "priceCents": 7200,
     "category": "wellness",
+    "features": [
+      { "icon": "PiSunHorizon", "descriptionEn": "Private all-levels yoga practice beside the water", "descriptionFa": "تمرین خصوصی یوگا برای همه سطوح در کنار آب" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "6:00 AM", "description": "Meet your instructor on the beach and set up your mat." },
       { "time": "6:15 AM", "description": "Move through a gentle sunrise yoga sequence." },
@@ -235,6 +283,10 @@
     "faDesc": "در بازدیدی گروهی و محترمانه، با همراهی راهنمای متخصص از هنر، مصالح و طراحی مسجد آشنا شوید.",
     "priceCents": 9800,
     "category": "art",
+    "features": [
+      { "icon": "PiBuildings", "descriptionEn": "Discover the craftsmanship and design of Sheikh Zayed Grand Mosque", "descriptionFa": "آشنایی با هنر و طراحی مسجد جامع شیخ زاید" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet your guide and review visitor etiquette at the entrance." },
       { "time": "9:30 AM", "description": "Walk through the courtyards and learn about the mosque's design." },
@@ -254,6 +306,10 @@
     "faDesc": "همراه عکاسی محلی در پیاده‌روی شبانه‌ای آرام، بازتاب نورها، برج‌های روشن و جزئیات ساحل را ثبت کنید.",
     "priceCents": 8900,
     "category": "photography",
+    "features": [
+      { "icon": "PiCamera", "descriptionEn": "Practice night photography along Dubai Marina", "descriptionFa": "تمرین عکاسی شبانه در امتداد مارینای دبی" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "7:00 PM", "description": "Meet your photographer and review camera or phone settings." },
       { "time": "7:15 PM", "description": "Walk the marina promenade and practice night compositions." },

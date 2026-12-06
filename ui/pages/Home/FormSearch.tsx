@@ -4,8 +4,8 @@ import { Button } from "@/ui/components/Buttons";
 import RangeDatePicker from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/Inputs/CityCombobox";
-import HomeSearchForm from "@/ui/features/Forms/HomeSearchForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import HomeSearchForm from "@/ui/features/Forms/FormComponents/HomeSearchForm";
 
 async function FormSearch() {
   const {

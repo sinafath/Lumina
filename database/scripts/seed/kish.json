@@ -7,6 +7,10 @@
     "faDesc": "در گروهی کوچک همراه راهنما در آب‌های زلال خلیج شنا کنید، از مرجان‌ها دیدن کنید و با راه‌های ساده حفاظت از آبزیان آشنا شوید.",
     "priceCents": 16500,
     "category": "water",
+    "features": [
+      { "icon": "PiWaves", "descriptionEn": "Guided snorkeling over Kish's coral reef", "descriptionFa": "اسنورکلینگ راهنمایی‌شده بر فراز مرجان‌های کیش" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "8:00 AM", "description": "Meet at the beach, check equipment, and review water safety." },
       { "time": "8:30 AM", "description": "Snorkel with a guide and observe the reef from a respectful distance." },
@@ -26,6 +30,10 @@
     "faDesc": "بخشی آسان از مسیر ساحلی کیش را با راهنمای محلی دوچرخه‌سواری کنید و برای تماشای دریا و استراحت هنگام غروب توقف کنید.",
     "priceCents": 9000,
     "category": "wellness",
+    "features": [
+      { "icon": "PiBicycle", "descriptionEn": "Easy coastal ride with a sunset stop", "descriptionFa": "دوچرخه‌سواری آسان ساحلی همراه با توقف هنگام غروب" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "5:00 PM", "description": "Meet at the cycle rental point and adjust your bike." },
       { "time": "5:30 PM", "description": "Follow the coastal route with breaks at scenic viewpoints." },
@@ -45,6 +53,10 @@
     "faDesc": "داستان‌های دریانوردی جزیره را بشنوید، ابزارهای سنتی غواصی را ببینید و با تأثیر صید مروارید بر زندگی ساحلی خلیج آشنا شوید.",
     "priceCents": 11500,
     "category": "art",
+    "features": [
+      { "icon": "PiSailboat", "descriptionEn": "Stories of Kish's pearl-diving heritage", "descriptionFa": "داستان‌هایی از میراث صید مروارید در کیش" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet your guide and view examples of traditional diving equipment." },
       { "time": "10:30 AM", "description": "Explore the shoreline and hear accounts of pearl trading." },
@@ -64,6 +76,10 @@
     "faDesc": "همراه مربی در بخشی آرام از ساحل کیش کایاک‌سواری کنید، برای تماشای دریا توقف کنید و با اصول پایه هدایت کایاک آشنا شوید.",
     "priceCents": 14000,
     "category": "water",
+    "features": [
+      { "icon": "PiWaves", "descriptionEn": "Beginner-friendly guided coastal kayaking", "descriptionFa": "کایاک‌سواری ساحلی مناسب افراد تازه‌کار با راهنما" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "8:00 AM", "description": "Meet your instructor, fit a life jacket, and review paddling basics." },
       { "time": "8:30 AM", "description": "Paddle along the sheltered coast with a guide nearby." },
@@ -83,6 +99,10 @@
     "faDesc": "هنگام غروب با لنجی به سبک سنتی در امتداد ساحل کیش حرکت کنید و داستان‌هایی درباره دریانوردی و زندگی جزیره بشنوید.",
     "priceCents": 19000,
     "category": "water",
+    "features": [
+      { "icon": "PiSailboat", "descriptionEn": "Traditional-style dhow cruise at sunset", "descriptionFa": "گشت با لنج به سبک سنتی هنگام غروب" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "5:30 PM", "description": "Board at the harbor and meet the crew." },
       { "time": "6:00 PM", "description": "Cruise along the coast while the guide shares local maritime stories." },
@@ -102,6 +122,10 @@
     "faDesc": "همراه راهنمای طبیعت به سازندهای سنگی، صدف‌ها و شکل‌های گوناگون ساحل جزیره توجه کنید و درباره حفظ زیستگاه بیاموزید.",
     "priceCents": 9500,
     "category": "wellness",
+    "features": [
+      { "icon": "PiPersonSimpleHike", "descriptionEn": "Guided walk exploring Kish's coastal geology", "descriptionFa": "پیاده‌روی با راهنما برای شناخت زمین‌شناسی ساحل کیش" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "7:00 AM", "description": "Meet at the coast and receive a short introduction to the route." },
       { "time": "7:30 AM", "description": "Walk slowly along selected shoreline features with the guide." },
@@ -121,6 +145,10 @@
     "faDesc": "همراه راهنمای محلی در فضای باغی و سایه‌دار قدم بزنید و درباره پوشش گیاهی جزیره و مراقبت از درختان کهنسال بشنوید.",
     "priceCents": 7000,
     "category": "wellness",
+    "features": [
+      { "icon": "PiTreePalm", "descriptionEn": "Shaded garden walk among Kish's older trees", "descriptionFa": "پیاده‌روی در باغی سایه‌دار میان درختان کهنسال کیش" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "8:30 AM", "description": "Meet at the garden entrance and learn about the walking route." },
       { "time": "9:00 AM", "description": "Explore the paths and identify a few plants and shade trees." }
@@ -138,6 +166,10 @@
     "faDesc": "در بازدیدی راهنمایی‌شده از گذرها و بخش‌های دیدنی کاریز، با شیوه کار سامانه تاریخی آب جزیره آشنا شوید.",
     "priceCents": 10500,
     "category": "art",
+    "features": [
+      { "icon": "PiBuildings", "descriptionEn": "Explore the historic underground Kariz water system", "descriptionFa": "بازدید از سامانه تاریخی آب کاریز در زیر زمین" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet at the entrance and hear an introduction to the qanat system." },
       { "time": "10:30 AM", "description": "Walk through the underground route and explore its exhibits." }
@@ -155,6 +187,10 @@
     "faDesc": "با همراهی آشپزی محلی غذایی ساده با الهام از خوراک خلیج آماده کنید، با انتخاب مواد اولیه آشنا شوید و سپس غذا را میل کنید.",
     "priceCents": 17000,
     "category": "wellness",
+    "features": [
+      { "icon": "PiCookingPot", "descriptionEn": "Cook and share a Gulf-inspired seafood dish", "descriptionFa": "آماده‌کردن و خوردن یک غذای دریایی با الهام از خلیج" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet your host and review the seafood and other ingredients." },
       { "time": "11:30 AM", "description": "Cook together and enjoy the finished dish at the table." }
@@ -172,6 +208,10 @@
     "faDesc": "از قایق کف‌شیشه‌ای آب‌های کم‌عمق ساحلی را ببینید و درباره زیستگاه‌های دریایی و تماشای مسئولانه آبزیان بشنوید.",
     "priceCents": 12500,
     "category": "water",
+    "features": [
+      { "icon": "PiSailboat", "descriptionEn": "View marine life from a glass-bottom boat", "descriptionFa": "تماشای آبزیان از قایق کف‌شیشه‌ای" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Board at the harbor and review basic safety guidance." },
       { "time": "9:30 AM", "description": "Cruise over clear shallows and observe marine life from the viewing deck." }
@@ -189,6 +229,10 @@
     "faDesc": "روز را با جلسه‌ای آرام و مناسب افراد تازه‌کار از یوگا در ساحل آغاز کنید؛ مربی تمرین‌ها را با توان گروه هماهنگ می‌کند.",
     "priceCents": 8000,
     "category": "wellness",
+    "features": [
+      { "icon": "PiSunHorizon", "descriptionEn": "Gentle, beginner-friendly yoga by the sea", "descriptionFa": "یوگای آرام و مناسب افراد تازه‌کار در کنار دریا" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "6:00 AM", "description": "Meet by the beach and find a comfortable place for your mat." },
       { "time": "6:15 AM", "description": "Practice gentle movement and breathing as the sun rises." }
@@ -206,6 +250,10 @@
     "faDesc": "عصری را با آموختن روش‌های پایه یافتن اجرام آسمانی از راهنمای محلی بگذرانید و از نقطه‌ای آرام در ساحل ستاره‌ها را تماشا کنید.",
     "priceCents": 9500,
     "category": "photography",
+    "features": [
+      { "icon": "PiMoonStars", "descriptionEn": "Learn sky navigation under Kish's night sky", "descriptionFa": "یادگیری جهت‌یابی آسمان زیر آسمان شب کیش" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "8:00 PM", "description": "Meet after sunset and learn how to use a simple sky chart." },
       { "time": "8:30 PM", "description": "Observe visible constellations and share questions with the guide." }
@@ -223,6 +271,10 @@
     "faDesc": "همراه راهنما از غرفه‌های صنایع‌دستی دیدن کنید، با محصولات ساخته‌شده در جزیره آشنا شوید و در صورت باز بودن کارگاه‌ها با سازندگان دیدار کنید.",
     "priceCents": 6500,
     "category": "art",
+    "features": [
+      { "icon": "PiPalette", "descriptionEn": "Meet local makers and browse island crafts", "descriptionFa": "دیدار با سازندگان محلی و بازدید از صنایع‌دستی جزیره" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "4:00 PM", "description": "Meet near the market and get a short introduction to local crafts." },
       { "time": "4:30 PM", "description": "Browse selected stalls and talk with local makers." }
@@ -240,6 +292,10 @@
     "faDesc": "در مسیری مجاز و ساحلی با سرعتی آرام و همراه راهنما اسب‌سواری کنید و پیش از حرکت با اصول پایه کار با اسب آشنا شوید.",
     "priceCents": 18500,
     "category": "wellness",
+    "features": [
+      { "icon": "PiHorse", "descriptionEn": "Guided horseback ride along an approved coastal route", "descriptionFa": "اسب‌سواری با راهنما در مسیر ساحلی مجاز" },
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+    ],
     "timelineEn": [
       { "time": "7:00 AM", "description": "Meet the stable team and receive a brief safety and riding introduction." },
       { "time": "7:30 AM", "description": "Ride along the designated route with the guide leading the group." }

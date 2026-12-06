@@ -21,7 +21,7 @@ async function Header() {
             <Link
               key={key}
               href={href}
-              className="text-gray-200 text-lg"
+              className="text-gray-200 cursor-pointer text-lg"
             >
               {header[key]}
             </Link>

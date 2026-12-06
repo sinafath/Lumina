@@ -1,7 +1,7 @@
 import { CloseButton, CloseRow, Inputs } from "@/ui/features/Forms";
 import Select from "@/ui/components/Select/Select";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
+import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersForm";
 import CategorySelect from "@/ui/features/Inputs/CategorySelect";
 
 async function FormOptions() {

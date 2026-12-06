@@ -21,7 +21,7 @@ async function SearchPage() {
     return (
         <CheckoutExperience>
             <CheckoutSidebar />
-            <Section className="lg:gap-0  xl:col-span-2">
+            <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false}>
                         <CarouselFrame>
