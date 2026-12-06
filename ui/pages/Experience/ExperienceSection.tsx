@@ -34,7 +34,7 @@ async function ExperienceMoreSection({ slug }: { slug: string }) {
                 <Cards className="xl:col-span-2">
                     <SectionHeader className="lg:border-s">
                         <ParagraphSmall>{seeMore}</ParagraphSmall>
-                        <MoreLink href={"/search"} />
+                        <MoreLink href={`/search?category=${encodeURIComponent(slug)}`} />
                     </SectionHeader>
                     <Carousel>
                         <CarouselContent className="lg:grid lg:border-s-gray-400 lg:border-s lg:grid-cols-2 lg:w-full">

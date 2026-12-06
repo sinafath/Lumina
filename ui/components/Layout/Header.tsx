@@ -1,11 +1,11 @@
+import Link from "next/link";
 import { Lumina } from "@/ui/components/Icons";
 import SwitchLink from "@/ui/lib/i18n/SwitchLink";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 const headerLinks = [
-  "journal",
-  "experiences",
-  "destinations",
+  { key: "experiences", href: "/search" },
+  { key: "destinations", href: "/destinations" },
 ] as const;
 
 async function Header() {
@@ -17,10 +17,14 @@ async function Header() {
       <Lumina />
       <div className="flex items-center gap-4">
         <div className="hidden xl:flex items-center gap-3">
-          {headerLinks.map((key) => (
-            <p key={key} className="text-gray-200  text-lg">
+          {headerLinks.map(({ key, href }) => (
+            <Link
+              key={key}
+              href={href}
+              className="text-gray-200 text-lg"
+            >
               {header[key]}
-            </p>
+            </Link>
           ))}
         </div>
         <SwitchLink>
