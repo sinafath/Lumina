@@ -171,6 +171,16 @@ export const messages = {
       trustedBy: "Trusted by",
       travelers: "discerning travelers",
       explore: "Explore Experiences",
+           features: {
+        flawless: "Flawless",
+        flawlessDescription: "White-glove concierge service and seamless booking experience.",
+        exclusivity: "Exclusivity Redefined",
+        exclusivityDescription: "Private access to places and moments not available to the public.",
+        memories: "Memories That Last",
+        memoriesDescription: "We craft stories, not just trips. Every journey is designed to be unforgettable.",
+        curated: "Curated by Insiders",
+        curatedDescription: "Every experience is personally vetted by our network of local experts and tastemakers.",
+      },
     },
     experience: {
       title: "Private Sunset Yacht",
@@ -368,6 +378,16 @@ export const messages = {
       trustedBy: "مورد اعتماد",
       travelers: "مسافر خوش‌سلیقه",
       explore: "کاوش تجربه‌ها",
+         features: {
+        flawless: "بی‌نقص",
+        flawlessDescription: "خدمات راهنمایی اختصاصی و رزرو آسان و بی‌دردسر.",
+        exclusivity: "تعریف متفاوت دسترسی",
+        exclusivityDescription: "دسترسی خصوصی به مکان‌ها و لحظاتی که برای عموم مردم در دسترس نیستند.",
+        memories: "خاطراتی ماندگار",
+        memoriesDescription: "ما داستان می‌سازیم، نه فقط سفر. هر سفر طوری طراحی شده تا فراموش‌نشدنی باشد.",
+        curated: "برگزیده توسط متخصصین",
+        curatedDescription: "هر تجربه به صورت شخصی توسط شبکه متخصصین محلی و سلیقگی ما بررسی و تأیید شده است.",
+      },
 
     },
     experience: {

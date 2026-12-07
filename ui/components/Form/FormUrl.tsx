@@ -40,6 +40,8 @@ interface FormUrlProps<
     onUrlUpdate?: (values: TOutput) => void;
     scroll?: boolean;
     defaultPathname?: string;
+    submitPathname?: string;
+    defaultSubmitValues?: Partial<z.input<TOutputSchema>>;
     resetPaginationKeys?: readonly string[];
 }
 
@@ -58,6 +60,8 @@ interface FormUrlProps<
     onUrlUpdate,
     scroll = false,
     defaultPathname,
+    submitPathname,
+    defaultSubmitValues,
     resetPaginationKeys = defaultResetPaginationKeys,
 }: FormUrlProps<TSchema, TOutputSchema, TValues, TOutput>) {
     const router = useRouter();
@@ -84,11 +88,14 @@ interface FormUrlProps<
         [outputSchema]
     );
 
-    const applyToUrl = useCallback((parsedOutput: TOutput) => {
+    const applyToUrl = useCallback((
+        parsedOutput: TOutput,
+        targetPathname = pathname,
+    ) => {
         const { queryString, url: targetUrl } = buildFormUrl(
-            pathname,
+            targetPathname,
             parsedOutput,
-            resetPaginationKeys
+            resetPaginationKeys,
         );
         lastSyncedQueryRef.current = queryString;
         startTransition(() => {
@@ -98,7 +105,10 @@ interface FormUrlProps<
     }, [pathname, navigationMethod, router, scroll, onUrlUpdate, resetPaginationKeys]);
 
     const onSubmit = form.handleSubmit((values) => {
-        applyToUrl(toUrlValues(values));
+        applyToUrl(
+            toUrlValues({ ...defaultSubmitValues, ...values }),
+            submitPathname ?? pathname,
+        );
     });
 
     useEffect(() => {

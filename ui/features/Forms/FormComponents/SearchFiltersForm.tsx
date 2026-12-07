@@ -6,7 +6,12 @@ import { useOptionalToggle } from "../../ToggleFormButton/ToggleContext";
 import { searchOutputSchema, searchSchema } from "../schema/searchSchema";
 import { ComponentProps } from "react";
 import { homePageFormStyle } from "./HomeSearchForm";
-type FormUrldProps = Omit<ComponentProps<typeof FormUrlBase>, "schema">
+type FormUrldProps = Omit<
+    ComponentProps<
+        typeof FormUrlBase<typeof searchSchema, typeof searchOutputSchema>
+    >,
+    "schema" | "outputSchema"
+>;
 
 function SearchFiltersForm({ className, ...props }: FormUrldProps) {
     const context = useOptionalToggle();

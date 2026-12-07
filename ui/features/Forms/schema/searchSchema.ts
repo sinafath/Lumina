@@ -58,6 +58,7 @@ const searchSchema = z.preprocess(
         adults: data.a ?? guests.adults ?? 0,
         children: data.c ?? guests.children ?? 0,
       },
+      experience: data.experience,
       category: data.category,
       price: data.price,
       page: data.page,
@@ -70,6 +71,7 @@ const searchSchema = z.preprocess(
   z.looseObject({
     where: whereSchema,
     guests: guestsSchema,
+    experience: z.string().optional(),
     category: z.preprocess(withoutFilter, z.string().trim().min(1).optional()),
     price: z.preprocess(
       withoutFilter,
@@ -93,6 +95,7 @@ const searchOutputSchema = z
   .looseObject({
     where: whereSchema,
     guests: guestsSchema,
+    experience: z.string().optional(),
     category: z.preprocess(withoutFilter, z.string().trim().min(1).optional()),
     price: z.preprocess(
       withoutFilter,
@@ -116,6 +119,7 @@ const searchOutputSchema = z
       result.where = data.where;
     }
 
+    if (data.experience !== undefined) result.experience = data.experience;
     if (data.category !== undefined) result.category = data.category;
     if (data.price !== undefined) result.price = data.price;
     if (data.guests?.adults) result.a = data.guests.adults;
