@@ -13,7 +13,7 @@ function searchParamsToValues<
 >(
     searchParams: URLSearchParams | NextSearchParams,
     schema: TSchema
-): Partial<TValues> {
+): TValues {
     const parsed = qs.parse( searchParams instanceof URLSearchParams
       ? searchParams.toString()
       : new URLSearchParams(
@@ -27,9 +27,14 @@ function searchParamsToValues<
         ).toString(), { ignoreQueryPrefix: true });
     const result = schema.safeParse(parsed);
     if (result.success) {
-        return result.data as Partial<TValues>;
+        return result.data as TValues;
     }
 
-    return {};
+    const defaults = schema.safeParse({});
+    if (defaults.success) {
+        return defaults.data as TValues;
+    }
+
+    return {} as TValues;
 }
 export default searchParamsToValues 

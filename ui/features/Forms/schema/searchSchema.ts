@@ -40,7 +40,7 @@ const guestsSchema = z
   .object({
     adults: z.coerce.number().int().min(0).max(9).default(0),
     children: z.coerce.number().int().min(0).max(9).default(0),
-  }).optional();
+  }).default({ adults: 0, children: 0 });
 
 const searchSchema = z.preprocess(
   (raw) => {
@@ -79,14 +79,18 @@ const searchSchema = z.preprocess(
     ),
     dateRange: z
       .object({
-        start: dateFromUrlOrForm,
-        end: dateFromUrlOrForm,
+        start: dateFromUrlOrForm.optional(),
+        end: dateFromUrlOrForm.optional(),
       })
-      .refine(({ start, end }) => start.compare(end) <= 0, {
-        path: ["end"],
-        message: "End date must be on or after start date",
-      })
-      .optional(),
+      .refine(
+        ({ start, end }) =>
+          start === undefined || end === undefined || start.compare(end) <= 0,
+        {
+          path: ["end"],
+          message: "End date must be on or after start date",
+        },
+      )
+      .default({}),
             page: z.coerce.number().optional()
 
   })

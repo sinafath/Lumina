@@ -12,11 +12,13 @@ import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
+import formatCurrency from "@/ui/lib/localization/formatCurrency";
 
 async function Experience({ id, createdAt, slug }:
   { id: number; createdAt: Date; slug?: string }) {
   const locale = await getCurrentLocale()
-  const { translation, price, city, review, image } =
+  const { translation, price: { amountCents, currency } = {}, 
+  city, review, image } =
     await getExperienceCardDataById(
       id, locale) ?? {}
   return (
@@ -28,12 +30,11 @@ async function Experience({ id, createdAt, slug }:
             {review && <Rating>★ {review.averageRating.toFixed(1)} ({review.count})</Rating>}
           </DetailsRow>
           <DetailsRow>
-            {price && <ParagraphGray>
-              {new Intl.NumberFormat(locale, {
-                style: "currency",
-                currency: price.currency,
-              }).format(price.amountCents / 100)}
-            </ParagraphGray>}
+            {amountCents !== undefined && currency && (
+              <ParagraphGray>
+                {formatCurrency(amountCents, currency, locale)}
+              </ParagraphGray>
+            )}
             <ParagraphGray>
               {city ? `${city.name} · ` : ""}
               {formatRelativeTime(createdAt, locale)}
@@ -56,8 +57,8 @@ async function SearchPage({
 }: PageProps<"/[lang]/search">) {
   const query = await searchParams
   const {
-    dateRange: { start, end } = {},
-    guests: { adults = 0, children = 0 } = {},
+    dateRange: { start, end },
+    guests: { adults, children },
     where, category, price, page
   } = searchParamsToValues(query, searchSchema)
   const timeZone = getLocalTimeZone()

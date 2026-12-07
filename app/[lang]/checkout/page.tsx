@@ -26,8 +26,8 @@ async function SearchPage({
 }: PageProps<"/[lang]/checkout">) {
     const {
         experience: slug,
-        guests: { adults = 0, children = 0 } = {},
-        dateRange: { start, end } = {},
+        guests: { adults, children },
+        dateRange: { start, end },
     } = searchParamsToValues(await searchParams, searchSchema);
     const { locale, dictionary: { common: { image3 }, experience: { title } } }
         = await getCurrentDictionary();
