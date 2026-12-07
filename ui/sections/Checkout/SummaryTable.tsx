@@ -9,28 +9,40 @@ import {
   Cell,
 } from "@/ui/styles/Checkout/SummaryTable";
 
-async function CheckoutSummaryTable() {
+type CheckoutSummaryTableProps = {
+  location?: string;
+  selectedDate?: string;
+  numberOfGuests: string;
+  pricePerPerson?: string;
+  subtotal?: string;
+};
+
+async function CheckoutSummaryTable({
+  location,
+  selectedDate,
+  numberOfGuests,
+  pricePerPerson,
+  subtotal,
+}: CheckoutSummaryTableProps) {
   const {
     dictionary: {
       checkout: {
-        location,
-        selectedDate,
-        duration,
-        numberOfGuests,
-        pricePerPerson,
-        subtotal,
+        location: locationLabel,
+        selectedDate: selectedDateLabel,
+        numberOfGuests: numberOfGuestsLabel,
+        pricePerPerson: pricePerPersonLabel,
+        subtotal: subtotalLabel,
         taxes,
         included,
       },
     },
   } = await getCurrentDictionary();
   const rows = [
-    { label: location },
-    { label: selectedDate },
-    { label: duration },
-    { label: numberOfGuests },
-    { label: pricePerPerson },
-    { label: subtotal },
+    { label: locationLabel, value: location ?? "-" },
+    { label: selectedDateLabel, value: selectedDate ?? "-" },
+    { label: numberOfGuestsLabel, value: numberOfGuests },
+    { label: pricePerPersonLabel, value: pricePerPerson ?? "-" },
+    { label: subtotalLabel, value: subtotal ?? "-" },
     { label: taxes, value: included },
   ];
 

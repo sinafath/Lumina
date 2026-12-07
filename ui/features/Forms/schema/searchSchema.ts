@@ -86,7 +86,7 @@ const searchSchema = z.preprocess(
         path: ["end"],
         message: "End date must be on or after start date",
       })
-      .nullish(),
+      .optional(),
             page: z.coerce.number().optional()
 
   })

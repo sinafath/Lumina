@@ -14,10 +14,49 @@ import {
     Section,
 } from "@/ui/sections/Checkout";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { getLocalTimeZone } from "@internationalized/date";
+import { notFound } from "next/navigation";
+import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
+import searchParamsToValues from "@/ui/components/Form/parse";
+import formatCurrency from "@/ui/lib/localization/formatCurrency";
 
-async function SearchPage() {
-    const { dictionary: { common: { image3 }, experience: { title } } } 
-    = await getCurrentDictionary();
+async function SearchPage({
+    searchParams,
+}: PageProps<"/[lang]/checkout">) {
+    const query = await searchParams;
+    const {
+        experience: slug,
+        guests: { adults = 0, children = 0 } = {},
+        dateRange: { start, end } = {},
+    } = searchParamsToValues(query, searchSchema);
+    const { locale, dictionary: { common: { image3 }, experience: { title } } }
+        = await getCurrentDictionary();
+    const experience = slug
+        ? await getExperienceCardDataBySlug(slug, locale)
+        : null;
+
+    if (slug && !experience) notFound();
+    const {
+        translation,
+        image,
+        city,
+        price: { amountCents, currency } = {},
+    } = experience ?? {};
+    const selectedDate = start && end
+        ? [start, end]
+            .map((date) =>
+                new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
+                    date.toDate(getLocalTimeZone()),
+                ),
+            )
+            .join(" – ")
+        : undefined;
+    const guestCount = adults + children;
+    const [pricePerPerson, subtotal] = amountCents !== undefined && currency
+        ? [formatCurrency(amountCents, currency, locale), formatCurrency(amountCents * guestCount, currency, locale)]
+        : [undefined, undefined];
+
     return (
         <CheckoutExperience>
             <CheckoutSidebar />
@@ -31,15 +70,21 @@ async function SearchPage() {
                                         src="/Image2.png"
                                         fill
                                         objectFit="cover"
-                                        alt={image3}
+                                        alt={image?.alt ?? image3}
                                     />
                                 </ImageFrame>
                             </CheckoutImageViewport>
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>{title}</H2>
-                        <CheckoutSummaryTable />
+                        <H2>{translation?.title ?? title}</H2>
+                        <CheckoutSummaryTable
+                            location={city?.name}
+                            selectedDate={selectedDate}
+                            numberOfGuests={new Intl.NumberFormat(locale).format(guestCount)}
+                            pricePerPerson={pricePerPerson}
+                            subtotal={subtotal}
+                        />
                     </DetailArticle>
                 </DetailSectionContainer>
                 <CheckoutContinueCard />

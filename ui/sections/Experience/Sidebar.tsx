@@ -7,6 +7,7 @@ import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
+import formatCurrency from "@/ui/lib/localization/formatCurrency";
 
 async function SideBar({ slug }: { slug: string }) {
     const {
@@ -21,17 +22,19 @@ async function SideBar({ slug }: { slug: string }) {
     } = await getCurrentDictionary();
     const experience = await getExperienceCardDataBySlug(slug, locale);
     if (!experience?.translation) notFound();
+    const { price: { amountCents, currency } = {}, review, translation } = experience ?? {}
     const numberFormatter = new Intl.NumberFormat(locale);
     const ratingFormatter = new Intl.NumberFormat(locale, {
         minimumFractionDigits: 1,
         maximumFractionDigits: 1,
     });
 
-    const formattedPrice = experience.price
-        ? new Intl.NumberFormat(locale, {
-            style: "currency",
-            currency: experience.price.currency,
-        }).format(experience.price.amountCents / 100)
+    const formattedPrice = (amountCents && currency)
+        ? formatCurrency(
+            amountCents,
+            currency,
+            locale,
+        )
         : null;
 
     return (
@@ -41,15 +44,14 @@ async function SideBar({ slug }: { slug: string }) {
             defaultSubmitValues={{ experience: slug }}
             className={"xl:flex-col border-t gap-4 flex bg-transparent xl:gap-5 lg:flex-col"}>
             <div className="flex flex-col gap-1">
-                <h2 className="text-2xl text-white truncate">{experience.
+                <h2 className="text-2xl text-white truncate">{
                     translation.title}</h2>
                 <DetailsRow>
-                    {experience.review && (
+                    {review && (
                         <Rating>★
                             {`${ratingFormatter.format(
-                                experience.
-                                    review.averageRating)} (${numberFormatter.
-                                        format(experience.review.count)})`
+                                review.averageRating)} (${numberFormatter.
+                                    format(review.count)})`
                             }
                         </Rating>
                     )}
@@ -61,7 +63,6 @@ async function SideBar({ slug }: { slug: string }) {
             <Inputs>
                 <DatePickerRange placeholder={when} />
                 <GuestInput />
-
             </Inputs>
             <Button
                 hasArrowIcon

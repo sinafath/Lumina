@@ -56,9 +56,10 @@ async function SearchPage({
 }: PageProps<"/[lang]/search">) {
   const query = await searchParams
   const {
-    dateRange, guests: { adults = 0, children = 0 } = {}, where, category, price, page
+    dateRange: { start, end } = {},
+    guests: { adults = 0, children = 0 } = {},
+    where, category, price, page
   } = searchParamsToValues(query, searchSchema)
-  const { start, end } = dateRange ?? {}
   const timeZone = getLocalTimeZone()
   const { experiences, pagination } = await listExperiencesFilter({
     pagination: { page },
@@ -70,7 +71,7 @@ async function SearchPage({
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
   })
-  
+
   if (experiences.length === 0) notFound()
 
   return (
