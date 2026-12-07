@@ -17,17 +17,19 @@ import searchValuesToExperienceFilters from "@/ui/lib/search/searchValuesToExper
 async function Experience({ id, createdAt, slug }:
   { id: number; createdAt: Date; slug?: string }) {
   const locale = await getCurrentLocale()
-  const { translation, price: { amountCents, currency } = {},
-    city, review, image } =
+  const { translation: { title }, price: { amountCents, currency },
+    city, review: { count, averageRating }, image: { url, alt } } =
     await getExperienceCardDataById(
-      id, locale) ?? {}
+      id, locale)
   return (
     <Link href={`/${locale}/experience/${slug}`}>
       <article className="border w-full border-gray-400">
         <CardDetails>
           <DetailsRow>
-            <H3 truncate>{translation?.title}</H3>
-            {review && <Rating>★ {review.averageRating.toFixed(1)} ({review.count})</Rating>}
+            <H3 truncate>{title}</H3>
+            {count > 0 && (
+              <Rating>★ {averageRating.toFixed(1)} ({count})</Rating>
+            )}
           </DetailsRow>
           <DetailsRow>
             {amountCents !== undefined && currency && (
@@ -42,10 +44,10 @@ async function Experience({ id, createdAt, slug }:
           </DetailsRow>
         </CardDetails>
         <WrapperImage>
-          {translation && image && <CardImage
-            src={image.url}
-            alt={image.alt ?? translation.title}
-          />}
+          <CardImage
+            src={url}
+            alt={alt ?? ""}
+          />
         </WrapperImage>
       </article>
     </Link>

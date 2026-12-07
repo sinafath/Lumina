@@ -52,7 +52,24 @@ export async function getExperienceCardDataById(
 ) {
   "use cache";
   cacheExperiencesById(experienceId)
-  return getExperienceCardData({ id: experienceId }, language, currency);
+  const experience = await getExperienceCardData(
+    { id: experienceId }, language, currency,
+  );
+  if (!experience) {
+    throw new Error(`Experience ${experienceId} not found`);
+  }
+
+  return {
+    ...experience,
+    price: experience.price ?? {
+      amountCents: undefined,
+      currency: undefined,
+    },
+    review: experience.review ?? {
+      count: 0,
+      averageRating: 0,
+    },
+  };
 }
 
 export async function getCityByExperienceId(
