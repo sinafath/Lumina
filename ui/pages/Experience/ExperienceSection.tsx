@@ -8,7 +8,7 @@ import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rati
 import { H3 } from "@/ui/components/Titltes";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import SectionHeader from "../../features/SectionHeader/SectionHeader";
+import SectionHeader from "../../styles/SectionHeader/SectionHeader";
 import Empty from "@/ui/components/Empty";
 import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";

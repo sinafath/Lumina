@@ -7,11 +7,11 @@ import DestinationsLayoutContainer from "@/ui/styles/Destinations";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import { listDestinationRegions } from "@/database/repositories";
 import { Section } from "@/ui/pages/Checkout";
+import { Skeleton } from "@/ui/components/Base/skeleton";
 
 function DestinationHero() {
     return (
         <header
-            aria-labelledby="destinations-title"
             className="relative flex sm:min-h-59.5 w-full items-center justify-center overflow-hidden border border-t-0 border-gray-400 p-4"
         >
             <Image
@@ -52,12 +52,18 @@ async function DestinationFilters() {
     );
 }
 
-function DestinationFiltersFallback() {
+function DestinationFiltersSkeleton() {
     return (
         <Aside>
-            <div role="status" className="w-full text-gray-200">
-                Loading destination filters...
-            </div>
+            {[0, 1].map((field) => (
+                <div
+                    key={field}
+                    aria-hidden="true"
+                    className="flex w-full flex-col gap-3 border-x border-b border-gray-400 bg-gray-900 p-3 md:border-t lg:pt-4 lg:pe-5 lg:pb-4 lg:ps-4"
+                >
+                    <Skeleton className="h-8.75 w-full rounded-none border-b border-gray-400" />
+                </div>
+            ))}
         </Aside>
     );
 }
@@ -71,7 +77,7 @@ export default function DestinationsPageLayout({
         <main className="w-full">
             <DestinationHero />
             <DestinationsLayoutContainer>
-                <Suspense fallback={<DestinationFiltersFallback />}>
+                <Suspense fallback={<DestinationFiltersSkeleton />}>
                     <DestinationFilters />
                 </Suspense>
                         <Section>
