@@ -1,4 +1,4 @@
-import Inputs from "@/ui/features/Forms/Inputs"
+import Inputs from "@/ui/styles/Inputs/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";

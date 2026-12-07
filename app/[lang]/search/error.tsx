@@ -3,6 +3,13 @@
 import { useEffect } from "react"
 import { useDictionary } from "@/ui/lib/i18n/use-dictionary"
 import { Button } from "@/ui/components/Buttons"
+import {
+  ErrorDescription,
+  ErrorEyebrow,
+  ErrorPage,
+  ErrorPanel,
+  ErrorTitle,
+} from "@/ui/styles/Errors/Errors"
 
 type SearchErrorProps = {
   error: Error & { digest?: string }
@@ -18,27 +25,25 @@ export default function SearchError({ error, retry }: SearchErrorProps) {
   }, [error])
 
   return (
-    <main
-      className="flex h-84 w-full items-center justify-center"
-    >
-      <section className="w-full h-full flex flex-col justify-center items-center  border border-gray-400  p-8 text-center text-white shadow-xl sm:p-10">
-        <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-white/60">
+    <ErrorPage>
+      <ErrorPanel>
+        <ErrorEyebrow>
           Lumina
-        </p>
-        <h1 className="mb-3 text-2xl font-semibold text-primary-200  sm:text-3xl">
+        </ErrorEyebrow>
+        <ErrorTitle className="text-primary-200">
           {copy.searchFailureTitle}
-        </h1>
-        <p className="mb-8 text-error text-sm   text-white/70   leading-6  sm:text-base">
+        </ErrorTitle>
+        <ErrorDescription>
           {copy.searchFailureDescription}
-        </p>
-          <Button
+        </ErrorDescription>
+        <Button
           hasArrowIcon
           size="small"
-          onClick={() => retry()}
+          onClick={retry}
         >
           {copy.tryAgain}
         </Button>
-      </section>
-    </main>
+      </ErrorPanel>
+    </ErrorPage>
   )
 }

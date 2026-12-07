@@ -1,4 +1,11 @@
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
+import {
+  ErrorDescription,
+  ErrorEyebrow,
+  ErrorPage,
+  ErrorPanel,
+  ErrorTitle,
+} from "@/ui/styles/Errors/Errors"
 
 export default async function SearchNotFound() {
   const {
@@ -6,20 +13,18 @@ export default async function SearchNotFound() {
   } = await getCurrentDictionary()
 
   return (
-   <main
-      className="flex  h-84 w-full items-center justify-center"
-    >
-      <section className="w-full h-full flex flex-col justify-center items-center  border border-gray-400 p-8 text-center text-white shadow-xl sm:p-10">
-        <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-white/60">
+    <ErrorPage>
+      <ErrorPanel>
+        <ErrorEyebrow>
           {common.search}
-        </p>
-        <h1 className="mb-3 text-2xl font-semibold sm:text-3xl">
+        </ErrorEyebrow>
+        <ErrorTitle>
           {common.searchErrorTitle}
-        </h1>
-        <p className="mb-8 text-sm leading-6 text-white/70 sm:text-base">
+        </ErrorTitle>
+        <ErrorDescription>
           {common.searchErrorDescription}
-        </p>
-      </section>
-    </main>
+        </ErrorDescription>
+      </ErrorPanel>
+    </ErrorPage>
   )
 }

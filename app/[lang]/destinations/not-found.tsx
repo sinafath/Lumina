@@ -1,5 +1,11 @@
 import { Link } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import {
+    ErrorEyebrow,
+    ErrorPage,
+    ErrorPanel,
+    ErrorTitle,
+} from "@/ui/styles/Errors/Errors";
 
 export default async function DestinationsNotFound() {
     const {
@@ -10,16 +16,16 @@ export default async function DestinationsNotFound() {
     } = await getCurrentDictionary();
 
     return (
-        <main className="flex h-84  w-full items-center justify-center">
-            <section className="flex h-full w-full flex-col items-center justify-center border border-gray-400 p-8 text-center text-white shadow-xl sm:p-10">
-                <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-white/60">
+        <ErrorPage>
+            <ErrorPanel>
+                <ErrorEyebrow>
                     404
-                </p>
-                <h1 className="mb-8 text-2xl font-semibold sm:text-3xl">
+                </ErrorEyebrow>
+                <ErrorTitle className="mb-8">
                     {noCitiesFound}
-                </h1>
+                </ErrorTitle>
                 <Link href={`/${locale}/destinations`}>{search}</Link>
-            </section>
-        </main>
+            </ErrorPanel>
+        </ErrorPage>
     );
 }

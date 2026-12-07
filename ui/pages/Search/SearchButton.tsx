@@ -4,10 +4,8 @@ import ButtonForm from "../../styles/Search/Search";
 import {
   CloseButton,
   CloseRow,
-  Inputs,
-} from "@/ui/features/Forms";
-import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToogleFormButton";
-
+} from "@/ui/features/ToggleFormButton";
+import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToggleFormButton";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/Inputs/CityCombobox";
@@ -15,6 +13,8 @@ import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersF
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Suspense } from "react";
 import SearchFormSkeleton from "../../features/Skeleton/SearchFormSkeleton";
+import Inputs from "@/ui/styles/Inputs/Inputs";
+
 async function SearchButton() {
   const {
     dictionary: {
