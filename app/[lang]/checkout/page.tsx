@@ -24,18 +24,16 @@ import formatCurrency from "@/ui/lib/localization/formatCurrency";
 async function SearchPage({
     searchParams,
 }: PageProps<"/[lang]/checkout">) {
-    const query = await searchParams;
     const {
         experience: slug,
         guests: { adults = 0, children = 0 } = {},
         dateRange: { start, end } = {},
-    } = searchParamsToValues(query, searchSchema);
+    } = searchParamsToValues(await searchParams, searchSchema);
     const { locale, dictionary: { common: { image3 }, experience: { title } } }
         = await getCurrentDictionary();
     const experience = slug
         ? await getExperienceCardDataBySlug(slug, locale)
         : null;
-
     if (slug && !experience) notFound();
     const {
         translation,
@@ -46,16 +44,19 @@ async function SearchPage({
     const selectedDate = start && end
         ? [start, end]
             .map((date) =>
-                new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
-                    date.toDate(getLocalTimeZone()),
-                ),
+                new Intl.DateTimeFormat(locale, { dateStyle: "medium" })
+                    .format(
+                        date.toDate(getLocalTimeZone()),
+                    ),
             )
             .join(" – ")
         : undefined;
-    const guestCount = adults + children;
-    const [pricePerPerson, subtotal] = amountCents !== undefined && currency
-        ? [formatCurrency(amountCents, currency, locale), formatCurrency(amountCents * guestCount, currency, locale)]
-        : [undefined, undefined];
+    const [pricePerPerson, subtotal] =
+        amountCents !== undefined && currency
+            ? [formatCurrency(amountCents, currency, locale),
+            formatCurrency(amountCents *
+                (adults + children), currency, locale)]
+            : [undefined, undefined];
 
     return (
         <CheckoutExperience>
@@ -81,7 +82,7 @@ async function SearchPage({
                         <CheckoutSummaryTable
                             location={city?.name}
                             selectedDate={selectedDate}
-                            numberOfGuests={new Intl.NumberFormat(locale).format(guestCount)}
+                            numberOfGuests={new Intl.NumberFormat(locale).format(adults + children)}
                             pricePerPerson={pricePerPerson}
                             subtotal={subtotal}
                         />
