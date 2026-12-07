@@ -8,18 +8,18 @@ import {
     GalleryContainer,
     ImageFrame,
     H2,
-    Image,
     CheckoutExperience,
     CheckoutImageViewport,
     Section,
 } from "@/ui/sections/Checkout";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import Image from "@/ui/components/Image/Image";
 
 async function SearchPage({
     searchParams,
@@ -29,35 +29,15 @@ async function SearchPage({
         guests: { adults, children },
         dateRange: { start, end },
     } = searchParamsToValues(await searchParams, searchSchema);
-    const { locale, dictionary: { common: { image3 } } }
-        = await getCurrentDictionary();
+    const locale = await getCurrentLocale();
     if (!slug) notFound();
     const experience = await getExperienceCardDataBySlug(slug, locale);
     if (!experience) notFound();
-    const {
-        translation,
-        image,
-        city: { name: cityName },
-        price: { amountCents, currency },
-    } = experience;
-    const title = translation ? translation.title : undefined;
-    const selectedDate = start && end
-        ? [start, end]
-            .map((date) =>
-                new Intl.DateTimeFormat(locale, { dateStyle: "medium" })
-                    .format(
-                        date.toDate(getLocalTimeZone()),
-                    ),
-            )
-            .join(" – ")
-        : undefined;
-    const [pricePerPerson, subtotal] =
-        amountCents !== undefined && currency
-            ? [formatCurrency(amountCents, currency, locale),
-            formatCurrency(amountCents *
-                (adults + children), currency, locale)]
-            : [undefined, undefined];
-
+    const { 
+        translation: { title },
+        image: { url, alt },
+         city,
+        price: { amountCents, currency } } = experience;
     return (
         <CheckoutExperience>
             <CheckoutSidebar />
@@ -68,10 +48,10 @@ async function SearchPage({
                             <CheckoutImageViewport>
                                 <ImageFrame>
                                     <Image
-                                        src="/Image2.png"
+                                        src={url}
                                         fill
                                         objectFit="cover"
-                                        alt={image && image.alt !== null ? image.alt : image3}
+                                        alt={alt ?? ""}
                                     />
                                 </ImageFrame>
                             </CheckoutImageViewport>
@@ -80,11 +60,22 @@ async function SearchPage({
                     <DetailArticle gap={3}>
                         {title && <H2>{title}</H2>}
                         <CheckoutSummaryTable
-                            location={cityName}
-                            selectedDate={selectedDate}
+                            location={city.name}
+                            pricePerPerson={formatCurrency(amountCents, currency, locale)}
+                            subtotal={formatCurrency(
+                                amountCents * (adults + children), currency, locale)}
+                            selectedDate={start && end
+                                ? [start, end]
+                                    .map((date) =>
+                                        new Intl.DateTimeFormat(locale,
+                                            { dateStyle: "medium" })
+                                            .format(
+                                                date.toDate(getLocalTimeZone()),
+                                            ),
+                                    )
+                                    .join(" – ")
+                                : undefined}
                             numberOfGuests={new Intl.NumberFormat(locale).format(adults + children)}
-                            pricePerPerson={pricePerPerson}
-                            subtotal={subtotal}
                         />
                     </DetailArticle>
                 </DetailSectionContainer>

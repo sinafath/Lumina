@@ -89,6 +89,9 @@ export async function getExperienceCardDataBySlug(
 
   return {
     ...experience,
+    translation: experience.translation ?? {
+      title: undefined,
+    },
     price: experience.price ?? {
       amountCents: undefined,
       currency: undefined,
