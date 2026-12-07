@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Suspense, type ReactNode } from "react";
+import { Suspense} from "react";
 import { Aside } from "@/ui/components/Layout";
 import DestinationFiltersForm from "@/ui/features/Forms/FormComponents/DestinationFiltersForm";
 import { RegionInput, WhereInput } from "@/ui/pages/Destinations";
@@ -8,6 +8,7 @@ import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import { listDestinationRegions } from "@/database/repositories";
 import { Section } from "@/ui/pages/Checkout";
 import { Skeleton } from "@/ui/components/Base/skeleton";
+import { hasChildren } from "@/ui/lib/type";
 
 function DestinationHero() {
     return (
@@ -70,9 +71,7 @@ function DestinationFiltersSkeleton() {
 
 export default function DestinationsPageLayout({
     children,
-}: {
-    children: ReactNode;
-}) {
+}: hasChildren) {
     return (
         <main className="w-full">
             <DestinationHero />
@@ -80,11 +79,9 @@ export default function DestinationsPageLayout({
                 <Suspense fallback={<DestinationFiltersSkeleton />}>
                     <DestinationFilters />
                 </Suspense>
-                        <Section>
-
-                {children}
-                        </Section>
-
+                <Section>
+                    {children}
+                </Section>
             </DestinationsLayoutContainer>
         </main>
     );
