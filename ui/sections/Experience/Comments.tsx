@@ -8,7 +8,7 @@ import {
 import H3 from "@/ui/components/Titltes/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { Cards } from "@/ui/styles/Experience/Comments";
-import SectionHeader from "@/ui/styles/SectionHeader/SectionHeader";
+import SectionHeader from "@/ui/styles/shares/SectionHeader/SectionHeader";
 import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import type { ReactNode } from "react";

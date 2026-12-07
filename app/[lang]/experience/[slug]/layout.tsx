@@ -4,7 +4,7 @@ import {
     Aside,
     Sidebar,
     ExperienceMoreSection,
-} from "@/ui/pages/Experience";
+} from "@/ui/sections/Experience";
 import ExperienceSidebarSkeleton from "@/ui/features/Skeleton/ExperienceSidebarSkeleton";
 import "@/ui/components/Layout/Footer/footer.css";
 

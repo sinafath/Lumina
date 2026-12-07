@@ -3,7 +3,7 @@ import Select from "@/ui/components/Select/Select";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersForm";
 import CategorySelect from "@/ui/features/Inputs/CategorySelect";
-import Inputs from "@/ui/styles/Inputs/Inputs";
+import Inputs from "@/ui/styles/shares/Inputs/Inputs";
 
 async function FormOptions() {
   const {

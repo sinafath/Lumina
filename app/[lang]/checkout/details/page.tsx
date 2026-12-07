@@ -10,8 +10,8 @@ import {
   CheckoutExperience,
   CheckoutImageViewport,
   Section,
-} from "@/ui/pages/Checkout";
-import AsideDetails from "@/ui/pages/Checkout/AsideDetails";
+} from "@/ui/sections/Checkout";
+import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Button } from "@/ui/components/Buttons";
 

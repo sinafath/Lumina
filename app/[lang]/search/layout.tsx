@@ -1,5 +1,5 @@
 import { Aside } from "@/ui/components/Layout";
-import { OptionsButton, SearchButton, Main, Column } from "@/ui/pages/Search";
+import { OptionsButton, SearchButton, Main, Column } from "@/ui/sections/Search";
 import "@/ui/components/Layout/Footer/footer.css";
 
 export default async function Layout({ children }: LayoutProps<"/[lang]/search">) {

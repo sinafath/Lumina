@@ -13,7 +13,7 @@ import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersF
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Suspense } from "react";
 import SearchFormSkeleton from "../../features/Skeleton/SearchFormSkeleton";
-import Inputs from "@/ui/styles/Inputs/Inputs";
+import Inputs from "@/ui/styles/shares/Inputs/Inputs";
 
 async function SearchButton() {
   const {

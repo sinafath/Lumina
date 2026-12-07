@@ -11,7 +11,7 @@ import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
-import Link from "@/ui/pages/Search/Link";
+import Link from "@/ui/sections/Search/Link";
 
 async function Experience({ id, createdAt, slug }:
   { id: number; createdAt: Date; slug?: string }) {

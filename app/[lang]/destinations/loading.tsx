@@ -1,4 +1,4 @@
-import { Section } from "@/ui/pages/Checkout";
+import { Section } from "@/ui/sections/Checkout";
 import ResultCardSkeleton from "@/ui/features/Skeleton/ResultCardSkeleton";
 import LoadingWrapper from "@/ui/features/Skeleton/LoadingWrapper";
 import PaginationSkeleton from "@/ui/features/Skeleton/PaginationSkeleton";

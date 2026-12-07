@@ -9,7 +9,7 @@ import {
   ErrorPage,
   ErrorPanel,
   ErrorTitle,
-} from "@/ui/styles/Errors/Errors"
+} from "@/ui/styles/shares/Errors/Errors"
 
 type SearchErrorProps = {
   error: Error & { digest?: string }

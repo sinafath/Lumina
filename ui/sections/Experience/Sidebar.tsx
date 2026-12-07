@@ -1,4 +1,4 @@
-import Inputs from "@/ui/styles/Inputs/Inputs"
+import Inputs from "@/ui/styles/shares/Inputs/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
@@ -36,7 +36,7 @@ async function SideBar({ slug }: { slug: string }) {
         : null;
 
     return (
-        <SearchFiltersForm syncOnChange
+        <SearchFiltersForm syncOnChange defaultPathname="/checkout"
             className={"xl:flex-col border-t gap-4 flex bg-transparent xl:gap-5 lg:flex-col"}>
             <div className="flex flex-col gap-1">
                 <h2 className="text-2xl text-white truncate">{experience.

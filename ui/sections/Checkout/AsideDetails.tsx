@@ -1,6 +1,6 @@
 import { DetailsRow } from "@/ui/components/Card";
 import { Input } from "@/ui/components/Input/Input";
-import Inputs from "@/ui/styles/Inputs/Inputs";
+import Inputs from "@/ui/styles/shares/Inputs/Inputs";
 import {
   CheckoutBookingButton,
   CheckoutSidebar as CheckoutSidebarContainer,

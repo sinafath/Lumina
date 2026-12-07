@@ -5,7 +5,7 @@ import {
     VideoHero, FormSearch,
     Testimonial, TravelerTrustMessage,
     TrustFeature
-} from "@/ui/pages/Home";
+} from "@/ui/sections/Home";
 import { getFeaturedCategories, getLatestExperiences } from "@/database/repositories";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 

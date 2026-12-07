@@ -8,7 +8,7 @@ import {
     ErrorPage,
     ErrorPanel,
     ErrorTitle,
-} from "@/ui/styles/Errors/Errors";
+} from "@/ui/styles/shares/Errors/Errors";
 
 type DestinationsErrorProps = {
     error: Error & { digest?: string };

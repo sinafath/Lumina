@@ -7,7 +7,7 @@ import {
     Comment,
     TimelineItem,
     FeatureItem,
-} from "@/ui/pages/Experience";
+} from "@/ui/sections/Experience";
 import "@/ui/components/Layout/Footer/footer.css";
 import { PiIcons } from "@/ui/components/Icons";
 import { notFound } from "next/navigation";
