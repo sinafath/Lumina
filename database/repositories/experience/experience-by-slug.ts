@@ -84,7 +84,19 @@ export async function getExperienceCardDataBySlug(
 ) {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
-  return getExperienceCardData({ slug }, language, currency);
+  const experience = await getExperienceCardData({ slug }, language, currency);
+  if (!experience) return null;
+
+  return {
+    ...experience,
+    price: experience.price ?? {
+      amountCents: undefined,
+      currency: undefined,
+    },
+    city: experience.city ?? {
+      name: undefined,
+    },
+  };
 }
 
 export async function getExperiencePageDataBySlug(

@@ -29,18 +29,18 @@ async function SearchPage({
         guests: { adults, children },
         dateRange: { start, end },
     } = searchParamsToValues(await searchParams, searchSchema);
-    const { locale, dictionary: { common: { image3 }, experience: { title } } }
+    const { locale, dictionary: { common: { image3 } } }
         = await getCurrentDictionary();
-    const experience = slug
-        ? await getExperienceCardDataBySlug(slug, locale)
-        : null;
-    if (slug && !experience) notFound();
+    if (!slug) notFound();
+    const experience = await getExperienceCardDataBySlug(slug, locale);
+    if (!experience) notFound();
     const {
         translation,
         image,
-        city,
-        price: { amountCents, currency } = {},
-    } = experience ?? {};
+        city: { name: cityName },
+        price: { amountCents, currency },
+    } = experience;
+    const title = translation ? translation.title : undefined;
     const selectedDate = start && end
         ? [start, end]
             .map((date) =>
@@ -71,16 +71,16 @@ async function SearchPage({
                                         src="/Image2.png"
                                         fill
                                         objectFit="cover"
-                                        alt={image?.alt ?? image3}
+                                        alt={image && image.alt !== null ? image.alt : image3}
                                     />
                                 </ImageFrame>
                             </CheckoutImageViewport>
                         </CarouselFrame>
                     </GalleryContainer>
                     <DetailArticle gap={3}>
-                        <H2>{translation?.title ?? title}</H2>
+                        {title && <H2>{title}</H2>}
                         <CheckoutSummaryTable
-                            location={city?.name}
+                            location={cityName}
                             selectedDate={selectedDate}
                             numberOfGuests={new Intl.NumberFormat(locale).format(adults + children)}
                             pricePerPerson={pricePerPerson}

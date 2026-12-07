@@ -4,7 +4,6 @@ import { H3 } from "@/ui/components/Titltes";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
 import { getExperienceCardDataById, listExperiencesFilter } from "@/database/repositories";
-import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import "@/ui/components/Layout/Footer/footer.css";
@@ -13,12 +12,13 @@ import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import searchValuesToExperienceFilters from "@/ui/lib/search/searchValuesToExperienceFilters";
 
 async function Experience({ id, createdAt, slug }:
   { id: number; createdAt: Date; slug?: string }) {
   const locale = await getCurrentLocale()
-  const { translation, price: { amountCents, currency } = {}, 
-  city, review, image } =
+  const { translation, price: { amountCents, currency } = {},
+    city, review, image } =
     await getExperienceCardDataById(
       id, locale) ?? {}
   return (
@@ -55,24 +55,12 @@ async function Experience({ id, createdAt, slug }:
 async function SearchPage({
   searchParams,
 }: PageProps<"/[lang]/search">) {
-  const query = await searchParams
-  const {
-    dateRange: { start, end },
-    guests: { adults, children },
-    where, category, price, page
-  } = searchParamsToValues(query, searchSchema)
-  const timeZone = getLocalTimeZone()
-  const { experiences, pagination } = await listExperiencesFilter({
-    pagination: { page },
-    spotCount: children + adults,
-    cities: where,
-    category,
-    price,
-    language: await getCurrentLocale(),
-    startDate: start?.toDate(timeZone),
-    endDate: end?.toDate(timeZone),
-  })
-
+  const { experiences, pagination } = await listExperiencesFilter(
+    await searchValuesToExperienceFilters(
+      searchParamsToValues(
+        await searchParams, searchSchema)
+    )
+  )
   if (experiences.length === 0) notFound()
 
   return (
@@ -82,7 +70,7 @@ async function SearchPage({
           props => (<Experience key={props.id} {...props} />)
         )}
       </section >
-      <Pagination pagination={pagination} searchParams={query} />
+      <Pagination pagination={pagination} searchParams={await searchParams} />
     </>
   );
 }
