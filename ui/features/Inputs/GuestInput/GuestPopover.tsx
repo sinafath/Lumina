@@ -7,11 +7,13 @@ import { GuestRow } from "./GuestRow"
 import {  Popover } from "@/ui/components/Base/popover"
 import { useDictionary } from "@/ui/lib/hooks/useDictionary"
 import { Button } from "@/ui/components/Buttons"
+import { useGuest } from "./GuestContext"
 
 type Field = "adults" | "children"
 type Rows = { field: Field; title: string; description: string }[]
 
 function GuestPopover() {
+  const { closePopover } = useGuest()
   const {
     dictionary: {
       guest: { popover: { adultDescription, adults,
@@ -59,8 +61,9 @@ function GuestPopover() {
         </div>
         <div className="mt-2 flex justify-end">
           <Button
-            slot="close"
+            type="button"
             size="xs"
+            onClick={closePopover}
           >
             {done}
           </Button>

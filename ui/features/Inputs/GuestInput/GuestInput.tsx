@@ -1,5 +1,4 @@
 
-import { DialogTrigger } from "@/ui/components/Base/DialogTrigger";
 import GuestProvider from "./GuestContext";
 import { GuestTrigger } from "./GuestTrigger";
 import GuestPopover from "./GuestPopover";
@@ -14,12 +13,10 @@ function GuestInput({
 }: GuestInputContentProps) {
   return (
     <GuestProvider>
-      <DialogTrigger>
-        <GuestTrigger color={color}>
-          <GuestLabel/>
-        </GuestTrigger>
-        <GuestPopover />
-      </DialogTrigger>
+      <GuestTrigger color={color}>
+        <GuestLabel/>
+      </GuestTrigger>
+      <GuestPopover />
     </GuestProvider>
   );
 }
