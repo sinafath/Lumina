@@ -105,8 +105,15 @@ interface FormUrlProps<
     }, [pathname, navigationMethod, router, scroll, onUrlUpdate, resetPaginationKeys]);
 
     const onSubmit = form.handleSubmit((values) => {
+        const submitValues: Record<string, unknown> = { ...values };
+        Object.entries(defaultSubmitValues ?? {}).forEach(([key, value]) => {
+            if (submitValues[key] === undefined) {
+                submitValues[key] = value;
+            }
+        });
+
         applyToUrl(
-            toUrlValues({ ...defaultSubmitValues, ...values }),
+            toUrlValues(submitValues),
             submitPathname ?? pathname,
         );
     });
