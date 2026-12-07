@@ -13,7 +13,6 @@ async function ExperienceLayout({
     params,
 }: LayoutProps<"/[lang]/experience/[slug]">) {
     const { slug } = await params;
-
     return (
         <main className="w-full">
             <ExperienceSection>

@@ -21,7 +21,6 @@ async function SideBar({ slug }: { slug: string }) {
     } = await getCurrentDictionary();
     const experience = await getExperienceCardDataBySlug(slug, locale);
     if (!experience?.translation) notFound();
-
     const numberFormatter = new Intl.NumberFormat(locale);
     const ratingFormatter = new Intl.NumberFormat(locale, {
         minimumFractionDigits: 1,
