@@ -1,15 +1,23 @@
 
-
-import { Input } from "@/ui/components/Input";
+import Select from "@/ui/components/Select/Select";
 import InputWrapper from "./InputWrapper";
 
-function RegionInput() {
+type RegionInputProps = {
+    items: { label: string; value: string }[];
+};
 
+function RegionInput({ items }: RegionInputProps) {
     return (
             <InputWrapper className={"bg-transparent "}>
-                <Input placeholder={"region"} />
+                <Select
+                    name="region"
+                    placeholder="Any region"
+                    items={[
+                        { label: "Any region", value: "none" },
+                        ...items,
+                    ]}
+                />
             </InputWrapper>
-
     )
 }
 

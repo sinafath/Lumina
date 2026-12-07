@@ -140,17 +140,19 @@ model Location {
   lng          Float?
   cityId       Int?
   city         City?                 @relation("LocationCity", fields: [cityId], references: [id], onDelete: SetNull)
+  regionId     Int?
+  region       Region?               @relation(fields: [regionId], references: [id], onDelete: SetNull)
   translations LocationTranslation[]
   experiences  Experience[]
   timelines    ExperienceTimeline[]
 }
 
 model City {
-  id              Int                   @id @default(autoincrement())
-  translations    CityTranslation[]
-  locations       LocationTranslation[]
-  locationRecords Location[]            @relation("LocationCity")
-  regions         Region[]
+  id                Int                   @id @default(autoincrement())
+  translations      CityTranslation[]
+  locations         LocationTranslation[]
+  locationRecords   Location[]            @relation("LocationCity")
+  regionMemberships CityRegion[]
 }
 
 model CityTranslation {
@@ -164,14 +166,12 @@ model CityTranslation {
 }
 
 model Region {
-  id           Int                 @id @default(autoincrement())
-  slug         String
-  city         City                @relation(fields: [cityId], references: [id], onDelete: Cascade)
-  cityId       Int
-  translations RegionTranslation[]
-  createdAt    DateTime            @default(now())
-
-  @@unique([cityId, slug])
+  id              Int                 @id @default(autoincrement())
+  slug            String              @unique
+  cityMemberships CityRegion[]
+  translations    RegionTranslation[]
+  locations       Location[]
+  createdAt       DateTime            @default(now())
 }
 
 model RegionTranslation {
@@ -182,6 +182,16 @@ model RegionTranslation {
   regionId Int
 
   @@unique([regionId, language])
+}
+
+model CityRegion {
+  cityId   Int
+  regionId Int
+  city     City   @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  region   Region @relation(fields: [regionId], references: [id], onDelete: Cascade)
+
+  @@id([cityId, regionId])
+  @@index([regionId])
 }
 
 model LocationTranslation {
