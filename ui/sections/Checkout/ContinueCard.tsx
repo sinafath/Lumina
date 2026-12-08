@@ -12,7 +12,11 @@ import {
 } from "@/ui/styles/Checkout/ContinueCard";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
-async function ContinueCard() {
+type ContinueCardProps = {
+  subtotal: string;
+};
+
+async function ContinueCard({ subtotal }: ContinueCardProps) {
   const {
     dictionary: {
       checkout: { total, cancellation, continue: continueLabel },
@@ -26,7 +30,7 @@ async function ContinueCard() {
           <TotalLabel>{total}</TotalLabel>
         </TotalLabelContainer>
         <TotalValueContainer>
-          <TotalValue>€5,700</TotalValue>
+          <TotalValue>{subtotal}</TotalValue>
         </TotalValueContainer>
       </TotalRow>
       <Details>

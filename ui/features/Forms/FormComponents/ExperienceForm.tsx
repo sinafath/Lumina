@@ -23,10 +23,12 @@ function ExperienceForm({
     className,
     ...props
 }: FormUrldProps) {
-    const { dictionary: { common: { dateRangeRequired, guestsRequired } } } = useDictionary();
+    const { dictionary: { common: { dateRangeRequired,
+         guestsRequired } } } = useDictionary();
     const context = useOptionalToggle();
     const schema = useMemo(
-        () => experienceSchema({ dateRangeRequired, guestsRequired }),
+        () => experienceSchema({ dateRangeRequired,
+             guestsRequired }),
         [dateRangeRequired, guestsRequired],
     );
     return <FormUrlBase

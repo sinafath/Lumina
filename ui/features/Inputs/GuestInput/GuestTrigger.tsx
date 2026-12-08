@@ -20,6 +20,7 @@ export function GuestTrigger({ color,children }: { color: themeType ,children:Re
       className={cn(colorStyles[color], error && "border-red-500", `
         relative flex items-center gap-3
          w-full border-b pb-2 lg:h-8.75  text-start
+         overflow-visible
         focus-visible:outline-none flex-1
         focus-visible:ring-2 focus-visible:ring-ring
       truncate text-sm

@@ -2,12 +2,12 @@ import Inputs from "@/ui/styles/shares/Inputs/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
 import { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersForm";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import ExperienceForm from "@/ui/features/Forms/FormComponents/ExperienceForm";
 
 async function SideBar({ slug }: { slug: string }) {
     const {
@@ -38,7 +38,7 @@ async function SideBar({ slug }: { slug: string }) {
         : null;
 
     return (
-        <SearchFiltersForm
+        <ExperienceForm
             syncOnChange
             submitPathname="/checkout"
             defaultSubmitValues={{ experience: slug }}
@@ -60,7 +60,7 @@ async function SideBar({ slug }: { slug: string }) {
                     )}
                 </DetailsRow>
             </div>
-            <Inputs className="gap-4">
+            <Inputs className="gap-5 pb-2">
                 <DatePickerRange placeholder={when} />
                 <GuestInput />
             </Inputs>
@@ -70,7 +70,7 @@ async function SideBar({ slug }: { slug: string }) {
             >
                 {book}
             </Button>
-        </SearchFiltersForm>
+        </ExperienceForm>
     );
 }
 

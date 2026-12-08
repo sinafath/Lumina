@@ -22,7 +22,7 @@ function TotalRow({
     ...props
 }: ComponentProps<"div">) {
     return (
-        <div className={cn("flex w-33 items-center", className)} {...props} />
+        <div className={cn("flex  items-center", className)} {...props} />
     );
 }
 
@@ -32,7 +32,7 @@ function TotalLabelContainer({
 }: ComponentProps<"div">) {
     return (
         <div
-            className={cn("flex w-16 shrink-0 items-center", className)}
+            className={cn("flex shrink-0 items-center", className)}
             {...props}
         />
     );

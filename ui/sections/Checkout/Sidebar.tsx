@@ -11,7 +11,11 @@ import {
 } from "@/ui/styles/Checkout/Sidebar";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
-async function CheckoutSidebar() {
+type CheckoutSidebarProps = {
+  subtotal: string;
+};
+
+async function CheckoutSidebar({ subtotal }: CheckoutSidebarProps) {
   const {
     dictionary: {
       checkout: { total },
@@ -28,7 +32,7 @@ async function CheckoutSidebar() {
               <CheckoutTotalLabel>{total}</CheckoutTotalLabel>
             </CheckoutTotalLabelContainer>
             <CheckoutTotalValueContainer>
-              <CheckoutTotalValue>€5,700</CheckoutTotalValue>
+              <CheckoutTotalValue>{subtotal}</CheckoutTotalValue>
             </CheckoutTotalValueContainer>
           </DetailsRow>
         </CheckoutTotalWrapper>

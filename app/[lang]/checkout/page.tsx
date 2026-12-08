@@ -42,7 +42,7 @@ async function SearchPage({
         amountCents * (adults + children), currency, locale)
     return (
         <CheckoutExperience>
-            <CheckoutSidebar />
+            <CheckoutSidebar subtotal={subtotal} />
             <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false}>
@@ -80,7 +80,7 @@ async function SearchPage({
                         />
                     </DetailArticle>
                 </DetailSectionContainer>
-                <CheckoutContinueCard />
+                <CheckoutContinueCard subtotal={subtotal} />
             </Section>
         </CheckoutExperience>
     );
