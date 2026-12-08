@@ -46,12 +46,7 @@ async function SearchPage({
         amountCents * (adults + children), currency, locale)
     return (
         <CheckoutExperience>
-            <Suspense fallback={<CheckoutSidebarSkeleton />}>
-                <CheckoutSidebar
-                    subtotal={subtotal}
-                    detailsHref={buildFormUrl("/checkout/details", rawSearchParams).url}
-                />
-            </Suspense>
+         
             <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false}>
@@ -89,8 +84,16 @@ async function SearchPage({
                         />
                     </DetailArticle>
                 </DetailSectionContainer>
-                <CheckoutContinueCard subtotal={subtotal} />
+                <CheckoutContinueCard subtotal={subtotal}
+                    detailsHref={buildFormUrl("/checkout/details", rawSearchParams).url}
+                />
             </Section>
+               <Suspense fallback={<CheckoutSidebarSkeleton />}>
+                <CheckoutSidebar
+                    subtotal={subtotal}
+                    detailsHref={buildFormUrl("/checkout/details", rawSearchParams).url}
+                />
+            </Suspense>
         </CheckoutExperience>
     );
 }

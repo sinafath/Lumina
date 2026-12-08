@@ -1,4 +1,4 @@
-import  { Button } from "@/ui/components/Buttons";
+import  { Link } from "@/ui/components/Buttons";
 import {
   ActionContainer,
   CancellationText,
@@ -14,9 +14,10 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 type ContinueCardProps = {
   subtotal: string;
+  detailsHref: string;
 };
 
-async function ContinueCard({ subtotal }: ContinueCardProps) {
+async function ContinueCard({ subtotal, detailsHref }: ContinueCardProps) {
   const {
     dictionary: {
       checkout: { total, cancellation, continue: continueLabel },
@@ -38,13 +39,14 @@ async function ContinueCard({ subtotal }: ContinueCardProps) {
           {cancellation}
         </CancellationText>
         <ActionContainer>
-          <Button
-          hasArrowIcon
+          <Link
+            href={detailsHref}
+            hasArrowIcon
             theme="outline"
             fullWidth
           >
             {continueLabel}
-          </Button>
+          </Link>
         </ActionContainer>
       </Details>
     </Card>
