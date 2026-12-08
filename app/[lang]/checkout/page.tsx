@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
     CheckoutSidebar,
     CheckoutSummaryTable,
@@ -18,17 +19,20 @@ import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
+import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import Image from "@/ui/components/Image/Image";
+import CheckoutSidebarSkeleton from "@/ui/features/Skeleton/CheckoutSidebarSkeleton";
 
 async function SearchPage({
     searchParams,
 }: PageProps<"/[lang]/checkout">) {
+    const rawSearchParams = await searchParams;
     const {
         experience: slug,
         guests: { adults, children },
         dateRange: { start, end },
-    } = searchParamsToValues(await searchParams, searchSchema);
+    } = searchParamsToValues(rawSearchParams, searchSchema);
     const locale = await getCurrentLocale();
     if (!slug) notFound();
     const experience = await getExperienceCardDataBySlug(slug, locale);
@@ -42,7 +46,12 @@ async function SearchPage({
         amountCents * (adults + children), currency, locale)
     return (
         <CheckoutExperience>
-            <CheckoutSidebar subtotal={subtotal} />
+            <Suspense fallback={<CheckoutSidebarSkeleton />}>
+                <CheckoutSidebar
+                    subtotal={subtotal}
+                    detailsHref={buildFormUrl("/checkout/details", rawSearchParams).url}
+                />
+            </Suspense>
             <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false}>

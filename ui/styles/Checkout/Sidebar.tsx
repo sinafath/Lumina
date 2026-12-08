@@ -2,7 +2,7 @@
 import { Aside } from "@/ui/components/Layout";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
-import  { Button } from "@/ui/components/Buttons";
+import  { Link } from "@/ui/components/Buttons";
 import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersForm";
 
 function CheckoutSidebar({
@@ -29,8 +29,8 @@ function CheckoutSidebarPanel({
 function CheckoutBookingButton({
     className = "",
     ...props
-}: ComponentProps<typeof Button>) {
-    return <Button hasArrowIcon fullWidth {...props} />;
+}: ComponentProps<typeof Link>) {
+    return <Link hasArrowIcon fullWidth {...props} />;
 }
 
 

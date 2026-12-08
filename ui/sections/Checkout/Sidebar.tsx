@@ -13,9 +13,10 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 type CheckoutSidebarProps = {
   subtotal: string;
+  detailsHref: string;
 };
 
-async function CheckoutSidebar({ subtotal }: CheckoutSidebarProps) {
+async function CheckoutSidebar({ subtotal, detailsHref }: CheckoutSidebarProps) {
   const {
     dictionary: {
       checkout: { total },
@@ -36,7 +37,7 @@ async function CheckoutSidebar({ subtotal }: CheckoutSidebarProps) {
             </CheckoutTotalValueContainer>
           </DetailsRow>
         </CheckoutTotalWrapper>
-        <CheckoutBookingButton fullWidth>
+        <CheckoutBookingButton href={detailsHref} fullWidth>
           {book}
         </CheckoutBookingButton>
       </CheckoutSidebarPanel>
