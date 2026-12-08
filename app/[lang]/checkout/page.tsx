@@ -46,7 +46,6 @@ async function SearchPage({
         amountCents * (adults + children), currency, locale)
     return (
         <CheckoutExperience>
-         
             <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false}>

@@ -10,7 +10,9 @@ interface LayoutProps {
 }
 
 export default async function Layout({ children }: LayoutProps) {
-  const { dictionary: { checkout: { review, details, payment } } } = await getCurrentDictionary();
+  const { dictionary: { checkout:
+    { review, details, payment } } } =
+    await getCurrentDictionary();
 
   const checkoutSteps = [
     review,

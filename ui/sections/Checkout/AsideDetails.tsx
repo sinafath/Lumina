@@ -39,7 +39,7 @@ async function AsideDetails() {
             </CheckoutTotalValueContainer>
           </DetailsRow>
         </CheckoutTotalWrapper>
-        <CheckoutBookingButton fullWidth>
+        <CheckoutBookingButton href="/checkout/booking" fullWidth>
           {book}
         </CheckoutBookingButton>
       </CheckoutSidebarPanel>

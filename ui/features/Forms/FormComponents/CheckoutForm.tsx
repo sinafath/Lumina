@@ -1,0 +1,26 @@
+
+"use client"
+import { cn } from "cn";
+import FormUrlBase from "@/ui/components/Form/FormUrl";
+import { searchOutputSchema, searchSchema } from "../schema/searchSchema";
+import { ComponentProps } from "react";
+import { homePageFormStyle } from "./HomeSearchForm";
+type FormUrldProps = Omit<
+    ComponentProps<
+        typeof FormUrlBase<typeof searchSchema, typeof searchOutputSchema>
+    >,
+    "schema" | "outputSchema"
+>;
+
+function CheckoutForm({ className, ...props }: FormUrldProps) {
+    return <FormUrlBase
+        className={cn(
+            homePageFormStyle,
+            "border border-t-0 md:border-t gap-0 md md:flex",
+             className)}
+        outputSchema={searchOutputSchema}
+        schema={searchSchema}
+        {...props} />
+}
+
+export default CheckoutForm

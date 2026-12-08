@@ -31,7 +31,6 @@ async function DetailPage() {
 
   return (
     <CheckoutExperience>
-      <AsideDetails />
       <Section className="lg:gap-0">
         <DetailSectionContainer>
           <GalleryContainer borderBottom={false}>
@@ -60,6 +59,8 @@ async function DetailPage() {
           </DetailArticle>
         </DetailSectionContainer>
       </Section>
+            <AsideDetails />
+
     </CheckoutExperience>
   );
 }
