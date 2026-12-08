@@ -95,6 +95,27 @@ const searchSchema = z.preprocess(
 
   })
 );
+const experienceSchema = (messages: {
+  dateRangeRequired: string;
+  guestsRequired: string;
+}) =>
+  searchSchema.superRefine(({ dateRange, guests }, ctx) => {
+    if (!dateRange.start || !dateRange.end) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["dateRange"],
+        message: messages.dateRangeRequired,
+      });
+    }
+
+    if (guests.adults + guests.children < 1) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["guests"],
+        message: messages.guestsRequired,
+      });
+    }
+  });
 const searchOutputSchema = z
   .looseObject({
     where: whereSchema,
@@ -137,4 +158,4 @@ const searchOutputSchema = z
     return result;
   });
 
-export { searchOutputSchema, searchSchema }
+export { experienceSchema, searchOutputSchema, searchSchema }

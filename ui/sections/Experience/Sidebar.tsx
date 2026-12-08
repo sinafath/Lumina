@@ -60,7 +60,7 @@ async function SideBar({ slug }: { slug: string }) {
                     )}
                 </DetailsRow>
             </div>
-            <Inputs>
+            <Inputs className="gap-4">
                 <DatePickerRange placeholder={when} />
                 <GuestInput />
             </Inputs>
