@@ -6,7 +6,6 @@ import {
   GalleryContainer,
   ImageFrame,
   H2,
-  Image,
   CheckoutExperience,
   CheckoutImageViewport,
   Section,
@@ -14,11 +13,12 @@ import {
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Button } from "@/ui/components/Buttons";
+import Image from "@/ui/components/Image/Image";
 
 async function DetailPage() {
   const {
     dictionary: {
-      common: { image3, submit },
+      common: {  submit },
       checkout: {
         guestInformation,
         firstName,
@@ -42,7 +42,7 @@ async function DetailPage() {
                     src="/Image2.png"
                     fill
                     objectFit="cover"
-                    alt={image3}
+                    alt=""
                   />
                 </ImageFrame>
               </CheckoutImageViewport>

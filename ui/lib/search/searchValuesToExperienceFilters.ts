@@ -12,7 +12,6 @@ export default async function searchValuesToExperienceFilters({
   page,
 }: z.output<typeof searchSchema>) {
   const timeZone = getLocalTimeZone();
-
   return {
     pagination: { page },
     spotCount: children + adults,

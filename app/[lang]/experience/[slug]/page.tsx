@@ -34,13 +34,11 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
     const {
         features,
         images,
-        location,
+        location:{ translations: [{ name }]  },
         reviews,
         timeline,
         translations: [{ description, title }],
     } = experience;
-    const { translations: [{ name }] = [] } = location ?? {};
-    console.log("features", features);
     return (
         <ExperienceArticle>
             <DetailSection

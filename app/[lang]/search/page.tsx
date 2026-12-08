@@ -14,15 +14,18 @@ import Link from "@/ui/sections/Search/Link";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import searchValuesToExperienceFilters from "@/ui/lib/search/searchValuesToExperienceFilters";
 
-async function Experience({ id, createdAt, slug }:
-  { id: number; createdAt: Date; slug?: string }) {
-  const locale = await getCurrentLocale()
+type ExperienceProps = {
+  id: number;
+  createdAt: Date;
+  slug: string;
+};
+
+async function Experience({ id, createdAt, slug }: ExperienceProps) {
   const { translation: { title }, price: { amountCents, currency },
     city, review: { count, averageRating }, image: { url, alt } } =
-    await getExperienceCardDataById(
-      id, locale)
+    await getExperienceCardDataById(id, await getCurrentLocale())
   return (
-    <Link href={`/${locale}/experience/${slug}`}>
+    <Link href={`/experience/${slug}`}>
       <article className="border w-full border-gray-400">
         <CardDetails>
           <DetailsRow>
@@ -34,12 +37,12 @@ async function Experience({ id, createdAt, slug }:
           <DetailsRow>
             {amountCents !== undefined && currency && (
               <ParagraphGray>
-                {formatCurrency(amountCents, currency, locale)}
+                {formatCurrency(amountCents, currency, await getCurrentLocale())}
               </ParagraphGray>
             )}
             <ParagraphGray>
               {city ? `${city.name} · ` : ""}
-              {formatRelativeTime(createdAt, locale)}
+              {formatRelativeTime(createdAt, await getCurrentLocale())}
             </ParagraphGray>
           </DetailsRow>
         </CardDetails>

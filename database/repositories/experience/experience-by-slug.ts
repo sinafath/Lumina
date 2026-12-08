@@ -108,7 +108,7 @@ export async function getExperiencePageDataBySlug(
 ) {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
-  return prisma.experience.findUnique({
+  const experience = await prisma.experience.findUnique({
     where: { slug },
     select: {
       id: true,
@@ -171,4 +171,19 @@ export async function getExperiencePageDataBySlug(
       },
     },
   });
+
+  if (!experience) return null;
+
+  return {
+    ...experience,
+    location: {
+      translations: [
+        experience.location?.translations[0] ?? {
+          name: null,
+          country: null,
+          city: null,
+        },
+      ],
+    },
+  };
 }

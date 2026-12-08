@@ -33,11 +33,13 @@ async function SearchPage({
     if (!slug) notFound();
     const experience = await getExperienceCardDataBySlug(slug, locale);
     if (!experience) notFound();
-    const { 
+    const {
         translation: { title },
         image: { url, alt },
-         city,
+        city,
         price: { amountCents, currency } } = experience;
+    const subtotal = formatCurrency(
+        amountCents * (adults + children), currency, locale)
     return (
         <CheckoutExperience>
             <CheckoutSidebar />
@@ -62,8 +64,7 @@ async function SearchPage({
                         <CheckoutSummaryTable
                             location={city.name}
                             pricePerPerson={formatCurrency(amountCents, currency, locale)}
-                            subtotal={formatCurrency(
-                                amountCents * (adults + children), currency, locale)}
+                            subtotal={subtotal}
                             selectedDate={start && end
                                 ? [start, end]
                                     .map((date) =>
