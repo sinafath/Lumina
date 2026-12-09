@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   CarouselFrame,
   DetailArticle,
@@ -13,6 +14,7 @@ import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
+import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 
 async function SearchPage() {
   const {
@@ -24,7 +26,9 @@ async function SearchPage() {
 
   return (
     <CheckoutExperience>
-      <AsideDetails />
+      <Suspense fallback={<AsideDetailsSkeleton />}>
+        <AsideDetails />
+      </Suspense>
       <Section className="lg:gap-0">
         <DetailSectionContainer>
           <GalleryContainer borderBottom={false}>

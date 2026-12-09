@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Input, Textarea } from "@/ui/components/Input";
 import {
   CarouselFrame,
@@ -18,6 +19,7 @@ import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
+import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 
 async function DetailPage({
   searchParams,
@@ -74,7 +76,9 @@ async function DetailPage({
           </DetailArticle>
         </DetailSectionContainer>
       </Section>
-      <AsideDetails />
+      <Suspense fallback={<AsideDetailsSkeleton />}>
+        <AsideDetails />
+      </Suspense>
     </CheckoutExperience>
   );
 }
