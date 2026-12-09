@@ -22,7 +22,6 @@ import searchParamsToValues from "@/ui/components/Form/parse";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import Image from "@/ui/components/Image/Image";
-import CheckoutSidebarSkeleton from "@/ui/features/Skeleton/CheckoutSidebarSkeleton";
 
 async function SearchPage({
     searchParams,
@@ -84,15 +83,15 @@ async function SearchPage({
                     </DetailArticle>
                 </DetailSectionContainer>
                 <CheckoutContinueCard subtotal={subtotal}
-                    detailsHref={buildFormUrl("/checkout/details", rawSearchParams).url}
+                    detailsHref={buildFormUrl("/checkout/details",
+                         rawSearchParams).url}
                 />
             </Section>
-               <Suspense fallback={<CheckoutSidebarSkeleton />}>
                 <CheckoutSidebar
                     subtotal={subtotal}
-                    detailsHref={buildFormUrl("/checkout/details", rawSearchParams).url}
+                    detailsHref={buildFormUrl("/checkout/details", 
+                        rawSearchParams).url}
                 />
-            </Suspense>
         </CheckoutExperience>
     );
 }

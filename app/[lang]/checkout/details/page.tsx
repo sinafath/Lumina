@@ -1,4 +1,4 @@
-  import { Input, Textarea } from "@/ui/components/Input";
+import { Input, Textarea } from "@/ui/components/Input";
 import {
   CarouselFrame,
   DetailArticle,
@@ -12,13 +12,26 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { notFound } from "next/navigation";
+import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
+import searchParamsToValues from "@/ui/components/Form/parse";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 
-async function DetailPage() {
+async function DetailPage({
+  searchParams,
+}: PageProps<"/[lang]/checkout/details">) {
+  const { experience: slug } = searchParamsToValues(
+    await searchParams,
+    searchSchema,
+  );
+  if (!slug) notFound();
+
   const {
+    locale,
     dictionary: {
-      common: {  submit },
+      common: { submit },
       checkout: {
         guestInformation,
         firstName,
@@ -28,7 +41,9 @@ async function DetailPage() {
       },
     },
   } = await getCurrentDictionary();
-
+  const experience = await getExperienceCardDataBySlug(slug, locale);
+  if (!experience) notFound();
+  const { image:{ url, alt } } = experience;
   return (
     <CheckoutExperience>
       <Section className="lg:gap-0">
@@ -38,10 +53,10 @@ async function DetailPage() {
               <CheckoutImageViewport>
                 <ImageFrame>
                   <Image
-                    src="/Image2.png"
+                    src={url}
                     fill
                     objectFit="cover"
-                    alt=""
+                    alt={alt ?? ""}
                   />
                 </ImageFrame>
               </CheckoutImageViewport>
@@ -59,8 +74,7 @@ async function DetailPage() {
           </DetailArticle>
         </DetailSectionContainer>
       </Section>
-            <AsideDetails />
-
+      <AsideDetails />
     </CheckoutExperience>
   );
 }

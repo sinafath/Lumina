@@ -9,7 +9,7 @@ function CheckoutSidebar({
     className = "",
     ...props
 }: ComponentProps<typeof Aside>) {
-    return <Aside className={cn("md:mt-0  xl:col-span-1", className)} {...props} />;
+    return <Aside className={cn("md:mt-0 md:flex  xl:col-span-1", className)} {...props} />;
 }
 
 function CheckoutSidebarPanel({

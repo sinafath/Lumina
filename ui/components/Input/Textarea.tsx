@@ -7,7 +7,7 @@ export function Textarea({ className = "", ...props }: TextareaProps) {
     return (
         <textarea
             className={cn(
-                "block h-18 w-full resize-none items-start border-b border-gray-400 bg-transparent text-lg text-white outline-none placeholder:text-gray-200",
+                "block h-18 w-full resize-none items-start border-b border-gray-400 bg-transparent text-md text-white outline-none placeholder:text-gray-200",
                 className,
             )}
             {...props}
