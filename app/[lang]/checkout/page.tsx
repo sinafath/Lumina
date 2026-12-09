@@ -22,10 +22,11 @@ import searchParamsToValues from "@/ui/components/Form/parse";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import Image from "@/ui/components/Image/Image";
+import CheckoutReviewSkeleton from "@/ui/features/Skeleton/Checkout/CheckoutReviewSkeleton";
 
-async function SearchPage({
+async function CheckoutPageContent({
     searchParams,
-}: PageProps<"/[lang]/checkout">) {
+}: Pick<PageProps<"/[lang]/checkout">, "searchParams">) {
     const rawSearchParams = await searchParams;
     const {
         experience: slug,
@@ -44,7 +45,7 @@ async function SearchPage({
     const subtotal = formatCurrency(
         amountCents * (adults + children), currency, locale)
     return (
-        <CheckoutExperience>
+        <>
             <Section className="lg:gap-0">
                 <DetailSectionContainer>
                     <GalleryContainer borderBottom={false}>
@@ -84,16 +85,28 @@ async function SearchPage({
                 </DetailSectionContainer>
                 <CheckoutContinueCard subtotal={subtotal}
                     detailsHref={buildFormUrl("/checkout/details",
-                         rawSearchParams).url}
-                />
-            </Section>
-                <CheckoutSidebar
-                    subtotal={subtotal}
-                    detailsHref={buildFormUrl("/checkout/details", 
                         rawSearchParams).url}
                 />
+            </Section>
+            <CheckoutSidebar
+                subtotal={subtotal}
+                detailsHref={buildFormUrl("/checkout/details",
+                    rawSearchParams).url}
+            />
+        </>
+    );
+}
+
+function CheckoutPage({
+    searchParams,
+}: PageProps<"/[lang]/checkout">) {
+    return (
+        <CheckoutExperience>
+            <Suspense fallback={<CheckoutReviewSkeleton />}>
+                <CheckoutPageContent searchParams={searchParams} />
+            </Suspense>
         </CheckoutExperience>
     );
 }
 
-export default SearchPage;
+export default CheckoutPage;

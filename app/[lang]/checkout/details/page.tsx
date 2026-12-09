@@ -20,10 +20,11 @@ import searchParamsToValues from "@/ui/components/Form/parse";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
+import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
 
-async function DetailPage({
+async function DetailsContent({
   searchParams,
-}: PageProps<"/[lang]/checkout/details">) {
+}: Pick<PageProps<"/[lang]/checkout/details">, "searchParams">) {
   const { experience: slug } = searchParamsToValues(
     await searchParams,
     searchSchema,
@@ -47,35 +48,45 @@ async function DetailPage({
   if (!experience) notFound();
   const { image:{ url, alt } } = experience;
   return (
+    <Section className="lg:gap-0">
+      <DetailSectionContainer>
+        <GalleryContainer borderBottom={false}>
+          <CarouselFrame>
+            <CheckoutImageViewport>
+              <ImageFrame>
+                <Image
+                  src={url}
+                  fill
+                  objectFit="cover"
+                  alt={alt ?? ""}
+                />
+              </ImageFrame>
+            </CheckoutImageViewport>
+          </CarouselFrame>
+        </GalleryContainer>
+        <DetailArticle gap={3}>
+          <H2>{guestInformation}</H2>
+          <form className="flex flex-col gap-5">
+            {[firstName, lastName, phoneNumber].map((label) => (
+              <Input key={label} placeholder={label} />
+            ))}
+            <Textarea placeholder={specialRequests} />
+            <Button hasArrowIcon>{submit}</Button>
+          </form>
+        </DetailArticle>
+      </DetailSectionContainer>
+    </Section>
+  );
+}
+
+function DetailPage({
+  searchParams,
+}: PageProps<"/[lang]/checkout/details">) {
+  return (
     <CheckoutExperience>
-      <Section className="lg:gap-0">
-        <DetailSectionContainer>
-          <GalleryContainer borderBottom={false}>
-            <CarouselFrame>
-              <CheckoutImageViewport>
-                <ImageFrame>
-                  <Image
-                    src={url}
-                    fill
-                    objectFit="cover"
-                    alt={alt ?? ""}
-                  />
-                </ImageFrame>
-              </CheckoutImageViewport>
-            </CarouselFrame>
-          </GalleryContainer>
-          <DetailArticle gap={3}>
-            <H2>{guestInformation}</H2>
-            <form className="flex flex-col gap-5">
-              {[firstName, lastName, phoneNumber].map((label) => (
-                <Input key={label} placeholder={label} />
-              ))}
-              <Textarea placeholder={specialRequests} />
-              <Button hasArrowIcon>{submit}</Button>
-            </form>
-          </DetailArticle>
-        </DetailSectionContainer>
-      </Section>
+      <Suspense fallback={<DetailsContentSkeleton />}>
+        <DetailsContent searchParams={searchParams} />
+      </Suspense>
       <Suspense fallback={<AsideDetailsSkeleton />}>
         <AsideDetails />
       </Suspense>
