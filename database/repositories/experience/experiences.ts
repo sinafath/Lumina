@@ -69,6 +69,10 @@ export async function getExperienceCardDataById(
       count: 0,
       averageRating: 0,
     },
+    image: experience.image ?? {
+      url: "",
+      alt: "",
+    },
   };
 }
 

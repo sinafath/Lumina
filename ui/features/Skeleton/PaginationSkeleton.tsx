@@ -1,3 +1,4 @@
+import { Skeleton } from "@/ui/components/Base/skeleton"
 
 
 function PaginationSkeleton() {
