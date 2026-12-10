@@ -4,6 +4,7 @@ import { createCheckoutSession } from "@/database/lib/session";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { checkoutDetailsSchema } from "@/ui/features/Forms/schema/checkoutDetailsSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
+import { redirect } from "next/navigation";
 
 export async function submitCheckoutDetailsAction(
   values: {
@@ -37,5 +38,5 @@ export async function submitCheckoutDetailsAction(
   }
 
   await createCheckoutSession(result.data);
-  return { success: true };
+  redirect("/checkout/payment");
 }

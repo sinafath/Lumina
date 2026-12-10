@@ -17,7 +17,7 @@ import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 async function AsideDetails() {
   const {
     dictionary: {
-      checkout: { selectedDateInput, guestsInput, total },
+      checkout: { total },
       experience: { book },
       common: { when },
     },

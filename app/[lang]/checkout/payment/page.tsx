@@ -16,7 +16,7 @@ import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 
-async function SearchPage() {j
+async function PaymentPage() {
   const {
     dictionary: {
       common: { submit },
@@ -26,9 +26,7 @@ async function SearchPage() {j
 
   return (
     <CheckoutExperience>
-      <Suspense fallback={<AsideDetailsSkeleton />}>
-        <AsideDetails />
-      </Suspense>
+    
       <Section className="lg:gap-0">
         <DetailSectionContainer>
           <GalleryContainer borderBottom={false}>
@@ -51,8 +49,11 @@ async function SearchPage() {j
           </DetailArticle>
         </DetailSectionContainer>
       </Section>
+        <Suspense fallback={<AsideDetailsSkeleton />}>
+        <AsideDetails />
+      </Suspense>
     </CheckoutExperience>
   );
 }
 
-export default SearchPage;
+export default PaymentPage;

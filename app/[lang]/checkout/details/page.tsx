@@ -16,6 +16,9 @@ import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
+import { Button } from "@/ui/components/Buttons";
+import Input from "@/ui/components/Input/Input";
+import { Textarea } from "@/ui/components/Input";
 import CheckoutDetailsForm from "@/ui/features/Forms/FormComponents/CheckoutDetailsForm";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
@@ -67,13 +70,27 @@ async function DetailsContent({
         <DetailArticle gap={3}>
           <H2>{guestInformation}</H2>
           <CheckoutDetailsForm
-            firstName={firstName}
-            lastName={lastName}
-            phoneNumber={phoneNumber}
-            specialRequests={specialRequests}
-            submit={submit}
             requiredField={requiredField}
-          />
+          >
+            <Input name="firstName" placeholder={firstName} aria-label={firstName} required />
+            <Input name="lastName" placeholder={lastName} aria-label={lastName} required />
+            <Input
+              name="phoneNumber"
+              type="tel"
+              placeholder={phoneNumber}
+              aria-label={phoneNumber}
+              required
+            />
+            <Textarea
+              name="specialRequests"
+              placeholder={specialRequests}
+              aria-label={specialRequests}
+              required
+            />
+            <Button type="submit" hasArrowIcon>
+              {submit}
+            </Button>
+          </CheckoutDetailsForm>
         </DetailArticle>
       </DetailSectionContainer>
     </Section>

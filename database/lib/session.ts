@@ -22,8 +22,16 @@ type CheckoutSessionPayload = {
   specialRequests: string;
 };
 
-async function createSession(payload: SessionPayload) {
   const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+    const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    expires: expiresAt,
+  } as const
+
+async function createSession(payload: SessionPayload) {
   const sessionToken = await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -31,13 +39,7 @@ async function createSession(payload: SessionPayload) {
     .sign(encodedKey);
 
   const cookieStore = await cookies();
-  cookieStore.set("session", sessionToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    expires: expiresAt,
-  });
+  cookieStore.set("session", sessionToken, cookieOptions);
 }
 
 async function createCheckoutSession(payload: CheckoutSessionPayload) {
@@ -49,13 +51,7 @@ async function createCheckoutSession(payload: CheckoutSessionPayload) {
     .sign(encodedKey);
 
   const cookieStore = await cookies();
-  cookieStore.set("checkout_session", sessionToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    expires: expiresAt,
-  });
+  cookieStore.set("checkout_session", sessionToken, cookieOptions);
 }
 
 async function verifySession() {

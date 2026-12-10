@@ -26,12 +26,11 @@ async function DestinationsPage({
         region,
     })
     if (destinations.length === 0) notFound();
-
     return (
         <>
             <div className="grid w-full gap-4 md:grid-cols-2">
-                {destinations.map(({ id, name, regions,
-                    image: { url = "", alt = "" } }) => (
+                {destinations.map(({ id, name, regions, 
+                image: { url, alt } }) => (
                     <article className="w-full border border-gray-400" key={id}>
                         <CardDetails>
                             <DetailsRow>
@@ -45,8 +44,8 @@ async function DestinationsPage({
                         </CardDetails>
                         <WrapperImage>
                             <CardImage
-                                src={url}
-                                alt={alt}
+                                src={url ?? ""}
+                                alt={alt ?? ""}
                             />
                         </WrapperImage>
                     </article>
