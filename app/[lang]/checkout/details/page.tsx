@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { Input, Textarea } from "@/ui/components/Input";
 import {
   CarouselFrame,
   DetailArticle,
@@ -17,7 +16,7 @@ import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
-import { Button } from "@/ui/components/Buttons";
+import CheckoutDetailsForm from "@/ui/features/Forms/FormComponents/CheckoutDetailsForm";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
@@ -41,6 +40,7 @@ async function DetailsContent({
         lastName,
         phoneNumber,
         specialRequests,
+        requiredField,
       },
     },
   } = await getCurrentDictionary();
@@ -66,13 +66,14 @@ async function DetailsContent({
         </GalleryContainer>
         <DetailArticle gap={3}>
           <H2>{guestInformation}</H2>
-          <form className="flex flex-col gap-5">
-            {[firstName, lastName, phoneNumber].map((label) => (
-              <Input key={label} placeholder={label} />
-            ))}
-            <Textarea placeholder={specialRequests} />
-            <Button hasArrowIcon>{submit}</Button>
-          </form>
+          <CheckoutDetailsForm
+            firstName={firstName}
+            lastName={lastName}
+            phoneNumber={phoneNumber}
+            specialRequests={specialRequests}
+            submit={submit}
+            requiredField={requiredField}
+          />
         </DetailArticle>
       </DetailSectionContainer>
     </Section>

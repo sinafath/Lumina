@@ -1,4 +1,3 @@
-// lib/auth/session.ts
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
@@ -14,6 +13,13 @@ type SessionPayload = {
 type ResetTokenPayload = {
   userId: string;
   email: string;
+};
+
+type CheckoutSessionPayload = {
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  specialRequests: string;
 };
 
 async function createSession(payload: SessionPayload) {
@@ -34,6 +40,24 @@ async function createSession(payload: SessionPayload) {
   });
 }
 
+async function createCheckoutSession(payload: CheckoutSessionPayload) {
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  const sessionToken = await new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime("24h")
+    .sign(encodedKey);
+
+  const cookieStore = await cookies();
+  cookieStore.set("checkout_session", sessionToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    expires: expiresAt,
+  });
+}
+
 async function verifySession() {
   const cookieStore = await cookies();
   const sessionCookie = cookieStore.get("session")?.value;
@@ -45,6 +69,22 @@ async function verifySession() {
       algorithms: ["HS256"],
     });
     return payload as unknown as SessionPayload;
+  } catch {
+    return null;
+  }
+}
+
+async function verifyCheckoutSession(): Promise<CheckoutSessionPayload | null> {
+  const cookieStore = await cookies();
+  const sessionCookie = cookieStore.get("checkout_session")?.value;
+
+  if (!sessionCookie) return null;
+
+  try {
+    const { payload } = await jwtVerify(sessionCookie, encodedKey, {
+      algorithms: ["HS256"],
+    });
+    return payload as unknown as CheckoutSessionPayload;
   } catch {
     return null;
   }
@@ -74,11 +114,13 @@ async function verifyPasswordResetToken(token: string): Promise<ResetTokenPayloa
   }
 }
 
-export type { SessionPayload, ResetTokenPayload };
+export type { SessionPayload, ResetTokenPayload, CheckoutSessionPayload };
 export { 
   verifySession, 
+  verifyCheckoutSession,
   deleteSession, 
-  createSession, 
+  createSession,
+  createCheckoutSession,
   createPasswordResetToken, 
   verifyPasswordResetToken 
 };

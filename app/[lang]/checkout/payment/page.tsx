@@ -16,7 +16,7 @@ import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 
-async function SearchPage() {
+async function SearchPage() {j
   const {
     dictionary: {
       common: { submit },
