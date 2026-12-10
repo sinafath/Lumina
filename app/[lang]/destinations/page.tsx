@@ -30,7 +30,8 @@ async function DestinationsPage({
     return (
         <>
             <div className="grid w-full gap-4 md:grid-cols-2">
-                {destinations.map(({ id, name, regions, image }) => (
+                {destinations.map(({ id, name, regions,
+                    image: { url = "", alt = "" } }) => (
                     <article className="w-full border border-gray-400" key={id}>
                         <CardDetails>
                             <DetailsRow>
@@ -43,16 +44,16 @@ async function DestinationsPage({
                             </DetailsRow>
                         </CardDetails>
                         <WrapperImage>
-                        <CardImage
-                            src={image?.url ?? "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png"}
-                            alt={image?.alt ?? name}
-                        />
+                            <CardImage
+                                src={url}
+                                alt={alt}
+                            />
                         </WrapperImage>
                     </article>
                 ))}
             </div>
             <Pagination pagination={pagination} searchParams={query} />
-            </>
+        </>
     );
 }
 
