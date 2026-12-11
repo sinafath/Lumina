@@ -16,6 +16,7 @@ import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
+import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { Button } from "@/ui/components/Buttons";
 import Input from "@/ui/components/Input/Input";
 import { Textarea } from "@/ui/components/Input";
@@ -32,6 +33,7 @@ async function DetailsContent({
     searchSchema,
   );
   if (!slug) notFound();
+  const searchUrl = buildFormUrl("/checkout/payment", await searchParams).url;
 
   const {
     locale,
@@ -71,6 +73,7 @@ async function DetailsContent({
           <H2>{guestInformation}</H2>
           <CheckoutDetailsForm
             requiredField={requiredField}
+            searchUrl={searchUrl}
           >
             <Input name="firstName" placeholder={firstName} aria-label={firstName} required />
             <Input name="lastName" placeholder={lastName} aria-label={lastName} required />
@@ -106,7 +109,7 @@ function DetailPage({
         <DetailsContent searchParams={searchParams} />
       </Suspense>
       <Suspense fallback={<AsideDetailsSkeleton />}>
-        <AsideDetails />
+        <AsideDetails searchParams={searchParams} />
       </Suspense>
     </CheckoutExperience>
   );

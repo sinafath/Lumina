@@ -16,7 +16,9 @@ import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 
-async function PaymentPage() {
+async function PaymentPage({
+  searchParams,
+}: PageProps<"/[lang]/checkout/payment">) {
   const {
     dictionary: {
       common: { submit },
@@ -50,7 +52,7 @@ async function PaymentPage() {
         </DetailSectionContainer>
       </Section>
         <Suspense fallback={<AsideDetailsSkeleton />}>
-        <AsideDetails />
+        <AsideDetails searchParams={searchParams} />
       </Suspense>
     </CheckoutExperience>
   );

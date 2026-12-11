@@ -8,14 +8,16 @@ import { checkoutDetailsSchema } from "../schema/checkoutDetailsSchema";
 function CheckoutDetailsForm({
   children,
   requiredField,
+  searchUrl,
 }: {
   children: ReactNode;
   requiredField: string;
+  searchUrl: string;
 }) {
   return (
     <FormAction
       schema={checkoutDetailsSchema(requiredField)}
-      action={submitCheckoutDetailsAction}
+      action={submitCheckoutDetailsAction.bind(null, searchUrl)}
       className="flex flex-col gap-5"
     >
       {children}

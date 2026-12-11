@@ -13,15 +13,40 @@ import {
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
+import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
+import searchParamsToValues from "@/ui/components/Form/parse";
+import { getExperienceCardDataBySlug } from "@/database/repositories";
+import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import { notFound } from "next/navigation";
 
-async function AsideDetails() {
+async function AsideDetails({
+  searchParams,
+}: {
+  searchParams: PageProps<"/[lang]/checkout">["searchParams"];
+}) {
+  const { experience: slug, guests } = searchParamsToValues(
+    await searchParams,
+    searchSchema,
+  );
+  if (!slug) notFound();
   const {
+    locale,
     dictionary: {
       checkout: { total },
       experience: { book },
       common: { when },
     },
   } = await getCurrentDictionary();
+
+  const experience = await getExperienceCardDataBySlug(slug, locale);
+
+  if (!experience) notFound();
+
+  const subtotal = formatCurrency(
+    experience.price.amountCents * (guests.adults + guests.children),
+    experience.price.currency,
+    locale,
+  );
 
   return (
     <CheckoutSidebarContainer>
@@ -36,7 +61,7 @@ async function AsideDetails() {
               <CheckoutTotalLabel>{total}</CheckoutTotalLabel>
             </CheckoutTotalLabelContainer>
             <CheckoutTotalValueContainer>
-              <CheckoutTotalValue>€5,700</CheckoutTotalValue>
+              <CheckoutTotalValue>{subtotal}</CheckoutTotalValue>
             </CheckoutTotalValueContainer>
           </DetailsRow>
         </CheckoutTotalWrapper>

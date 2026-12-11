@@ -7,6 +7,7 @@ import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { redirect } from "next/navigation";
 
 export async function submitCheckoutDetailsAction(
+  searchUrl: string,
   values: {
     firstName: string;
     lastName: string;
@@ -38,5 +39,5 @@ export async function submitCheckoutDetailsAction(
   }
 
   await createCheckoutSession(result.data);
-  redirect("/checkout/payment");
+  redirect(searchUrl ? searchUrl : "/checkout/payment");
 }
