@@ -9,7 +9,7 @@
     "category": "water",
     "features": [
       { "icon": "PiWaves", "descriptionEn": "Guided snorkeling over Kish's coral reef", "descriptionFa": "اسنورکلینگ راهنمایی‌شده بر فراز مرجان‌های کیش" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "8:00 AM", "description": "Meet at the beach, check equipment, and review water safety." },
@@ -32,7 +32,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiBicycle", "descriptionEn": "Easy coastal ride with a sunset stop", "descriptionFa": "دوچرخه‌سواری آسان ساحلی همراه با توقف هنگام غروب" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "5:00 PM", "description": "Meet at the cycle rental point and adjust your bike." },
@@ -55,7 +55,7 @@
     "category": "art",
     "features": [
       { "icon": "PiSailboat", "descriptionEn": "Stories of Kish's pearl-diving heritage", "descriptionFa": "داستان‌هایی از میراث صید مروارید در کیش" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet your guide and view examples of traditional diving equipment." },
@@ -78,7 +78,7 @@
     "category": "water",
     "features": [
       { "icon": "PiWaves", "descriptionEn": "Beginner-friendly guided coastal kayaking", "descriptionFa": "کایاک‌سواری ساحلی مناسب افراد تازه‌کار با راهنما" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "8:00 AM", "description": "Meet your instructor, fit a life jacket, and review paddling basics." },
@@ -101,7 +101,7 @@
     "category": "water",
     "features": [
       { "icon": "PiSailboat", "descriptionEn": "Traditional-style dhow cruise at sunset", "descriptionFa": "گشت با لنج به سبک سنتی هنگام غروب" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "5:30 PM", "description": "Board at the harbor and meet the crew." },
@@ -124,7 +124,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiPersonSimpleHike", "descriptionEn": "Guided walk exploring Kish's coastal geology", "descriptionFa": "پیاده‌روی با راهنما برای شناخت زمین‌شناسی ساحل کیش" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "7:00 AM", "description": "Meet at the coast and receive a short introduction to the route." },
@@ -147,7 +147,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiTreePalm", "descriptionEn": "Shaded garden walk among Kish's older trees", "descriptionFa": "پیاده‌روی در باغی سایه‌دار میان درختان کهنسال کیش" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "8:30 AM", "description": "Meet at the garden entrance and learn about the walking route." },
@@ -168,7 +168,7 @@
     "category": "art",
     "features": [
       { "icon": "PiBuildings", "descriptionEn": "Explore the historic underground Kariz water system", "descriptionFa": "بازدید از سامانه تاریخی آب کاریز در زیر زمین" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet at the entrance and hear an introduction to the qanat system." },
@@ -189,7 +189,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiCookingPot", "descriptionEn": "Cook and share a Gulf-inspired seafood dish", "descriptionFa": "آماده‌کردن و خوردن یک غذای دریایی با الهام از خلیج" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet your host and review the seafood and other ingredients." },
@@ -210,7 +210,7 @@
     "category": "water",
     "features": [
       { "icon": "PiSailboat", "descriptionEn": "View marine life from a glass-bottom boat", "descriptionFa": "تماشای آبزیان از قایق کف‌شیشه‌ای" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Board at the harbor and review basic safety guidance." },
@@ -231,7 +231,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiSunHorizon", "descriptionEn": "Gentle, beginner-friendly yoga by the sea", "descriptionFa": "یوگای آرام و مناسب افراد تازه‌کار در کنار دریا" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "6:00 AM", "description": "Meet by the beach and find a comfortable place for your mat." },
@@ -252,7 +252,7 @@
     "category": "photography",
     "features": [
       { "icon": "PiMoonStars", "descriptionEn": "Learn sky navigation under Kish's night sky", "descriptionFa": "یادگیری جهت‌یابی آسمان زیر آسمان شب کیش" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "8:00 PM", "description": "Meet after sunset and learn how to use a simple sky chart." },
@@ -273,7 +273,7 @@
     "category": "art",
     "features": [
       { "icon": "PiPalette", "descriptionEn": "Meet local makers and browse island crafts", "descriptionFa": "دیدار با سازندگان محلی و بازدید از صنایع‌دستی جزیره" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "4:00 PM", "description": "Meet near the market and get a short introduction to local crafts." },
@@ -294,7 +294,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiHorse", "descriptionEn": "Guided horseback ride along an approved coastal route", "descriptionFa": "اسب‌سواری با راهنما در مسیر ساحلی مجاز" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "7:00 AM", "description": "Meet the stable team and receive a brief safety and riding introduction." },

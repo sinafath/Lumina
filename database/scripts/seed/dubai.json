@@ -9,7 +9,7 @@
     "category": "water",
     "features": [
       { "icon": "PiSailboat", "descriptionEn": "Private yacht cruise with a dedicated captain", "descriptionFa": "گشت خصوصی با قایق تفریحی و کاپیتان اختصاصی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "4:30 PM", "description": "Meet your captain at the marina and settle aboard your private yacht." },
@@ -32,7 +32,7 @@
     "category": "art",
     "features": [
       { "icon": "PiMapPin", "descriptionEn": "Explore Old Dubai and cross the creek by abra", "descriptionFa": "بازدید از دبی قدیم و عبور از خور با عبره" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet your guide in Al Fahidi and walk through its heritage lanes." },
@@ -55,7 +55,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiSunHorizon", "descriptionEn": "Private 4x4 desert drive and dinner under the stars", "descriptionFa": "گشت خصوصی با خودروی چهارچرخ محرک و شام زیر ستارگان" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "3:30 PM", "description": "Depart Dubai with your private desert guide." },
@@ -78,7 +78,7 @@
     "category": "photography",
     "features": [
       { "icon": "PiSunHorizon", "descriptionEn": "Early access to watch sunrise from the Burj Khalifa", "descriptionFa": "ورود زودهنگام برای تماشای طلوع از برج خلیفه" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "5:30 AM", "description": "Meet your host at Dubai Mall for early entry." },
@@ -101,7 +101,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiCookingPot", "descriptionEn": "Prepare and share regional Emirati dishes", "descriptionFa": "آماده‌کردن و خوردن غذاهای محلی اماراتی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Welcome your host and explore the ingredients and spices." },
@@ -124,7 +124,7 @@
     "category": "water",
     "features": [
       { "icon": "PiWaves", "descriptionEn": "Paddle calm mangrove channels with a naturalist", "descriptionFa": "پارو زدن در مسیرهای آرام حرا همراه با راهنمای طبیعت‌شناس" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "8:00 AM", "description": "Meet your guide for a safety briefing and equipment fitting." },
@@ -147,7 +147,7 @@
     "category": "art",
     "features": [
       { "icon": "PiPalette", "descriptionEn": "Explore the Louvre's architecture and selected collections", "descriptionFa": "بازدید از معماری لوور و مجموعه‌ای از آثار منتخب" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet your art guide beneath the museum's iconic dome." },
@@ -170,7 +170,7 @@
     "category": "photography",
     "features": [
       { "icon": "PiCamera", "descriptionEn": "Scenic helicopter views over Palm Jumeirah and Dubai", "descriptionFa": "تماشای چشم‌انداز پالم جمیرا و دبی از هلیکوپتر" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Check in at the helipad and attend the safety briefing." },
@@ -193,7 +193,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiPersonSimpleHike", "descriptionEn": "Guided Jebel Jais hike with panoramic viewpoints", "descriptionFa": "پیاده‌روی با راهنما در جبل جیس و تماشای چشم‌اندازهای گسترده" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "6:30 AM", "description": "Meet your guide at the trailhead and check your hiking gear." },
@@ -216,7 +216,7 @@
     "category": "art",
     "features": [
       { "icon": "PiPalette", "descriptionEn": "Visit independent design studios and meet local makers", "descriptionFa": "بازدید از استودیوهای طراحی مستقل و دیدار با سازندگان محلی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "2:00 PM", "description": "Meet your design host and get an introduction to the district." },
@@ -239,7 +239,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiCoffee", "descriptionEn": "Taste Arabic coffee and dates with a local host", "descriptionFa": "چشیدن قهوه عربی و خرما همراه با میزبان محلی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "4:00 PM", "description": "Welcome your host with a traditional cup of Arabic coffee." },
@@ -262,7 +262,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiSunHorizon", "descriptionEn": "Private all-levels yoga practice beside the water", "descriptionFa": "تمرین خصوصی یوگا برای همه سطوح در کنار آب" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "6:00 AM", "description": "Meet your instructor on the beach and set up your mat." },
@@ -285,7 +285,7 @@
     "category": "art",
     "features": [
       { "icon": "PiBuildings", "descriptionEn": "Discover the craftsmanship and design of Sheikh Zayed Grand Mosque", "descriptionFa": "آشنایی با هنر و طراحی مسجد جامع شیخ زاید" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet your guide and review visitor etiquette at the entrance." },
@@ -308,7 +308,7 @@
     "category": "photography",
     "features": [
       { "icon": "PiCamera", "descriptionEn": "Practice night photography along Dubai Marina", "descriptionFa": "تمرین عکاسی شبانه در امتداد مارینای دبی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "7:00 PM", "description": "Meet your photographer and review camera or phone settings." },

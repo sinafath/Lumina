@@ -9,7 +9,7 @@
     "category": "water",
     "features": [
       { "icon": "PiSailboat", "descriptionEn": "Cross the Bosphorus by public ferry", "descriptionFa": "عبور از بسفر با کشتی عمومی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet near Eminonu pier and get oriented to the ferry route." },
@@ -32,7 +32,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiForkKnife", "descriptionEn": "Taste everyday Turkish bites in Kadikoy", "descriptionFa": "چشیدن خوراکی‌های روزمره ترکی در کادیکوی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet at the neighborhood market and learn about its seasonal stalls." },
@@ -55,7 +55,7 @@
     "category": "photography",
     "features": [
       { "icon": "PiCamera", "descriptionEn": "Practice street photography with a local photographer", "descriptionFa": "تمرین عکاسی خیابانی با عکاس محلی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "4:00 PM", "description": "Meet in Galata and review simple composition tips." },
@@ -78,7 +78,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiPlant", "descriptionEn": "Explore spice stalls and sample local treats", "descriptionFa": "بازدید از غرفه‌های ادویه و چشیدن خوراکی‌های محلی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet outside the market and learn how to navigate its busy lanes." },
@@ -101,7 +101,7 @@
     "category": "water",
     "features": [
       { "icon": "PiSailboat", "descriptionEn": "Ferry to a Princes' Island for a seaside walk", "descriptionFa": "رفتن با کشتی به جزایر پرنس و پیاده‌روی کنار دریا" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet at the ferry terminal and review the day's route." },
@@ -124,7 +124,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiCoffee", "descriptionEn": "Brew Turkish coffee with a neighborhood barista", "descriptionFa": "دم‌آوری قهوه ترکی با باریستای محلی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "2:00 PM", "description": "Meet the barista and compare coffee grounds and brewing pots." },
@@ -147,7 +147,7 @@
     "category": "art",
     "features": [
       { "icon": "PiBuildings", "descriptionEn": "Discover the history and engineering of the Basilica Cistern", "descriptionFa": "آشنایی با تاریخ و مهندسی آب‌انبار باسیلیکا" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet outside the entrance and get an overview of the visit." },
@@ -168,7 +168,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiForkKnife", "descriptionEn": "Share a traditional Turkish breakfast with a local host", "descriptionFa": "صرف صبحانه سنتی ترکی همراه با میزبان محلی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "9:00 AM", "description": "Meet your host and hear about the dishes on the breakfast table." },
@@ -189,7 +189,7 @@
     "category": "photography",
     "features": [
       { "icon": "PiCamera", "descriptionEn": "Photograph Balat's colorful streets and architecture", "descriptionFa": "عکاسی از خیابان‌های رنگارنگ و معماری بالات" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "3:30 PM", "description": "Meet in Balat and review practical street photography tips." },
@@ -210,7 +210,7 @@
     "category": "wellness",
     "features": [
       { "icon": "PiBuildings", "descriptionEn": "Learn about historic hammam architecture and community life", "descriptionFa": "آشنایی با معماری حمام‌های تاریخی و زندگی اجتماعی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "11:00 AM", "description": "Meet your guide and learn the basic layout of a traditional hammam." },
@@ -231,7 +231,7 @@
     "category": "water",
     "features": [
       { "icon": "PiSailboat", "descriptionEn": "Small-group Bosphorus cruise in the evening light", "descriptionFa": "گشت گروهی کوچک در بسفر هنگام غروب" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "5:00 PM", "description": "Board at the waterfront and meet the crew and guide." },
@@ -252,7 +252,7 @@
     "category": "art",
     "features": [
       { "icon": "PiPalette", "descriptionEn": "Explore Kadikoy murals and independent art spaces", "descriptionFa": "بازدید از نقاشی‌های دیواری و فضاهای هنری مستقل کادیکوی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "2:00 PM", "description": "Meet near the neighborhood center and hear a short introduction." },
@@ -273,7 +273,7 @@
     "category": "water",
     "features": [
       { "icon": "PiBicycle", "descriptionEn": "Easy-paced cycling along Istanbul's waterfront", "descriptionFa": "دوچرخه‌سواری آرام در امتداد ساحل استانبول" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "8:30 AM", "description": "Meet at the bike point and adjust equipment for the route." },
@@ -294,7 +294,7 @@
     "category": "art",
     "features": [
       { "icon": "PiBuildings", "descriptionEn": "Walk through historic courtyards and fountains", "descriptionFa": "پیاده‌روی میان حیاط‌ها و آب‌نماهای تاریخی" },
-      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "???????? ???? ?? ???? ?????? ?? ??????" }
+      { "icon": "PiUsersThree", "descriptionEn": "Local insight from your guide or host", "descriptionFa": "اطلاعات محلی از راهنما یا میزبان شما" }
     ],
     "timelineEn": [
       { "time": "10:00 AM", "description": "Meet in the old city and get an introduction to the route." },
