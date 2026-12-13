@@ -10,7 +10,7 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:push:test": "prisma db push --config prisma.test.config.ts",
-    "db:test": "tsx database/scripts/test-database.ts",
+    "db:test": "tsx --conditions=react-server database/scripts/test-database.ts",
     "db:studio": "prisma studio",
     "test:integration": "vitest run --config vitest.config.mts"
   },
