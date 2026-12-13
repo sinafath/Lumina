@@ -10,6 +10,7 @@ import {
     SocialRow,
 } from "@/ui/styles/auth/login";
 import Input from "@/ui/components/Input/Input";
+import PasswordInput from "@/ui/features/Inputs/PasswordInput";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import { TransparentButton } from "@/ui/components/Buttons";
@@ -31,7 +32,7 @@ async function LoginPage() {
                 <FormTitle>{title}</FormTitle>
                 <FieldGroup>
                     <Input name="email" type="email" placeholder={email} aria-label={email} required />
-                    <Input name="password" type="password" placeholder={password} aria-label={password} required />
+                    <PasswordInput name="password" placeholder={password} aria-label={password} required />
                 </FieldGroup>
                 <RememberRow>
                     <Checkbox label={rememberMe} />

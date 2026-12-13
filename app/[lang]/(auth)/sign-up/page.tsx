@@ -9,6 +9,7 @@ import {
     SocialRow,
 } from "@/ui/styles/auth/login";
 import  Input  from "@/ui/components/Input/Input";
+import PasswordInput from "@/ui/features/Inputs/PasswordInput";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import { TransparentButton } from "@/ui/components/Buttons";
@@ -35,8 +36,8 @@ async function SignupPage() {
                     </div>
                     <Input name="email" type="email" placeholder={email} aria-label={email} required />
                     <div className="flex gap-2 w-full  flex-col sm:flex-row">
-                        <Input name="password" type="password" placeholder={password} aria-label={password} required />
-                        <Input name="confirmPassword" type="password" placeholder={"Confirm Password"} aria-label={"Confirm Password"} required />
+                        <PasswordInput name="password" placeholder={password} aria-label={password} required />
+                        <PasswordInput name="confirmPassword" placeholder={"Confirm Password"} aria-label={"Confirm Password"} required />
                     </div>
 
                 </FieldGroup>
