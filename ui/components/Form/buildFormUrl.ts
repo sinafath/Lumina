@@ -10,7 +10,9 @@ function buildFormUrl(
         arrayFormat: "repeat",
         filter: (key, value) => {
             if (resetPaginationKeys.includes(key)) return undefined;
-            if (value === "") return undefined;
+            if (value === "" || (typeof value === "string" && !value.trim())) {
+                return undefined;
+            }
             return value;
         },
     });

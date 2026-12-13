@@ -16,13 +16,13 @@ async function HeaderMenu() {
       <Button
         noStyle
         aria-label={!!session ? header.profile : header.openMenu}
-        className="flex w-6 flex-col items-center cursor-pointer gap-1.5 text-gray-200"
+        className="flex h-8 w-8 flex-col items-center justify-center cursor-pointer gap-1.5 text-gray-200"
       >
         {!!session ? (
           <PiIcons.PiUserCircle aria-hidden className="h-8 w-8" />
         ) : (
           [1, 2, 3].map((id) => (
-            <span key={id} className="h-0.5 w-full bg-white" />
+            <span key={id} className="h-0.5 w-6 bg-white" />
           ))
         )}
       </Button>

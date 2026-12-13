@@ -34,7 +34,9 @@ const whereFromUrl = (value: unknown): string[] | undefined => {
 
 const whereSchema = z.array(z.string()).optional();
 const withoutFilter = (value: unknown) =>
-  value === "none" ? undefined : value;
+  value === "none" || (typeof value === "string" && !value.trim())
+    ? undefined
+    : value;
 
 const guestsSchema = z
   .object({
@@ -135,6 +137,7 @@ const searchOutputSchema = z
           toGregorian(date).toString()
         ),
       })
+      .partial()
       .nullish(),
   })
   .transform((data) => {
@@ -150,10 +153,8 @@ const searchOutputSchema = z
     if (data.guests?.adults) result.a = data.guests.adults;
     if (data.guests?.children) result.c = data.guests.children;
 
-    if (data.dateRange) {
-      result.from = data.dateRange.start;
-      result.to = data.dateRange.end;
-    }
+    if (data.dateRange?.start) result.from = data.dateRange.start;
+    if (data.dateRange?.end) result.to = data.dateRange.end;
 
     return result;
   });
