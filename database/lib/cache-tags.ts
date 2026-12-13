@@ -1,3 +1,4 @@
+import "server-only";
 import { cacheTag, revalidateTag } from "next/cache";
 
  const REPOSITORY_CACHE_TAGS = {

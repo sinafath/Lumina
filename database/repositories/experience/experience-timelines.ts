@@ -1,3 +1,4 @@
+import "server-only";
 import prisma from "../../prisma/prisma";
 import {
   REPOSITORY_CACHE_TAGS,

@@ -1,3 +1,4 @@
+import "server-only";
 // lib/auth/oauth.ts
 import { Google } from "arctic";
 

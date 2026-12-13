@@ -1,3 +1,4 @@
+import "server-only";
 import { Language, Role, PricePeriod } from "../../generated/prisma/client";
 import dubaiExperiences from "./dubai.json";
 import istanbulExperiences from "./istanbul.json";

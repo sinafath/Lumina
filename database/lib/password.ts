@@ -1,3 +1,4 @@
+import "server-only";
 import { hash, verify, Options } from "@node-rs/argon2";
 
 const DEFAULT_ARGON2_OPTIONS: Options = {

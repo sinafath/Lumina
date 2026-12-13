@@ -1,3 +1,4 @@
+import "server-only";
 import "dotenv/config";
 import prisma from "../prisma/prisma";
 

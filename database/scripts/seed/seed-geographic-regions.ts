@@ -1,3 +1,4 @@
+import "server-only";
 import "dotenv/config";
 import { Language } from "../../generated/prisma/client";
 import prisma from "../../prisma/prisma";

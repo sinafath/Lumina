@@ -1,3 +1,4 @@
+import "server-only";
 // lib/auth/email.ts
 import nodemailer from "nodemailer";
 

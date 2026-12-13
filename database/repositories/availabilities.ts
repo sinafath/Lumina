@@ -1,3 +1,4 @@
+import "server-only";
 import prisma from "../prisma/prisma";
 import type { Prisma } from "@/database/generated/prisma/client";
 

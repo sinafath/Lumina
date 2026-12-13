@@ -1,3 +1,4 @@
+import "server-only";
 import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionary";
 import type { Dictionary, Locale } from "@/ui/lib/i18n/dictionary";
 import { cookies } from "next/headers";

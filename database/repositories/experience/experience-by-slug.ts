@@ -1,3 +1,4 @@
+import "server-only";
 import prisma from "../../prisma/prisma";
 import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";

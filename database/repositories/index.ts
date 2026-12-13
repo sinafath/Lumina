@@ -1,3 +1,4 @@
+import "server-only";
 export * from './experience/experiences';
 export {
   getExperienceCardDataBySlug,
