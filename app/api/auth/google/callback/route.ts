@@ -5,7 +5,7 @@ import { createSession } from "@/database/lib/session";
 import { upsertUserByEmail } from "@/database/repositories";
 
 interface GoogleUserInfo {
-  sub: string;           // Google's unique permanent subject identifier
+  sub: string;    
   email: string;
   email_verified: boolean;
   name?: string;
@@ -38,9 +38,14 @@ export async function GET(req: NextRequest) {
     if (!googleUserResponse.ok) throw new Error("Failed to fetch user");
     const googleUser:GoogleUserInfo = await googleUserResponse.json();
 
+    const fullName =
+      [googleUser.given_name, googleUser.family_name].filter(Boolean).join(" ") ||
+      googleUser.name;
+
     const user = await upsertUserByEmail(
       googleUser.email.toLowerCase(),
-      googleUser.name,
+      fullName,
+      googleUser.picture,
     );
 
     await createSession({
