@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
     cookieStore.delete("google_oauth_state");
     cookieStore.delete("google_code_verifier");
 
-    return NextResponse.redirect(new URL("/dashboard", req.nextUrl));
+    return NextResponse.redirect(new URL("/", req.nextUrl));
 
   } catch (e) {
     console.error("OAuth Callback Error:", e);
