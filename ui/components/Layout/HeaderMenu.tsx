@@ -1,9 +1,9 @@
-import Link from "next/link"
 import { Button } from "@/ui/components/Base/button"
 import { Popover, PopoverTrigger } from "@/ui/components/Base/popover"
 import { PiIcons } from "@/ui/components/Icons"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 import { verifySession } from "@/database/lib/session"
+import MenuLink from "./MenuLink"
 import SignOutButton from "./SignOutButton"
 
 async function HeaderMenu() {
@@ -34,18 +34,18 @@ async function HeaderMenu() {
           <SignOutButton />
         ) : (
           <>
-            <Link
+            <MenuLink
               href={`/login`}
               className="text-gray-200 cursor-pointer text-lg"
             >
               {signIn}
-            </Link>
-            <Link
+            </MenuLink>
+            <MenuLink
               href={`/sign-up`}
               className="text-gray-200 cursor-pointer text-lg"
             >
               {createAccount}
-            </Link>
+            </MenuLink>
           </>
         )}
       </Popover>
