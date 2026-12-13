@@ -144,8 +144,10 @@ export async function getExperiencePageDataBySlug(
         },
       },
       reviews: {
+        where: { language },
         select: { id: true, rating: true, title: true, body: true, createdAt: true, user: { select: { profile: { select: { name: true } } } } },
         orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        take: 2,
       },
       features: {
         select: {
