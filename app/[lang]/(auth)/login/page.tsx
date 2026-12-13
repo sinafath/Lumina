@@ -13,7 +13,8 @@ import Input from "@/ui/components/Input/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import { TransparentButton } from "@/ui/components/Buttons";
-import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
+import { PhoneIcon } from "@/ui/components/Icons";
+import GoogleButton from "@/ui/components/Buttons/GoogleButton";
 import LoginForm from "@/ui/features/Forms/FormComponents/LoginForm";
 
 async function LoginPage() {
@@ -38,10 +39,7 @@ async function LoginPage() {
                 </RememberRow>
             </LoginForm>
             <SocialRow>
-                <TransparentButton className="gap-2">
-                    <GoogleIcon className="text-2xl" />
-                    {google}
-                </TransparentButton>
+                <GoogleButton label={google} />
                 <TransparentButton className="gap-2">
                     <PhoneIcon className="text-2xl" />
                     {phoneNumber}

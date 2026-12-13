@@ -32,7 +32,7 @@ async function Header() {
         <SwitchLink>
           {language.switch}
         </SwitchLink>
-        <Suspense fallback={<div aria-hidden className="h-8 w-6" />}>
+        <Suspense fallback={<div aria-hidden className="h-7 w-6" />}>
           <HeaderMenu />
         </Suspense>
       </div>

@@ -10,7 +10,6 @@ export async function signInWithGoogleAction() {
   const state = generateState();
   const codeVerifier = generateCodeVerifier();
 
-  // Arctic generates the full URL with PKCE params automatically
   const url = google.createAuthorizationURL(state, codeVerifier, [
     "openid",
     "email",
@@ -31,3 +30,5 @@ export async function signInWithGoogleAction() {
 
   redirect(url.toString());
 }
+
+export default signInWithGoogleAction;

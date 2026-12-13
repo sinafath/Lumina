@@ -21,6 +21,19 @@ export async function createUser(data: Prisma.UserCreateArgs["data"]) {
   return user;
 }
 
+export async function upsertUserByEmail(email: string, name?: string) {
+  const user = await prisma.user.upsert({
+    where: { email },
+    update: {},
+    create: {
+      email,
+      profile: name ? { create: { name } } : undefined,
+    },
+  });
+  revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);
+  return user;
+}
+
 export async function updateUser(id: number, data: Prisma.UserUpdateArgs["data"]) {
   const user = await prisma.user.update({ where: { id }, data });
   revalidateRepositoryCache(REPOSITORY_CACHE_TAGS.experiences);

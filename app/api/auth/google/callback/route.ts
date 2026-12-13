@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import google from "@/database/lib/google";
 import { createSession } from "@/database/lib/session";
+import { upsertUserByEmail } from "@/database/repositories";
 
 interface GoogleUserInfo {
   sub: string;           // Google's unique permanent subject identifier
@@ -23,16 +24,13 @@ export async function GET(req: NextRequest) {
   const storedState = cookieStore.get("google_oauth_state")?.value;
   const storedCodeVerifier = cookieStore.get("google_code_verifier")?.value;
 
-  // 1. Validation
   if (!code || !state || !storedState || state !== storedState) {
     return new NextResponse("Invalid state or code", { status: 400 });
   }
 
   try {
-    // 2. Validate Authorization Code
     const tokens = await google.validateAuthorizationCode(code, storedCodeVerifier!);
     
-    // 3. Fetch User Data (FIXED: Added the actual accessToken here)
     const googleUserResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { Authorization: `Bearer ${tokens.accessToken()}` } 
     });
@@ -40,13 +38,17 @@ export async function GET(req: NextRequest) {
     if (!googleUserResponse.ok) throw new Error("Failed to fetch user");
     const googleUser:GoogleUserInfo = await googleUserResponse.json();
 
-    // 4. Create Session (using your shared utility!)
+    const user = await upsertUserByEmail(
+      googleUser.email.toLowerCase(),
+      googleUser.name,
+    );
+
     await createSession({
-      userId: googleUser.sub, // Google's unique ID
-      email: googleUser.email,
+      userId: String(user.id),
+      email: user.email,
+      role: user.role,
     });
 
-    // 5. Cleanup: Delete OAuth cookies so they aren't reused
     cookieStore.delete("google_oauth_state");
     cookieStore.delete("google_code_verifier");
 
