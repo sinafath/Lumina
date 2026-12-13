@@ -28,7 +28,7 @@ async function HeaderMenu() {
       </Button>
       <Popover
         placement="bottom end"
-        className="w-48 mt-5 border border-gray-400 bg-gray-900 p-3"
+        className="w-48 mt-7 border border-gray-400 bg-gray-900 p-3"
       >
         {!!session ? (
           <SignOutButton />
