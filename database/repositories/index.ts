@@ -19,3 +19,4 @@ export * from './tags';
 export * from './prices';
 export * from './availabilities';
 export * from './payments';
+export * from './host-applications';

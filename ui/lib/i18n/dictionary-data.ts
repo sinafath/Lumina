@@ -46,6 +46,11 @@ export const messages = {
       type: "Type of Experience",
       email: "Email",
       description: "Description",
+      success: "Thank you. We received your request.",
+      error: {
+        requiredField: "This field is required",
+        invalidEmail: "Invalid email format",
+      },
     },
     auth: {
       login: {
@@ -262,6 +267,11 @@ export const messages = {
       type: "نوع تجربه",
       email: "ایمیل",
       description: "توضیحات",
+      success: "سپاسگزاریم. درخواست شما دریافت شد.",
+      error: {
+        requiredField: "تکمیل این فیلد الزامی است",
+        invalidEmail: "فرمت ایمیل نامعتبر است",
+      },
     },
     auth: {
       login: {
