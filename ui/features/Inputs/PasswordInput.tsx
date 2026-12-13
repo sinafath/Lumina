@@ -4,15 +4,10 @@ import { cn } from "cn"
 import { PiIcons } from "@/ui/components/Icons"
 import Input from "@/ui/components/Input/Input"
 
-type PasswordInput = Omit<ComponentProps<typeof Input>, "type"> & {
-  showLabel?: string
-  hideLabel?: string
-}
+type PasswordInput = Omit<ComponentProps<typeof Input>, "type">
 
 function PasswordInput({
   className = "",
-  showLabel = "Show password",
-  hideLabel = "Hide password",
   ...props
 }: PasswordInput) {
   const [isVisible, setIsVisible] = useState(false)
@@ -26,8 +21,6 @@ function PasswordInput({
       <button
         type="button"
         onClick={() => setIsVisible((value) => !value)}
-        aria-label={isVisible ? hideLabel : showLabel}
-        aria-pressed={isVisible}
         className="absolute inset-e-0 top-0 flex h-8 items-center cursor-pointer text-gray-200"
       >
         {isVisible ? (
