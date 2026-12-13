@@ -20,7 +20,6 @@ async function registerUserAction(values: {
   } = await getCurrentActionDictionary();
 
   const result = signUpSchema(error).safeParse(values);
-
   if (!result.success) {
     const fieldErrors: Record<string, string[]> = {};
     for (const issue of result.error.issues) {

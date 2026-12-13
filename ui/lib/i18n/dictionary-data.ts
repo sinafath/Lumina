@@ -12,6 +12,7 @@ export const messages = {
       experiences: "Experiences",
       destinations: "Destinations",
       openMenu: "Open menu",
+      profile: "Profile",
     },
     footer: {
       tagline: "Extraordinary moments, impeccably curated.",
@@ -59,6 +60,11 @@ export const messages = {
         noAccount: "Don’t have an account?",
         createAccount: "Create one",
       },
+      signUp: {
+        title: "Create your account",
+        createAccount: "Create Account",
+      },
+      logout: "Sign out",
       error: {
         invalidEmail: "Invalid email format",
         passwordRequired: "Password is required",
@@ -222,6 +228,7 @@ export const messages = {
       experiences: "تجربه‌ها",
       destinations: "مقصدها",
       openMenu: "باز کردن منو",
+      profile: "پروفایل",
     },
     footer: {
       tagline: "لحظه‌های استثنایی، با دقت برای شما انتخاب شده‌اند.",
@@ -269,6 +276,11 @@ export const messages = {
         noAccount: "حسابی ندارید؟",
         createAccount: "ایجاد حساب",
       },
+      signUp: {
+        title: "حساب خود را بسازید",
+        createAccount: "ایجاد حساب",
+      },
+      logout: "خروج",
       error: {
         invalidEmail: "فرمت ایمیل نامعتبر است",
         passwordRequired: "رمز عبور الزامی است",

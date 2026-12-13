@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Lumina } from "@/ui/components/Icons";
 import SwitchLink from "@/ui/lib/i18n/SwitchLink";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import HeaderMenu from "./HeaderMenu";
 
 const headerLinks = [
   { key: "experiences", href: "/search" },
@@ -30,11 +31,7 @@ async function Header() {
         <SwitchLink>
           {language.switch}
         </SwitchLink>
-        <button aria-label={header.openMenu} className="flex w-6 flex-col gap-1.5">
-          {[1, 2, 3].map((id) => (
-            <span key={id} className="h-0.5 w-full bg-white" />
-          ))}
-        </button>
+        <HeaderMenu/>
       </div>
     </header>
   );

@@ -1,0 +1,56 @@
+import Link from "next/link"
+import { Button } from "@/ui/components/Base/button"
+import { Popover, PopoverTrigger } from "@/ui/components/Base/popover"
+import { PiIcons } from "@/ui/components/Icons"
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
+import { verifySession } from "@/database/lib/session"
+import SignOutButton from "./SignOutButton"
+
+async function HeaderMenu() {
+  const {
+    dictionary: { header, auth: { login: { signIn }, signUp: { createAccount } } },
+  } = await getCurrentDictionary()
+  const session = await verifySession()
+  return (
+    <PopoverTrigger>
+      <Button
+        noStyle
+        aria-label={!!session ? header.profile : header.openMenu}
+        className="flex w-6 flex-col items-center cursor-pointer gap-1.5 text-gray-200"
+      >
+        {!!session ? (
+          <PiIcons.PiUserCircle aria-hidden className="h-8 w-8" />
+        ) : (
+          [1, 2, 3].map((id) => (
+            <span key={id} className="h-0.5 w-full bg-white" />
+          ))
+        )}
+      </Button>
+      <Popover
+        placement="bottom end"
+        className="w-48 mt-5 border border-gray-400 bg-gray-900 p-3"
+      >
+        {!!session ? (
+          <SignOutButton />
+        ) : (
+          <>
+            <Link
+              href={`/login`}
+              className="text-gray-200 cursor-pointer text-lg"
+            >
+              {signIn}
+            </Link>
+            <Link
+              href={`/sign-up`}
+              className="text-gray-200 cursor-pointer text-lg"
+            >
+              {createAccount}
+            </Link>
+          </>
+        )}
+      </Popover>
+    </PopoverTrigger>
+  )
+}
+
+export default HeaderMenu

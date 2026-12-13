@@ -35,7 +35,7 @@ function SignUpForm({
   const locale = useLocale();
   const {
     dictionary: {
-      auth: { error },
+      auth: { error, signUp: { createAccount } },
     },
   } = useDictionary();
 
@@ -48,7 +48,7 @@ function SignUpForm({
     >
       {children}
       <ServerError />
-      <Submit label={submitLabel} />
+      <Submit label={createAccount} />
     </FormAction>
   );
 }
