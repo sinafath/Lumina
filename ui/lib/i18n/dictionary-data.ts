@@ -72,7 +72,9 @@ export const messages = {
         emailRequired: "Email is required",
         sendResetEmailFailed: "Failed to send reset email. Please try again later.",
         missingResetToken: "Missing reset token",
-        passwordsDoNotMatch: "secret-ce71a303s do not match",
+        passwordsDoNotMatch: "Passwords do not match",
+        emailTaken: "An account with this email already exists",
+        nameRequired: "Name is required",
         invalidOrExpiredToken: "Reset link is invalid or has expired.",
       },
       success: {
@@ -281,6 +283,8 @@ export const messages = {
         sendResetEmailFailed: "ارسال ایمیل بازیابی ناموفق بود. لطفاً بعداً دوباره تلاش کنید.",
         missingResetToken: "توکن بازیابی وجود ندارد",
         passwordsDoNotMatch: "رمزهای عبور یکسان نیستند",
+        emailTaken: "حسابی با این ایمیل از قبل وجود دارد",
+        nameRequired: "نام الزامی است",
         invalidOrExpiredToken: "لینک بازیابی نامعتبر است یا منقضی شده است.",
       },
       success: {

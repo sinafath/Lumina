@@ -1,61 +1,69 @@
 "use server";
 
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { hashPassword } from "@/database/lib/password";
-import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
-import { z } from "zod";
+import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { createUser, getUserByEmail } from "@/database/repositories";
+import { signUpSchema } from "@/ui/features/Forms/schema/signUpSchema";
+import type { ActionResult } from "@/ui/components/Form/FormAction";
 
-type AuthErrorDict = Dictionary["auth"]["error"];
+async function registerUserAction(values: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}): Promise<ActionResult> {
+  const {
+    dictionary: {
+      auth: { error },
+    },
+  } = await getCurrentActionDictionary();
 
-const createRegisterSchema = ({
-  emailRequired,
-  invalidEmail,
-  passwordRequired,
-  passwordMin,
-  passwordUppercase,
-  passwordLowercase,
-  passwordNumber,
-  passwordSpecial,
-}: AuthErrorDict) =>
-  z.object({
-    email: z
-      .string({ error: emailRequired })
-      .min(1, emailRequired)
-      .email(invalidEmail),
-    password: z
-      .string({ error: passwordRequired })
-      .min(8, passwordMin)
-      .regex(/[A-Z]/, passwordUppercase)
-      .regex(/[a-z]/, passwordLowercase)
-      .regex(/[0-9]/, passwordNumber)
-      .regex(/[^A-Za-z0-9]/, passwordSpecial),
-  });
-export async function registerUserAction(formData: FormData) {
-  const { dictionary: { auth: { error, success } } } = await getCurrentActionDictionary();
-  const registerSchema = createRegisterSchema(error);
-  const rawData = {
-    email: formData.get("email"),
-    password: formData.get("password"),
-  };
-  const result = registerSchema.safeParse(rawData);
+  const result = signUpSchema(error).safeParse(values);
 
   if (!result.success) {
-    const errorMessage =
-      result.error.issues[0]?.message || error.invalidInput;
-    return { error: errorMessage };
+    const fieldErrors: Record<string, string[]> = {};
+    for (const issue of result.error.issues) {
+      const field = issue.path[0];
+      if (typeof field === "string") {
+        fieldErrors[field] = [issue.message];
+      }
+    }
+    return {
+      success: false,
+      error: result.error.issues[0]?.message ?? error.invalidInput,
+      fieldErrors,
+    };
   }
 
-  const { email, password } = result.data;
+  const { firstName, lastName, password } = result.data;
+  const email = result.data.email.toLowerCase();
+
+  const existingUser = await getUserByEmail(email);
+
+  if (existingUser) {
+    return {
+      success: false,
+      error: error.emailTaken,
+      fieldErrors: { email: [error.emailTaken] },
+    };
+  }
+
   const passwordHash = await hashPassword(password);
 
-  // await db.user.create({
-  //   data: {
-  //     email,
-  //     passwordHash,
-  //   },
-  // });
+  try {
+    await createUser({
+      email,
+      passwordHash,
+      profile: {
+        create: { name: `${firstName} ${lastName}`.trim() },
+      },
+    });
+  } catch {
+    return { success: false, error: error.emailTaken };
+  }
 
-  return { success: true, message: success.register };
+  return { success: true };
 }
 
 export default registerUserAction;

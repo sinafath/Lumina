@@ -1,9 +1,9 @@
+import Link from "next/link";
 import {
     FieldGroup,
     FooterLink,
     FooterText,
     FormCard,
-    FormContent,
     FormTitle,
     RememberRow,
     SocialRow,
@@ -11,39 +11,37 @@ import {
 import { Input } from "@/ui/components/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
-import  {Button, TransparentButton } from "@/ui/components/Buttons";
+import { TransparentButton } from "@/ui/components/Buttons";
 import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
+import SignUpForm from "@/ui/features/Forms/FormComponents/SignUpForm";
 
 async function SignupPage() {
-    const { dictionary:
+    const {  dictionary:
         { auth:
             { login:
-                { title, email, password,
+                { email, password,
                     google, phoneNumber } } } }
         = await getCurrentDictionary();
     return (
         <FormCard>
-            <FormContent>
-                <FormTitle>{title}</FormTitle>
+            <SignUpForm>
+                <FormTitle>{"Create your account"}</FormTitle>
                 <FieldGroup>
                     <div className="flex gap-2 w-full flex-col sm:flex-row">
-                        <Input placeholder={"First Name"} />
-                        <Input placeholder={"Last Name"} />
+                        <Input name="firstName" placeholder={"First Name"} aria-label={"First Name"} required />
+                        <Input name="lastName" placeholder={"Last Name"} aria-label={"Last Name"} required />
                     </div>
-                    <Input placeholder={email} />
+                    <Input name="email" type="email" placeholder={email} aria-label={email} required />
                     <div className="flex gap-2 w-full  flex-col sm:flex-row">
-                        <Input placeholder={password} />
-                        <Input placeholder={"Confirm Password"} />
+                        <Input name="password" type="password" placeholder={password} aria-label={password} required />
+                        <Input name="confirmPassword" type="password" placeholder={"Confirm Password"} aria-label={"Confirm Password"} required />
                     </div>
 
                 </FieldGroup>
                 <RememberRow>
                     <Checkbox label={"I agree to the Terms of Service and Privacy Policy"} />
                 </RememberRow>
-                <Button hasArrowIcon fullWidth>
-                    Create Account
-                </Button>
-            </FormContent>
+            </SignUpForm>
             <SocialRow>
                 <TransparentButton className="gap-2">
                     <GoogleIcon className="text-2xl" />
@@ -56,7 +54,9 @@ async function SignupPage() {
             </SocialRow>
             <FooterText>
                 Already have an account?
-                <FooterLink>Sign in</FooterLink>
+                <Link href={`/login`}>
+                    <FooterLink>Sign in</FooterLink>
+                </Link>
             </FooterText>
         </FormCard>
     );

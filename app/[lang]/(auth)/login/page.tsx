@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
     FieldGroup,
     FooterLink,
@@ -16,7 +17,7 @@ import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
 import LoginForm from "@/ui/features/Forms/FormComponents/LoginForm";
 
 async function LoginPage() {
-    const { dictionary:
+    const { locale, dictionary:
         { auth:
             { login:
                 { title, email, password, rememberMe, forgotPassword,
@@ -48,7 +49,9 @@ async function LoginPage() {
             </SocialRow>
             <FooterText>
                 {noAccount}
-                <FooterLink>{createAccount}</FooterLink>
+                <Link href={`/${locale}/sign-up`}>
+                    <FooterLink>{createAccount}</FooterLink>
+                </Link>
             </FooterText>
         </FormCard>
     );
