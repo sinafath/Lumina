@@ -41,7 +41,28 @@ const arrowIcon = {
 
 } as const
 
+const spinnerBox = {
+    xs: "w-7 h-3.5",
+    small: "w-9 h-3.5",
+    big: "w-11 h-4 lg:w-14",
+} as const
+
 const getIcon = (size: keyof typeof arrowIcon = "small") => arrowIcon[size]
+
+const LoadingIcon = ({
+    size,
+    hasArrowIcon,
+}: {
+    size: keyof typeof arrowButtonStyles.size
+    hasArrowIcon: boolean
+}) =>
+    hasArrowIcon ? (
+        <span className={cn("flex items-center justify-center", spinnerBox[size])}>
+            <Spinner />
+        </span>
+    ) : (
+        <Spinner />
+    )
 type LinkProps = ButtonProps & ComponentProps<typeof NextLink>
 
 const getArrowStyle = (
@@ -95,7 +116,7 @@ function Button({
         >
             {children}
             {loading ? (
-                <Spinner />
+                <LoadingIcon size={size} hasArrowIcon={hasArrowIcon} />
             ) : hasArrowIcon ? (
                 getIcon(size)
             ) : (
@@ -126,7 +147,7 @@ function Link({
         >
             {children}
             {loading ? (
-                <Spinner />
+                <LoadingIcon size={size} hasArrowIcon={hasArrowIcon} />
             ) : hasArrowIcon ? (
                 getIcon(size)
             ) : (
