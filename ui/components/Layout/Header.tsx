@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Lumina } from "@/ui/components/Icons";
 import SwitchLink from "@/ui/lib/i18n/SwitchLink";
@@ -31,7 +32,9 @@ async function Header() {
         <SwitchLink>
           {language.switch}
         </SwitchLink>
-        <HeaderMenu/>
+        <Suspense fallback={<div aria-hidden className="h-8 w-6" />}>
+          <HeaderMenu />
+        </Suspense>
       </div>
     </header>
   );
