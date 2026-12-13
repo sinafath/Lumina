@@ -6,6 +6,7 @@ import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/Inputs/CityCombobox";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import HomeSearchForm from "@/ui/features/Forms/FormComponents/HomeSearchForm";
+import Submit from "@/ui/components/Form/Submit";
 
 async function FormSearch() {
   const {
@@ -20,9 +21,9 @@ async function FormSearch() {
         <RangeDatePicker placeholder={when} />
         <GuestInput/>
       </Inputs>
-      <Button hasArrowIcon className="self-end">
+      <Submit hasArrowIcon className="self-end">
         {search}
-      </Button>
+      </Submit>
     </HomeSearchForm>
   );
 }

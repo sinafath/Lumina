@@ -1,9 +1,8 @@
-import { Button } from "@/ui/components/Buttons";
-import type { ButtonProps } from "@/ui/components/Buttons";
+import Submit, { type SubmitProps } from "@/ui/components/Form/Submit";
 import { cn } from "cn";
 
-function ButtonForm({ className, children }: ButtonProps) {
-    return <Button hasArrowIcon className={cn("self-end xl:self-start mt-3",className)}>{children}</Button>
+function ButtonForm({ className, children }: SubmitProps) {
+    return <Submit hasArrowIcon className={cn("self-end xl:self-start mt-3", className)}>{children}</Submit>
 
 }
 

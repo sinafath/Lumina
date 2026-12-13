@@ -1,6 +1,5 @@
 import Inputs from "@/ui/styles/shares/Inputs/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
-import { Button } from "@/ui/components/Buttons";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
@@ -8,6 +7,7 @@ import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import ExperienceForm from "@/ui/features/Forms/FormComponents/ExperienceForm";
+import Submit from "@/ui/components/Form/Submit";
 
 async function SideBar({ slug }: { slug: string }) {
     const {
@@ -64,12 +64,12 @@ async function SideBar({ slug }: { slug: string }) {
                 <DatePickerRange placeholder={when} />
                 <GuestInput />
             </Inputs>
-            <Button
+            <Submit
                 hasArrowIcon
                 className="self-end xl:self-start xl:w-full lg:self-start mt-0"
             >
                 {book}
-            </Button>
+            </Submit>
         </ExperienceForm>
     );
 }

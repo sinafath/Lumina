@@ -4,43 +4,41 @@ import {
     FooterText,
     ForgotPassword,
     FormCard,
-    FormContent,
     FormTitle,
     RememberRow,
     SocialRow,
 } from "@/ui/styles/auth/login";
-import { Input } from "@/ui/components/Input";
+import Input from "@/ui/components/Input/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
-import {Button ,TransparentButton } from "@/ui/components/Buttons";
+import { TransparentButton } from "@/ui/components/Buttons";
 import { GoogleIcon, PhoneIcon } from "@/ui/components/Icons";
+import LoginForm from "@/ui/features/Forms/FormComponents/LoginForm";
 
 async function LoginPage() {
     const { dictionary:
         { auth:
             { login:
-                { title, email, password, rememberMe, forgotPassword, signIn,
-                    google, phoneNumber, noAccount, createAccount } } } }
+                { title, email, password, rememberMe, forgotPassword,
+                    google, phoneNumber, noAccount, createAccount },
+            } } }
         = await getCurrentDictionary();
     return (
         <FormCard>
-            <FormContent>
+            <LoginForm>
                 <FormTitle>{title}</FormTitle>
                 <FieldGroup>
-                    <Input placeholder={email} />
-                    <Input placeholder={password} />
+                    <Input name="email" type="email" placeholder={email} aria-label={email} required />
+                    <Input name="password" type="password" placeholder={password} aria-label={password} required />
                 </FieldGroup>
                 <RememberRow>
                     <Checkbox label={rememberMe} />
                     <ForgotPassword>{forgotPassword}</ForgotPassword>
                 </RememberRow>
-                <Button hasArrowIcon fullWidth>
-                    {signIn}
-                </Button>
-            </FormContent>
+            </LoginForm>
             <SocialRow>
                 <TransparentButton className="gap-2">
-                    <GoogleIcon className="text-2xl"  />
+                    <GoogleIcon className="text-2xl" />
                     {google}
                 </TransparentButton>
                 <TransparentButton className="gap-2">
@@ -49,7 +47,7 @@ async function LoginPage() {
                 </TransparentButton>
             </SocialRow>
             <FooterText>
-                {noAccount} 
+                {noAccount}
                 <FooterLink>{createAccount}</FooterLink>
             </FooterText>
         </FormCard>

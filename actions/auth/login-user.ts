@@ -3,59 +3,55 @@
 import { verifyPassword } from "@/database/lib/password";
 import { createSession } from "@/database/lib/session";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
-import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
-import { redirect } from "next/navigation";
-import { z } from "zod";
+import { getUserByEmail } from "@/database/repositories";
+import { loginSchema } from "@/ui/features/Forms/schema/loginSchema";
+import type { ActionResult } from "@/ui/components/Form/FormAction";
 
-const createLoginSchema = ({
-  emailRequired, invalidEmail, passwordRequired
-}: Dictionary["auth"]["error"]) =>
-  z.object({
-    email: z
-      .string()
-      .min(1, emailRequired)
-      .email({ message: invalidEmail }),
-    password: z.string().min(1, passwordRequired),
-  });
-
-export async function loginUserAction(formData: FormData) {
+ async function loginUserAction(values: {
+  email: string;
+  password: string;
+}): Promise<ActionResult> {
   const { dictionary: { auth: { error } } } = await getCurrentActionDictionary();
 
-  const loginSchema = createLoginSchema(error);
-
-  const rawData = {
-    email: formData.get("email"),
-    password: formData.get("password"),
-  };
-
-  const result = loginSchema.safeParse(rawData);
+  const result = loginSchema(error).safeParse(values);
 
   if (!result.success) {
-    const errorMessage =
-      result.error.issues[0]?.message || error.invalidInput;
-    return { error: errorMessage };
+    const fieldErrors: Record<string, string[]> = {};
+    for (const issue of result.error.issues) {
+      const field = issue.path[0];
+      if (typeof field === "string") {
+        fieldErrors[field] = [issue.message];
+      }
+    }
+    return {
+      success: false,
+      error: result.error.issues[0]?.message ?? error.invalidInput,
+      fieldErrors,
+    };
   }
 
-  const { email, password } = result.data;
+  const email = result.data.email.toLowerCase();
+  const { password } = result.data;
 
-  const fakeUser = {
-    id: "usr_123456",
-    email: email,
-    role: "user",
-    passwordHash: "$argon2id$v=19$m=19456,t=2,p=1$someSaltString$someHashedData",
-  };
+  const user = await getUserByEmail(email);
 
-  const isValid = await verifyPassword(fakeUser.passwordHash, password);
+  if (!user?.passwordHash) {
+    return { success: false, error: error.invalidCredentials };
+  }
+
+  const isValid = await verifyPassword(user.passwordHash, password);
 
   if (!isValid) {
-    return { error: error.invalidCredentials };
+    return { success: false, error: error.invalidCredentials };
   }
 
   await createSession({
-    userId: fakeUser.id,
-    email: fakeUser.email,
-    role: fakeUser.role,
+    userId: String(user.id),
+    email: user.email,
+    role: user.role,
   });
 
-  redirect("/profile");
+  return { success: true };
 }
+
+export default loginUserAction;
