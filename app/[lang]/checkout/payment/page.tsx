@@ -47,6 +47,7 @@ async function PaymentPage({
                   <Image
                     src="/Image2.png"
                     fill
+                    sizes="100vw"
                     objectFit="cover"
                     alt=""
                   />

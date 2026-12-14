@@ -70,6 +70,7 @@ async function DetailsContent({
                 <Image
                   src={url}
                   fill
+                  sizes="100vw"
                   objectFit="cover"
                   alt={alt ?? ""}
                 />

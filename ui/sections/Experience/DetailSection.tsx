@@ -38,16 +38,12 @@ async function DetailSection({
 }: DetailSectionProps) {
     const {
         dictionary: {
-            common: { image3 },
             experience: {
                 more,
                 less,
             },
         },
     } = await getCurrentDictionary();
-
-    const displayImages = images.length > 0 ? images : [{ id: 0, url: "/Image2.png", alt: image3 }];
-
     return (
         <DetailSectionContainer>
             <GalleryContainer>
@@ -57,14 +53,15 @@ async function DetailSection({
                         <CarouselViewport>
                             <Carousel opts={{ loop: true, align: "start" }}>
                                 <CarouselContent>
-                                    {displayImages.map((img, key) => (
-                                        <CarouselItem as="article" key={img.id || key}>
+                                    {images.map(({url,id}, key) => (
+                                        <CarouselItem as="article" key={id || key}>
                                             <ImageFrame>
                                                 <Image
-                                                    src={img.url}
+                                                    src={url}
                                                     fill
+                                                    sizes="100vw"
                                                     objectFit="cover"
-                                                    alt={img.alt ?? image3}
+                                                    alt={alt}
                                                 />
                                             </ImageFrame>
                                         </CarouselItem>
