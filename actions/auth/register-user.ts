@@ -55,7 +55,7 @@ async function registerUserAction(values: {
       email,
       passwordHash,
       profile: {
-        create: { name: `${firstName} ${lastName}`.trim() },
+        create: { firstName, lastName },
       },
     });
   } catch {

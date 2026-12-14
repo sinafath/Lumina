@@ -133,7 +133,7 @@ async function main() {
     create: {
       email: "main-host@example.com",
       role: Role.HOST,
-      profile: { create: { name: "Tour Operator" } },
+      profile: { create: { firstName: "Tour", lastName: "Operator" } },
     },
   });
 
@@ -143,7 +143,7 @@ async function main() {
     create: {
       email: "sarah.dev@example.com",
       role: Role.USER,
-      profile: { create: { name: "Sarah" } },
+      profile: { create: { firstName: "Sarah" } },
     },
   });
 
@@ -153,7 +153,7 @@ async function main() {
     create: {
       email: "alex.trip@example.com",
       role: Role.USER,
-      profile: { create: { name: "Alex" } },
+      profile: { create: { firstName: "Alex" } },
     },
   });
 
@@ -163,7 +163,7 @@ async function main() {
     create: {
       email: "morgan.travels@example.com",
       role: Role.USER,
-      profile: { create: { name: "Morgan" } },
+      profile: { create: { firstName: "Morgan" } },
     },
   });
 
@@ -173,7 +173,7 @@ async function main() {
     create: {
       email: "jamie.explores@example.com",
       role: Role.USER,
-      profile: { create: { name: "Jamie" } },
+      profile: { create: { firstName: "Jamie" } },
     },
   });
 

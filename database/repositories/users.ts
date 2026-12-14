@@ -18,17 +18,18 @@ export async function getUserWithProfileById(id: number) {
   });
 }
 
-export async function getProfileNameByUserId(id: number): Promise<string> {
+export async function getProfileByUserId(
+  id: number,
+): Promise<{ firstName: string; lastName: string }> {
   const user = await prisma.user.findUnique({
     where: { id },
     include: { profile: true },
   });
-  if (!user) return "";
+  if (!user) return { firstName: "", lastName: "" };
   const { profile } = user;
-  if (!profile) return "";
-  const { name } = profile;
-  if (!name) return "";
-  return name;
+  if (!profile) return { firstName: "", lastName: "" };
+  const { firstName, lastName } = profile;
+  return { firstName: firstName ?? "", lastName: lastName ?? "" };
 }
 
 export async function getUserByEmail(email: string) {
@@ -44,7 +45,8 @@ export async function createUser(data: Prisma.UserCreateArgs["data"]) {
 
 export async function upsertUserByEmail(
   email: string,
-  name?: string,
+  firstName?: string,
+  lastName?: string,
   avatarUrl?: string,
 ) {
   const user = await prisma.user.upsert({
@@ -54,7 +56,8 @@ export async function upsertUserByEmail(
       email,
       profile: {
         create: {
-          name,
+          firstName,
+          lastName,
           avatar: avatarUrl ? { create: { url: avatarUrl } } : undefined,
         },
       },

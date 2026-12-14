@@ -25,8 +25,9 @@ model Profile {
   id       Int     @id @default(autoincrement())
   user     User    @relation(fields: [userId], references: [id])
   userId   Int     @unique
-  name     String?
-  bio      String?
+  firstName String?
+  lastName  String?
+  bio       String?
   avatarId Int?    @unique
   avatar   Image?  @relation("ProfileAvatar", fields: [avatarId], references: [id])
 }

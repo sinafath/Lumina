@@ -12,7 +12,7 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug, getProfileNameByUserId } from "@/database/repositories";
+import { getExperienceCardDataBySlug, getProfileByUserId } from "@/database/repositories";
 import { verifySession, verifyCheckoutSession } from "@/database/lib/session";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
@@ -60,18 +60,14 @@ async function DetailsContent({
   } = await getCurrentDictionary();
   const experience = await getExperienceCardDataBySlug(slug, locale);
   if (!experience) notFound();
-  const { image:{ url, alt } } = experience;
+  const { image: { url, alt } } = experience;
   const { userId } = await verifySession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
-  const fullName = userId ? await getProfileNameByUserId(Number(userId)) : "";
-  const [firstName, ...lastNameParts] = fullName.split(" ");
+  const { firstName, lastName } = userId
+    ? await getProfileByUserId(Number(userId))
+    : { firstName: "", lastName: "" };
   const initialValues = userId
-    ? {
-        firstName,
-        lastName: lastNameParts.join(" "),
-        phoneNumber,
-        specialRequests,
-      }
+    ? { firstName, lastName, phoneNumber, specialRequests }
     : undefined;
   return (
     <Section className="lg:gap-0">
@@ -109,7 +105,7 @@ async function DetailsContent({
               name="lastName"
               placeholder={lastNameLabel}
               aria-label={lastNameLabel}
-              disabled={lastNameParts.join(" ") !== ""}
+              disabled={lastName !== ""}
               required
             />
             <Input

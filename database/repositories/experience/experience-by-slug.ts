@@ -145,7 +145,7 @@ export async function getExperiencePageDataBySlug(
       },
       reviews: {
         where: { language },
-        select: { id: true, rating: true, title: true, body: true, createdAt: true, user: { select: { profile: { select: { name: true } } } } },
+        select: { id: true, rating: true, title: true, body: true, createdAt: true, user: { select: { profile: { select: { firstName: true, lastName: true } } } } },
         orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         take: 2,
       },
@@ -183,6 +183,19 @@ export async function getExperiencePageDataBySlug(
       ...image,
       alt: image.alt ?? "",
     })),
+    reviews: experience.reviews.map((review) => {
+      const { user: { profile } } = review;
+      const { firstName, lastName } = profile ?? { firstName: "", lastName: "" };
+      return {
+        id: review.id,
+        rating: review.rating,
+        title: review.title,
+        body: review.body,
+        createdAt: review.createdAt,
+        firstName,
+        lastName,
+      };
+    }),
     location: {
       translations: [
         experience.location?.translations[0] ?? {

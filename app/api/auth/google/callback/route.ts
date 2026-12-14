@@ -38,13 +38,10 @@ export async function GET(req: NextRequest) {
     if (!googleUserResponse.ok) throw new Error("Failed to fetch user");
     const googleUser:GoogleUserInfo = await googleUserResponse.json();
 
-    const fullName =
-      [googleUser.given_name, googleUser.family_name].filter(Boolean).join(" ") ||
-      googleUser.name;
-
     const user = await upsertUserByEmail(
       googleUser.email.toLowerCase(),
-      fullName,
+      googleUser.given_name,
+      googleUser.family_name,
       googleUser.picture,
     );
 

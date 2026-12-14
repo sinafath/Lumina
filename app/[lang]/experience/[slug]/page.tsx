@@ -64,10 +64,11 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
                 )}
             </TrustFeature>
             <Comments reviewCount={reviews.length}>
-                {reviews.map(({ id, createdAt, body, user }) => (
+                {reviews.map(({ id, createdAt, body, firstName, lastName }) => (
                     <Comment
                         key={id}
-                        name={user?.profile?.name ?? "Guest"}
+                        firstName={firstName}
+                        lastName={lastName}
                         quote={body ?? ""}
                         date={createdAt.toLocaleDateString(locale, {
                             year: "numeric",
