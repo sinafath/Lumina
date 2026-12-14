@@ -2,7 +2,7 @@ import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { encodedKey, getCookieOptions } from "./session-shared";
+import { encodedKey, getCookieOptions } from "./shared";
 
 const checkoutSessionPayloadSchema = z.object({
   firstName: z.string(),
