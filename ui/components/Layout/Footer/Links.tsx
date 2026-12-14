@@ -1,11 +1,19 @@
+import Link from "next/link";
 import { Lumina, PiPinterestLogoThin, PiLinkedinLogoThin, PiTwitterLogoThin } from "@/ui/components/Icons";
 import { getCurrentDictionary, type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { ModeToggle } from "../../DarkMode/DarkMode";
 
 type FooterKey = keyof Dictionary["footer"];
 
+const firstRowLinks: Record<string, string> = {
+  allExperiences: "/search",
+  destinations: "/destinations",
+  wellness: "/search?category=wellness",
+  art: "/search?category=art",
+};
+
 const linksGroups: FooterKey[][] = [
-  ["shop", "allExperiences", "destinations", "privateEscapes", "seasonalJourneys"],
+  ["shop", "allExperiences", "destinations", "wellness", "art"],
   ["learn", "journal", "travelGuides", "ourCurators", "stories"],
   ["company", "aboutUs", "careers", "press", "contact"],
   ["support", "helpCenter", "safetyTrust", "privacyPolicy", "terms"],
@@ -23,18 +31,35 @@ async function Links() {
           <p className="mt-2 lg:mt-3 text-white">{footer.tagline}</p>
         </div>
         <div className="flex flex-col gap-2 lg:gap-3 md:grid md:grid-cols-2 lg:flex lg:flex-row">
-          {linksGroups.map(([titleKey, ...linkKeys]) => (
+          {linksGroups.map(([titleKey, ...linkKeys], groupIndex) => (
             <article
               key={titleKey}
               className="border flex flex-col lg:w-full gap-2 lg:gap-3 xl:w-full border-gray-400 p-2 lg:p-3"
             >
               <h2 className="text-xl lg:text-2xl text-white">{footer[titleKey]}</h2>
               <div className="flex flex-col gap-2">
-                {linkKeys.map((key) => (
-                  <a key={key} className="text-gray-300">
-                    {footer[key]}
-                  </a>
-                ))}
+                {linkKeys.map((key) => {
+                  if (groupIndex === 0) {
+                    return (
+                      <Link
+                        key={key}
+                        href={firstRowLinks[key] ?? "#"}
+                        className="text-gray-300"
+                      >
+                        {footer[key]}
+                      </Link>
+                    );
+                  }
+                  return (
+                    <span
+                      key={key}
+                      className="text-gray-300 opacity-50 cursor-not-allowed"
+                      aria-disabled="true"
+                    >
+                      {footer[key]}
+                    </span>
+                  );
+                })}
               </div>
             </article>
           ))}
