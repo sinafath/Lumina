@@ -18,6 +18,7 @@ import searchParamsToValues from "@/ui/components/Form/parse";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { verifySession } from "@/database/lib/session";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { notFound } from "next/navigation";
 
 async function AsideDetails({
@@ -25,8 +26,9 @@ async function AsideDetails({
 }: {
   searchParams: PageProps<"/[lang]/checkout">["searchParams"];
 }) {
+  const rawSearchParams = await searchParams;
   const { experience: slug, guests } = searchParamsToValues(
-    await searchParams,
+    rawSearchParams,
     searchSchema,
   );
   if (!slug) notFound();
@@ -69,7 +71,7 @@ async function AsideDetails({
           </DetailsRow>
         </CheckoutTotalWrapper>
         {email && (
-          <CheckoutBookingButton href="/checkout/booking" fullWidth>
+          <CheckoutBookingButton href={buildFormUrl("/checkout/payment", rawSearchParams).url} fullWidth>
             {book}
           </CheckoutBookingButton>
         )}

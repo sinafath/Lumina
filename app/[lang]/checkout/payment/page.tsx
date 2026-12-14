@@ -37,7 +37,7 @@ async function PaymentPage({
 
   return (
     <CheckoutExperience>
-    
+
       <Section className="lg:gap-0">
         <DetailSectionContainer>
           <GalleryContainer borderBottom={false}>
@@ -61,7 +61,7 @@ async function PaymentPage({
           </DetailArticle>
         </DetailSectionContainer>
       </Section>
-        <Suspense fallback={<AsideDetailsSkeleton />}>
+      <Suspense fallback={<AsideDetailsSkeleton />}>
         <AsideDetails searchParams={searchParams} />
       </Suspense>
     </CheckoutExperience>
