@@ -36,5 +36,9 @@ export default function SearchSummary() {
   const guestText = formatGuests(guests);
   if (guestText) parts.push(guestText);
 
-  return <>{parts.length ? parts.join(" · ") : "Search"}</>;
+  return (
+    <div className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap me-3">
+      {parts.length ? parts.join(" · ") : "Search"}
+    </div>
+  );
 }
