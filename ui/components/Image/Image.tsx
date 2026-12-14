@@ -1,6 +1,8 @@
 import imageLoader from "@/ui/lib/image-loder";
 import NextImage from "next/image";
 import type { ComponentProps } from "react";
+import { Lumina } from "@/ui/components/Icons";
+import { cn } from "@/ui/lib/utils";
 
 async function getThumbnailDataUrl(
   src: string,
@@ -35,6 +37,26 @@ async function Image({
   src,
   ...props
 }: ComponentProps<typeof NextImage>) {
+  if (!src) {
+    const { width, height, fill, className, style, alt } = props;
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className={cn(
+          "flex items-center justify-center overflow-hidden bg-gray-100 text-gray-400",
+          fill ? "absolute inset-0" : undefined,
+          className,
+        )}
+        style={fill ? style : { width, height, maxWidth: "100%", maxHeight: "100%", ...style }}
+      >
+        <div className="opacity-40">
+          <Lumina />
+        </div>
+      </div>
+    );
+  }
+
   const thumbnailDataURL =
     typeof src === "string" ? await getThumbnailDataUrl(src) : undefined;
   const generatedBlurDataURL = blurDataURL ?? thumbnailDataURL;
@@ -52,4 +74,4 @@ async function Image({
   );
 }
 
-export default Image
+export default Image;
