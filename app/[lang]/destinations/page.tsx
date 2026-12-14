@@ -9,7 +9,15 @@ import {
 import { Pagination } from "@/ui/components/Pagination";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import destinationsSchema from "@/ui/features/Forms/schema/destinationsSchema";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/destinations">): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) notFound();
+    const { metadata: { pages: { destinations } } } = await getDictionary(lang);
+    return destinations;
+}
 
 async function DestinationsPage({
     searchParams,

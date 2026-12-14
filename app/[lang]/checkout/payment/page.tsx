@@ -11,10 +11,19 @@ import {
   Section,
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/payment">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { metadata: { pages: { checkoutPayment } } } = await getDictionary(lang);
+  return checkoutPayment;
+}
 
 async function PaymentPage({
   searchParams,

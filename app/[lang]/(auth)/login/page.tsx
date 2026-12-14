@@ -11,12 +11,21 @@ import {
 } from "@/ui/styles/auth/login";
 import Input from "@/ui/components/Input/Input";
 import PasswordInput from "@/ui/features/Inputs/PasswordInput";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import { TransparentButton } from "@/ui/components/Buttons";
 import { PhoneIcon } from "@/ui/components/Icons";
 import GoogleButton from "@/ui/components/Buttons/GoogleButton";
 import LoginForm from "@/ui/features/Forms/FormComponents/LoginForm";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/login">): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) notFound();
+    const { metadata: { pages: { login } } } = await getDictionary(lang);
+    return login;
+}
 
 async function LoginPage() {
     const {  dictionary:

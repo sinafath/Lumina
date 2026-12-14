@@ -3,6 +3,48 @@ export const messages = {
     metadata: {
       title: "Lumina | Extraordinary Moments",
       description: "Experiences crafted for those who seek more.",
+      pages: {
+        home: {
+          title: "Lumina | Extraordinary Moments",
+          description: "Experiences crafted for those who seek more.",
+        },
+        destinations: {
+          title: "Destinations | Lumina",
+          description: "Extraordinary places. Exceptional experiences.",
+        },
+        search: {
+          title: "Experiences | Lumina",
+          description: "Discover extraordinary experiences curated by Lumina.",
+        },
+        experience: {
+          title: "Experience | Lumina",
+          description: "Discover the details of this extraordinary experience.",
+        },
+        checkout: {
+          title: "Checkout | Lumina",
+          description: "Review your booking before you continue.",
+        },
+        checkoutDetails: {
+          title: "Guest Details | Lumina",
+          description: "Enter your details to complete your booking.",
+        },
+        checkoutPayment: {
+          title: "Payment | Lumina",
+          description: "Complete the payment for your booking.",
+        },
+        login: {
+          title: "Sign in | Lumina",
+          description: "Sign in to your Lumina account.",
+        },
+        signUp: {
+          title: "Sign up | Lumina",
+          description: "Create your Lumina account.",
+        },
+        resetPassword: {
+          title: "Reset Password | Lumina",
+          description: "Reset the password for your Lumina account.",
+        },
+      },
     },
     language: {
       switch: "فارسی",
@@ -228,6 +270,48 @@ export const messages = {
     metadata: {
       title: "لومینا | لحظه‌های استثنایی",
       description: "تجربه‌هایی ویژه برای کسانی که به دنبال چیزای بیشتر هستند.",
+      pages: {
+        home: {
+          title: "لومینا | لحظه‌های استثنایی",
+          description: "تجربه‌هایی ویژه برای کسانی که به دنبال چیزای بیشتر هستند.",
+        },
+        destinations: {
+          title: "مقصدها | لومینا",
+          description: "مکان‌های استثنایی. تجربه‌های ویژه",
+        },
+        search: {
+          title: "تجربه‌ها | لومینا",
+          description: "تجربه‌های استثنایی لومینا را کشف کنید.",
+        },
+        experience: {
+          title: "تجربه | لومینا",
+          description: "جزئیات این تجربه استثنایی را ببینید.",
+        },
+        checkout: {
+          title: "تکمیل رزرو | لومینا",
+          description: "رزرو خود را پیش از ادامه بررسی کنید.",
+        },
+        checkoutDetails: {
+          title: "اطلاعات مهمان | لومینا",
+          description: "برای تکمیل رزرو، اطلاعات خود را وارد کنید.",
+        },
+        checkoutPayment: {
+          title: "پرداخت | لومینا",
+          description: "پرداخت رزرو خود را تکمیل کنید.",
+        },
+        login: {
+          title: "ورود | لومینا",
+          description: "به حساب لومینای خود وارد شوید.",
+        },
+        signUp: {
+          title: "ثبت‌نام | لومینا",
+          description: "حساب لومینای خود را بسازید.",
+        },
+        resetPassword: {
+          title: "بازیابی رمز عبور | لومینا",
+          description: "رمز عبور حساب لومینای خود را بازیابی کنید.",
+        },
+      },
     },
     language: {
       switch: "English",

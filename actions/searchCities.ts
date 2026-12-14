@@ -15,7 +15,6 @@ export async function searchCities(
   query = "",
 ): Promise<SearchItemsResult> {
   const { locale, dictionary } = await getCurrentActionDictionary();
-  console.log({locale})
   try {
     const { data, success } = searchItemsInputSchema.shape.query.safeParse(query);
     if (!success) {
@@ -29,12 +28,13 @@ export async function searchCities(
       ok: true,
       items: cities
         .flatMap((city) => {
-          const value = city.translations.find(
+          const englishName = city.translations.find(
             ({ language }) => language === "en",
           )?.name;
           const label = city.translations.find(
             ({ language }) => language === locale,
           )?.name;
+          const value = englishName?.toLowerCase();
           return value && label ? [{ value, label }] : [];
         }),
     };

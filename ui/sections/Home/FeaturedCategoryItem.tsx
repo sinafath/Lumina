@@ -25,11 +25,9 @@ async function FeaturedCategoryItem({ title, slug, image }: FeaturedCategoryItem
                     </DetailsRow>
                 </CardDetails>
                 <WrapperImage className="border-t-0 p-0 lg:p-0" >
-                    {image && (
                         <CardImage
                             className="lg:h-115.75 h-70.75"
                             src={image} alt={title} />
-                    )}
                 </WrapperImage>
             </Link>
         </CarouselCard>

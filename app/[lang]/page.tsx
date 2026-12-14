@@ -7,7 +7,16 @@ import {
     TrustFeature
 } from "@/ui/sections/Home";
 import { getFeaturedCategories, getLatestExperiences } from "@/database/repositories";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) notFound();
+    const { metadata: { pages: { home } } } = await getDictionary(lang);
+    return home;
+}
 
 async function HomePage() {
     const locale = await getCurrentLocale();

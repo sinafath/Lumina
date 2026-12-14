@@ -13,7 +13,7 @@ import {
     CheckoutImageViewport,
     Section,
 } from "@/ui/sections/Checkout";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
@@ -23,6 +23,14 @@ import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import Image from "@/ui/components/Image/Image";
 import CheckoutReviewSkeleton from "@/ui/features/Skeleton/Checkout/CheckoutReviewSkeleton";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/checkout">): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) notFound();
+    const { metadata: { pages: { checkout } } } = await getDictionary(lang);
+    return checkout;
+}
 
 async function CheckoutPageContent({
     searchParams,

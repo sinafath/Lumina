@@ -29,7 +29,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const { metadata } = await getDictionary(lang);
-  return metadata
+  return {
+    title: metadata.title,
+    description: metadata.description,
+  };
 }
 
 export function generateStaticParams() {

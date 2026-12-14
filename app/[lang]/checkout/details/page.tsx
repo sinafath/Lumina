@@ -11,7 +11,7 @@ import {
   Section,
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
@@ -24,6 +24,14 @@ import CheckoutDetailsForm from "@/ui/features/Forms/FormComponents/CheckoutDeta
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/details">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { metadata: { pages: { checkoutDetails } } } = await getDictionary(lang);
+  return checkoutDetails;
+}
 
 async function DetailsContent({
   searchParams,

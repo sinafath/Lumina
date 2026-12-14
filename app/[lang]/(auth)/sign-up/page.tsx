@@ -8,17 +8,26 @@ import {
     RememberRow,
     SocialRow,
 } from "@/ui/styles/auth/login";
-import  Input  from "@/ui/components/Input/Input";
+import Input from "@/ui/components/Input/Input";
 import PasswordInput from "@/ui/features/Inputs/PasswordInput";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import { TransparentButton } from "@/ui/components/Buttons";
 import { PhoneIcon } from "@/ui/components/Icons";
 import GoogleButton from "@/ui/components/Buttons/GoogleButton";
 import SignUpForm from "@/ui/features/Forms/FormComponents/SignUpForm";
 
+export async function generateMetadata({ params }: PageProps<"/[lang]/sign-up">): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) notFound();
+    const { metadata: { pages: { signUp } } } = await getDictionary(lang);
+    return signUp;
+}
+
 async function SignupPage() {
-    const {  dictionary:
+    const { dictionary:
         { auth:
             { login:
                 { email, password,

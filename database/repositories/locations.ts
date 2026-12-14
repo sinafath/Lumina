@@ -175,6 +175,8 @@ export async function listDestinationsFilter(args: DestinationFilterArgs) {
           : [],
       ),
       experienceCount: experienceCountByCity.get(city.id) ?? 0,
+      experiencesCount: experienceCountByCity.get(city.id) ?? 0,
+      numberOfExperiences: experienceCountByCity.get(city.id) ?? 0,
       image:
         city.locationRecords
           .flatMap((location) => location.experiences)

@@ -16,7 +16,7 @@ async function CategorySelect(){
           placeholder={experienceType}
           items={[
             { label: none, value: "none" },
-            ...categories.flatMap(({ translations }) => {
+            ...categories.flatMap(({ slug, translations }) => {
               const englishName = translations.find(
                 ({ language }) => language === "en",
               )?.name;
@@ -26,7 +26,7 @@ async function CategorySelect(){
                 label:
                   translations.find(({ language }) => language === locale)
                     ?.name ?? englishName,
-                value: englishName,
+                value: slug,
               }];
             }),
           ]}

@@ -24,8 +24,8 @@ async function AsSeenIn() {
                             <CarouselItem className={cn(item !== 4 && "lg:border-e",
                                 " lg:basis-1/4  lg:border-gray-400 ")} key={item}>
                                 <Logo
-                                    src="/Image 6.png"
-                                    alt="image 6"
+                                    src={`/logo-${item}.svg`}
+                                    alt={`Logo ${item}`}
                                 />
                             </CarouselItem>
                         ))}

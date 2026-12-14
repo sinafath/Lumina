@@ -9,10 +9,18 @@ import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import "@/ui/components/Layout/Footer/footer.css";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import searchValuesToExperienceFilters from "@/ui/lib/search/searchValuesToExperienceFilters";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { metadata: { pages: { search } } } = await getDictionary(lang);
+  return search;
+}
 
 type ExperienceProps = {
   id: number;

@@ -15,7 +15,8 @@ import {
     listExperienceSlugs,
     getExperiencePageDataBySlug,
 } from "@/database/repositories";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import type { Metadata } from "next";
 
 function isPiIcon(icon: string | null): icon is keyof typeof PiIcons {
     return icon !== null && Object.prototype.hasOwnProperty.call(PiIcons, icon);
@@ -24,6 +25,13 @@ function isPiIcon(icon: string | null): icon is keyof typeof PiIcons {
 export async function generateStaticParams() {
     const slugs = await listExperienceSlugs();
     return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/experience/[slug]">): Promise<Metadata> {
+    const { lang } = await params;
+    if (!hasLocale(lang)) notFound();
+    const { metadata: { pages: { experience } } } = await getDictionary(lang);
+    return experience;
 }
 
 async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">) {

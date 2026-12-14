@@ -40,7 +40,9 @@ function SearchableComboboxList({
 
   for (const selectedValue of selectedValues) {
     if (!availableValues.has(selectedValue)) {
-      items.push({ value: selectedValue, label: selectedValue });
+      const label =
+        selectedValue.charAt(0).toUpperCase() + selectedValue.slice(1);
+      items.push({ value: selectedValue, label });
       availableValues.add(selectedValue);
     }
   }

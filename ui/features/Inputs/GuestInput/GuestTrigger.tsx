@@ -13,7 +13,6 @@ const colorStyles = {
 } as const
 export function GuestTrigger({ color,children }: { color: themeType ,children:ReactNode}) {
   const { error } = useGuest()
-  console.log("error", error)
   return (
     <AriaButton
       aria-invalid={!!error}
