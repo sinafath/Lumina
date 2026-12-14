@@ -5,7 +5,7 @@ import {
 } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/components/Base/carousel";
 import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rating, WrapperImage } from "@/ui/components/Card";
-import { H3 } from "@/ui/components/Titltes";
+import { H3 } from "@/ui/components/Titles";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import SectionHeader from "../../styles/shares/SectionHeader/SectionHeader";

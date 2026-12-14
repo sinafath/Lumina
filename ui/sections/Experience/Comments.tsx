@@ -5,7 +5,7 @@ import {
   Carousel,
   CarouselProviderServer,
 } from "@/ui/components/Carousel";
-import H3 from "@/ui/components/Titltes/H3";
+import H3 from "@/ui/components/Titles/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { Cards } from "@/ui/styles/Experience/Comments";
 import SectionHeader from "@/ui/styles/shares/SectionHeader/SectionHeader";

@@ -1,4 +1,4 @@
-import { H2 } from "@/ui/components/Titltes";
+import { H2 } from "@/ui/components/Titles";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import HostFormComponent from "@/ui/features/Forms/FormComponents/HostForm";
 import Input, { Textarea } from "../../Input";

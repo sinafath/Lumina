@@ -1,9 +1,9 @@
 
 import { ParagraphBig } from "@/ui/components/Paragraphs";
-import H2 from "@/ui/components/Titltes/H2";
+import H2 from "@/ui/components/Titles/H2";
 import type { ReactNode } from "react";
 import { cn } from "@/ui/lib/utils";
-import { H1 } from "@/ui/components/Titltes";
+import { H1 } from "@/ui/components/Titles";
 
 type ContainerProps = {
   children: ReactNode;

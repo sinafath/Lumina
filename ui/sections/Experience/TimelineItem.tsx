@@ -1,4 +1,4 @@
-import { H3 } from "@/ui/components/Titltes/";
+import { H3 } from "@/ui/components/Titles";
 import { Description } from "@/ui/features/TrustFeatures";
 import { TimeLineCard } from "@/ui/styles/Experience/Timeline";
 

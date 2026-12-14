@@ -1,4 +1,4 @@
-import { H1 } from "@/ui/components/Titltes";
+import { H1 } from "@/ui/components/Titles";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
 import ExperienceDescription from "./ExperienceDescription";
 import { CarouselProviderServer, Carousel } from "@/ui/components/Carousel";

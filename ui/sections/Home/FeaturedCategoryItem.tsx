@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CardDetails, CardImage, CarouselCard, DetailsRow, WrapperImage } from "@/ui/components/Card";
 import MoreLink from "@/ui/components/Links/MoreLink";
-import { H3 } from "@/ui/components/Titltes";
+import { H3 } from "@/ui/components/Titles";
 
 export type FeaturedCategory = {
     title: string;

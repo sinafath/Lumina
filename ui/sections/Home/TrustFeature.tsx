@@ -7,7 +7,7 @@ import {
     FeatureCard,
     FeatureSection,
 } from "@/ui/features/TrustFeatures";
-import H3 from "@/ui/components/Titltes/H3";
+import H3 from "@/ui/components/Titles/H3";
 import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { CheckIcon, HandWritingIcon, HeartIcon, KeyIcon } from "@/ui/components/Icons";

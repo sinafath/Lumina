@@ -1,6 +1,6 @@
 import { CardDetails, CardImage, WrapperImage, DetailsRow, Rating } from "@/ui/components/Card";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
-import { H3 } from "@/ui/components/Titltes";
+import { H3 } from "@/ui/components/Titles";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
 import { getExperienceCardDataById, listExperiencesFilter } from "@/database/repositories";
