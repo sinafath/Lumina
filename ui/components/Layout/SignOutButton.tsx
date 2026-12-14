@@ -1,9 +1,9 @@
 "use client"
 
 import { useTransition } from "react"
-import { Button } from "@/ui/components/Base/button"
 import logoutUserAction from "@/actions/auth/logout-user"
 import { useDictionary } from "@/ui/lib/hooks/useDictionary"
+import { Button } from "../Buttons"
 
 
 
@@ -12,12 +12,13 @@ function SignOutButton() {
   const { dictionary: { auth: { logout } } } = useDictionary()
   return (
     <Button
+      loading={isPending}
       noStyle
-      isDisabled={isPending}
-      onPress={() => startTransition(() => logoutUserAction())}
-      className="text-gray-200 cursor-pointer text-lg text-start"
+      onClick={() => startTransition(() => logoutUserAction())}
+      className="text-red-400 cursor-pointer text-md text-start"
     >
       {logout}
+
     </Button>
   )
 }

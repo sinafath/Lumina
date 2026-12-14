@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { useSearchParams } from "next/navigation";
 
 function formatGuests(count: number): string {
@@ -37,7 +38,8 @@ export default function SearchSummary() {
   if (guestText) parts.push(guestText);
 
   return (
-    <div className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap me-3">
+    <div className={cn("min-w-0  overflow-x-auto whitespace-nowrap me-3",
+    parts.length && "flex-1")}>
       {parts.length ? parts.join(" · ") : "Search"}
     </div>
   );

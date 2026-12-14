@@ -28,7 +28,7 @@ async function HeaderMenu() {
       </Button>
       <Popover
         placement="bottom end"
-        className="w-48 mt-7 border border-gray-400 bg-gray-900 p-3"
+        className="mt-5 w-[calc(100%-3.64rem)]  md:w-48  md:mt-7 border border-gray-400 bg-gray-900 p-3"
       >
         {!!session ? (
           <SignOutButton />
@@ -36,13 +36,13 @@ async function HeaderMenu() {
           <>
             <MenuLink
               href={`/login`}
-              className="text-gray-200 cursor-pointer text-lg"
+              className="text-gray-200 cursor-pointer text-md"
             >
               {signIn}
             </MenuLink>
             <MenuLink
               href={`/sign-up`}
-              className="text-gray-200 cursor-pointer text-lg"
+              className="text-gray-200 cursor-pointer text-md"
             >
               {createAccount}
             </MenuLink>

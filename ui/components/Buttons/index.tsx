@@ -14,6 +14,7 @@ type ButtonProps = ComponentProps<"button"> & {
     icon?: ReactNode
     hasArrowIcon?: boolean
     loading?: boolean
+    noStyle?: boolean
 };
 
 const arrowButtonStyles = {
@@ -95,6 +96,7 @@ function TransparentButton({
 }
 
 function Button({
+    noStyle = false,    
     children,
     theme = "solid",
     size = "small",
@@ -108,7 +110,7 @@ function Button({
     return (
         <button
             className={cn(
-                getArrowStyle(size, theme, fullWidth),
+                noStyle ? "" : getArrowStyle(size, theme, fullWidth),
                 className,
             )}
             {...props}

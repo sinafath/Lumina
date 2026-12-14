@@ -38,7 +38,7 @@ function GuestPopover() {
       placement="bottom start"
       offset={0}
       className="
-        w-[min(22rem,calc(100vw-2rem))]
+       max-md:w-[calc(100%-3.64rem)]  w-[min(22rem,calc(100vw-2rem))]
           bg-popover border border-gray-400 p-3
         text-foreground
         mt-1
