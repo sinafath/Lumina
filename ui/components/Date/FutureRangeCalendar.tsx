@@ -9,7 +9,7 @@ function FutureRangeCalendar() {
   const {calendar}=useCalendar()
   const minDate = today(getLocalTimeZone())
   return <RangeCalendar minValue={calendar ==="persian" ? toPersian(minDate) 
-    : toGregorian(minDate)} numberOfMonths={2} />
+    : toGregorian(minDate)} numberOfMonths={12} />
 }
 
 export default FutureRangeCalendar

@@ -127,14 +127,14 @@ function CalendarInner({
         <Button
           variant={buttonVariant}
           slot="previous"
-          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
+          className="hidden size-(--cell-size) p-0 select-none aria-disabled:opacity-50 md:flex"
         >
           <ChevronLeftIcon className="rtl:-scale-x-100 size-4" />
         </Button>
         <Button
           variant={buttonVariant}
           slot="next"
-          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
+          className="hidden size-(--cell-size) p-0 select-none aria-disabled:opacity-50 md:flex"
         >
           <ChevronRightIcon className="rtl:-scale-x-100 size-4" />
         </Button>
