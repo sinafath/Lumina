@@ -1,7 +1,7 @@
 "use server";
 
 import { verifyPassword } from "@/database/lib/password";
-import { createSession } from "@/database/lib/session";
+import { createSession } from "@/database/lib/sessions/session";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { getUserByEmail } from "@/database/repositories";
 import { loginSchema } from "@/ui/features/Forms/schema/loginSchema";

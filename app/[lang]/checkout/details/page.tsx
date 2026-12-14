@@ -13,7 +13,7 @@ import {
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { getExperienceCardDataBySlug, getProfileByUserId } from "@/database/repositories";
-import { verifySession, verifyCheckoutSession } from "@/database/lib/session";
+import { verifySession, verifyCheckoutSession } from "@/database/lib/sessions/session";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";

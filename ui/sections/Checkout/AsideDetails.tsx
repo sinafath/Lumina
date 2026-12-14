@@ -16,7 +16,7 @@ import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
-import { verifySession } from "@/database/lib/session";
+import { verifySession } from "@/database/lib/sessions/session";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { notFound } from "next/navigation";

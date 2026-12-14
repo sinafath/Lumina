@@ -1,36 +1,48 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { z } from "zod";
 
 const secretKey = process.env.SESSION_SECRET!;
 const encodedKey = new TextEncoder().encode(secretKey);
 
-type SessionPayload = {
-  userId: string;
-  email: string;
-  role?: string;
-};
+const sessionPayloadSchema = z.object({
+  userId: z.string(),
+  email: z.string(),
+  role: z.string().optional(),
+});
 
-type ResetTokenPayload = {
-  userId: string;
-  email: string;
-};
+const resetTokenPayloadSchema = z.object({
+  userId: z.string(),
+  email: z.string(),
+});
 
-type CheckoutSessionPayload = {
-  firstName: string;
-  lastName: string;
-  phoneNumber: string;
-  specialRequests: string;
-};
+const checkoutSessionPayloadSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  phoneNumber: z.string(),
+  specialRequests: z.string(),
+});
 
-  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
-    const cookieOptions = {
+type SessionPayload = z.infer<typeof sessionPayloadSchema>;
+type ResetTokenPayload = z.infer<typeof resetTokenPayloadSchema>;
+type CheckoutSessionPayload = z.infer<typeof checkoutSessionPayloadSchema>;
+
+function getCookieOptions(): {
+  httpOnly: true;
+  secure: boolean;
+  sameSite: "lax";
+  path: "/";
+  expires: Date;
+} {
+  return {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    expires: expiresAt,
-  } as const
+    expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
+  };
+}
 
 async function createSession(payload: SessionPayload) {
   const sessionToken = await new SignJWT(payload)
@@ -40,11 +52,10 @@ async function createSession(payload: SessionPayload) {
     .sign(encodedKey);
 
   const cookieStore = await cookies();
-  cookieStore.set("session", sessionToken, cookieOptions);
+  cookieStore.set("session", sessionToken, getCookieOptions());
 }
 
 async function createCheckoutSession(payload: CheckoutSessionPayload) {
-  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
   const sessionToken = await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -52,7 +63,7 @@ async function createCheckoutSession(payload: CheckoutSessionPayload) {
     .sign(encodedKey);
 
   const cookieStore = await cookies();
-  cookieStore.set("checkout_session", sessionToken, cookieOptions);
+  cookieStore.set("checkout_session", sessionToken, getCookieOptions());
 }
 
 const emptySession: SessionPayload = {
@@ -77,7 +88,8 @@ async function verifySession(): Promise<SessionPayload> {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
       algorithms: ["HS256"],
     });
-    return payload as unknown as SessionPayload;
+    const result = sessionPayloadSchema.safeParse(payload);
+    return result.success ? result.data : emptySession;
   } catch {
     return emptySession;
   }
@@ -93,7 +105,8 @@ async function verifyCheckoutSession(): Promise<CheckoutSessionPayload> {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
       algorithms: ["HS256"],
     });
-    return payload as unknown as CheckoutSessionPayload;
+    const result = checkoutSessionPayloadSchema.safeParse(payload);
+    return result.success ? result.data : emptyCheckoutSession;
   } catch {
     return emptyCheckoutSession;
   }
@@ -104,7 +117,9 @@ async function deleteSession() {
   cookieStore.delete("session");
 }
 
-async function createPasswordResetToken(payload: ResetTokenPayload): Promise<string> {
+async function createPasswordResetToken(
+  payload: ResetTokenPayload,
+): Promise<string> {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -112,24 +127,27 @@ async function createPasswordResetToken(payload: ResetTokenPayload): Promise<str
     .sign(encodedKey);
 }
 
-async function verifyPasswordResetToken(token: string): Promise<ResetTokenPayload | null> {
+async function verifyPasswordResetToken(
+  token: string,
+): Promise<ResetTokenPayload | null> {
   try {
     const { payload } = await jwtVerify(token, encodedKey, {
       algorithms: ["HS256"],
     });
-    return payload as unknown as ResetTokenPayload;
+    const result = resetTokenPayloadSchema.safeParse(payload);
+    return result.success ? result.data : null;
   } catch {
     return null;
   }
 }
 
 export type { SessionPayload, ResetTokenPayload, CheckoutSessionPayload };
-export { 
-  verifySession, 
+export {
+  verifySession,
   verifyCheckoutSession,
-  deleteSession, 
+  deleteSession,
   createSession,
   createCheckoutSession,
-  createPasswordResetToken, 
-  verifyPasswordResetToken 
+  createPasswordResetToken,
+  verifyPasswordResetToken,
 };

@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import google from "@/database/lib/google";
-import { createSession } from "@/database/lib/session";
+import { createSession } from "@/database/lib/sessions/session";
 import { upsertUserByEmail } from "@/database/repositories";
 
 interface GoogleUserInfo {
