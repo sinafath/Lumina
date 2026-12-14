@@ -12,7 +12,8 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { getExperienceCardDataBySlug, getUserWithProfileById } from "@/database/repositories";
+import { verifySession, verifyCheckoutSession } from "@/database/lib/session";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
@@ -49,10 +50,10 @@ async function DetailsContent({
       common: { submit },
       checkout: {
         guestInformation,
-        firstName,
-        lastName,
-        phoneNumber,
-        specialRequests,
+        firstName: firstNameLabel,
+        lastName: lastNameLabel,
+        phoneNumber: phoneNumberLabel,
+        specialRequests: specialRequestsLabel,
         requiredField,
       },
     },
@@ -60,6 +61,19 @@ async function DetailsContent({
   const experience = await getExperienceCardDataBySlug(slug, locale);
   if (!experience) notFound();
   const { image:{ url, alt } } = experience;
+  const session = await verifySession();
+  const {userId} = session;
+  const { phoneNumber, specialRequests } = await verifyCheckoutSession();
+  const user = session ? await getUserWithProfileById(Number(userId)) : null;
+  const [firstName, ...lastNameParts] = user?.profile?.name?.split(" ");
+  const initialValues = session
+    ? {
+        firstName,
+        lastName: lastNameParts.join(" "),
+        phoneNumber,
+        specialRequests: specialRequests ,
+      }
+    : undefined;
   return (
     <Section className="lg:gap-0">
       <DetailSectionContainer>
@@ -83,20 +97,34 @@ async function DetailsContent({
           <CheckoutDetailsForm
             requiredField={requiredField}
             searchUrl={searchUrl}
+            initialValues={initialValues}
           >
-            <Input name="firstName" placeholder={firstName} aria-label={firstName} required />
-            <Input name="lastName" placeholder={lastName} aria-label={lastName} required />
+            <Input
+              name="firstName"
+              placeholder={firstNameLabel}
+              aria-label={firstNameLabel}
+              disabled={!!session && firstName !== ""}
+              required
+            />
+            <Input
+              name="lastName"
+              placeholder={lastNameLabel}
+              aria-label={lastNameLabel}
+              disabled={!!session && lastName !== ""}
+              required
+            />
             <Input
               name="phoneNumber"
               type="tel"
-              placeholder={phoneNumber}
-              aria-label={phoneNumber}
+              placeholder={phoneNumberLabel}
+              aria-label={phoneNumberLabel}
+              disabled={!!session && phoneNumber !== ""}
               required
             />
             <Textarea
               name="specialRequests"
-              placeholder={specialRequests}
-              aria-label={specialRequests}
+              placeholder={specialRequestsLabel}
+              aria-label={specialRequestsLabel}
               required
             />
             <Button type="submit" hasArrowIcon>

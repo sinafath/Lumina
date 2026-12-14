@@ -16,6 +16,7 @@ import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { verifySession } from "@/database/lib/session";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import { notFound } from "next/navigation";
 
@@ -42,6 +43,8 @@ async function AsideDetails({
 
   if (!experience) notFound();
 
+  const session = await verifySession();
+
   const subtotal = formatCurrency(
     experience.price.amountCents * (guests.adults + guests.children),
     experience.price.currency,
@@ -65,9 +68,11 @@ async function AsideDetails({
             </CheckoutTotalValueContainer>
           </DetailsRow>
         </CheckoutTotalWrapper>
-        <CheckoutBookingButton href="/checkout/booking" fullWidth>
-          {book}
-        </CheckoutBookingButton>
+        {session && (
+          <CheckoutBookingButton href="/checkout/booking" fullWidth>
+            {book}
+          </CheckoutBookingButton>
+        )}
       </CheckoutSidebarPanel>
     </CheckoutSidebarContainer>
   );

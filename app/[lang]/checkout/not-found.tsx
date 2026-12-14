@@ -17,7 +17,7 @@ export default async function CheckoutNotFound() {
     } = await getCurrentDictionary();
 
     return (
-        <ErrorPage>
+        <ErrorPage className="xl:my-4">
             <ErrorPanel>
                 <ErrorEyebrow>
                     404

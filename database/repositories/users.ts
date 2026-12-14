@@ -11,6 +11,13 @@ export async function getUserById(id: number) {
   return prisma.user.findUnique({ where: { id } });
 }
 
+export async function getUserWithProfileById(id: number) {
+  return prisma.user.findUnique({
+    where: { id },
+    include: { profile: true },
+  });
+}
+
 export async function getUserByEmail(email: string) {
   return prisma.user.findUnique({ where: { email } });
 }
