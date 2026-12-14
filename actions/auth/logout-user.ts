@@ -1,10 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { deleteSession } from "@/database/lib/sessions/session";
+import { deleteUserSession } from "@/database/lib/sessions/user-session";
 
 async function logoutUserAction() {
-  await deleteSession();
+  await deleteUserSession();
   revalidatePath("/", "layout");
 }
 

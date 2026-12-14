@@ -1,7 +1,7 @@
 "use server";
 
 import { verifyPassword } from "@/database/lib/password";
-import { createSession } from "@/database/lib/sessions/session";
+import { createUserSession } from "@/database/lib/sessions/user-session";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { getUserByEmail } from "@/database/repositories";
 import { loginSchema } from "@/ui/features/Forms/schema/loginSchema";
@@ -45,7 +45,7 @@ import type { ActionResult } from "@/ui/components/Form/FormAction";
     return { success: false, error: error.invalidCredentials };
   }
 
-  await createSession({
+  await createUserSession({
     userId: String(user.id),
     email: user.email,
     role: user.role,

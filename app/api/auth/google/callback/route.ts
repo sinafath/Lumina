@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import google from "@/database/lib/google";
-import { createSession } from "@/database/lib/sessions/session";
+import { createUserSession } from "@/database/lib/sessions/user-session";
 import { upsertUserByEmail } from "@/database/repositories";
 
 interface GoogleUserInfo {
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
       googleUser.picture,
     );
 
-    await createSession({
+    await createUserSession({
       userId: String(user.id),
       email: user.email,
       role: user.role,

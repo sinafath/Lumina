@@ -2,7 +2,7 @@ import { Button } from "@/ui/components/Base/button"
 import { Popover, PopoverTrigger } from "@/ui/components/Base/popover"
 import { PiIcons } from "@/ui/components/Icons"
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
-import { verifySession } from "@/database/lib/sessions/session"
+import { verifyUserSession } from "@/database/lib/sessions/user-session"
 import MenuLink from "./MenuLink"
 import SignOutButton from "./SignOutButton"
 import Link from "next/link"
@@ -12,7 +12,7 @@ async function HeaderMenu() {
   const {
     dictionary: { header, auth: { login: { signIn }, signUp: { createAccount } } },
   } = await getCurrentDictionary()
-  const { email } = await verifySession()
+  const { email } = await verifyUserSession()
   return (
     <PopoverTrigger>
       <Button

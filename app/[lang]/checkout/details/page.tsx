@@ -13,7 +13,7 @@ import {
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { getExperienceCardDataBySlug, getProfileByUserId } from "@/database/repositories";
-import { verifySession } from "@/database/lib/sessions/session";
+import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
@@ -62,7 +62,7 @@ async function DetailsContent({
   const experience = await getExperienceCardDataBySlug(slug, locale);
   if (!experience) notFound();
   const { image: { url, alt } } = experience;
-  const { userId } = await verifySession();
+  const { userId } = await verifyUserSession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
   const { firstName = "", lastName = "" } = userId
     ? await getProfileByUserId(Number(userId))

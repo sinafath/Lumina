@@ -16,7 +16,7 @@ import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
-import { verifySession } from "@/database/lib/sessions/session";
+import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { notFound } from "next/navigation";
@@ -45,7 +45,7 @@ async function AsideDetails({
 
   if (!experience) notFound();
 
-  const { email } = await verifySession();
+  const { email } = await verifyUserSession();
 
   const subtotal = formatCurrency(
     experience.price.amountCents * (guests.adults + guests.children),

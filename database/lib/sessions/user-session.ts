@@ -4,20 +4,20 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { encodedKey, getCookieOptions } from "./session-shared";
 
-const sessionPayloadSchema = z.object({
+const userSessionPayloadSchema = z.object({
   userId: z.string(),
   email: z.string(),
   role: z.string().optional(),
 });
 
-type SessionPayload = z.infer<typeof sessionPayloadSchema>;
+type UserSessionPayload = z.infer<typeof userSessionPayloadSchema>;
 
-const emptySession: SessionPayload = {
+const emptyUserSession: UserSessionPayload = {
   userId: "",
   email: "",
 };
 
-async function createSession(payload: SessionPayload) {
+async function createUserSession(payload: UserSessionPayload) {
   const sessionToken = await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
@@ -28,27 +28,27 @@ async function createSession(payload: SessionPayload) {
   cookieStore.set("session", sessionToken, getCookieOptions());
 }
 
-async function verifySession(): Promise<SessionPayload> {
+async function verifyUserSession(): Promise<UserSessionPayload> {
   const cookieStore = await cookies();
   const sessionCookie = cookieStore.get("session")?.value;
 
-  if (!sessionCookie) return emptySession;
+  if (!sessionCookie) return emptyUserSession;
 
   try {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
       algorithms: ["HS256"],
     });
-    const result = sessionPayloadSchema.safeParse(payload);
-    return result.success ? result.data : emptySession;
+    const result = userSessionPayloadSchema.safeParse(payload);
+    return result.success ? result.data : emptyUserSession;
   } catch {
-    return emptySession;
+    return emptyUserSession;
   }
 }
 
-async function deleteSession() {
+async function deleteUserSession() {
   const cookieStore = await cookies();
   cookieStore.delete("session");
 }
 
-export type { SessionPayload };
-export { createSession, verifySession, deleteSession };
+export type { UserSessionPayload };
+export { createUserSession, verifyUserSession, deleteUserSession };
