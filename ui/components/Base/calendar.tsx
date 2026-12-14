@@ -77,10 +77,13 @@ type RangeCalendarPropsType<T extends DateValue> = RangeCalendarProps<T> & {
 function RangeCalendar<T extends DateValue>(
   initProps: RangeCalendarPropsType<T>
 ) {
-  const date: {} = useDate()
+  const date = useDate()
   const props: RangeCalendarPropsType<T> = {
-    ...date,
-    ...initProps
+    ...initProps,
+    value: (date.value && date.value.start && date.value.end
+      ? date.value
+      : null) as RangeCalendarPropsType<T>["value"],
+    onChange: date.onChange as RangeCalendarPropsType<T>["onChange"],
   }
   return (
     <AriaRangeCalendar
