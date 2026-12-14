@@ -2,7 +2,11 @@ import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { encodedKey, getCookieOptions } from "./shared";
+import {
+  encodedKey,
+  getCookieOptions,
+  SESSION_MAX_AGE_SECONDS,
+} from "./shared";
 
 const userSessionPayloadSchema = z.object({
   userId: z.string(),
@@ -21,7 +25,7 @@ async function createUserSession(payload: UserSessionPayload) {
   const sessionToken = await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("24h")
+    .setExpirationTime(`${SESSION_MAX_AGE_SECONDS}s`)
     .sign(encodedKey);
 
   const cookieStore = await cookies();
