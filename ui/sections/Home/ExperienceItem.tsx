@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CardDetails, CardImage, CarouselCard, DetailsRow, Metadata, Rating, WrapperImage } from "@/ui/components/Card";
 import { H3 } from "@/ui/components/Titltes";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 
 export type Experience = {
     title: string;

@@ -21,9 +21,10 @@ type ExperienceProps = {
 };
 
 async function Experience({ id, createdAt, slug }: ExperienceProps) {
+  const locale = await getCurrentLocale()
   const { translation: { title }, price: { amountCents, currency },
     city, review: { count, averageRating }, image: { url, alt } } =
-    await getExperienceCardDataById(id, await getCurrentLocale())
+    await getExperienceCardDataById(id, locale)
   return (
     <Link href={`/experience/${slug}`}>
       <article className="border w-full border-gray-400">
@@ -37,12 +38,12 @@ async function Experience({ id, createdAt, slug }: ExperienceProps) {
           <DetailsRow>
             {amountCents !== undefined && currency && (
               <ParagraphGray>
-                {formatCurrency(amountCents, currency, await getCurrentLocale())}
+                {formatCurrency(amountCents, currency, locale)}
               </ParagraphGray>
             )}
             <ParagraphGray>
               {city ? `${city.name} · ` : ""}
-              {formatRelativeTime(createdAt, await getCurrentLocale())}
+              {formatRelativeTime(createdAt, locale)}
             </ParagraphGray>
           </DetailsRow>
         </CardDetails>
