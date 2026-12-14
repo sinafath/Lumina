@@ -9,7 +9,8 @@ type ExperienceDescriptionProps = {
     };
 };
 
-function ExperienceDescription({ preview, remainingDescription, labels }: ExperienceDescriptionProps) {
+function ExperienceDescription({ preview, remainingDescription,
+     labels: { more, less } }: ExperienceDescriptionProps) {
     return (
         <ParagraphBig className="text-gray-300 lg:text-lg">
             <label className="cursor-pointer xl:cursor-default">
@@ -19,10 +20,10 @@ function ExperienceDescription({ preview, remainingDescription, labels }: Experi
                 />
                 {preview}
                 <span className="peer-checked:hidden xl:hidden">...</span>
-                <span className="peer-checked:hidden text-primary-300 xl:hidden"> {labels.more}</span>
+                <span className="peer-checked:hidden text-primary-300 xl:hidden"> {more}</span>
                 <span className="hidden peer-checked:inline xl:inline">
                     {" "}{remainingDescription}{" "}
-                    <span className="text-primary-300 xl:hidden">{labels.less}</span>
+                    <span className="text-primary-300 xl:hidden">{less}</span>
                 </span>
             </label>
         </ParagraphBig>

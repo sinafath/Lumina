@@ -179,6 +179,10 @@ export async function getExperiencePageDataBySlug(
 
   return {
     ...experience,
+    images: experience.images.map((image) => ({
+      ...image,
+      alt: image.alt ?? "",
+    })),
     location: {
       translations: [
         experience.location?.translations[0] ?? {

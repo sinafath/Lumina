@@ -24,7 +24,7 @@ import Image from "@/ui/components/Image/Image";
 type DetailSectionProps = {
     title: string;
     locationDuration: string;
-    images: { id: number; url: string; alt: string | null }[];
+    images: { id: number; url: string; alt: string }[];
     preview: string;
     remainingDescription: string;
 };
@@ -53,7 +53,7 @@ async function DetailSection({
                         <CarouselViewport>
                             <Carousel opts={{ loop: true, align: "start" }}>
                                 <CarouselContent>
-                                    {images.map(({url,id}, key) => (
+                                    {images.map(({ url, id, alt }, key) => (
                                         <CarouselItem as="article" key={id || key}>
                                             <ImageFrame>
                                                 <Image
