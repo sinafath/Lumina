@@ -1,5 +1,4 @@
 import { cn } from "@/ui/lib/utils";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import { hasChildren } from "@/ui/lib/type";
 import Image from "../Image/Image";
 
@@ -7,18 +6,19 @@ type CardImageProps = {
   src?: string;
   alt: string;
   className?: string;
+  sizes?: string;
 };
 type WrapperImage = hasChildren & {
     className?: string;
 
 }
-async function CardImage({ src, alt, className }: CardImageProps) {
-  const { dictionary } = await getCurrentDictionary();
+function CardImage({ src, alt, className, sizes }: CardImageProps) {
   return (
       <Image
         src={src}
         width={2000}
         height={2000}
+        sizes={sizes}
         className={cn("h-60.75 w-full object-cover", className)}
         alt={alt}
       />

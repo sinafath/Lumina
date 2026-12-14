@@ -24,7 +24,11 @@ async function ExperienceItem({ title, slug, details, rating, image }: Experienc
                     </DetailsRow>
                 </CardDetails>
                     <WrapperImage>
-                        <CardImage src={image} alt={title} />
+                        <CardImage
+                            src={image}
+                            alt={title}
+                            sizes="(min-width: 1024px) 25vw, 100vw"
+                        />
                     </WrapperImage>
             </Link>
         </CarouselCard>

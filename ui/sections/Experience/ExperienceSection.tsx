@@ -42,7 +42,12 @@ async function ExperienceMoreSection({ slug }: { slug: string }) {
                                 <CarouselCard className="lg:border-s-0" key={exp.id}>
                                     <Link href={`/experience/${exp.slug}`}>
                                         <WrapperImage className="border-t-0">
-                                            <CardImage className="lg:h-90" src={exp.image} alt={exp.title} />
+                                            <CardImage
+                                                className="lg:h-90"
+                                                src={exp.image}
+                                                alt={exp.title}
+                                                sizes="(min-width: 1280px) 33vw, (min-width: 1024px) 50vw, 100vw"
+                                            />
                                         </WrapperImage>
                                         <CardDetails className="pt-0 lg:pt-0">
                                             <H3>{exp.title}</H3>

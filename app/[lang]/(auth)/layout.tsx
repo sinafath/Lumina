@@ -9,6 +9,7 @@ export default function Layout({ children }: LayoutProps<"/[lang]">) {
                 <ImageViewport>
                     <Image
                         fill
+                        sizes="100vw"
                         objectFit="cover"
                         src="/bart-ros-4rrexf-JVWY-unsplash.jpg"
                         className="h-full w-full shrink-0"

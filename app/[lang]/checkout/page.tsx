@@ -63,9 +63,10 @@ async function CheckoutPageContent({
                                     <Image
                                         src={url}
                                         fill
-                                        sizes="100vw"
+                                        sizes="(min-width: 1280px) 66vw, 100vw"
                                         objectFit="cover"
-                                        alt={alt ?? ""}          />
+                                        alt={alt ?? ""}
+                                    />
                                 </ImageFrame>
                             </CheckoutImageViewport>
                         </CarouselFrame>

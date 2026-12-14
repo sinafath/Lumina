@@ -56,6 +56,7 @@ async function DestinationsPage({
                             <CardImage
                                 src={url ?? ""}
                                 alt={alt ?? ""}
+                                sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                             />
                         </WrapperImage>
                     </article>

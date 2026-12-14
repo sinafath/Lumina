@@ -27,7 +27,10 @@ async function FeaturedCategoryItem({ title, slug, image }: FeaturedCategoryItem
                 <WrapperImage className="border-t-0 p-0 lg:p-0" >
                         <CardImage
                             className="lg:h-115.75 h-70.75"
-                            src={image} alt={title} />
+                            src={image}
+                            alt={title}
+                            sizes="(min-width: 1024px) 50vw, 100vw"
+                        />
                 </WrapperImage>
             </Link>
         </CarouselCard>
