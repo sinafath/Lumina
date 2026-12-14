@@ -1,4 +1,5 @@
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import {
   Card,
   Date,
@@ -13,12 +14,18 @@ type CommentProps = {
   date: string;
 };
 
-function Comment({ firstName, lastName, quote, date }: CommentProps) {
+async function Comment({ firstName, lastName, quote, date }: CommentProps) {
+  const {
+    dictionary: {
+      experience: { guest },
+    },
+  } = await getCurrentDictionary();
+
   return (
     <Card className="lg:mx-0 lg:border-b-0 lg:border-s-0">
       <Identity>
         <ParagraphSmall>
-          {[firstName, lastName].filter(Boolean).join(" ") || "Guest"}
+          {[firstName, lastName].filter(Boolean).join(" ") || guest}
         </ParagraphSmall>
       </Identity>
 

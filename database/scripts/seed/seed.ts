@@ -143,7 +143,7 @@ async function main() {
     create: {
       email: "sarah.dev@example.com",
       role: Role.USER,
-      profile: { create: { firstName: "Sarah" } },
+      profile: { create: { firstName: "Sarah", lastName: "Johnson" } },
     },
   });
 
@@ -153,7 +153,7 @@ async function main() {
     create: {
       email: "alex.trip@example.com",
       role: Role.USER,
-      profile: { create: { firstName: "Alex" } },
+      profile: { create: { firstName: "Alex", lastName: "Carter" } },
     },
   });
 
@@ -163,7 +163,7 @@ async function main() {
     create: {
       email: "morgan.travels@example.com",
       role: Role.USER,
-      profile: { create: { firstName: "Morgan" } },
+      profile: { create: { firstName: "Morgan", lastName: "Lee" } },
     },
   });
 
@@ -173,7 +173,7 @@ async function main() {
     create: {
       email: "jamie.explores@example.com",
       role: Role.USER,
-      profile: { create: { firstName: "Jamie" } },
+      profile: { create: { firstName: "Jamie", lastName: "Rivera" } },
     },
   });
 
@@ -265,7 +265,7 @@ async function main() {
       reviewTemplates[reviewIndex] = randomReview;
       reviewTemplates[randomIndex] = currentReview;
     }
-    const reviewCount = Math.floor(Math.random() * (reviewTemplates.length + 1));
+    const reviewCount = Math.floor(Math.random() * reviewTemplates.length) + 1;
     const reviewsToCreate = reviewTemplates.slice(0, reviewCount).map((review) => ({
       ...review,
       rating: Math.floor(Math.random() * 5) + 1,

@@ -43,6 +43,7 @@ async function DetailsContent({
   );
   if (!slug) notFound();
   const searchUrl = buildFormUrl("/checkout/payment", await searchParams).url;
+
   const {
     locale,
     dictionary: {
