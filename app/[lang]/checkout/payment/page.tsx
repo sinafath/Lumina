@@ -11,7 +11,10 @@ import {
   Section,
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
-import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
+import searchParamsToValues from "@/ui/components/Form/parse";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
@@ -29,6 +32,14 @@ async function PaymentPage({
   searchParams,
 }: PageProps<"/[lang]/checkout/payment">) {
   const {
+    experience: slug,
+  } = searchParamsToValues(await searchParams, searchSchema);
+  if (!slug) notFound();
+  const locale = await getCurrentLocale();
+  const experience = await getExperienceCardDataBySlug(slug, locale);
+  if (!experience) notFound();
+  const { image: { url, alt } } = experience;
+  const {
     dictionary: {
       common: { submit },
       checkout: { paymentMethod },
@@ -45,11 +56,11 @@ async function PaymentPage({
               <CheckoutImageViewport>
                 <ImageFrame>
                   <Image
-                    src="/Image2.png"
+                    src={url}
                     fill
                     sizes="(min-width: 1280px) 66vw, 100vw"
                     objectFit="cover"
-                    alt=""
+                    alt={alt ?? ""}
                   />
                 </ImageFrame>
               </CheckoutImageViewport>
