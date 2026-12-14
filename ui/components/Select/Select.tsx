@@ -1,16 +1,12 @@
-"use client";
-
 import {
-  Select as SelectBase,
   SelectContent,
   SelectGroup,
   SelectItem,
-  SelectTrigger,
   SelectValue,
 } from "@/ui/components/Base/select";
-import { cn } from "cn";
+import SelectBaseControlled from "./SelectBaseControlled";
+import SelectTriggerStyled from "./SelectTriggerStyled";
 import type { themeType } from "../Input/theme";
-import { useControllerForm } from "../Form/FormAppContext";
 
 export type SelectDemoProps = {
   color?: themeType;
@@ -41,36 +37,17 @@ const colorSelectedItem = {
   white: ""
 }
 function Select({ color = "white", placeholder, name, items = [] }: SelectDemoProps) {
-  const {
-    field,
-    fieldState: { error },
-  } = useControllerForm(name);
-
   return (
-    <SelectBase
-      name={field.name}
+    <SelectBaseControlled
+      name={name}
       placeholder={placeholder}
-      selectedKey={
-        field.value == null || field.value === "" || field.value === "none"
-          ? null
-          : String(field.value)
-      }
-      onSelectionChange={(key) => field.onChange(String(key))}
-      onBlur={field.onBlur}
-      aria-invalid={!!error}
       className="w-full lg:h-8.75"
     >
-      <SelectTrigger
+      <SelectTriggerStyled
         color={color}
-        aria-invalid={!!error}
-        className={cn(
-          colorStyles[color],
-          "mx-auto w-full border-b bg-transparent pb-2 text-start lg:h-full",
-          error && "border-red-500",
-        )}
       >
         <SelectValue className={colorSelectedValue[color]} />
-      </SelectTrigger>
+      </SelectTriggerStyled>
       <SelectContent className={colorSelectContent[color]}>
         <SelectGroup>
           {items.map((item) => (
@@ -81,7 +58,7 @@ function Select({ color = "white", placeholder, name, items = [] }: SelectDemoPr
           ))}
         </SelectGroup>
       </SelectContent>
-    </SelectBase>
+    </SelectBaseControlled>
   );
 }
 
