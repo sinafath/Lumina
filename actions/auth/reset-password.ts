@@ -5,7 +5,7 @@ import { sendPasswordResetEmail } from "@/database/lib/email";
 import {
   createPasswordResetToken,
   verifyPasswordResetToken,
-} from "@/database/lib/sessions/session";
+} from "@/database/lib/sessions/password-reset-token";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";

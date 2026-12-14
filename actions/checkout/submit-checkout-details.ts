@@ -1,6 +1,6 @@
 "use server";
 
-import { createCheckoutSession } from "@/database/lib/sessions/session";
+import { createCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { checkoutDetailsSchema } from "@/ui/features/Forms/schema/checkoutDetailsSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";

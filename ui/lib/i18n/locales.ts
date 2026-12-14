@@ -1,6 +1,6 @@
-import { Locale } from "./types";
+const locales = ["en", "fa"] as const;
 
-const locales = ["en", "fa"] as Locale[];
+type Locale = (typeof locales)[number];
 
 const defaultLocale: Locale = "en";
 
@@ -17,5 +17,5 @@ function stripLocale(pathname: string): string {
   return tail ? `/${tail}` : "/";
 }
 
-export type { Locale }
-export { locales, defaultLocale, stripLocale, isLocale}
+export type { Locale };
+export { locales, defaultLocale, stripLocale, isLocale };

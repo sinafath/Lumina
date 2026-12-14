@@ -2,9 +2,7 @@
 import { match } from '@formatjs/intl-localematcher'
 import Negotiator from 'negotiator'
 import { NextRequest, NextResponse } from 'next/server'
-
-const locales = ['en', 'fa'] as const
-const defaultLocale = 'en'
+import { locales, defaultLocale } from '@/ui/lib/i18n/locales'
 
 function getLocale(request: NextRequest): string {
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value

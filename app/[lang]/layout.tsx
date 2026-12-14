@@ -8,6 +8,7 @@ import { Footer, Header, HostForm, Links } from "@/ui/components/Layout";
 import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
 import  CalendarProvider  from "@/ui/components/Date/CalendarProvider";
+import { locales } from "@/ui/lib/i18n/locales";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export function generateStaticParams() {
-  return  [{ lang: "en" }, { lang: "fa" }];
+  return locales.map((lang) => ({ lang }));
 }
 
 export default async function RootLayout({
