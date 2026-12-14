@@ -11,10 +11,6 @@ function HostForm({children}: {children: React.ReactNode}) {
   const {
     dictionary: {
       host: {
-        name,
-        type,
-        email,
-        description,
         success,
         error: { requiredField, invalidEmail },
       },
