@@ -18,7 +18,7 @@ import GoogleButton from "@/ui/components/Buttons/GoogleButton";
 import SignUpForm from "@/ui/features/Forms/FormComponents/SignUpForm";
 
 async function SignupPage() {
-    const { locale, dictionary:
+    const {  dictionary:
         { auth:
             { login:
                 { email, password,
@@ -54,7 +54,7 @@ async function SignupPage() {
             </SocialRow>
             <FooterText>
                 Already have an account?
-                <Link href={`/${locale}/login`}>
+                <Link href={`/login`}>
                     <FooterLink>Sign in</FooterLink>
                 </Link>
             </FooterText>

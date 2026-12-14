@@ -1,7 +1,7 @@
 import "server-only";
 import prisma from "../../prisma/prisma";
 import { cacheTag, revalidateTag } from "next/cache";
-import type { Language, Prisma } from "@/database/generated/prisma/client";
+import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
 import { getExperienceCardData } from "./experience-by-slug";
 import {
   cacheById,
@@ -49,7 +49,7 @@ export async function getExperienceById(id: number, language: Language) {
 export async function getExperienceCardDataById(
   experienceId: number,
   language: Language,
-  currency: string = "USD",
+  currency: Currency = Currency.USD,
 ) {
   "use cache";
   cacheExperiencesById(experienceId)

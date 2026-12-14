@@ -219,7 +219,7 @@ model Booking {
   children     Int           @default(0)
   status       BookingStatus @default(PENDING)
   totalCents   Int
-  currency     String        @default("USD")
+  currency     Currency      @default(USD)
   payment      Payment?
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt
@@ -300,7 +300,7 @@ model TagTranslation {
 model Price {
   id           Int         @id @default(autoincrement())
   amountCents  Int
-  currency     String      @default("USD")
+  currency     Currency    @default(USD)
   period       PricePeriod @default(ONE_TIME)
   experience   Experience  @relation(fields: [experienceId], references: [id], onDelete: Cascade)
   experienceId Int
@@ -322,7 +322,7 @@ model Payment {
   provider    String // e.g., stripe
   providerId  String? // provider charge id
   amountCents Int
-  currency    String        @default("USD")
+  currency    Currency      @default(USD)
   status      PaymentStatus @default(PENDING)
   createdAt   DateTime      @default(now())
   // Link back to booking (one-to-one)
@@ -366,4 +366,9 @@ enum HostApplicationStatus {
   PENDING
   APPROVED
   REJECTED
+}
+
+enum Currency {
+  USD
+  TOMAN
 }

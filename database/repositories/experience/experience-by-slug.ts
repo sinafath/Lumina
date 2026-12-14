@@ -1,13 +1,13 @@
 import "server-only";
 import prisma from "../../prisma/prisma";
 import { cacheTag } from "next/cache";
-import type { Language, Prisma } from "@/database/generated/prisma/client";
+import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
 import { REPOSITORY_CACHE_TAGS } from "../../lib/cache-tags";
 
 export async function getExperienceCardData(
   where: Prisma.ExperienceWhereUniqueInput,
   language: Language,
-  currency: string = "USD",
+  currency: Currency = Currency.USD,
 ) {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
@@ -81,7 +81,7 @@ export async function getExperienceCardData(
 export async function getExperienceCardDataBySlug(
   slug: string,
   language: Language,
-  currency: string = "USD",
+  currency: Currency = Currency.USD,
 ) {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
