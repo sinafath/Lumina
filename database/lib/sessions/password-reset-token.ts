@@ -27,8 +27,8 @@ async function verifyPasswordResetToken(
     const { payload } = await jwtVerify(token, encodedKey, {
       algorithms: ["HS256"],
     });
-    const result = resetTokenPayloadSchema.safeParse(payload);
-    return result.success ? result.data : null;
+    const { success, data } = resetTokenPayloadSchema.safeParse(payload);
+    return success ? data : null;
   } catch {
     return null;
   }

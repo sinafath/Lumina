@@ -42,8 +42,8 @@ async function verifyUserSession(): Promise<UserSessionPayload> {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
       algorithms: ["HS256"],
     });
-    const result = userSessionPayloadSchema.safeParse(payload);
-    return result.success ? result.data : emptyUserSession;
+    const { data, success } = userSessionPayloadSchema.safeParse(payload);
+    return success ? data : emptyUserSession;
   } catch {
     return emptyUserSession;
   }

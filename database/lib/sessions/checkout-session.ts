@@ -45,8 +45,8 @@ async function verifyCheckoutSession(): Promise<CheckoutSessionPayload> {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
       algorithms: ["HS256"],
     });
-    const result = checkoutSessionPayloadSchema.safeParse(payload);
-    return result.success ? result.data : emptyCheckoutSession;
+    const { success, data } = checkoutSessionPayloadSchema.safeParse(payload);
+    return success ? data : emptyCheckoutSession;
   } catch {
     return emptyCheckoutSession;
   }
