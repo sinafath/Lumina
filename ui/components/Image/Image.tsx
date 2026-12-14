@@ -44,15 +44,23 @@ async function Image({
         role="img"
         aria-label={alt}
         className={cn(
-          "flex items-center justify-center overflow-hidden bg-gray-100 text-gray-400",
+          "flex items-center justify-center overflow-hidden rounded-[inherit] bg-gray-100 text-gray-400",
           fill ? "absolute inset-0" : undefined,
           className,
         )}
-        style={fill ? style : { width, height, maxWidth: "100%", maxHeight: "100%", ...style }}
+        style={
+          fill
+            ? style
+            : {
+                aspectRatio:
+                  width && height ? `${width} / ${height}` : undefined,
+                width: "100%",
+                maxWidth: "100%",
+                ...style,
+              }
+        }
       >
-        <div className="opacity-40">
           <Lumina />
-        </div>
       </div>
     );
   }

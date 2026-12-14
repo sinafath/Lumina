@@ -23,11 +23,9 @@ async function ExperienceItem({ title, slug, details, rating, image }: Experienc
                         {rating && <Rating>{rating}</Rating>}
                     </DetailsRow>
                 </CardDetails>
-                {image && (
                     <WrapperImage>
                         <CardImage src={image} alt={title} />
                     </WrapperImage>
-                )}
             </Link>
         </CarouselCard>
     );
