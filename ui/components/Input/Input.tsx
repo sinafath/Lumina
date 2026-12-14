@@ -5,8 +5,8 @@ import { useControllerForm } from "../Form/FormAppContext";
 import { themeType } from "./theme";
 
 const themeStyles = {
-  white:  ` border-gray-400 text-white placeholder:text-gray-200`,
-  black: `border-gray-800 text-black placeholder:text-gray-900`,
+  white:  ` border-gray-400 text-white placeholder:text-gray-200 disabled:border-0`,
+  black: `border-gray-800 text-black placeholder:text-gray-900  disabled:border-0`,
 };
 
 type Input = InputHTMLAttributes<HTMLInputElement> & {
@@ -28,7 +28,7 @@ function Input({ theme = "white", className = "", name = "input", ...props }: In
                 className={cn(
                     themeStyles[theme],
                     `outline-none focus:outline-none 
-                focus:ring-0 border-b pb-2 w-full lg:h-8.75 text-start`,
+                focus:ring-0 border-b pb-2 w-full lg:h-8.75 text-start disabled:cursor-not-allowed`,
                     error && "border-red-500",
                     className
                 )}

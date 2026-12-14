@@ -118,13 +118,11 @@ async function DetailsContent({
               placeholder={phoneNumberLabel}
               aria-label={phoneNumberLabel}
               disabled={phoneNumber !== ""}
-              required
             />
             <Textarea
               name="specialRequests"
               placeholder={specialRequestsLabel}
               aria-label={specialRequestsLabel}
-              required
             />
             <Button type="submit" hasArrowIcon>
               {submit}
