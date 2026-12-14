@@ -154,7 +154,7 @@ export async function listDestinationsFilter(args: DestinationFilterArgs) {
       image:
         city.locationRecords
           .flatMap((location) => location.experiences)
-          .flatMap((experience) => experience.images)[0] ?? null,
+          .flatMap((experience) => experience.images)[0] ?? { url: "", alt: null },
     })),
     pagination: {
       page,

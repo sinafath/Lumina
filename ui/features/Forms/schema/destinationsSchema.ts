@@ -5,7 +5,7 @@ const optionalFilter = z.preprocess(
     if (Array.isArray(value)) return value[0];
     return value === "none" ? undefined : value;
   },
-  z.string().trim().min(1).optional(),
+  z.string().trim().min(1,{error:""}).optional(),
 );
 
 const destinationsSchema = z.object({
