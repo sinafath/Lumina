@@ -2,8 +2,7 @@ import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { z } from "zod";
-
-const encodedKey = new TextEncoder().encode(process.env.SESSION_SECRET!);
+import { encodedKey, getCookieOptions } from "./session-shared";
 
 const sessionPayloadSchema = z.object({
   userId: z.string(),
@@ -17,22 +16,6 @@ const emptySession: SessionPayload = {
   userId: "",
   email: "",
 };
-
-function getCookieOptions(): {
-  httpOnly: true;
-  secure: boolean;
-  sameSite: "lax";
-  path: "/";
-  expires: Date;
-} {
-  return {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
-  };
-}
 
 async function createSession(payload: SessionPayload) {
   const sessionToken = await new SignJWT(payload)

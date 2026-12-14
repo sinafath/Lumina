@@ -1,8 +1,7 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { z } from "zod";
-
-const encodedKey = new TextEncoder().encode(process.env.SESSION_SECRET!);
+import { encodedKey } from "./session-shared";
 
 const resetTokenPayloadSchema = z.object({
   userId: z.string(),

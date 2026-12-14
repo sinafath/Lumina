@@ -2,8 +2,7 @@ import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { z } from "zod";
-
-const encodedKey = new TextEncoder().encode(process.env.SESSION_SECRET!);
+import { encodedKey, getCookieOptions } from "./session-shared";
 
 const checkoutSessionPayloadSchema = z.object({
   firstName: z.string(),
@@ -20,22 +19,6 @@ const emptyCheckoutSession: CheckoutSessionPayload = {
   phoneNumber: "",
   specialRequests: "",
 };
-
-function getCookieOptions(): {
-  httpOnly: true;
-  secure: boolean;
-  sameSite: "lax";
-  path: "/";
-  expires: Date;
-} {
-  return {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
-  };
-}
 
 async function createCheckoutSession(payload: CheckoutSessionPayload) {
   const sessionToken = await new SignJWT(payload)
