@@ -6,6 +6,7 @@ import { RangeCalendar } from "@/ui/components/Base/calendar";
 import { useCalendar } from "./CalendarProvider";
 import { toGregorian, toPersian } from "@/ui/lib/localization/toCalendar";
 import { useMedia } from "@/ui/lib/hooks/useMedia";
+import { useIntersectionObserver } from "@/ui/lib/hooks/useIntersectionObserver";
 
 const MAX_MONTHS = 12;
 const INITIAL_MOBILE_MONTHS = 4;
@@ -18,33 +19,24 @@ function FutureRangeCalendar() {
   );
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [sentinelRef, isIntersecting] = useIntersectionObserver<HTMLDivElement>({
+    rootRef: scrollRef,
+    rootMargin: "120px",
+    threshold: 0,
+  });
 
-  // Reset visible count when breakpoint changes.
   useEffect(() => {
     setVisibleMonths(isMd ? 2 : INITIAL_MOBILE_MONTHS);
   }, [isMd]);
 
-  // Load more months as the user scrolls on small screens.
   useEffect(() => {
     if (isMd) return;
-    const root = scrollRef.current;
-    const sentinel = sentinelRef.current;
-    if (!root || !sentinel) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisibleMonths((prev) =>
-            prev < MAX_MONTHS ? Math.min(prev + 4, MAX_MONTHS) : prev,
-          );
-        }
-      },
-      { root, rootMargin: "120px", threshold: 0 },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [isMd, visibleMonths]);
+    if (isIntersecting) {
+      setVisibleMonths((prev) =>
+        prev < MAX_MONTHS ? Math.min(prev + 4, MAX_MONTHS) : prev,
+      );
+    }
+  }, [isIntersecting, isMd]);
 
   const minDate = today(getLocalTimeZone());
 
