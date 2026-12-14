@@ -8,7 +8,7 @@ import {
     RememberRow,
     SocialRow,
 } from "@/ui/styles/auth/login";
-import { Input } from "@/ui/components/Input";
+import Input from "@/ui/components/Input";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import {Button, TransparentButton } from "@/ui/components/Buttons";
