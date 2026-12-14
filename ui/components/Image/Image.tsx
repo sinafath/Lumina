@@ -31,12 +31,16 @@ async function getThumbnailDataUrl(
   return `data:image/avif;base64,${thumbnail.toString("base64")}`;
 }
 
+type ImageProps = Omit<ComponentProps<typeof NextImage>, "src"> & {
+  src?: ComponentProps<typeof NextImage>["src"];
+};
+
 async function Image({
   blurDataURL,
   placeholder,
   src,
   ...props
-}: ComponentProps<typeof NextImage>) {
+}: ImageProps) {
   if (!src) {
     const { width, height, fill, className, style, alt } = props;
     return (
