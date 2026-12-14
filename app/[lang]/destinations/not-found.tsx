@@ -9,7 +9,6 @@ import {
 
 export default async function DestinationsNotFound() {
     const {
-        locale,
         dictionary: {
             common: { noCitiesFound, search },
         },
@@ -24,7 +23,7 @@ export default async function DestinationsNotFound() {
                 <ErrorTitle className="mb-8">
                     {noCitiesFound}
                 </ErrorTitle>
-                <Link href={`/${locale}/destinations`}>{search}</Link>
+                <Link href={`/destinations`}>{search}</Link>
             </ErrorPanel>
         </ErrorPage>
     );

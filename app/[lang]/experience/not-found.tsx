@@ -3,7 +3,6 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 export default async function ExperienceNotFound() {
     const {
-        locale,
         dictionary: {
             home: { explore },
             experience: { notFoundTitle, notFoundDescription },
@@ -23,7 +22,7 @@ export default async function ExperienceNotFound() {
                     {notFoundDescription}
                 </p>
                 <Link
-                    href={`/${locale}/search`}
+                    href={`/search`}
                 >
                     {explore}
                 </Link>
