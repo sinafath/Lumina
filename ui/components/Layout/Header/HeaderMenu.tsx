@@ -12,15 +12,15 @@ async function HeaderMenu() {
   const {
     dictionary: { header, auth: { login: { signIn }, signUp: { createAccount } } },
   } = await getCurrentDictionary()
-  const session = await verifySession()
+  const { email } = await verifySession()
   return (
     <PopoverTrigger>
       <Button
         noStyle
-        aria-label={!!session ? header.profile : header.openMenu}
+        aria-label={email ? header.profile : header.openMenu}
         className="flex h-8 w-8 flex-col items-center justify-center cursor-pointer gap-1.5 text-gray-200"
       >
-        {!!session ? (
+        {email ? (
           <PiIcons.PiUserCircleThin aria-hidden className="h-9 w-9" />
         ) : (
           [1, 2, 3].map((id) => (
@@ -32,7 +32,7 @@ async function HeaderMenu() {
         placement="bottom end"
         className="mt-5 w-[calc(100%-3.64rem)]  md:w-40  md:mt-7 border border-gray-400 bg-gray-900 p-3"
       >
-        {!session && (
+        {!email && (
           <>
             <MenuLink
               href={`/login`}
@@ -58,7 +58,7 @@ async function HeaderMenu() {
           </Link>
         ))}
         {
-          !!session &&
+          email &&
           <SignOutButton />
         }
       </Popover>

@@ -18,6 +18,19 @@ export async function getUserWithProfileById(id: number) {
   });
 }
 
+export async function getProfileNameByUserId(id: number): Promise<string> {
+  const user = await prisma.user.findUnique({
+    where: { id },
+    include: { profile: true },
+  });
+  if (!user) return "";
+  const { profile } = user;
+  if (!profile) return "";
+  const { name } = profile;
+  if (!name) return "";
+  return name;
+}
+
 export async function getUserByEmail(email: string) {
   return prisma.user.findUnique({ where: { email } });
 }

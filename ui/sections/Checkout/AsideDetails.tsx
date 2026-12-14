@@ -43,7 +43,7 @@ async function AsideDetails({
 
   if (!experience) notFound();
 
-  const session = await verifySession();
+  const { email } = await verifySession();
 
   const subtotal = formatCurrency(
     experience.price.amountCents * (guests.adults + guests.children),
@@ -68,7 +68,7 @@ async function AsideDetails({
             </CheckoutTotalValueContainer>
           </DetailsRow>
         </CheckoutTotalWrapper>
-        {session && (
+        {email && (
           <CheckoutBookingButton href="/checkout/booking" fullWidth>
             {book}
           </CheckoutBookingButton>

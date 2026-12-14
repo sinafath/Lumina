@@ -55,11 +55,23 @@ async function createCheckoutSession(payload: CheckoutSessionPayload) {
   cookieStore.set("checkout_session", sessionToken, cookieOptions);
 }
 
-async function verifySession() {
+const emptySession: SessionPayload = {
+  userId: "",
+  email: "",
+};
+
+const emptyCheckoutSession: CheckoutSessionPayload = {
+  firstName: "",
+  lastName: "",
+  phoneNumber: "",
+  specialRequests: "",
+};
+
+async function verifySession(): Promise<SessionPayload> {
   const cookieStore = await cookies();
   const sessionCookie = cookieStore.get("session")?.value;
 
-  if (!sessionCookie) return null;
+  if (!sessionCookie) return emptySession;
 
   try {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
@@ -67,15 +79,15 @@ async function verifySession() {
     });
     return payload as unknown as SessionPayload;
   } catch {
-    return null;
+    return emptySession;
   }
 }
 
-async function verifyCheckoutSession(): Promise<CheckoutSessionPayload | null> {
+async function verifyCheckoutSession(): Promise<CheckoutSessionPayload> {
   const cookieStore = await cookies();
   const sessionCookie = cookieStore.get("checkout_session")?.value;
 
-  if (!sessionCookie) return null;
+  if (!sessionCookie) return emptyCheckoutSession;
 
   try {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
@@ -83,7 +95,7 @@ async function verifyCheckoutSession(): Promise<CheckoutSessionPayload | null> {
     });
     return payload as unknown as CheckoutSessionPayload;
   } catch {
-    return null;
+    return emptyCheckoutSession;
   }
 }
 

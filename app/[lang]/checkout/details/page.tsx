@@ -12,7 +12,7 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug, getUserWithProfileById } from "@/database/repositories";
+import { getExperienceCardDataBySlug, getProfileNameByUserId } from "@/database/repositories";
 import { verifySession, verifyCheckoutSession } from "@/database/lib/session";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
@@ -61,17 +61,16 @@ async function DetailsContent({
   const experience = await getExperienceCardDataBySlug(slug, locale);
   if (!experience) notFound();
   const { image:{ url, alt } } = experience;
-  const session = await verifySession();
-  const {userId} = session;
+  const { userId } = await verifySession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
-  const user = session ? await getUserWithProfileById(Number(userId)) : null;
-  const [firstName, ...lastNameParts] = user?.profile?.name?.split(" ");
-  const initialValues = session
+  const fullName = userId ? await getProfileNameByUserId(Number(userId)) : "";
+  const [firstName, ...lastNameParts] = fullName.split(" ");
+  const initialValues = userId
     ? {
         firstName,
         lastName: lastNameParts.join(" "),
         phoneNumber,
-        specialRequests: specialRequests ,
+        specialRequests,
       }
     : undefined;
   return (
@@ -103,14 +102,14 @@ async function DetailsContent({
               name="firstName"
               placeholder={firstNameLabel}
               aria-label={firstNameLabel}
-              disabled={!!session && firstName !== ""}
+              disabled={firstName !== ""}
               required
             />
             <Input
               name="lastName"
               placeholder={lastNameLabel}
               aria-label={lastNameLabel}
-              disabled={!!session && lastName !== ""}
+              disabled={lastNameParts.join(" ") !== ""}
               required
             />
             <Input
@@ -118,7 +117,7 @@ async function DetailsContent({
               type="tel"
               placeholder={phoneNumberLabel}
               aria-label={phoneNumberLabel}
-              disabled={!!session && phoneNumber !== ""}
+              disabled={phoneNumber !== ""}
               required
             />
             <Textarea
