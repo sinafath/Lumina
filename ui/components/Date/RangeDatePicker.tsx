@@ -29,7 +29,7 @@ function RangeDatePicker({
             <DateRangeDisplay>{placeholder}</DateRangeDisplay>
           </Button>
           <Popover
-            className="w-[calc(100%-3.64rem)] md:w-auto border border-gray-400 p-3 lg:p-4 overflow-x-auto overflow-y-auto max-h-[80vh] scroll-smooth md:max-h-none md:overflow-visible"
+            className="w-[calc(100%-3.64rem)] md:w-auto border border-gray-400 p-3 lg:p-4 md:overflow-visible"
             placement="bottom start"
           >
             <FutureRangeCalendar />
