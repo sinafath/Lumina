@@ -192,8 +192,8 @@ export async function getExperiencePageDataBySlug(
         title: review.title,
         body: review.body,
         createdAt: review.createdAt,
-        firstName,
-        lastName,
+        firstName: firstName ?? "",
+        lastName: lastName ?? "",
       };
     }),
     location: {

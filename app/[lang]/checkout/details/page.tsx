@@ -43,7 +43,6 @@ async function DetailsContent({
   );
   if (!slug) notFound();
   const searchUrl = buildFormUrl("/checkout/payment", await searchParams).url;
-
   const {
     locale,
     dictionary: {
@@ -63,9 +62,9 @@ async function DetailsContent({
   const { image: { url, alt } } = experience;
   const { userId } = await verifySession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
-  const { firstName, lastName } = userId
+  const { firstName = "", lastName = "" } = userId
     ? await getProfileByUserId(Number(userId))
-    : { firstName: "", lastName: "" };
+    : {};
   const initialValues = userId
     ? { firstName, lastName, phoneNumber, specialRequests }
     : undefined;

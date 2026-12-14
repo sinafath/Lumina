@@ -7,16 +7,19 @@ import {
 } from "@/ui/features/Comments/index";
 
 type CommentProps = {
-  name: string;
+  firstName: string;
+  lastName: string;
   quote: string;
   date: string;
 };
 
-function Comment({ name, quote, date }: CommentProps) {
+function Comment({ firstName, lastName, quote, date }: CommentProps) {
   return (
     <Card className="lg:mx-0 lg:border-b-0 lg:border-s-0">
       <Identity>
-        <ParagraphSmall>{name}</ParagraphSmall>
+        <ParagraphSmall>
+          {[firstName, lastName].filter(Boolean).join(" ") || "Guest"}
+        </ParagraphSmall>
       </Identity>
 
       <div className="flex flex-col gap-1">
