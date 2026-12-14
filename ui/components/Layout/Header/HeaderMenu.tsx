@@ -5,6 +5,8 @@ import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
 import { verifySession } from "@/database/lib/session"
 import MenuLink from "./MenuLink"
 import SignOutButton from "./SignOutButton"
+import Link from "next/link"
+import headerLinks from "./headerLinks"
 
 async function HeaderMenu() {
   const {
@@ -19,7 +21,7 @@ async function HeaderMenu() {
         className="flex h-8 w-8 flex-col items-center justify-center cursor-pointer gap-1.5 text-gray-200"
       >
         {!!session ? (
-          <PiIcons.PiUserCircle aria-hidden className="h-8 w-8" />
+          <PiIcons.PiUserCircleThin aria-hidden className="h-9 w-9" />
         ) : (
           [1, 2, 3].map((id) => (
             <span key={id} className="h-0.5 w-6 bg-white" />
@@ -28,11 +30,9 @@ async function HeaderMenu() {
       </Button>
       <Popover
         placement="bottom end"
-        className="mt-5 w-[calc(100%-3.64rem)]  md:w-48  md:mt-7 border border-gray-400 bg-gray-900 p-3"
+        className="mt-5 w-[calc(100%-3.64rem)]  md:w-40  md:mt-7 border border-gray-400 bg-gray-900 p-3"
       >
-        {!!session ? (
-          <SignOutButton />
-        ) : (
+        {!session && (
           <>
             <MenuLink
               href={`/login`}
@@ -48,6 +48,19 @@ async function HeaderMenu() {
             </MenuLink>
           </>
         )}
+        {headerLinks.map(({ key, href }) => (
+          <Link
+            key={key}
+            href={href}
+            className="text-gray-200 cursor-pointer flex md:hidden text-md"
+          >
+            {header[key]}
+          </Link>
+        ))}
+        {
+          !!session &&
+          <SignOutButton />
+        }
       </Popover>
     </PopoverTrigger>
   )

@@ -4,11 +4,7 @@ import { Lumina } from "@/ui/components/Icons";
 import SwitchLink from "@/ui/lib/i18n/SwitchLink";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import HeaderMenu from "./HeaderMenu";
-
-const headerLinks = [
-  { key: "experiences", href: "/search" },
-  { key: "destinations", href: "/destinations" },
-] as const;
+import headerLinks from "./headerLinks";
 
 async function Header() {
   const {
