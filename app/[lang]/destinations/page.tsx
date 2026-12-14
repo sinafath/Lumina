@@ -9,7 +9,7 @@ import {
 import { Pagination } from "@/ui/components/Pagination";
 import searchParamsToValues from "@/ui/components/Form/parse";
 import destinationsSchema from "@/ui/features/Forms/schema/destinationsSchema";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 async function DestinationsPage({
     searchParams,
@@ -19,9 +19,10 @@ async function DestinationsPage({
         query,
         destinationsSchema,
     );
+    const { locale, dictionary: { header: { experiences } } } = await getCurrentDictionary();
     const { destinations, pagination } = await listDestinationsFilter({
         pagination: { page },
-        language: await getCurrentLocale(),
+        language: locale,
         where,
         region,
     })
@@ -29,13 +30,13 @@ async function DestinationsPage({
     return (
         <>
             <div className="grid w-full gap-4 md:grid-cols-2">
-                {destinations.map(({ id, name, regions, 
+                {destinations.map(({ id, name, regions, experienceCount,
                 image: { url, alt } }) => (
                     <article className="w-full border border-gray-400" key={id}>
                         <CardDetails>
                             <DetailsRow>
                                 <H3>{name}</H3>
-                                <Rating>24 experiences</Rating>
+                                <Rating>{experienceCount} {experiences}</Rating>
                             </DetailsRow>
                             <DetailsRow>
                                 <ParagraphGray>

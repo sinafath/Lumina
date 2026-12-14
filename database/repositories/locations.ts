@@ -140,6 +140,29 @@ export async function listDestinationsFilter(args: DestinationFilterArgs) {
     prisma.city.count({ where }),
   ]);
 
+  const cityIds = cities.map((city) => city.id);
+  const experienceRows =
+    cityIds.length === 0
+      ? []
+      : await prisma.experience.findMany({
+          where: {
+            published: true,
+            translations: { some: { language } },
+            location: { cityId: { in: cityIds } },
+          },
+          select: { location: { select: { cityId: true } } },
+        });
+  const experienceCountByCity = new Map<number, number>();
+  for (const experience of experienceRows) {
+    const cityId = experience.location?.cityId;
+    if (cityId != null) {
+      experienceCountByCity.set(
+        cityId,
+        (experienceCountByCity.get(cityId) ?? 0) + 1,
+      );
+    }
+  }
+
   const totalPages = Math.ceil(totalItems / pageSize);
 
   return {
@@ -151,6 +174,7 @@ export async function listDestinationsFilter(args: DestinationFilterArgs) {
           ? [{ slug: region.slug, name: region.translations[0].name }]
           : [],
       ),
+      experienceCount: experienceCountByCity.get(city.id) ?? 0,
       image:
         city.locationRecords
           .flatMap((location) => location.experiences)

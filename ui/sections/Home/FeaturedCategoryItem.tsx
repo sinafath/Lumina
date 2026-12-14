@@ -15,7 +15,7 @@ async function FeaturedCategoryItem({ title, slug, image }: FeaturedCategoryItem
     return (
         <CarouselCard className="ps-0">
             <Link
-                href={`/search?category=${encodeURIComponent(slug)}`}
+                href={`/search?category=${encodeURIComponent(slug).toLowerCase()}`}
                 className="block p-3 lg:ps-4 lg:p-4"
             >
                 <CardDetails className="p-0 pb-2 lg:p-0 lg:pb-3">
