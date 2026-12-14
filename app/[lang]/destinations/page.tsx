@@ -1,4 +1,4 @@
-import { CardDetails, CardImage, DetailsRow, WrapperImage } from "@/ui/components/Card";
+import { CardDetails, CardImage, DetailsRow, Rating, WrapperImage } from "@/ui/components/Card";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titles";
 import "@/ui/components/Layout/Footer/footer.css";
@@ -35,6 +35,7 @@ async function DestinationsPage({
                         <CardDetails>
                             <DetailsRow>
                                 <H3>{name}</H3>
+                                <Rating>24 experiences</Rating>
                             </DetailsRow>
                             <DetailsRow>
                                 <ParagraphGray>
