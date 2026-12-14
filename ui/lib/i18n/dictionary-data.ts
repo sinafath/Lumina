@@ -201,6 +201,8 @@ export const messages = {
       reviewCompleted: "Review completed",
       detailsCompleted: "Details completed",
       paymentCompleted: "Payment completed",
+      notFoundTitle: "Checkout not available",
+      notFoundDescription: "The experience you want to book may have been removed or the link may be incorrect.",
     },
     guest: {
       adult: "adult",
@@ -468,6 +470,8 @@ export const messages = {
       reviewCompleted: "بررسی تکمیل شد",
       detailsCompleted: "جزئیات تکمیل شد",
       paymentCompleted: "پرداخت تکمیل شد",
+      notFoundTitle: "تکمیل رزرو ممکن نیست",
+      notFoundDescription: "تجربه‌ای که می‌خواهید رزرو کنید ممکن است حذف شده باشد یا پیوند آن نادرست باشد.",
     },
     guest: {
       adult: "بزرگسال",
