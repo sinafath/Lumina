@@ -48,7 +48,7 @@ async function Image({
         role="img"
         aria-label={alt}
         className={cn(
-          "flex items-center justify-center overflow-hidden rounded-[inherit] bg-gray-100 text-gray-400",
+          "flex items-center justify-center overflow-hidden rounded-[inherit] bg-gray-300 text-gray-400",
           fill ? "absolute inset-0" : undefined,
           className,
         )}
