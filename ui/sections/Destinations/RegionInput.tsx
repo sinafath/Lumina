@@ -1,19 +1,23 @@
 
 import Select from "@/ui/components/Select/Select";
 import InputWrapper from "./InputWrapper";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
 type RegionInputProps = {
     items: { label: string; value: string }[];
 };
 
-function RegionInput({ items }: RegionInputProps) {
+async function RegionInput({ items }: RegionInputProps) {
+    const {
+        dictionary: { destinations: { anyRegion } },
+    } = await getCurrentDictionary();
     return (
             <InputWrapper className={"bg-transparent "}>
                 <Select
                     name="region"
-                    placeholder="Any region"
+                    placeholder={anyRegion}
                     items={[
-                        { label: "Any region", value: "none" },
+                        { label: anyRegion, value: "none" },
                         ...items,
                     ]}
                 />

@@ -4,19 +4,22 @@ import { Aside } from "@/ui/components/Layout";
 import DestinationFiltersForm from "@/ui/features/Forms/FormComponents/DestinationFiltersForm";
 import { RegionInput, WhereInput } from "@/ui/sections/Destinations";
 import DestinationsLayoutContainer from "@/ui/styles/Destinations";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import { listDestinationRegions } from "@/database/repositories";
 import { Section } from "@/ui/sections/Checkout";
 import { Skeleton } from "@/ui/components/Base/skeleton";
 import { hasChildren } from "@/ui/lib/type";
 
-function DestinationHero() {
+async function DestinationHero() {
+    const {
+        dictionary: { destinations: { title, subtitle } },
+    } = await getCurrentDictionary();
     return (
         <header
             className="relative flex sm:min-h-59.5 w-full items-center justify-center overflow-hidden border border-t-0 border-gray-400 p-4"
         >
             <Image
-                src="/Jedvillejo4sbyp8kiooeunsplash1.png"
+                src="/garrhet-sampson-bd6OIhXW0ns-unsplash.jpg"
                 fill
                 sizes="100vw"
                 className="absolute inset-0 h-full w-full object-cover"
@@ -25,10 +28,10 @@ function DestinationHero() {
             <div className="absolute inset-0 bg-black/40" />
             <div className="relative flex w-fit flex-col items-center justify-center gap-2 text-center">
                 <h1 id="destinations-title" className="text-[32px] font-bold text-white">
-                    Destinations
+                    {title}
                 </h1>
                 <p className="text-lg text-gray-200">
-                    Extraordinary places. Exceptional experiences
+                    {subtitle}
                 </p>
             </div>
         </header>

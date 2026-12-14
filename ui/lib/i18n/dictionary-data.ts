@@ -212,6 +212,12 @@ export const messages = {
       remainingCopy: "Accompanied by an experienced captain and a professional crew, you will enjoy a three-hour cruise featuring premium open-bar service, a bespoke charcuterie and seafood platter, and comfortable lounging areas both on deck and in the salon. This is more than a boat ride — it is a private, tailored moment of tranquility and elegance designed for those who appreciate the finer things in life.",
       seeMore: "See more",
     },
+    destinations: {
+      title: "Destinations",
+      subtitle: "Extraordinary places. Exceptional experiences",
+      wherePlaceholder: "Where would you like to go?",
+      anyRegion: "Any region",
+    },
     date: {
       gregory: "gregory calendar",
       persian: "persian calendar",
@@ -428,6 +434,12 @@ export const messages = {
       book: "رزرو این تجربه",
       fromPrice: "شروع از",
       seeMore: "بیشتر ببینید",
+    },
+    destinations: {
+      title: "مقصدها",
+      subtitle: "مکان‌های استثنایی. تجربه‌های ویژه",
+      wherePlaceholder: "کجا می‌خواهید بروید؟",
+      anyRegion: "هر منطقه",
     },
 
     date: {

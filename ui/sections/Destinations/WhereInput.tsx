@@ -1,14 +1,18 @@
 
 import Input from "@/ui/components/Input";
 import InputWrapper from "./InputWrapper";
+import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 
-function WhereInput() {
+async function WhereInput() {
+    const {
+        dictionary: { destinations: { wherePlaceholder } },
+    } = await getCurrentDictionary();
     return (
             <InputWrapper
                 className={"bg-transparent xl:flex-col"}>
                 <Input
                     name="where"
-                    placeholder="Where would you like to go?"
+                    placeholder={wherePlaceholder}
                 />
             </InputWrapper>
     );
