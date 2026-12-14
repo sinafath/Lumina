@@ -122,7 +122,7 @@ function CalendarInner({
   const { value, setPendingStart } = useDate()
 
   return (
-    <div className="relative flex flex-col gap-4 md:flex-row">
+    <div className="relative  flex flex-col gap-4 md:flex-row">
       <header className="absolute inset-x-0 top-0 flex w-full items-center justify-between gap-2">
         <Button
           variant={buttonVariant}
