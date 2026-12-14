@@ -8,11 +8,14 @@ import headerLinks from "./headerLinks";
 
 async function Header() {
   const {
+    locale,
     dictionary: { header, language },
   } = await getCurrentDictionary();
   return (
     <header className="flex items-center justify-between border border-gray-400 bg-gray-900 p-3 lg:p-4 w-full">
-      <Lumina />
+      <Link href={`/${locale}`} aria-label="Home">
+        <Lumina />
+      </Link>
       <div className="flex items-center gap-4">
         <div className="hidden xl:flex items-center gap-3">
           {headerLinks.map(({ key, href }) => (
