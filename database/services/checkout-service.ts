@@ -10,7 +10,12 @@ import type { Language } from "@/database/generated/prisma/client";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { getProfile } from "./user-service";
 
-export async function getCheckoutSummary(searchParams: any, language: Language) {
+type NextSearchParams = Record<string, string | string[] | undefined>;
+
+export async function getCheckoutSummary(
+  searchParams: NextSearchParams | URLSearchParams,
+  language: Language,
+) {
   const {
     experience: slug,
     guests: { adults, children },

@@ -21,7 +21,12 @@ type AuthErrorMessages = {
   passwordRequired: string;
 };
 
-function toFieldErrors(issues: any[]) {
+type FieldIssue = {
+  path: readonly PropertyKey[];
+  message: string;
+};
+
+function toFieldErrors(issues: readonly FieldIssue[]) {
   const fieldErrors: Record<string, string[]> = {};
   for (const issue of issues) {
     const field = issue.path[0];

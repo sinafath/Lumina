@@ -9,6 +9,8 @@ import {
   listDestinationRegions as listDestinationRegionsRepository,
 } from "@/database/repositories";
 
+type NextSearchParams = Record<string, string | string[] | undefined>;
+
 const MAX_DESTINATION_PAGE_SIZE = 100;
 const destinationFilterSchema = z.object({
   pagination: z
@@ -44,11 +46,11 @@ export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
   const totalPages = Math.ceil(totalItems / pageSize);
 
   return {
-    destinations: cities.map((city: any) => ({
+    destinations: cities.map((city) => ({
       id: city.id,
       name: city.translations[0]?.name ?? "",
       regions: city.regionMemberships.flatMap(
-        ({ region }: { region: { slug: string; translations: { name: string }[] } }) =>
+        ({ region }) =>
           region.translations[0]
             ? [{ slug: region.slug, name: region.translations[0].name }]
             : [],
@@ -56,8 +58,8 @@ export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
       experienceCount: experienceCountByCity.get(city.id) ?? 0,
       image:
         city.locationRecords
-          .flatMap((location: any) => location.experiences)
-          .flatMap((experience: any) => experience.images)[0] ?? {
+          .flatMap((location) => location.experiences)
+          .flatMap((experience) => experience.images)[0] ?? {
           url: "",
           alt: null,
         },
@@ -75,7 +77,7 @@ export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
 
 export async function listDestinationRegions(language: Language) {
   const regions = await listDestinationRegionsRepository(language);
-  return regions.flatMap((region: any) =>
+  return regions.flatMap((region) =>
     region.translations[0]
       ? [{ slug: region.slug, name: region.translations[0].name }]
       : [],
@@ -83,7 +85,7 @@ export async function listDestinationRegions(language: Language) {
 }
 
 export async function listDestinationsFromSearchParams(
-  searchParams: any,
+  searchParams: URLSearchParams | NextSearchParams,
   language: Language,
 ) {
   const { where, region, page = 1 } = searchParamsToValues(

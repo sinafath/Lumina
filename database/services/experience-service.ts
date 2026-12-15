@@ -68,7 +68,7 @@ export async function searchValuesToExperienceFilters(
     category,
     price,
     page,
-  } = values as any;
+  } = values;
   const timeZone = getLocalTimeZone();
   const { getCurrentLocale } = await import("@/ui/lib/i18n/dictionaries");
   return {
@@ -161,11 +161,11 @@ export async function getExperiencePageDataBySlug(
 
   return {
     ...experience,
-    images: experience.images.map((image: any) => ({
+    images: experience.images.map((image) => ({
       ...image,
       alt: image.alt ?? "",
     })),
-    reviews: experience.reviews.map((review: any) => {
+    reviews: experience.reviews.map((review) => {
       const { user: { profile } } = review;
       const { firstName, lastName } = profile ?? {
         firstName: "",
@@ -195,12 +195,12 @@ export async function getExperiencePageDataBySlug(
 
 export async function getLatestExperiences(language: Language, take: number = 4) {
   const experiences = await getLatestExperiencesRepository(language, take);
-  return experiences.map((experience: any) => {
+  return experiences.map((experience) => {
     const reviewCount = experience._count.reviews;
     const averageRating =
       reviewCount > 0
         ? experience.reviews.reduce(
-            (sum: number, review: any) => sum + review.rating,
+            (sum: number, review) => sum + review.rating,
             0,
           ) / reviewCount
         : null;
@@ -225,7 +225,7 @@ export async function getLatestExperiences(language: Language, take: number = 4)
 
 export async function listExperienceSlugs() {
   const experiences = await listExperienceSlugsRepository();
-  return experiences.map((experience: any) => experience.slug);
+  return experiences.map((experience) => experience.slug);
 }
 
 export async function getSimilarExperiencesByCategory(
@@ -238,7 +238,7 @@ export async function getSimilarExperiencesByCategory(
     language,
     take,
   );
-  return experiences.map((experience: any) => {
+  return experiences.map((experience) => {
     const translation = experience.translations[0];
     const image = experience.images[0]?.url;
     const cityName =
@@ -249,7 +249,7 @@ export async function getSimilarExperiencesByCategory(
     const averageRating =
       reviewCount > 0
         ? experience.reviews.reduce(
-            (sum: number, review: any) => sum + review.rating,
+            (sum: number, review) => sum + review.rating,
             0,
           ) / reviewCount
         : null;
