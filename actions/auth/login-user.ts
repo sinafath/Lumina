@@ -3,6 +3,7 @@
 import { verifyPassword } from "@/database/lib/password";
 import { createUserSession } from "@/database/lib/sessions/user-session";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { checkRateLimit } from "@/database/lib/rate-limit";
 import { getUserByEmail } from "@/database/repositories";
 import { loginSchema } from "@/ui/features/Forms/schema/loginSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
@@ -32,6 +33,11 @@ import type { ActionResult } from "@/ui/components/Form/FormAction";
 
   const email = result.data.email.toLowerCase();
   const { password } = result.data;
+
+  const rateLimit = checkRateLimit(`login:${email}`, 5, 15 * 60 * 1000);
+  if (!rateLimit.ok) {
+    return { success: false, error: "Too many attempts. Please try again later." };
+  }
 
   const user = await getUserByEmail(email);
 

@@ -4,12 +4,14 @@ import { PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import { randomUUID } from "crypto";
 import s3 from "@/database/lib/storage";
+import { requireAuth } from "@/database/lib/sessions/user-session";
 
 const TARGET_WIDTHS = [384, 640, 1080, 1920];
 const THUMBNAIL_WIDTH = 320;
 const MAX_UPLOAD_SIZE_BYTES = 19_000_000;
 
 async function uploadImage(file: File) {
+  await requireAuth();
   if (!file) throw new Error("No file provided");
   if (file.size > MAX_UPLOAD_SIZE_BYTES) {
     throw new Error("Image must be smaller than 19 MB");

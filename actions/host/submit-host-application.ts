@@ -44,7 +44,8 @@ async function submitHostApplicationAction(values: {
       email: result.data.email.toLowerCase(),
       description: result.data.description,
     });
-  } catch {
+  } catch (caughtError) {
+    console.error("submitHostApplicationAction failed", caughtError);
     return { success: false, error: requiredField };
   }
 

@@ -54,5 +54,15 @@ async function deleteUserSession() {
   cookieStore.delete("session");
 }
 
+async function requireAuth(): Promise<UserSessionPayload> {
+  const session = await verifyUserSession();
+  if (!session.userId) {
+    throw new Error("Unauthorized");
+  }
+  return session;
+}
+
+
+
 export type { UserSessionPayload };
-export { createUserSession, verifyUserSession, deleteUserSession };
+export { createUserSession, verifyUserSession, deleteUserSession, requireAuth };

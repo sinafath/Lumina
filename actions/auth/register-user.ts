@@ -1,7 +1,9 @@
 "use server";
 
 import { hashPassword } from "@/database/lib/password";
+import { Prisma } from "@/database/generated/prisma/client";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { checkRateLimit } from "@/database/lib/rate-limit";
 import { createUser, getUserByEmail } from "@/database/repositories";
 import { signUpSchema } from "@/ui/features/Forms/schema/signUpSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
@@ -38,6 +40,11 @@ async function registerUserAction(values: {
   const { firstName, lastName, password } = result.data;
   const email = result.data.email.toLowerCase();
 
+  const rateLimit = checkRateLimit(`register:${email}`, 5, 15 * 60 * 1000);
+  if (!rateLimit.ok) {
+    return { success: false, error: "Too many attempts. Please try again later." };
+  }
+
   const existingUser = await getUserByEmail(email);
 
   if (existingUser) {
@@ -58,8 +65,15 @@ async function registerUserAction(values: {
         create: { firstName, lastName },
       },
     });
-  } catch {
-    return { success: false, error: error.emailTaken };
+  } catch (caughtError) {
+    if (
+      caughtError instanceof Prisma.PrismaClientKnownRequestError &&
+      caughtError.code === "P2002"
+    ) {
+      return { success: false, error: error.emailTaken, fieldErrors: { email: [error.emailTaken] } };
+    }
+    console.error("registerUserAction failed", caughtError);
+    return { success: false, error: error.invalidInput };
   }
 
   return { success: true };

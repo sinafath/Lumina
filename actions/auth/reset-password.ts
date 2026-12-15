@@ -7,6 +7,7 @@ import {
   verifyPasswordResetToken,
 } from "@/database/lib/sessions/password-reset-token";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { checkRateLimit } from "@/database/lib/rate-limit";
 import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -40,6 +41,11 @@ export async function requestPasswordResetAction(formData: FormData) {
 
   const email = result.data.email.trim().toLowerCase();
 
+  const rateLimit = checkRateLimit(`reset-request:${email}`, 3, 60 * 60 * 1000);
+  if (!rateLimit.ok) {
+    return { error: "Too many attempts. Please try again later." };
+  }
+
   const fakeUser = {
     id: "usr_123456",
     email: email,
@@ -68,7 +74,6 @@ export async function requestPasswordResetAction(formData: FormData) {
   };
 }
 
-// اسکیمای اعتبارسنجی برای تنظیم رمز عبور جدید
 const createResetPasswordSchema = ({
   missingResetToken,
   passwordMin,
@@ -100,7 +105,6 @@ export async function resetPasswordAction(formData: FormData) {
     },
   } = await getCurrentActionDictionary();
 
-  // انتقال مقادیر تایپ‌شده خطاها به تابع سازنده اسکما
   const resetPasswordSchema = createResetPasswordSchema({
     missingResetToken,
     passwordMin,
@@ -122,22 +126,19 @@ export async function resetPasswordAction(formData: FormData) {
 
   const { token, password: newPassword } = result.data;
 
+  const rateLimit = checkRateLimit(`reset:${token}`, 5, 15 * 60 * 1000);
+  if (!rateLimit.ok) {
+    return { error: "Too many attempts. Please try again later." };
+  }
+
   const payload = await verifyPasswordResetToken(token);
 
   if (!payload || !payload.userId) {
     return { error: invalidOrExpiredToken };
   }
 
-  // ۲. هش کردن پسورد جدید با Argon2
   const newPasswordHash = await hashPassword(newPassword);
 
-  // ۳. آپدیت پسورد در دیتابیس
-  // await db.user.update({
-  //   where: { id: payload.userId },
-  //   data: { passwordHash: newPasswordHash },
-  // });
-
-  // ۴. هدایت به صفحه ورود
   redirect("/login?reset=success");
 }
 
