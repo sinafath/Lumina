@@ -1,4 +1,4 @@
-import { AuthPage, ImageViewport, ImagePanel } from "@/ui/styles/auth/login";
+import { AuthPage, ImageViewport, ImagePanel } from "@/ui/styles/Auth/login";
 import "./style.css";
 import Image from "next/image";
 

@@ -7,7 +7,7 @@ import {
     FormTitle,
     RememberRow,
     SocialRow,
-} from "@/ui/styles/auth/login";
+} from "@/ui/styles/Auth/login";
 import Input from "@/ui/components/Input/Input";
 import PasswordInput from "@/ui/features/Inputs/PasswordInput";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
