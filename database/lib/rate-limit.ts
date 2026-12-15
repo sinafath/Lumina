@@ -1,43 +1,38 @@
 import "server-only";
 
-type Bucket = { count: number; resetAt: number };
+import {
+  checkRateLimit,
+  getClientIpFromHeaders,
+  resetRateLimit,
+  type RateLimitResult,
+} from "./rate-limit-core";
 
-const buckets = new Map<string, Bucket>();
+export {
+  checkRateLimit,
+  getClientIpFromHeaders,
+  resetRateLimit,
+  type RateLimitResult,
+};
 
-export interface RateLimitResult {
-  ok: boolean;
-  retryAfter?: number;
+export async function getClientIp(): Promise<string> {
+  if (process.env.NODE_ENV === "test" || process.env.VITEST) {
+    return "unknown";
+  }
+
+  const { headers } = await import("next/headers");
+  const headerList = await headers();
+  return getClientIpFromHeaders(headerList);
 }
 
-export function checkRateLimit(
-  key: string,
+export async function checkIpRateLimit(
+  scope: string,
   limit: number,
   windowMs: number,
-): RateLimitResult {
+): Promise<RateLimitResult> {
   if (process.env.NODE_ENV === "test" || process.env.VITEST) {
     return { ok: true };
   }
 
-  const now = Date.now();
-  const bucket = buckets.get(key);
-
-  if (!bucket || bucket.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + windowMs });
-    return { ok: true };
-  }
-
-  if (bucket.count >= limit) {
-    return { ok: false, retryAfter: Math.ceil((bucket.resetAt - now) / 1000) };
-  }
-
-  bucket.count += 1;
-  return { ok: true };
-}
-
-export function resetRateLimit(key?: string): void {
-  if (key) {
-    buckets.delete(key);
-  } else {
-    buckets.clear();
-  }
+  const ip = await getClientIp();
+  return checkRateLimit(`${scope}:ip:${ip}`, limit, windowMs);
 }

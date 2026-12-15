@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createCheckoutSession, verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
+import { checkIpRateLimit } from "@/database/lib/rate-limit";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
 import { searchSchema } from "@/database/schema/searchSchema";
@@ -63,6 +64,15 @@ export async function submitCheckoutDetails(
   },
   requiredField: string,
 ): Promise<ActionResult> {
+  const ipRateLimit = await checkIpRateLimit(
+    "checkout-submit",
+    10,
+    10 * 60 * 1000,
+  );
+  if (!ipRateLimit.ok) {
+    return { success: false, error: "Too many attempts. Please try again later." };
+  }
+
   const result = checkoutDetailsSchema(requiredField).safeParse(values);
 
   if (!result.success) {

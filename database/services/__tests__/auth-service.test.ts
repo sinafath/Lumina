@@ -30,6 +30,7 @@ vi.mock("@/database/lib/sessions/user-session", () => ({
 const mockCheckRateLimit = vi.fn(() => ({ ok: true }));
 vi.mock("@/database/lib/rate-limit", () => ({
   checkRateLimit: () => mockCheckRateLimit(),
+  checkIpRateLimit: () => Promise.resolve({ ok: true }),
 }));
 
 const dictionary = {

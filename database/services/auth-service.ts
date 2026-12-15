@@ -2,7 +2,10 @@ import "server-only";
 
 import { verifyPassword, hashPassword } from "@/database/lib/password";
 import { createUserSession } from "@/database/lib/sessions/user-session";
-import { checkRateLimit } from "@/database/lib/rate-limit";
+import {
+  checkIpRateLimit,
+  checkRateLimit,
+} from "@/database/lib/rate-limit";
 import { getUserByEmail } from "@/database/repositories";
 import { createUser } from "./user-service";
 import { loginSchema } from "@/database/schema/loginSchema";
@@ -53,9 +56,9 @@ export async function loginUser(
 
   const email = result.data.email.toLowerCase();
   const { password } = result.data;
-
+  const ipRateLimit = await checkIpRateLimit("login", 20, 15 * 60 * 1000);
   const rateLimit = checkRateLimit(`login:${email}`, 5, 15 * 60 * 1000);
-  if (!rateLimit.ok) {
+  if (!rateLimit.ok || !ipRateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };
   }
 
@@ -104,6 +107,11 @@ export async function registerUser(
 
   const rateLimit = checkRateLimit(`register:${email}`, 5, 15 * 60 * 1000);
   if (!rateLimit.ok) {
+    return { success: false, error: "Too many attempts. Please try again later." };
+  }
+
+  const ipRateLimit = await checkIpRateLimit("register", 10, 15 * 60 * 1000);
+  if (!ipRateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };
   }
 

@@ -3,6 +3,7 @@ import { match } from '@formatjs/intl-localematcher'
 import Negotiator from 'negotiator'
 import { NextRequest, NextResponse } from 'next/server'
 import { locales, defaultLocale } from '@/ui/lib/i18n/locales'
+import { checkRateLimit, getClientIpFromHeaders } from '@/database/lib/rate-limit-core'
 
 function getLocale(request: NextRequest): string {
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value
@@ -34,14 +35,28 @@ function getLocale(request: NextRequest): string {
 
 const PUBLIC_FILE = /\.(.*)$/
 
+const PROXY_RATE_LIMIT = 300
+const PROXY_RATE_WINDOW_MS = 60 * 1000
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  if (
-    pathname.startsWith('/_next') ||
-    pathname.startsWith('/api') ||
-    PUBLIC_FILE.test(pathname)
-  ) {
+  if (pathname.startsWith('/_next') || PUBLIC_FILE.test(pathname)) {
+    return NextResponse.next()
+  }
+
+  const ip = getClientIpFromHeaders(request.headers)
+  const rateLimit = checkRateLimit(`proxy:ip:${ip}`, PROXY_RATE_LIMIT, PROXY_RATE_WINDOW_MS)
+  if (!rateLimit.ok) {
+    return new NextResponse('Too many requests. Please try again later.', {
+      status: 429,
+      headers: rateLimit.retryAfter
+        ? { 'Retry-After': String(rateLimit.retryAfter) }
+        : undefined,
+    })
+  }
+
+  if (pathname.startsWith('/api')) {
     return NextResponse.next()
   }
 
@@ -88,6 +103,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!api|_next|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)',
+    '/((?!_next|favicon.ico|robots.txt|sitemap.xml|.*\\..*).*)',
   ],
 }

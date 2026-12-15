@@ -7,7 +7,7 @@ import {
   verifyPasswordResetToken,
 } from "@/database/lib/sessions/password-reset-token";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
-import { checkRateLimit } from "@/database/lib/rate-limit";
+import { checkIpRateLimit, checkRateLimit } from "@/database/lib/rate-limit";
 import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -18,6 +18,15 @@ const createRequestResetSchema = (invalidEmailMessage: string) =>
   });
 
 export async function requestPasswordResetAction(formData: FormData) {
+  const ipRateLimit = await checkIpRateLimit(
+    "reset-request",
+    10,
+    60 * 60 * 1000,
+  );
+  if (!ipRateLimit.ok) {
+    return { error: "Too many attempts. Please try again later." };
+  }
+
   const {
     dictionary: {
       auth: {
@@ -91,6 +100,11 @@ const createResetPasswordSchema = ({
     });
 
 export async function resetPasswordAction(formData: FormData) {
+  const ipRateLimit = await checkIpRateLimit("reset", 20, 15 * 60 * 1000);
+  if (!ipRateLimit.ok) {
+    return { error: "Too many attempts. Please try again later." };
+  }
+
   const {
     dictionary: {
       auth: {
