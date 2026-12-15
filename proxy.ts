@@ -38,7 +38,7 @@ const PUBLIC_FILE = /\.(.*)$/
 const PROXY_RATE_LIMIT = 300
 const PROXY_RATE_WINDOW_MS = 60 * 1000
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   if (pathname.startsWith('/_next') || PUBLIC_FILE.test(pathname)) {
@@ -46,7 +46,11 @@ export function proxy(request: NextRequest) {
   }
 
   const ip = getClientIpFromHeaders(request.headers)
-  const rateLimit = checkRateLimit(`proxy:ip:${ip}`, PROXY_RATE_LIMIT, PROXY_RATE_WINDOW_MS)
+  const rateLimit = await checkRateLimit(
+    `proxy:ip:${ip}`,
+    PROXY_RATE_LIMIT,
+    PROXY_RATE_WINDOW_MS,
+  )
   if (!rateLimit.ok) {
     return new NextResponse('Too many requests. Please try again later.', {
       status: 429,

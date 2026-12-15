@@ -74,6 +74,7 @@ Open http://localhost:3000.
 | `GOOGLE_CLIENT_ID` | Google OAuth client ID |
 | `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
 | `SESSION_SECRET` | Secret used to sign session JWTs |
+| `REDIS_URL` | Redis connection string used by the rate limiter and next.js |
 
 ## Scripts
 

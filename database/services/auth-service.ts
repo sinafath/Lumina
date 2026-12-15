@@ -57,7 +57,7 @@ export async function loginUser(
   const email = result.data.email.toLowerCase();
   const { password } = result.data;
   const ipRateLimit = await checkIpRateLimit("login", 20, 15 * 60 * 1000);
-  const rateLimit = checkRateLimit(`login:${email}`, 5, 15 * 60 * 1000);
+  const rateLimit = await checkRateLimit(`login:${email}`, 5, 15 * 60 * 1000);
   if (!rateLimit.ok || !ipRateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };
   }
@@ -105,7 +105,7 @@ export async function registerUser(
   const { firstName, lastName, password } = result.data;
   const email = result.data.email.toLowerCase();
 
-  const rateLimit = checkRateLimit(`register:${email}`, 5, 15 * 60 * 1000);
+  const rateLimit = await checkRateLimit(`register:${email}`, 5, 15 * 60 * 1000);
   if (!rateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };
   }

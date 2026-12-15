@@ -50,7 +50,7 @@ export async function requestPasswordResetAction(formData: FormData) {
 
   const email = result.data.email.trim().toLowerCase();
 
-  const rateLimit = checkRateLimit(`reset-request:${email}`, 3, 60 * 60 * 1000);
+  const rateLimit = await checkRateLimit(`reset-request:${email}`, 3, 60 * 60 * 1000);
   if (!rateLimit.ok) {
     return { error: "Too many attempts. Please try again later." };
   }
@@ -140,7 +140,7 @@ export async function resetPasswordAction(formData: FormData) {
 
   const { token, password: newPassword } = result.data;
 
-  const rateLimit = checkRateLimit(`reset:${token}`, 5, 15 * 60 * 1000);
+  const rateLimit = await checkRateLimit(`reset:${token}`, 5, 15 * 60 * 1000);
   if (!rateLimit.ok) {
     return { error: "Too many attempts. Please try again later." };
   }
