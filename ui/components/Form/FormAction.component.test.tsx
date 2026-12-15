@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { z } from "zod";
-import { FormAction } from "@/ui/components/Form/FormAction";
+import { FormAction, type ActionResult } from "@/ui/components/Form/FormAction";
+import type { UseFormReturn } from "react-hook-form";
 import { useAppFormContext } from "@/ui/components/Form/FormAppContext";
 import Input from "@/ui/components/Input/Input";
 
@@ -21,16 +22,16 @@ function TestForm({
   onSuccess,
   initialValues,
 }: {
-  action: (v: Values) => Promise<any>;
-  onSuccess?: (data: any, form: any) => void;
+  action: (v: Values) => Promise<ActionResult<unknown>>;
+  onSuccess?: (data?: unknown, form?: UseFormReturn<Values>) => void;
   initialValues?: Partial<Values>;
 }) {
   return (
     <FormAction
       schema={schema}
-      action={action as any}
-      onSuccess={onSuccess as any}
-      initialValues={(initialValues ?? { email: "", password: "" }) as any}
+      action={action}
+      onSuccess={onSuccess}
+      initialValues={initialValues ?? { email: "", password: "" }}
     >
       <Input name="email" aria-label="Email" />
       <Input name="password" aria-label="Password" type="password" />
