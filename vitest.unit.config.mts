@@ -14,6 +14,7 @@ export default defineConfig({
       "ui/**/*.test.ts",
       "ui/**/*.test.tsx",
       "database/lib/**/*.test.ts",
+      "database/services/**/*.test.ts",
       "actions/**/*.test.ts",
     ],
     setupFiles: [],

@@ -12,7 +12,8 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug, getProfileByUserId } from "@/database/repositories";
+import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { getProfile } from "@/database/services";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { notFound } from "next/navigation";
@@ -65,7 +66,7 @@ async function DetailsContent({
   const { userId } = await verifyUserSession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
   const { firstName = "", lastName = "" } = userId
-    ? await getProfileByUserId(Number(userId))
+    ? await getProfile(Number(userId))
     : {};
   const initialValues = userId
     ? { firstName, lastName, phoneNumber, specialRequests }
