@@ -12,9 +12,7 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getCheckoutSummary, getProfile } from "@/database/services";
-import { verifyUserSession } from "@/database/lib/sessions/user-session";
-import { verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
+import { getCheckoutSummary, getCheckoutGuestDetails } from "@/database/services";
 import { notFound } from "next/navigation";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { Button } from "@/ui/components/Buttons";
@@ -55,15 +53,15 @@ async function DetailsContent({
   } = await getCurrentDictionary();
   const summary = await getCheckoutSummary(query, locale);
   if (!summary) notFound();
-  const {experience: { image: { url, alt } } } = summary;
-  const { userId } = await verifyUserSession();
-  const { phoneNumber, specialRequests } = await verifyCheckoutSession();
-  const { firstName = "", lastName = "" } = userId
-    ? await getProfile(Number(userId))
-    : {};
-  const initialValues = userId
-    ? { firstName, lastName, phoneNumber, specialRequests }
-    : undefined;
+  const { experience: { image: { url, alt } } } = summary;
+  const userDetails =
+    await getCheckoutGuestDetails();
+  const {
+    firstName,
+    lastName,
+    phoneNumber,
+    specialRequests,
+  } = userDetails;
   return (
     <Section className="lg:gap-0">
       <DetailSectionContainer>
@@ -87,20 +85,20 @@ async function DetailsContent({
           <CheckoutDetailsForm
             requiredField={requiredField}
             searchUrl={searchUrl}
-            initialValues={initialValues}
+            initialValues={userDetails}
           >
             <Input
               name="firstName"
               placeholder={firstNameLabel}
               aria-label={firstNameLabel}
-              disabled={firstName !== ""}
+              disabled={firstName !== undefined}
               required
             />
             <Input
               name="lastName"
               placeholder={lastNameLabel}
               aria-label={lastNameLabel}
-              disabled={lastName !== ""}
+              disabled={lastName !== undefined}
               required
             />
             <Input

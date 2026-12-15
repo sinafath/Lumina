@@ -42,7 +42,7 @@ export async function loginUser(
     return {
       success: false,
       error: result.error.issues[0]?.message ?? messages.invalidInput,
-      fieldErrors: toFieldErrors(result.error.issues as any),
+      fieldErrors: toFieldErrors(result.error.issues),
     };
   }
 
@@ -90,7 +90,7 @@ export async function registerUser(
     return {
       success: false,
       error: result.error.issues[0]?.message ?? messages.invalidInput,
-      fieldErrors: toFieldErrors(result.error.issues as any),
+      fieldErrors: toFieldErrors(result.error.issues),
     };
   }
 

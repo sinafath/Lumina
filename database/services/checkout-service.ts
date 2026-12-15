@@ -1,12 +1,14 @@
 import "server-only";
 
-import { createCheckoutSession } from "@/database/lib/sessions/checkout-session";
+import { createCheckoutSession, verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
+import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
 import { searchSchema } from "@/database/schema/searchSchema";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import type { Language } from "@/database/generated/prisma/client";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
+import { getProfile } from "./user-service";
 
 export async function getCheckoutSummary(searchParams: any, language: Language) {
   const {
@@ -37,6 +39,14 @@ export async function getCheckoutSummary(searchParams: any, language: Language) 
     ),
     numberOfGuests: new Intl.NumberFormat(language).format(totalGuests),
   };
+}
+
+export async function getCheckoutGuestDetails() {
+  const { userId } = await verifyUserSession();
+  const { phoneNumber, specialRequests } = await verifyCheckoutSession();
+const profile = userId ? await getProfile(Number(userId)) : null;
+const data = { firstName: profile?.firstName ?? undefined, lastName: profile?.lastName ?? undefined };
+  return { ...data, phoneNumber, specialRequests };
 }
 
 export async function submitCheckoutDetails(

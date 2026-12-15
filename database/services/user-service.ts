@@ -11,18 +11,18 @@ import type { Prisma } from "@/database/generated/prisma/client";
 
 export async function getProfile(
   userId: number,
-): Promise<{ firstName: string; lastName: string }> {
+) {
   if (!Number.isInteger(userId) || userId <= 0) {
-    return { firstName: "", lastName: "" };
+    return null;
   }
   const profile = await getProfileByUserId(userId);
   if (!profile) {
-    return { firstName: "", lastName: "" };
+    return null;
   }
   const { firstName, lastName }  = profile
   return {
-    firstName: firstName ?? "",
-    lastName: lastName ?? "",
+     firstName ,
+    lastName ,
   };
 }
 
