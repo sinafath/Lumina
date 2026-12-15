@@ -1,7 +1,8 @@
 import "server-only";
 
 import { createCheckoutSession, verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
-import { checkIpRateLimit, enforceIpRateLimit } from "@/database/lib/rate-limit";
+import { checkIpRateLimit } from "@/database/lib/rate-limit/rate-limit";
+import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
 import { searchSchema } from "@/database/schema/searchSchema";

@@ -3,7 +3,7 @@ import { match } from '@formatjs/intl-localematcher'
 import Negotiator from 'negotiator'
 import { NextRequest, NextResponse } from 'next/server'
 import { locales, defaultLocale } from '@/ui/lib/i18n/locales'
-import { checkRateLimit, getClientIpFromHeaders } from '@/database/lib/rate-limit-core'
+import { checkRateLimit, getClientIpFromHeaders } from '@/database/lib/rate-limit/rate-limit-core'
 
 function getLocale(request: NextRequest): string {
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value

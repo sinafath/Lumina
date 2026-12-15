@@ -14,7 +14,7 @@ import {
   listExperiencesFilter as listExperiencesFilterRepository,
 } from "@/database/repositories";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import { enforceIpRateLimit } from "@/database/lib/rate-limit";
+import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 
 type NextSearchParams = Record<

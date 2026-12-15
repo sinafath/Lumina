@@ -7,7 +7,7 @@ import {
   verifyPasswordResetToken,
 } from "@/database/lib/sessions/password-reset-token";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
-import { checkIpRateLimit, checkRateLimit } from "@/database/lib/rate-limit";
+import { checkIpRateLimit, checkRateLimit } from "@/database/lib/rate-limit/rate-limit";
 import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";

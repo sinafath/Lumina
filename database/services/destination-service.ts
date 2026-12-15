@@ -3,7 +3,7 @@ import "server-only";
 import { z } from "zod";
 import { Language } from "@/database/generated/prisma/client";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import { enforceIpRateLimit } from "@/database/lib/rate-limit";
+import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
 import destinationsSchema from "@/database/schema/destinationsSchema";
 import {
   listDestinationsFilter as listDestinationsFilterRepository,

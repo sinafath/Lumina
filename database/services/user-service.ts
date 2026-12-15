@@ -8,7 +8,7 @@ import {
   createUser as createUserRepository,
 } from "@/database/repositories";
 import type { Prisma } from "@/database/generated/prisma/client";
-import { enforceIpRateLimit } from "@/database/lib/rate-limit";
+import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
 
 export async function getProfile(
   userId: number,

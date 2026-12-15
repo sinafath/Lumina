@@ -2,7 +2,7 @@ import "server-only";
 
 import type { Language } from "@/database/generated/prisma/client";
 import { getFeaturedCategories as getFeaturedCategoriesRepository } from "@/database/repositories";
-import { enforceIpRateLimit } from "@/database/lib/rate-limit";
+import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
 
 export async function getFeaturedCategories(
   language: Language,

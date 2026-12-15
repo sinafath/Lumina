@@ -5,7 +5,7 @@ import { createUserSession } from "@/database/lib/sessions/user-session";
 import {
   checkIpRateLimit,
   checkRateLimit,
-} from "@/database/lib/rate-limit";
+} from "@/database/lib/rate-limit/rate-limit";
 import { getUserByEmail } from "@/database/repositories";
 import { createUser } from "./user-service";
 import { loginSchema } from "@/database/schema/loginSchema";
