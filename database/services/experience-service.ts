@@ -42,8 +42,8 @@ export type ListExperiencesFilterArgs = z.input<
 export async function listExperiencesFilter(
   args: ListExperiencesFilterArgs,
 ) {
-  listExperiencesFilterSchema.parse(args);
-  return listExperiencesFilterRepository(args);
+  const validated = listExperiencesFilterSchema.parse(args);
+  return listExperiencesFilterRepository(validated);
 }
 
 

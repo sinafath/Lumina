@@ -1,54 +1,34 @@
 import "server-only";
 
 import prisma from "../../prisma/prisma";
-import { z } from "zod";
 import { Language, Prisma } from "@/database/generated/prisma/client";
 
+type PriceRange = "0-50" | "50-100" | "100-150" | "more-than-150";
+
+export type ListExperiencesFilterArgs = {
+  pagination: { page: number; pageSize: number };
+  language: Language;
+  startDate?: Date;
+  endDate?: Date;
+  spotCount?: number;
+  cities?: string[];
+  category?: string;
+  price?: PriceRange;
+};
+
 const MAX_PAGE_SIZE = 100;
-const priceRangeSchema = z.enum(["0-50", "50-100", "100-150", "more-than-150"]);
-
-const paginationSchema = z.object({
-  page: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).default(1),
-  pageSize: z.number().int().positive().max(MAX_PAGE_SIZE).default(10),
-});
-
-const listExperiencesFilterSchema = z
-  .object({
-    pagination: paginationSchema.default({
-      page: 1,
-      pageSize: 10,
-    }),
-    language: z.enum(Language),
-    startDate: z.date().optional(),
-    endDate: z.date().optional(),
-    spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
-    cities: z.array(z.string().trim().min(1)).optional(),
-    category: z.string().trim().min(1).optional(),
-    price: priceRangeSchema.optional(),
-  })
-  .refine(
-    ({ startDate, endDate }) =>
-      !startDate || !endDate || startDate <= endDate,
-    {
-      message: "startDate must be before or equal to endDate.",
-      path: ["endDate"],
-    },
-  );
-
-type ListExperiencesFilterArgs = z.input<
-  typeof listExperiencesFilterSchema
->;
 
 function buildAvailabilityFilter({
   startDate,
   endDate,
   spotCount,
-}: Pick<
-  z.output<typeof listExperiencesFilterSchema>,
-  "startDate" | "endDate" | "spotCount"
->): Prisma.ExperienceWhereInput | undefined {
+}: {
+  startDate?: Date;
+  endDate?: Date;
+  spotCount?: number;
+}): Prisma.ExperienceWhereInput | undefined {
   if (!startDate && !endDate && spotCount === undefined) return undefined;
-  
+
   return {
     availability: {
       some: {
@@ -116,7 +96,7 @@ function buildCategoryFilter(
 }
 
 function buildPriceFilter(
-  price?: z.output<typeof priceRangeSchema>,
+  price?: PriceRange,
 ): Prisma.ExperienceWhereInput | undefined {
   if (!price) return undefined;
 
@@ -142,7 +122,7 @@ export async function listExperiencesFilter(
     cities,
     category,
     price,
-  } = listExperiencesFilterSchema.parse(args);
+  } = args;
   const skip = (page - 1) * pageSize;
   const filters = [
     buildAvailabilityFilter({ startDate, endDate, spotCount }),
