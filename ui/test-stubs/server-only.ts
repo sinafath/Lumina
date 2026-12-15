@@ -1,0 +1,1 @@
+// Empty module used by Vitest to replace the `server-only` package.

@@ -5,6 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL(".", import.meta.url)),
+      "server-only": fileURLToPath(new URL("./ui/test-stubs/server-only.ts", import.meta.url)),
     },
   },
   test: {
@@ -16,5 +17,8 @@ export default defineConfig({
     ],
     setupFiles: [],
     testTimeout: 10_000,
+    env: {
+      SESSION_SECRET: "test-secret-at-least-32-chars-long!!",
+    },
   },
 });
