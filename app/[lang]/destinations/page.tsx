@@ -4,11 +4,9 @@ import { H3 } from "@/ui/components/Titles";
 import "@/ui/components/Layout/Footer/footer.css";
 import { notFound } from "next/navigation";
 import {
-    listDestinationsFilter,
+    listDestinationsFromSearchParams,
 } from "@/database/services";
 import { Pagination } from "@/ui/components/Pagination";
-import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import destinationsSchema from "@/database/schema/destinationsSchema";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import type { Metadata } from "next";
 
@@ -23,17 +21,11 @@ async function DestinationsPage({
     searchParams,
 }: PageProps<"/[lang]/destinations">) {
     const query = await searchParams;
-    const { where, region, page = 1 } = searchParamsToValues(
-        query,
-        destinationsSchema,
-    );
     const { locale, dictionary: { header: { experiences } } } = await getCurrentDictionary();
-    const { destinations, pagination } = await listDestinationsFilter({
-        pagination: { page },
-        language: locale,
-        where,
-        region,
-    })
+    const { destinations, pagination } = await listDestinationsFromSearchParams(
+        query,
+        locale,
+    );
     if (destinations.length === 0) notFound();
     return (
         <>

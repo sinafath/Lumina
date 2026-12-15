@@ -2,6 +2,8 @@ import "server-only";
 
 import { z } from "zod";
 import { Language } from "@/database/generated/prisma/client";
+import searchParamsToValues from "@/database/lib/searchParamsToValues";
+import destinationsSchema from "@/database/schema/destinationsSchema";
 import {
   listDestinationsFilter as listDestinationsFilterRepository,
   listDestinationRegions as listDestinationRegionsRepository,
@@ -81,5 +83,22 @@ export async function listDestinationRegions(language: Language) {
       : [],
   );
 }
+
+export async function listDestinationsFromSearchParams(
+  searchParams: any,
+  language: Language,
+) {
+  const { where, region, page = 1 } = searchParamsToValues(
+    searchParams,
+    destinationsSchema,
+  );
+  return listDestinationsFilter({
+    pagination: { page },
+    language,
+    where,
+    region,
+  });
+}
+
 
 export default listDestinationsFilter;
