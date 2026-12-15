@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Language } from "@/database/generated/prisma/client";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
+import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
 import destinationsSchema from "@/database/schema/destinationsSchema";
 import {
   listDestinationsFilter as listDestinationsFilterRepository,
@@ -35,7 +36,7 @@ export { destinationFilterSchema };
 export type ListDestinationsFilterArgs = z.input<typeof destinationFilterSchema>;
 
 export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
-  await enforceIpRateLimit("list-destinations-filter", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationsFilter);
   const validated = destinationFilterSchema.parse(args);
   const { cities, totalItems, experienceCountByCity, page, pageSize } =
     await listDestinationsFilterRepository({
@@ -78,7 +79,7 @@ export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
 }
 
 export async function listDestinationRegions(language: Language) {
-  await enforceIpRateLimit("list-destination-regions", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationRegions);
   const regions = await listDestinationRegionsRepository(language);
   return regions.flatMap((region) =>
     region.translations[0]
@@ -91,7 +92,7 @@ export async function listDestinationsFromSearchParams(
   searchParams: URLSearchParams | NextSearchParams,
   language: Language,
 ) {
-  await enforceIpRateLimit("list-destinations-from-search-params", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationsFromSearchParams);
   const { where, region, page = 1 } = searchParamsToValues(
     searchParams,
     destinationsSchema,

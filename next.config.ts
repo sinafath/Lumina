@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 import optimizeLocales from "@react-aria/optimize-locales-plugin";
 import bundleAnalyzer from "@next/bundle-analyzer";
 
@@ -12,8 +13,17 @@ const localeOptimization = optimizeLocales.turbopack({
 
 const rules = JSON.parse(JSON.stringify(localeOptimization.rules));
 
+const cacheHandlerPath = path.join(
+  process.cwd(),
+  "database/lib/cache-handler.ts",
+);
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  cacheHandlers: {
+    default: cacheHandlerPath,
+    remote: cacheHandlerPath,
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "20mb",

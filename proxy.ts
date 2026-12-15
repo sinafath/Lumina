@@ -4,6 +4,7 @@ import Negotiator from 'negotiator'
 import { NextRequest, NextResponse } from 'next/server'
 import { locales, defaultLocale } from '@/ui/lib/i18n/locales'
 import { checkRateLimit, getClientIpFromHeaders } from '@/database/lib/rate-limit/rate-limit-core'
+import { RATE_LIMIT_POLICIES } from '@/database/lib/rate-limit/policies'
 
 function getLocale(request: NextRequest): string {
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value
@@ -35,9 +36,6 @@ function getLocale(request: NextRequest): string {
 
 const PUBLIC_FILE = /\.(.*)$/
 
-const PROXY_RATE_LIMIT = 300
-const PROXY_RATE_WINDOW_MS = 60 * 1000
-
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
@@ -46,10 +44,11 @@ export async function proxy(request: NextRequest) {
   }
 
   const ip = getClientIpFromHeaders(request.headers)
+  const proxyPolicy = RATE_LIMIT_POLICIES.proxy
   const rateLimit = await checkRateLimit(
-    `proxy:ip:${ip}`,
-    PROXY_RATE_LIMIT,
-    PROXY_RATE_WINDOW_MS,
+    `${proxyPolicy.scope}:ip:${ip}`,
+    proxyPolicy.limit,
+    proxyPolicy.windowMs,
   )
   if (!rateLimit.ok) {
     return new NextResponse('Too many requests. Please try again later.', {

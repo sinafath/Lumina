@@ -6,6 +6,7 @@ import {
   checkIpRateLimit,
   checkRateLimit,
 } from "@/database/lib/rate-limit/rate-limit";
+import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
 import { getUserByEmail } from "@/database/repositories";
 import { createUser } from "./user-service";
 import { loginSchema } from "@/database/schema/loginSchema";
@@ -56,8 +57,13 @@ export async function loginUser(
 
   const email = result.data.email.toLowerCase();
   const { password } = result.data;
-  const ipRateLimit = await checkIpRateLimit("login", 20, 15 * 60 * 1000);
-  const rateLimit = await checkRateLimit(`login:${email}`, 5, 15 * 60 * 1000);
+  const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.loginIp);
+  const loginEmailPolicy = RATE_LIMIT_POLICIES.loginEmail;
+  const rateLimit = await checkRateLimit(
+    `${loginEmailPolicy.scope}:${email}`,
+    loginEmailPolicy.limit,
+    loginEmailPolicy.windowMs,
+  );
   if (!rateLimit.ok || !ipRateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };
   }
@@ -105,12 +111,17 @@ export async function registerUser(
   const { firstName, lastName, password } = result.data;
   const email = result.data.email.toLowerCase();
 
-  const rateLimit = await checkRateLimit(`register:${email}`, 5, 15 * 60 * 1000);
+  const registerEmailPolicy = RATE_LIMIT_POLICIES.registerEmail;
+  const rateLimit = await checkRateLimit(
+    `${registerEmailPolicy.scope}:${email}`,
+    registerEmailPolicy.limit,
+    registerEmailPolicy.windowMs,
+  );
   if (!rateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };
   }
 
-  const ipRateLimit = await checkIpRateLimit("register", 10, 15 * 60 * 1000);
+  const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.registerIp);
   if (!ipRateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };
   }

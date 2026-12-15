@@ -3,6 +3,7 @@ import "server-only";
 import { createCheckoutSession, verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { checkIpRateLimit } from "@/database/lib/rate-limit/rate-limit";
 import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
+import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
 import { searchSchema } from "@/database/schema/searchSchema";
@@ -18,7 +19,7 @@ export async function getCheckoutSummary(
   searchParams: NextSearchParams | URLSearchParams,
   language: Language,
 ) {
-  await enforceIpRateLimit("checkout-summary", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.checkoutSummary);
   const {
     experience: slug,
     guests: { adults, children },
@@ -50,7 +51,7 @@ export async function getCheckoutSummary(
 }
 
 export async function getCheckoutGuestDetails() {
-  await enforceIpRateLimit("checkout-guest-details", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.checkoutGuestDetails);
   const { userId } = await verifyUserSession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
 const profile = userId ? await getProfile(Number(userId)) : null;
@@ -68,9 +69,7 @@ export async function submitCheckoutDetails(
   requiredField: string,
 ): Promise<ActionResult> {
   const ipRateLimit = await checkIpRateLimit(
-    "checkout-submit",
-    10,
-    10 * 60 * 1000,
+    RATE_LIMIT_POLICIES.checkoutSubmit,
   );
   if (!ipRateLimit.ok) {
     return { success: false, error: "Too many attempts. Please try again later." };

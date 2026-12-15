@@ -9,11 +9,12 @@ import {
 } from "@/database/repositories";
 import type { Prisma } from "@/database/generated/prisma/client";
 import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
+import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
 
 export async function getProfile(
   userId: number,
 ) {
-  await enforceIpRateLimit("user-profile", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.userProfile);
   if (!Number.isInteger(userId) || userId <= 0) {
     return null;
   }
@@ -29,7 +30,7 @@ export async function getProfile(
 }
 
 export async function deleteUserAccount(userId: number) {
-  await enforceIpRateLimit("delete-user-account", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.deleteUserAccount);
   if (!Number.isInteger(userId) || userId <= 0) {
     throw new Error("Invalid user id");
   }
@@ -41,7 +42,7 @@ export async function deleteUserAccount(userId: number) {
 }
 
 export async function createUser(data: Prisma.UserCreateArgs["data"]) {
-  await enforceIpRateLimit("create-user", 60, 60 * 1000);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.createUser);
   if (data.email) {
     const existing = await getUserByEmail(data.email);
     if (existing) {

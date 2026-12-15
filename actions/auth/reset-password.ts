@@ -8,6 +8,7 @@ import {
 } from "@/database/lib/sessions/password-reset-token";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { checkIpRateLimit, checkRateLimit } from "@/database/lib/rate-limit/rate-limit";
+import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
 import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -19,9 +20,7 @@ const createRequestResetSchema = (invalidEmailMessage: string) =>
 
 export async function requestPasswordResetAction(formData: FormData) {
   const ipRateLimit = await checkIpRateLimit(
-    "reset-request",
-    10,
-    60 * 60 * 1000,
+    RATE_LIMIT_POLICIES.resetRequestIp,
   );
   if (!ipRateLimit.ok) {
     return { error: "Too many attempts. Please try again later." };
@@ -50,7 +49,12 @@ export async function requestPasswordResetAction(formData: FormData) {
 
   const email = result.data.email.trim().toLowerCase();
 
-  const rateLimit = await checkRateLimit(`reset-request:${email}`, 3, 60 * 60 * 1000);
+  const resetRequestEmailPolicy = RATE_LIMIT_POLICIES.resetRequestEmail;
+  const rateLimit = await checkRateLimit(
+    `${resetRequestEmailPolicy.scope}:${email}`,
+    resetRequestEmailPolicy.limit,
+    resetRequestEmailPolicy.windowMs,
+  );
   if (!rateLimit.ok) {
     return { error: "Too many attempts. Please try again later." };
   }
@@ -100,7 +104,7 @@ const createResetPasswordSchema = ({
     });
 
 export async function resetPasswordAction(formData: FormData) {
-  const ipRateLimit = await checkIpRateLimit("reset", 20, 15 * 60 * 1000);
+  const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.resetIp);
   if (!ipRateLimit.ok) {
     return { error: "Too many attempts. Please try again later." };
   }
@@ -140,7 +144,12 @@ export async function resetPasswordAction(formData: FormData) {
 
   const { token, password: newPassword } = result.data;
 
-  const rateLimit = await checkRateLimit(`reset:${token}`, 5, 15 * 60 * 1000);
+  const resetTokenPolicy = RATE_LIMIT_POLICIES.resetToken;
+  const rateLimit = await checkRateLimit(
+    `${resetTokenPolicy.scope}:${token}`,
+    resetTokenPolicy.limit,
+    resetTokenPolicy.windowMs,
+  );
   if (!rateLimit.ok) {
     return { error: "Too many attempts. Please try again later." };
   }

@@ -15,6 +15,7 @@ import {
 } from "@/database/repositories";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
+import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 
 type NextSearchParams = Record<
@@ -59,17 +60,10 @@ export type ListExperiencesFilterArgs = z.input<
 
 
 
-const READ_RATE_LIMIT = 60;
-const READ_RATE_WINDOW_MS = 60 * 1000;
-
-async function checkReadRateLimit(scope: string) {
-  await enforceIpRateLimit(scope, READ_RATE_LIMIT, READ_RATE_WINDOW_MS);
-}
-
 export async function searchValuesToExperienceFilters(
   values: z.output<typeof searchSchema>,
 ): Promise<ListExperiencesFilterArgs> {
-  await checkReadRateLimit("experience-filters-transform");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experienceFiltersTransform);
   const {
     dateRange: { start, end },
     guests: { adults, children },
@@ -95,7 +89,7 @@ export async function searchValuesToExperienceFilters(
 export async function listExperiencesFilter(
   args: ListExperiencesFilterArgs,
 ) {
-  await checkReadRateLimit("list-experiences-filter");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listExperiencesFilter);
   const validated = listExperiencesFilterSchema.parse(args);
   return listExperiencesFilterRepository(validated);
 }
@@ -103,7 +97,7 @@ export async function listExperiencesFilter(
 export async function listExperiencesFromSearchParams(
   searchParams: URLSearchParams | NextSearchParams,
 ) {
-  await checkReadRateLimit("list-experiences-from-search-params");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listExperiencesFromSearchParams);
   return listExperiencesFilter(await searchValuesToExperienceFilters(searchParamsToValues(searchParams,
      searchSchema)));
 }
@@ -114,7 +108,7 @@ export async function getExperienceCardDataBySlug(
   language: Language,
   currency: Currency = Currency.USD,
 ) {
-  await checkReadRateLimit("experience-card-by-slug");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experienceCardBySlug);
   const experience = await getExperienceCardDataBySlugRepository(
     slug,
     language,
@@ -168,7 +162,7 @@ export async function getExperiencePageDataBySlug(
   slug: string,
   language: Language,
 ) {
-  await checkReadRateLimit("experience-page-by-slug");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experiencePageBySlug);
   const experience = await getExperiencePageDataBySlugRepository(slug, language);
   if (!experience) return null;
 
@@ -207,7 +201,7 @@ export async function getExperiencePageDataBySlug(
 }
 
 export async function getLatestExperiences(language: Language, take: number = 4) {
-  await checkReadRateLimit("latest-experiences");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.latestExperiences);
   const experiences = await getLatestExperiencesRepository(language, take);
   return experiences.map((experience) => {
     const reviewCount = experience._count.reviews;
@@ -238,7 +232,7 @@ export async function getLatestExperiences(language: Language, take: number = 4)
 }
 
 export async function listExperienceSlugs() {
-  await checkReadRateLimit("experience-slugs");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experienceSlugs);
   const experiences = await listExperienceSlugsRepository();
   return experiences.map((experience) => experience.slug);
 }
@@ -248,7 +242,7 @@ export async function getSimilarExperiencesByCategory(
   language: Language,
   take: number = 2,
 ) {
-  await checkReadRateLimit("similar-experiences-by-category");
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.similarExperiencesByCategory);
   const experiences = await getSimilarExperiencesByCategoryRepository(
     slug,
     language,

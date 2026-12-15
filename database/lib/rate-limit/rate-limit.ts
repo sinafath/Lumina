@@ -6,6 +6,7 @@ import {
   resetRateLimit,
   type RateLimitResult,
 } from "./rate-limit-core";
+import type { RateLimitPolicy } from "./policies";
 
 export {
   checkRateLimit,
@@ -29,15 +30,17 @@ export async function getClientIp(): Promise<string> {
 }
 
 export async function checkIpRateLimit(
-  scope: string,
-  limit: number,
-  windowMs: number,
+  policy: RateLimitPolicy,
 ): Promise<RateLimitResult> {
   if (process.env.NODE_ENV === "test" || process.env.VITEST) {
     return { ok: true };
   }
 
   const ip = await getClientIp();
-  return checkRateLimit(`${scope}:ip:${ip}`, limit, windowMs);
+  return checkRateLimit(
+    `${policy.scope}:ip:${ip}`,
+    policy.limit,
+    policy.windowMs,
+  );
 }
 
