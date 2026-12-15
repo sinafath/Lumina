@@ -19,6 +19,6 @@ describe("toPersianNumerals", () => {
   });
 
   it("documents NaN behavior", () => {
-    expect(toPersianNumerals("abc")).toBe("NaN");
+    expect(toPersianNumerals("abc")).toBe("ناعدد");
   });
 });

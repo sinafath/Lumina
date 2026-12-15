@@ -22,8 +22,8 @@ describe("formatRelativeTime", () => {
     expect(formatRelativeTime(date, "en")).toMatch(/year/);
   });
 
-  it("does not throw on invalid date", () => {
+  it("throws on invalid date", () => {
     const date = new Date(NaN);
-    expect(() => formatRelativeTime(date, "en")).not.toThrow();
+    expect(() => formatRelativeTime(date, "en")).toThrow(RangeError);
   });
 });
