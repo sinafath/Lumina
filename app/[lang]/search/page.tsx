@@ -11,7 +11,6 @@ import { notFound } from "next/navigation";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
-import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import type { Metadata } from "next";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
@@ -29,7 +28,7 @@ type ExperienceProps = {
 
 async function Experience({ id, createdAt, slug }: ExperienceProps) {
   const locale = await getCurrentLocale()
-  const { translation: { title }, price: { amountCents, currency },
+  const { translation: { title }, formattedPrice,
     city, review: { count, averageRating }, image: { url, alt } } =
     await getExperienceCardDataById(id, locale)
   return (
@@ -43,9 +42,9 @@ async function Experience({ id, createdAt, slug }: ExperienceProps) {
             )}
           </DetailsRow>
           <DetailsRow>
-            {amountCents !== undefined && currency && (
+            {formattedPrice && (
               <ParagraphGray>
-                {formatCurrency(amountCents, currency, locale)}
+                {formattedPrice}
               </ParagraphGray>
             )}
             <ParagraphGray>

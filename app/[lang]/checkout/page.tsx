@@ -18,7 +18,6 @@ import { getCheckoutSummary } from "@/database/services";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
-import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import Image from "@/ui/components/Image/Image";
 import CheckoutReviewSkeleton from "@/ui/features/Skeleton/Checkout/CheckoutReviewSkeleton";
 import type { Metadata } from "next";
@@ -41,13 +40,13 @@ async function CheckoutPageContent({
         experience,
         dateRange: { start, end },
         subtotal,
+        pricePerPerson,
         numberOfGuests,
     } = summary;
     const {
         translation: { title },
         image: { url, alt },
-        city,
-        price: { amountCents, currency } } = experience;
+        city } = experience;
     return (
         <>
             <Section className="lg:gap-0">
@@ -71,7 +70,7 @@ async function CheckoutPageContent({
                         {title && <H2>{title}</H2>}
                         <CheckoutSummaryTable
                             location={city.name}
-                            pricePerPerson={formatCurrency(amountCents, currency, locale)}
+                            pricePerPerson={pricePerPerson}
                             subtotal={subtotal}
                             selectedDate={start && end
                                 ? [start, end]

@@ -5,7 +5,6 @@ import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { getExperienceCardDataBySlug } from "@/database/services";
 import { notFound } from "next/navigation";
-import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import ExperienceForm from "@/ui/features/Forms/ExperienceForm";
 import Submit from "@/ui/components/Form/Submit";
 
@@ -22,20 +21,12 @@ async function SideBar({ slug }: { slug: string }) {
     } = await getCurrentDictionary();
     const experience = await getExperienceCardDataBySlug(slug, locale);
     if (!experience || !experience.translation || !experience.translation.title) notFound();
-    const { price: { amountCents, currency }, review, translation } = experience;
+    const { formattedPrice, review, translation } = experience;
     const numberFormatter = new Intl.NumberFormat(locale);
     const ratingFormatter = new Intl.NumberFormat(locale, {
         minimumFractionDigits: 1,
         maximumFractionDigits: 1,
     });
-
-    const formattedPrice = (amountCents && currency)
-        ? formatCurrency(
-            amountCents,
-            currency,
-            locale,
-        )
-        : null;
 
     return (
         <ExperienceForm

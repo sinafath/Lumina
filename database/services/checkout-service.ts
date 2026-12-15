@@ -29,6 +29,7 @@ export async function getCheckoutSummary(searchParams: any, language: Language) 
     guests: { adults, children },
     dateRange,
     totalGuests,
+    pricePerPerson: experience.formattedPrice,
     subtotal: formatCurrency(
       experience.price.amountCents * totalGuests,
       experience.price.currency,

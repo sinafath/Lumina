@@ -14,6 +14,7 @@ import {
   listExperiencesFilter as listExperiencesFilterRepository,
 } from "@/database/repositories";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
+import formatCurrency from "@/ui/lib/localization/formatCurrency";
 
 type NextSearchParams = Record<
   string,
@@ -109,10 +110,16 @@ export async function getExperienceCardDataBySlug(
   );
   if (!experience) return null;
 
+  const price = experience.price ?? { amountCents: undefined, currency: undefined };
+
   return {
     ...experience,
     translation: experience.translation ?? { title: undefined },
-    price: experience.price ?? { amountCents: undefined, currency: undefined },
+    price,
+    formattedPrice:
+      price.amountCents !== undefined && price.currency
+        ? formatCurrency(price.amountCents, price.currency, language)
+        : null,
     city: experience.city ?? { name: undefined },
   };
 }
@@ -131,9 +138,15 @@ export async function getExperienceCardDataById(
     throw new Error(`Experience ${experienceId} not found`);
   }
 
+  const price = experience.price ?? { amountCents: undefined, currency: undefined };
+
   return {
     ...experience,
-    price: experience.price ?? { amountCents: undefined, currency: undefined },
+    price,
+    formattedPrice:
+      price.amountCents !== undefined && price.currency
+        ? formatCurrency(price.amountCents, price.currency, language)
+        : null,
     review: experience.review ?? { count: 0, averageRating: 0 },
     image: experience.image ?? { url: "", alt: "" },
   };

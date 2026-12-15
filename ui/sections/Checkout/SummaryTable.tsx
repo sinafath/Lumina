@@ -13,7 +13,7 @@ type CheckoutSummaryTableProps = {
   location?: string;
   selectedDate?: string;
   numberOfGuests: string;
-  pricePerPerson?: string;
+  pricePerPerson?: string | null;
   subtotal?: string;
 };
 
