@@ -17,6 +17,14 @@ export async function getCheckoutSummary(
   searchParams: NextSearchParams | URLSearchParams,
   language: Language,
 ) {
+  const rateLimit = await checkIpRateLimit(
+    "checkout-summary",
+    60,
+    60 * 1000,
+  );
+  if (!rateLimit.ok) {
+    throw new Error("Too many requests. Please try again later.");
+  }
   const {
     experience: slug,
     guests: { adults, children },
@@ -48,6 +56,14 @@ export async function getCheckoutSummary(
 }
 
 export async function getCheckoutGuestDetails() {
+  const rateLimit = await checkIpRateLimit(
+    "checkout-guest-details",
+    60,
+    60 * 1000,
+  );
+  if (!rateLimit.ok) {
+    throw new Error("Too many requests. Please try again later.");
+  }
   const { userId } = await verifyUserSession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
 const profile = userId ? await getProfile(Number(userId)) : null;

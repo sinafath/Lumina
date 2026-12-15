@@ -19,9 +19,13 @@ export async function getClientIp(): Promise<string> {
     return "unknown";
   }
 
-  const { headers } = await import("next/headers");
-  const headerList = await headers();
-  return getClientIpFromHeaders(headerList);
+  try {
+    const { headers } = await import("next/headers");
+    const headerList = await headers();
+    return getClientIpFromHeaders(headerList);
+  } catch {
+    return "unknown";
+  }
 }
 
 export async function checkIpRateLimit(
