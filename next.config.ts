@@ -1,4 +1,3 @@
-
 import type { NextConfig } from "next";
 import optimizeLocales from "@react-aria/optimize-locales-plugin";
 import bundleAnalyzer from "@next/bundle-analyzer";
@@ -11,15 +10,13 @@ const localeOptimization = optimizeLocales.turbopack({
   locales: ["en-US", "fa-IR"],
 });
 
-const rules = JSON.parse(
-  JSON.stringify(localeOptimization.rules)
-);
+const rules = JSON.parse(JSON.stringify(localeOptimization.rules));
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
- experimental: {
+  experimental: {
     serverActions: {
-      bodySizeLimit: '20mb',
+      bodySizeLimit: "20mb",
     },
   },
   images: {
@@ -28,7 +25,6 @@ const nextConfig: NextConfig = {
     ],
     deviceSizes: [384, 640, 1080, 1920],
   },
-
   turbopack: {
     rules,
   },

@@ -4,16 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
-.host-form{
-    visibility: visible;
+.host-form {
+  visibility: visible;
 }
 
 @media (max-width: 1280px) {
   .host-form {
     display: flex;
   }
-    .footer{
-    margin-top:0
+  .footer {
+    margin-top: 0;
   }
 }
 
@@ -51,7 +51,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
- 
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -60,21 +60,21 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --color-primary-100: var(--primary-100);
-  --color-primary-200:  var(--primary-200);
+  --color-primary-200: var(--primary-200);
   --color-primary-300: var(--primary-300);
   --color-primary-400: var(--primary-400);
-  --color-primary-500:  var(--primary-500);
+  --color-primary-500: var(--primary-500);
   --color-white: var(--white);
   --color-black: var(--black);
   --color-gray-100: var(--gray-100);
   --color-gray-200: var(--gray-200);
-  --color-gray-300:  var(--gray-300);
-  --color-gray-400:  var(--gray-400);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
   --color-gray-500: var(--gray-500);
   --color-gray-600: var(--gray-600);
   --color-gray-700: var(--gray-700);
-  --color-gray-800:  var(--gray-800) ;
-  --color-gray-900:  var(--gray-900);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
   --color-red-100: var(--red-100);
   --color-red-200: var(--red-200);
   --color-red-300: var(--red-300);
@@ -83,8 +83,7 @@
 }
 
 :root {
-    --background: #ffffff;
-
+  --background: #ffffff;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -116,24 +115,22 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
---primary-100: #B8860B;   
---primary-200: #DAA520;   
---primary-300: #FFD700;   
---primary-400: #FFC107;   
---primary-500: #FFE082; 
-
---white: #0F0F0F;         /* near-black */
---black: #FFFFFF;
-
---gray-100: #1A1A1A;      /* darker */
---gray-200: #2E2E2E;
---gray-300: #4A4A4A;
---gray-400: #6B6B6B;
---gray-500: #8C8C8C;
---gray-600: #B0B0B0;
---gray-700: #D4D4D4;
---gray-800: #E8E8E8;
---gray-900: #F7F7F7;      /* near-white */
+  --primary-100: #B8860B;
+  --primary-200: #DAA520;
+  --primary-300: #FFD700;
+  --primary-400: #FFC107;
+  --primary-500: #FFE082;
+  --white: #0F0F0F; /* near-black */
+  --black: #FFFFFF;
+  --gray-100: #1A1A1A; /* darker */
+  --gray-200: #2E2E2E;
+  --gray-300: #4A4A4A;
+  --gray-400: #6B6B6B;
+  --gray-500: #8C8C8C;
+  --gray-600: #B0B0B0;
+  --gray-700: #D4D4D4;
+  --gray-800: #E8E8E8;
+  --gray-900: #F7F7F7; /* near-white */
 
 --red-100: #8B762F;
 --red-200: #A77D17;
@@ -207,7 +204,7 @@
 .thin-scroll::-webkit-scrollbar-track {
   background: var(--gray-900);
 }
- 
+
 /* Handle */
 .thin-scroll::-webkit-scrollbar-thumb {
   background: var(--primary-200);
@@ -215,7 +212,7 @@
 
 /* Handle on hover */
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-300);; 
+  background: var(--primary-300);
 }
   * {
     @apply border-border outline-ring/50;
