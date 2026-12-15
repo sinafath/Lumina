@@ -58,8 +58,7 @@ export async function getFeaturedCategories(language: Language, take: number = 4
     slug: category.slug,
     title: category.translations[0]?.name ?? "",
     image:
-      category.images[0]?.url ??
-      "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png",
+      category.images[0]?.url,
   }));
 }
 

@@ -85,8 +85,7 @@ export async function getSimilarExperiencesByCategory(
   return experiences.map((experience) => {
     const translation = experience.translations[0];
     const image =
-      experience.images[0]?.url ??
-      "/amein-shareef77-HlIH5xlq_ig-unsplash 1.png";
+      experience.images[0]?.url;
     const cityName =
       experience.location?.translations[0]?.city?.translations[0]?.name ??
       experience.location?.translations[0]?.name ??

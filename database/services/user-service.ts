@@ -4,7 +4,10 @@ import {
   getProfileByUserId,
   deleteUser,
   getUserById,
+  getUserByEmail,
+  createUser as createUserRepository,
 } from "@/database/repositories";
+import type { Prisma } from "@/database/generated/prisma/client";
 
 export async function getProfile(
   userId: number,
@@ -32,4 +35,26 @@ export async function deleteUserAccount(userId: number) {
     throw new Error("User not found");
   }
   return deleteUser(userId);
+}
+
+export async function createUser(data: Prisma.UserCreateArgs["data"]) {
+  if (data.email) {
+    const existing = await getUserByEmail(data.email);
+    if (existing) {
+      throw new Error("Email already in use");
+    }
+  }
+  try {
+    return await createUserRepository(data);
+  } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      (error as { code?: string }).code === "P2002"
+    ) {
+      throw new Error("Email already in use");
+    }
+    throw error;
+  }
 }

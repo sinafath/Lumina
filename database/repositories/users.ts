@@ -29,25 +29,7 @@ export async function getUserByEmail(email: string) {
 }
 
 export async function createUser(data: Prisma.UserCreateArgs["data"]) {
-  if (data.email) {
-    const existing = await getUserByEmail(data.email);
-    if (existing) {
-      throw new Error("Email already in use");
-    }
-  }
-  try {
-    return await prisma.user.create({ data });
-  } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "code" in error &&
-      (error as { code?: string }).code === "P2002"
-    ) {
-      throw new Error("Email already in use");
-    }
-    throw error;
-  }
+  return prisma.user.create({ data });
 }
 
 export async function upsertUserByEmail(
@@ -78,7 +60,6 @@ export async function updateUser(id: number, data: Prisma.UserUpdateArgs["data"]
   return user;
 }
 
-// Handle related bookings before deleting the user (cascade-safe).
 export async function deleteUser(id: number) {
   return prisma.$transaction(async (tx) => {
     const bookings = await tx.booking.findMany({
