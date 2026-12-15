@@ -1,11 +1,19 @@
 import "server-only";
 
 import { z } from "zod";
-import { Language } from "@/database/generated/prisma/client";
+import { Currency, Language } from "@/database/generated/prisma/client";
 import { getLocalTimeZone } from "@internationalized/date";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import { searchSchema } from "@/database/schema/searchSchema";
-import { listExperiencesFilter as listExperiencesFilterRepository } from "@/database/repositories";
+import {
+  getExperienceCardDataBySlug as getExperienceCardDataBySlugRepository,
+  getExperiencePageDataBySlug as getExperiencePageDataBySlugRepository,
+  getExperienceCardDataById as getExperienceCardDataByIdRepository,
+  getLatestExperiences as getLatestExperiencesRepository,
+  listExperienceSlugs as listExperienceSlugsRepository,
+  getSimilarExperiencesByCategory as getSimilarExperiencesByCategoryRepository,
+  listExperiencesFilter as listExperiencesFilterRepository,
+} from "@/database/repositories";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
 
 type NextSearchParams = Record<
@@ -88,5 +96,163 @@ export async function listExperiencesFromSearchParams(
      searchSchema)));
 }
 
+
+export async function getExperienceCardDataBySlug(
+  slug: string,
+  language: Language,
+  currency: Currency = Currency.USD,
+) {
+  const experience = await getExperienceCardDataBySlugRepository(
+    slug,
+    language,
+    currency,
+  );
+  if (!experience) return null;
+
+  return {
+    ...experience,
+    translation: experience.translation ?? { title: undefined },
+    price: experience.price ?? { amountCents: undefined, currency: undefined },
+    city: experience.city ?? { name: undefined },
+  };
+}
+
+export async function getExperienceCardDataById(
+  experienceId: number,
+  language: Language,
+  currency: Currency = Currency.USD,
+) {
+  const experience = await getExperienceCardDataByIdRepository(
+    experienceId,
+    language,
+    currency,
+  );
+  if (!experience) {
+    throw new Error(`Experience ${experienceId} not found`);
+  }
+
+  return {
+    ...experience,
+    price: experience.price ?? { amountCents: undefined, currency: undefined },
+    review: experience.review ?? { count: 0, averageRating: 0 },
+    image: experience.image ?? { url: "", alt: "" },
+  };
+}
+
+export async function getExperiencePageDataBySlug(
+  slug: string,
+  language: Language,
+) {
+  const experience = await getExperiencePageDataBySlugRepository(slug, language);
+  if (!experience) return null;
+
+  return {
+    ...experience,
+    images: experience.images.map((image: any) => ({
+      ...image,
+      alt: image.alt ?? "",
+    })),
+    reviews: experience.reviews.map((review: any) => {
+      const { user: { profile } } = review;
+      const { firstName, lastName } = profile ?? {
+        firstName: "",
+        lastName: "",
+      };
+      return {
+        id: review.id,
+        rating: review.rating,
+        title: review.title,
+        body: review.body,
+        createdAt: review.createdAt,
+        firstName: firstName ?? "",
+        lastName: lastName ?? "",
+      };
+    }),
+    location: {
+      translations: [
+        experience.location?.translations[0] ?? {
+          name: null,
+          country: null,
+          city: null,
+        },
+      ],
+    },
+  };
+}
+
+export async function getLatestExperiences(language: Language, take: number = 4) {
+  const experiences = await getLatestExperiencesRepository(language, take);
+  return experiences.map((experience: any) => {
+    const reviewCount = experience._count.reviews;
+    const averageRating =
+      reviewCount > 0
+        ? experience.reviews.reduce(
+            (sum: number, review: any) => sum + review.rating,
+            0,
+          ) / reviewCount
+        : null;
+    const cityName =
+      experience.location?.translations[0]?.city?.translations[0]?.name ??
+      experience.location?.translations[0]?.name ??
+      "";
+
+    return {
+      id: experience.id,
+      slug: experience.slug,
+      title: experience.translations[0]?.title ?? "",
+      details: cityName,
+      image: experience.images[0]?.url,
+      rating:
+        averageRating !== null
+          ? `★ ${averageRating.toFixed(2)} (${reviewCount})`
+          : undefined,
+    };
+  });
+}
+
+export async function listExperienceSlugs() {
+  const experiences = await listExperienceSlugsRepository();
+  return experiences.map((experience: any) => experience.slug);
+}
+
+export async function getSimilarExperiencesByCategory(
+  slug: string,
+  language: Language,
+  take: number = 2,
+) {
+  const experiences = await getSimilarExperiencesByCategoryRepository(
+    slug,
+    language,
+    take,
+  );
+  return experiences.map((experience: any) => {
+    const translation = experience.translations[0];
+    const image = experience.images[0]?.url;
+    const cityName =
+      experience.location?.translations[0]?.city?.translations[0]?.name ??
+      experience.location?.translations[0]?.name ??
+      "";
+    const reviewCount = experience._count.reviews;
+    const averageRating =
+      reviewCount > 0
+        ? experience.reviews.reduce(
+            (sum: number, review: any) => sum + review.rating,
+            0,
+          ) / reviewCount
+        : null;
+
+    return {
+      id: experience.id,
+      slug: experience.slug,
+      title: translation?.title ?? "",
+      details: cityName,
+      image,
+      review:
+        reviewCount > 0
+          ? { averageRating: averageRating!, count: reviewCount }
+          : null,
+    };
+  });
+}
 
 export default listExperiencesFilter;

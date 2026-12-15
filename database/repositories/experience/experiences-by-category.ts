@@ -82,34 +82,5 @@ export async function getSimilarExperiencesByCategory(
     },
   });
 
-  return experiences.map((experience) => {
-    const translation = experience.translations[0];
-    const image =
-      experience.images[0]?.url;
-    const cityName =
-      experience.location?.translations[0]?.city?.translations[0]?.name ??
-      experience.location?.translations[0]?.name ??
-      "";
-    const reviewCount = experience._count.reviews;
-    const averageRating =
-      reviewCount > 0
-        ? experience.reviews.reduce((sum, review) => sum + review.rating, 0) /
-          reviewCount
-        : null;
-
-    return {
-      id: experience.id,
-      slug: experience.slug,
-      title: translation?.title ?? "",
-      details: cityName,
-      image,
-      review:
-        reviewCount > 0
-          ? {
-              averageRating: averageRating!,
-              count: reviewCount,
-            }
-          : null,
-    };
-  });
+  return experiences;
 }

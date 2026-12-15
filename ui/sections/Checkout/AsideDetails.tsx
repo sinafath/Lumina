@@ -15,7 +15,7 @@ import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { searchSchema } from "@/database/schema/searchSchema";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { getExperienceCardDataBySlug } from "@/database/services";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";

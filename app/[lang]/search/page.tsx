@@ -3,8 +3,8 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titles";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
-import { getExperienceCardDataById } from "@/database/repositories";
 import {
+  getExperienceCardDataById,
   listExperiencesFromSearchParams,
 } from "@/database/services";
 import { notFound } from "next/navigation";

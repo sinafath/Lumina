@@ -86,21 +86,7 @@ export async function getExperienceCardDataBySlug(
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
   const experience = await getExperienceCardData({ slug }, language, currency);
-  if (!experience) return null;
-
-  return {
-    ...experience,
-    translation: experience.translation ?? {
-      title: undefined,
-    },
-    price: experience.price ?? {
-      amountCents: undefined,
-      currency: undefined,
-    },
-    city: experience.city ?? {
-      name: undefined,
-    },
-  };
+  return experience;
 }
 
 export async function getExperiencePageDataBySlug(
@@ -175,35 +161,5 @@ export async function getExperiencePageDataBySlug(
     },
   });
 
-  if (!experience) return null;
-
-  return {
-    ...experience,
-    images: experience.images.map((image) => ({
-      ...image,
-      alt: image.alt ?? "",
-    })),
-    reviews: experience.reviews.map((review) => {
-      const { user: { profile } } = review;
-      const { firstName, lastName } = profile ?? { firstName: "", lastName: "" };
-      return {
-        id: review.id,
-        rating: review.rating,
-        title: review.title,
-        body: review.body,
-        createdAt: review.createdAt,
-        firstName: firstName ?? "",
-        lastName: lastName ?? "",
-      };
-    }),
-    location: {
-      translations: [
-        experience.location?.translations[0] ?? {
-          name: null,
-          country: null,
-          city: null,
-        },
-      ],
-    },
-  };
+  return experience;
 }

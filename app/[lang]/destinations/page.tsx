@@ -5,7 +5,7 @@ import "@/ui/components/Layout/Footer/footer.css";
 import { notFound } from "next/navigation";
 import {
     listDestinationsFilter,
-} from "@/database/repositories";
+} from "@/database/services";
 import { Pagination } from "@/ui/components/Pagination";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import destinationsSchema from "@/database/schema/destinationsSchema";
@@ -48,7 +48,7 @@ async function DestinationsPage({
                             </DetailsRow>
                             <DetailsRow>
                                 <ParagraphGray>
-                                    {regions.map(({ name }) => name).join(" · ")}
+                                    {regions.map((region: { name: string }) => region.name).join(" · ")}
                                 </ParagraphGray>
                             </DetailsRow>
                         </CardDetails>

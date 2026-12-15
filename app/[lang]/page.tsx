@@ -6,7 +6,7 @@ import {
     Testimonial, TravelerTrustMessage,
     TrustFeature
 } from "@/ui/sections/Home";
-import { getFeaturedCategories, getLatestExperiences } from "@/database/repositories";
+import { getFeaturedCategories, getLatestExperiences } from "@/database/services";
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

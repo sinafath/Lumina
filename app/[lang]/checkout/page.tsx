@@ -14,7 +14,7 @@ import {
     Section,
 } from "@/ui/sections/Checkout";
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { getExperienceCardDataBySlug } from "@/database/services";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { searchSchema } from "@/database/schema/searchSchema";

@@ -1,0 +1,85 @@
+import "server-only";
+
+import { z } from "zod";
+import { Language } from "@/database/generated/prisma/client";
+import {
+  listDestinationsFilter as listDestinationsFilterRepository,
+  listDestinationRegions as listDestinationRegionsRepository,
+} from "@/database/repositories";
+
+const MAX_DESTINATION_PAGE_SIZE = 100;
+const destinationFilterSchema = z.object({
+  pagination: z
+    .object({
+      page: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).default(1),
+      pageSize: z
+        .number()
+        .int()
+        .positive()
+        .max(MAX_DESTINATION_PAGE_SIZE)
+        .default(10),
+    })
+    .default({ page: 1, pageSize: 10 }),
+  language: z.enum(Language),
+  where: z.string().trim().min(1).optional(),
+  region: z.string().trim().min(1).optional(),
+});
+
+export { destinationFilterSchema };
+
+export type ListDestinationsFilterArgs = z.input<typeof destinationFilterSchema>;
+
+export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
+  const validated = destinationFilterSchema.parse(args);
+  const { cities, totalItems, experienceCountByCity, page, pageSize } =
+    await listDestinationsFilterRepository({
+      pagination: validated.pagination,
+      language: validated.language,
+      where: validated.where,
+      region: validated.region,
+    });
+
+  const totalPages = Math.ceil(totalItems / pageSize);
+
+  return {
+    destinations: cities.map((city: any) => ({
+      id: city.id,
+      name: city.translations[0]?.name ?? "",
+      regions: city.regionMemberships.flatMap(
+        ({ region }: { region: { slug: string; translations: { name: string }[] } }) =>
+          region.translations[0]
+            ? [{ slug: region.slug, name: region.translations[0].name }]
+            : [],
+      ),
+      experienceCount: experienceCountByCity.get(city.id) ?? 0,
+      experiencesCount: experienceCountByCity.get(city.id) ?? 0,
+      numberOfExperiences: experienceCountByCity.get(city.id) ?? 0,
+      image:
+        city.locationRecords
+          .flatMap((location: any) => location.experiences)
+          .flatMap((experience: any) => experience.images)[0] ?? {
+          url: "",
+          alt: null,
+        },
+    })),
+    pagination: {
+      page,
+      pageSize,
+      totalItems,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPreviousPage: page > 1,
+    },
+  };
+}
+
+export async function listDestinationRegions(language: Language) {
+  const regions = await listDestinationRegionsRepository(language);
+  return regions.flatMap((region: any) =>
+    region.translations[0]
+      ? [{ slug: region.slug, name: region.translations[0].name }]
+      : [],
+  );
+}
+
+export default listDestinationsFilter;

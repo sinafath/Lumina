@@ -67,25 +67,8 @@ export async function getExperienceCardDataById(
   const experience = await getExperienceCardData(
     { id: experienceId }, language, currency,
   );
-  if (!experience) {
-    throw new Error(`Experience ${experienceId} not found`);
-  }
 
-  return {
-    ...experience,
-    price: experience.price ?? {
-      amountCents: undefined,
-      currency: undefined,
-    },
-    review: experience.review ?? {
-      count: 0,
-      averageRating: 0,
-    },
-    image: experience.image ?? {
-      url: "",
-      alt: "",
-    },
-  };
+  return experience;
 }
 
 export async function getCityByExperienceId(
@@ -179,31 +162,7 @@ export async function getLatestExperiences(language: Language, take: number = 4)
     },
   });
 
-  return experiences.map((experience) => {
-    const reviewCount = experience._count.reviews;
-    const averageRating =
-      reviewCount > 0
-        ? experience.reviews.reduce((sum, review) => sum + review.rating, 0) /
-        reviewCount
-        : null;
-    const cityName =
-      experience.location?.translations[0]?.city?.translations[0]?.name ??
-      experience.location?.translations[0]?.name ??
-      "";
-
-    return {
-      id: experience.id,
-      slug: experience.slug,
-      title: experience.translations[0]?.title ?? "",
-      details: cityName,
-      image:
-        experience.images[0]?.url,
-      rating:
-        averageRating !== null
-          ? `★ ${averageRating.toFixed(2)} (${reviewCount})`
-          : undefined,
-    };
-  });
+  return experiences;
 }
 
 export async function listExperienceSlugs() {
@@ -213,7 +172,7 @@ export async function listExperienceSlugs() {
     where: { published: true },
     select: { slug: true },
   });
-  return experiences.map((e) => e.slug);
+  return experiences;
 }
 
 export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]) {

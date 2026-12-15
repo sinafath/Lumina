@@ -53,13 +53,7 @@ export async function getFeaturedCategories(language: Language, take: number = 4
     },
   });
 
-  return categories.map((category) => ({
-    id: category.id,
-    slug: category.slug,
-    title: category.translations[0]?.name ?? "",
-    image:
-      category.images[0]?.url,
-  }));
+  return categories;
 }
 
 export async function getCategoryById(id: number, language?: Language) {

@@ -14,7 +14,7 @@ import { notFound } from "next/navigation";
 import {
     listExperienceSlugs,
     getExperiencePageDataBySlug,
-} from "@/database/repositories";
+} from "@/database/services";
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import type { Metadata } from "next";
 

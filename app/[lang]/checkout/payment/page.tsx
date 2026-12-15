@@ -12,7 +12,7 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { getExperienceCardDataBySlug } from "@/database/services";
 import { searchSchema } from "@/database/schema/searchSchema";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { Button } from "@/ui/components/Buttons";

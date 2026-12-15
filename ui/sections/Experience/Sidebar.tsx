@@ -3,7 +3,7 @@ import { DetailsRow, Rating } from "@/ui/components/Card";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
-import { getExperienceCardDataBySlug } from "@/database/repositories";
+import { getExperienceCardDataBySlug } from "@/database/services";
 import { notFound } from "next/navigation";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import ExperienceForm from "@/ui/features/Forms/ExperienceForm";

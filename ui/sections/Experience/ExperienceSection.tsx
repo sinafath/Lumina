@@ -12,7 +12,7 @@ import SectionHeader from "../../styles/shares/SectionHeader/SectionHeader";
 import Empty from "@/ui/components/Empty";
 import Pagination from "@/ui/features/Pagination/Pagination";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { getSimilarExperiencesByCategory } from "@/database/repositories";
+import { getSimilarExperiencesByCategory } from "@/database/services";
 
 async function ExperienceMoreSection({ slug }: { slug: string }) {
     const {

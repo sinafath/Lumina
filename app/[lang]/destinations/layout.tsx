@@ -5,7 +5,7 @@ import DestinationFiltersForm from "@/ui/features/Forms/DestinationFiltersForm";
 import { RegionInput, WhereInput } from "@/ui/sections/Destinations";
 import DestinationsLayoutContainer from "@/ui/styles/Destinations";
 import { getCurrentDictionary, getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
-import { listDestinationRegions } from "@/database/repositories";
+import { listDestinationRegions } from "@/database/services";
 import { Section } from "@/ui/sections/Checkout";
 import { Skeleton } from "@/ui/components/Base/skeleton";
 import { hasChildren } from "@/ui/lib/type";
