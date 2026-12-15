@@ -18,6 +18,7 @@ import searchParamsToValues from "@/ui/components/Form/parse";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
+import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -28,9 +29,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/p
   return checkoutPayment;
 }
 
-async function PaymentPage({
+async function PaymentContent({
   searchParams,
-}: PageProps<"/[lang]/checkout/payment">) {
+}: Pick<PageProps<"/[lang]/checkout/payment">, "searchParams">) {
   const {
     experience: slug,
   } = searchParamsToValues(await searchParams, searchSchema);
@@ -47,31 +48,40 @@ async function PaymentPage({
   } = await getCurrentDictionary();
 
   return (
-    <CheckoutExperience>
+    <Section className="lg:gap-0">
+      <DetailSectionContainer>
+        <GalleryContainer borderBottom={false}>
+          <CarouselFrame>
+            <CheckoutImageViewport>
+              <ImageFrame>
+                <Image
+                  src={url}
+                  fill
+                  sizes="(min-width: 1280px) 66vw, 100vw"
+                  objectFit="cover"
+                  alt={alt ?? ""}
+                />
+              </ImageFrame>
+            </CheckoutImageViewport>
+          </CarouselFrame>
+        </GalleryContainer>
+        <DetailArticle gap={3}>
+          <H2>{paymentMethod}</H2>
+          <Button hasArrowIcon>{submit}</Button>
+        </DetailArticle>
+      </DetailSectionContainer>
+    </Section>
+  );
+}
 
-      <Section className="lg:gap-0">
-        <DetailSectionContainer>
-          <GalleryContainer borderBottom={false}>
-            <CarouselFrame>
-              <CheckoutImageViewport>
-                <ImageFrame>
-                  <Image
-                    src={url}
-                    fill
-                    sizes="(min-width: 1280px) 66vw, 100vw"
-                    objectFit="cover"
-                    alt={alt ?? ""}
-                  />
-                </ImageFrame>
-              </CheckoutImageViewport>
-            </CarouselFrame>
-          </GalleryContainer>
-          <DetailArticle gap={3}>
-            <H2>{paymentMethod}</H2>
-            <Button hasArrowIcon>{submit}</Button>
-          </DetailArticle>
-        </DetailSectionContainer>
-      </Section>
+function PaymentPage({
+  searchParams,
+}: PageProps<"/[lang]/checkout/payment">) {
+  return (
+    <CheckoutExperience>
+      <Suspense fallback={<DetailsContentSkeleton />}>
+        <PaymentContent searchParams={searchParams} />
+      </Suspense>
       <Suspense fallback={<AsideDetailsSkeleton />}>
         <AsideDetails searchParams={searchParams} />
       </Suspense>
