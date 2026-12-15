@@ -13,11 +13,8 @@ import {
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
-import { searchSchema } from "@/database/schema/searchSchema";
-import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import { getExperienceCardDataBySlug } from "@/database/services";
+import { getCheckoutSummary } from "@/database/services";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
-import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { notFound } from "next/navigation";
 
@@ -27,11 +24,6 @@ async function AsideDetails({
   searchParams: PageProps<"/[lang]/checkout">["searchParams"];
 }) {
   const rawSearchParams = await searchParams;
-  const { experience: slug, guests } = searchParamsToValues(
-    rawSearchParams,
-    searchSchema,
-  );
-  if (!slug) notFound();
   const {
     locale,
     dictionary: {
@@ -41,17 +33,11 @@ async function AsideDetails({
     },
   } = await getCurrentDictionary();
 
-  const experience = await getExperienceCardDataBySlug(slug, locale);
-
-  if (!experience) notFound();
+  const summary = await getCheckoutSummary(rawSearchParams, locale);
+  if (!summary) notFound();
+  const { subtotal } = summary;
 
   const { email } = await verifyUserSession();
-
-  const subtotal = formatCurrency(
-    experience.price.amountCents * (guests.adults + guests.children),
-    experience.price.currency,
-    locale,
-  );
 
   return (
     <CheckoutSidebarContainer>

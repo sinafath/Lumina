@@ -12,9 +12,7 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug } from "@/database/services";
-import { searchSchema } from "@/database/schema/searchSchema";
-import searchParamsToValues from "@/database/lib/searchParamsToValues";
+import { getCheckoutSummary } from "@/database/services";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
@@ -32,14 +30,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/p
 async function PaymentContent({
   searchParams,
 }: Pick<PageProps<"/[lang]/checkout/payment">, "searchParams">) {
-  const {
-    experience: slug,
-  } = searchParamsToValues(await searchParams, searchSchema);
-  if (!slug) notFound();
   const locale = await getCurrentLocale();
-  const experience = await getExperienceCardDataBySlug(slug, locale);
-  if (!experience) notFound();
-  const { image: { url, alt } } = experience;
+  const summary = await getCheckoutSummary(await searchParams, locale);
+  if (!summary) notFound();
+  const { experience: { image: { url, alt } } } = summary;
   const {
     dictionary: {
       common: { submit },

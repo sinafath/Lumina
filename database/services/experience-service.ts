@@ -3,7 +3,6 @@ import "server-only";
 import { z } from "zod";
 import { Currency, Language } from "@/database/generated/prisma/client";
 import { getLocalTimeZone } from "@internationalized/date";
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
 import { searchSchema } from "@/database/schema/searchSchema";
 import {
   getExperienceCardDataBySlug as getExperienceCardDataBySlugRepository,
@@ -70,6 +69,7 @@ export async function searchValuesToExperienceFilters(
     page,
   } = values as any;
   const timeZone = getLocalTimeZone();
+  const { getCurrentLocale } = await import("@/ui/lib/i18n/dictionaries");
   return {
     pagination: { page: page ?? 1 },
     spotCount: children + adults,

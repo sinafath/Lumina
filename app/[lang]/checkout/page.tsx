@@ -14,11 +14,9 @@ import {
     Section,
 } from "@/ui/sections/Checkout";
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug } from "@/database/services";
+import { getCheckoutSummary } from "@/database/services";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
-import { searchSchema } from "@/database/schema/searchSchema";
-import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import Image from "@/ui/components/Image/Image";
@@ -36,22 +34,20 @@ async function CheckoutPageContent({
     searchParams,
 }: Pick<PageProps<"/[lang]/checkout">, "searchParams">) {
     const rawSearchParams = await searchParams;
-    const {
-        experience: slug,
-        guests: { adults, children },
-        dateRange: { start, end },
-    } = searchParamsToValues(rawSearchParams, searchSchema);
     const locale = await getCurrentLocale();
-    if (!slug) notFound();
-    const experience = await getExperienceCardDataBySlug(slug, locale);
-    if (!experience) notFound();
+    const summary = await getCheckoutSummary(rawSearchParams, locale);
+    if (!summary) notFound();
+    const {
+        experience,
+        dateRange: { start, end },
+        subtotal,
+        numberOfGuests,
+    } = summary;
     const {
         translation: { title },
         image: { url, alt },
         city,
         price: { amountCents, currency } } = experience;
-    const subtotal = formatCurrency(
-        amountCents * (adults + children), currency, locale)
     return (
         <>
             <Section className="lg:gap-0">
@@ -88,7 +84,7 @@ async function CheckoutPageContent({
                                     )
                                     .join(" – ")
                                 : undefined}
-                            numberOfGuests={new Intl.NumberFormat(locale).format(adults + children)}
+                            numberOfGuests={numberOfGuests}
                         />
                     </DetailArticle>
                 </DetailSectionContainer>

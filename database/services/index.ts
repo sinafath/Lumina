@@ -3,8 +3,4 @@ export * from "./checkout-service";
 export * from "./user-service";
 export * from "./experience-service";
 export * from "./category-service";
-export * from "./categories-service";
 export * from "./destination-service";
-export * from "./destinations-service";
-export * from "./location-service";
-export * from "./locations-service";

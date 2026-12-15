@@ -2,7 +2,41 @@ import "server-only";
 
 import { createCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
+import { searchSchema } from "@/database/schema/searchSchema";
+import searchParamsToValues from "@/database/lib/searchParamsToValues";
+import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import type { Language } from "@/database/generated/prisma/client";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
+
+export async function getCheckoutSummary(searchParams: any, language: Language) {
+  const {
+    experience: slug,
+    guests: { adults, children },
+    dateRange,
+  } = searchParamsToValues(searchParams, searchSchema);
+
+  if (!slug) return null;
+
+  const { getExperienceCardDataBySlug } = await import("./experience-service");
+  const experience = await getExperienceCardDataBySlug(slug, language);
+  if (!experience) return null;
+
+  const totalGuests = adults + children;
+
+  return {
+    slug,
+    experience,
+    guests: { adults, children },
+    dateRange,
+    totalGuests,
+    subtotal: formatCurrency(
+      experience.price.amountCents * totalGuests,
+      experience.price.currency,
+      language,
+    ),
+    numberOfGuests: new Intl.NumberFormat(language).format(totalGuests),
+  };
+}
 
 export async function submitCheckoutDetails(
   values: {

@@ -12,13 +12,10 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getExperienceCardDataBySlug } from "@/database/services";
-import { getProfile } from "@/database/services";
+import { getCheckoutSummary, getProfile } from "@/database/services";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { notFound } from "next/navigation";
-import { searchSchema } from "@/database/schema/searchSchema";
-import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { Button } from "@/ui/components/Buttons";
 import Input from "@/ui/components/Input/Input";
@@ -39,12 +36,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/d
 async function DetailsContent({
   searchParams,
 }: Pick<PageProps<"/[lang]/checkout/details">, "searchParams">) {
-  const { experience: slug } = searchParamsToValues(
-    await searchParams,
-    searchSchema,
-  );
-  if (!slug) notFound();
-  const searchUrl = buildFormUrl("/checkout/payment", await searchParams).url;
+  const query = await searchParams;
+  const searchUrl = buildFormUrl("/checkout/payment", query).url;
 
   const {
     locale,
@@ -60,9 +53,9 @@ async function DetailsContent({
       },
     },
   } = await getCurrentDictionary();
-  const experience = await getExperienceCardDataBySlug(slug, locale);
-  if (!experience) notFound();
-  const { image: { url, alt } } = experience;
+  const summary = await getCheckoutSummary(query, locale);
+  if (!summary) notFound();
+  const {experience: { image: { url, alt } } } = summary;
   const { userId } = await verifyUserSession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
   const { firstName = "", lastName = "" } = userId
