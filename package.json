@@ -54,7 +54,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/negotiator": "^0.6.5",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "@types/qs": "^6.15.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
