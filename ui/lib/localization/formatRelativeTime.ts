@@ -11,7 +11,7 @@ function formatRelativeTime(date: Date, locale: string) {
   for (const range of ranges) {
     if (Math.abs(elapsedSeconds) >= range.seconds) {
       return formatter.format(
-        Math.floor(elapsedSeconds / range.seconds),
+        Math.trunc(elapsedSeconds / range.seconds),
         range.unit,
       );
     }
