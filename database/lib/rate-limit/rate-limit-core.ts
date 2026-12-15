@@ -4,7 +4,8 @@ import {
   type RateLimiterAbstract,
   type RateLimiterRes,
 } from "rate-limiter-flexible";
-import { createClient, type RedisClientType } from "redis";
+import type { RedisClientType } from "redis";
+import { getRedisClient } from "../redis-client";
 
 const KEY_PREFIX = "lumina:rate-limit";
 
@@ -13,43 +14,8 @@ export interface RateLimitResult {
   retryAfter?: number;
 }
 
-let redisClient: RedisClientType | null = null;
-let redisConnectPromise: Promise<RedisClientType> | null = null;
-
 const limiters = new Map<string, RateLimiterAbstract>();
 const fallbackLimiters = new Map<string, RateLimiterMemory>();
-
-async function getRedisClient(): Promise<RedisClientType | null> {
-  const url = process.env.REDIS_URL?.trim();
-  if (!url) return null;
-
-  if (!redisClient) {
-    redisClient = createClient({
-      url,
-      socket: {
-        reconnectStrategy: (retries) => Math.min(retries * 100, 3000),
-      },
-    });
-    redisClient.on("error", (error) => {
-      console.error("Redis rate limit client error", error);
-    });
-  }
-
-  if (!redisClient.isOpen) {
-    redisConnectPromise ??= redisClient
-      .connect()
-      .catch((error) => {
-        console.error("Redis rate limit connection failed", error);
-        throw error;
-      })
-      .finally(() => {
-        redisConnectPromise = null;
-      });
-    await redisConnectPromise;
-  }
-
-  return redisClient;
-}
 
 async function getLimiter(
   limit: number,
