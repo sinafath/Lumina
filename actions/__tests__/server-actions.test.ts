@@ -295,7 +295,7 @@ describe("submitCheckoutDetailsAction", () => {
     expect(mockCreateCheckoutSession).toHaveBeenCalled();
   });
 
-  it("documents open redirect via searchUrl (redirects to provided url)", async () => {
+  it("blocks open redirect via searchUrl (falls back to payment page)", async () => {
     await expect(
       submitCheckoutDetailsAction("http://evil.com", {
         firstName: "John",
@@ -303,7 +303,7 @@ describe("submitCheckoutDetailsAction", () => {
         phoneNumber: "",
         specialRequests: "",
       }),
-    ).rejects.toThrow(/NEXT_REDIRECT:http:\/\/evil.com/);
+    ).rejects.toThrow(/NEXT_REDIRECT:\/checkout\/payment/);
   });
 
   it("documents that action does not verify session (no auth check)", async () => {

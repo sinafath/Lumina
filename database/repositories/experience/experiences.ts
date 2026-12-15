@@ -18,6 +18,9 @@ type ListExperiencesArgs = Pick<
   "take" | "skip" | "where" | "orderBy"
 > & {
   language?: Language;
+  // Domain rules for public browsing. Defaults keep unpublished/empty experiences hidden.
+  includeUnpublished?: boolean;
+  requireAvailability?: boolean;
 };
 
 export async function listExperiences({
@@ -26,15 +29,23 @@ export async function listExperiences({
   skip,
   where,
   orderBy,
+  includeUnpublished = false,
+  requireAvailability = false,
 }: ListExperiencesArgs) {
+  const filters: Prisma.ExperienceWhereInput[] = [where ?? {}];
+  if (!includeUnpublished) {
+    filters.push({ published: true });
+  }
+  if (requireAvailability) {
+    filters.push({ availability: { some: { spotCount: { gt: 0 } } } });
+  }
+  if (language) {
+    filters.push({ translations: { some: { language } } });
+  }
   return prisma.experience.findMany({
     take,
     skip,
-    where: language
-      ? {
-        AND: [where ?? {}, { translations: { some: { language } } }],
-      }
-      : where,
+    where: { AND: filters },
     orderBy,
   });
 }

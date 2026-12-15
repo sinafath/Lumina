@@ -39,5 +39,11 @@ export async function submitCheckoutDetailsAction(
   }
 
   await createCheckoutSession(result.data);
-  redirect(searchUrl ? searchUrl : "/checkout/payment");
+  const safeUrl =
+    typeof searchUrl === "string" &&
+    searchUrl.startsWith("/") &&
+    !searchUrl.startsWith("//")
+      ? searchUrl
+      : "/checkout/payment";
+  redirect(safeUrl);
 }
