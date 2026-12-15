@@ -1,6 +1,6 @@
 import { H2 } from "@/ui/components/Titles";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import HostFormComponent from "@/ui/features/Forms/FormComponents/HostForm";
+import HostFormComponent from "@/ui/features/Forms/HostForm";
 import Input, { Textarea } from "../../Input";
 
 async function HostForm() {

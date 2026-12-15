@@ -17,8 +17,8 @@ import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictio
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
-import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
-import searchParamsToValues from "@/ui/components/Form/parse";
+import { searchSchema } from "@/database/schema/searchSchema";
+import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import Image from "@/ui/components/Image/Image";

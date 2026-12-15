@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hostSchema } from "@/ui/features/Forms/schema/hostSchema";
+import { hostSchema } from "@/database/schema/hostSchema";
 
 const messages = {
   requiredField: "Required",

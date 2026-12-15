@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import destinationsSchema from "@/ui/features/Forms/schema/destinationsSchema";
+import destinationsSchema from "@/database/schema/destinationsSchema";
 
 describe("destinationsSchema", () => {
   it("fails when page is zero", () => {

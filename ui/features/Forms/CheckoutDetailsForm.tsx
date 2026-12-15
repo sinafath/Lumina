@@ -5,7 +5,7 @@ import type { DefaultValues } from "react-hook-form";
 import type { z } from "zod";
 import { FormAction } from "@/ui/components/Form/FormAction";
 import { submitCheckoutDetailsAction } from "@/actions/checkout/submit-checkout-details";
-import { checkoutDetailsSchema } from "../schema/checkoutDetailsSchema";
+import { checkoutDetailsSchema } from "../../../database/schema/checkoutDetailsSchema";
 
 type CheckoutDetailsValues = z.infer<ReturnType<typeof checkoutDetailsSchema>>;
 

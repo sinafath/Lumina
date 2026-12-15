@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
+import { searchSchema } from "@/database/schema/searchSchema";
 
 describe("searchSchema", () => {
   it("parses valid full input", () => {

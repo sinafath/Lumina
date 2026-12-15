@@ -19,7 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { FormAppProvider } from "./FormAppContext";
 import { buildFormUrl } from "./buildFormUrl";
-import searchParamsToValues from "./parse";
+import searchParamsToValues from "../../../database/lib/searchParamsToValues";
 
 const defaultResetPaginationKeys = ["page"];
 

@@ -9,7 +9,7 @@ import {
 import { cn } from "cn";
 import { FormAppProvider } from "@/ui/components/Form/FormAppContext";
 import buildFormUrl from "@/ui/components/Form/buildFormUrl";
-import { searchOutputSchema } from "../schema/searchSchema";
+import { searchOutputSchema } from "../../../database/schema/searchSchema";
 
 interface FormHomePageProps {
     children: ReactNode;

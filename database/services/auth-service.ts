@@ -5,8 +5,8 @@ import { createUserSession } from "@/database/lib/sessions/user-session";
 import { checkRateLimit } from "@/database/lib/rate-limit";
 import { getUserByEmail } from "@/database/repositories";
 import { createUser } from "./user-service";
-import { loginSchema } from "@/ui/features/Forms/schema/loginSchema";
-import { signUpSchema } from "@/ui/features/Forms/schema/signUpSchema";
+import { loginSchema } from "@/database/schema/loginSchema";
+import { signUpSchema } from "@/database/schema/signUpSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 
 type AuthErrorMessages = {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Suspense} from "react";
 import { Aside } from "@/ui/components/Layout";
-import DestinationFiltersForm from "@/ui/features/Forms/FormComponents/DestinationFiltersForm";
+import DestinationFiltersForm from "@/ui/features/Forms/DestinationFiltersForm";
 import { RegionInput, WhereInput } from "@/ui/sections/Destinations";
 import DestinationsLayoutContainer from "@/ui/styles/Destinations";
 import { getCurrentDictionary, getCurrentLocale } from "@/ui/lib/i18n/dictionaries";

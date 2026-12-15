@@ -17,7 +17,7 @@ import Checkbox from "@/ui/components/Checkbox/Checkbox";
 import { TransparentButton } from "@/ui/components/Buttons";
 import { PhoneIcon } from "@/ui/components/Icons";
 import GoogleButton from "@/ui/components/Buttons/GoogleButton";
-import SignUpForm from "@/ui/features/Forms/FormComponents/SignUpForm";
+import SignUpForm from "@/ui/features/Forms/SignUpForm";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/sign-up">): Promise<Metadata> {
     const { lang } = await params;

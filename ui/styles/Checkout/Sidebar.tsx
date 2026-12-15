@@ -3,7 +3,7 @@ import { Aside } from "@/ui/components/Layout";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
 import  { Link } from "@/ui/components/Buttons";
-import CheckoutForm from "@/ui/features/Forms/FormComponents/CheckoutForm";
+import CheckoutForm from "@/ui/features/Forms/CheckoutForm";
 
 function CheckoutSidebar({
     className = "",

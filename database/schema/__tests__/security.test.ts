@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { loginSchema } from "@/ui/features/Forms/schema/loginSchema";
-import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
+import { loginSchema } from "@/database/schema/loginSchema";
+import { searchSchema } from "@/database/schema/searchSchema";
 
 const loginMessages = {
   emailRequired: "Email is required",

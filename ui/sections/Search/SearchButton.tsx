@@ -10,7 +10,7 @@ import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToggleFormButton
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/Inputs/CityCombobox";
-import SearchFiltersForm from "@/ui/features/Forms/FormComponents/SearchFiltersForm";
+import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import SearchSummary from "./SearchSummary";
 import { Suspense } from "react";

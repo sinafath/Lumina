@@ -5,7 +5,7 @@ import { FormAction } from "@/ui/components/Form/FormAction";
 import Submit from "@/ui/components/Form/Submit";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 import submitHostApplicationAction from "@/actions/host/submit-host-application";
-import { hostSchema } from "../schema/hostSchema";
+import { hostSchema } from "../../../database/schema/hostSchema";
 
 function HostForm({children}: {children: React.ReactNode}) {
   const {

@@ -1,12 +1,12 @@
 import "server-only";
 
 import { z } from "zod";
-import qs from "qs";
 import { Language } from "@/database/generated/prisma/client";
 import { getLocalTimeZone } from "@internationalized/date";
 import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
-import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
+import { searchSchema } from "@/database/schema/searchSchema";
 import { listExperiencesFilter as listExperiencesFilterRepository } from "@/database/repositories";
+import searchParamsToValues from "@/database/lib/searchParamsToValues";
 
 type NextSearchParams = Record<
   string,
@@ -48,39 +48,7 @@ export type ListExperiencesFilterArgs = z.input<
   typeof listExperiencesFilterSchema
 >;
 
-export function searchParamsToValues<
-  TSchema extends z.ZodType<any, any, any>,
-  TValues extends Record<string, any> = z.output<TSchema> & Record<string, any>
->(
-  searchParams: URLSearchParams | NextSearchParams,
-  schema: TSchema,
-): TValues {
-  const parsed = qs.parse(
-    searchParams instanceof URLSearchParams
-      ? searchParams.toString()
-      : new URLSearchParams(
-        Object.entries(searchParams).flatMap(([key, value]) =>
-          value === undefined
-            ? []
-            : Array.isArray(value)
-              ? value.map((item) => [key, item] as [string, string])
-              : [[key, value] as [string, string]],
-        ),
-      ).toString(),
-    { ignoreQueryPrefix: true },
-  );
-  const result = schema.safeParse(parsed);
-  if (result.success) {
-    return result.data as TValues;
-  }
 
-  const defaults = schema.safeParse({});
-  if (defaults.success) {
-    return defaults.data as TValues;
-  }
-
-  return {} as TValues;
-}
 
 export async function searchValuesToExperienceFilters(
   values: z.output<typeof searchSchema>,

@@ -7,8 +7,8 @@ import {
     listDestinationsFilter,
 } from "@/database/repositories";
 import { Pagination } from "@/ui/components/Pagination";
-import searchParamsToValues from "@/ui/components/Form/parse";
-import destinationsSchema from "@/ui/features/Forms/schema/destinationsSchema";
+import searchParamsToValues from "@/database/lib/searchParamsToValues";
+import destinationsSchema from "@/database/schema/destinationsSchema";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import type { Metadata } from "next";
 

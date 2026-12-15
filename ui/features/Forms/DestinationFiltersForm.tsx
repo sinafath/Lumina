@@ -5,7 +5,7 @@ import { cn } from "cn";
 import FormUrlBase from "@/ui/components/Form/FormUrl";
 import destinationsSchema, {
   destinationsOutputSchema,
-} from "../schema/destinationsSchema";
+} from "../../../database/schema/destinationsSchema";
 
 type DestinationFiltersFormProps = Omit<
   ComponentProps<typeof FormUrlBase>,

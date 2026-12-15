@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { signUpSchema } from "@/ui/features/Forms/schema/signUpSchema";
+import { signUpSchema } from "@/database/schema/signUpSchema";
 
 const messages = {
   nameRequired: "Name is required",

@@ -5,7 +5,7 @@ import RangeDatePicker from "@/ui/components/Date/RangeDatePicker";
 import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
 import CityCombobox from "@/ui/features/Inputs/CityCombobox";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import HomeSearchForm from "@/ui/features/Forms/FormComponents/HomeSearchForm";
+import HomeSearchForm from "@/ui/features/Forms/HomeSearchForm";
 import Submit from "@/ui/components/Form/Submit";
 
 async function FormSearch() {

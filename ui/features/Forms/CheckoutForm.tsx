@@ -5,7 +5,7 @@ import FormUrlBase from "@/ui/components/Form/FormUrl";
 import {
     experienceSchema,
     searchOutputSchema,
-} from "../schema/searchSchema";
+} from "../../../database/schema/searchSchema";
 import { ComponentProps, useMemo } from "react";
 import { homePageFormStyle } from "./HomeSearchForm";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";

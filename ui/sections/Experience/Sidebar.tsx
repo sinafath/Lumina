@@ -6,7 +6,7 @@ import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { getExperienceCardDataBySlug } from "@/database/repositories";
 import { notFound } from "next/navigation";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
-import ExperienceForm from "@/ui/features/Forms/FormComponents/ExperienceForm";
+import ExperienceForm from "@/ui/features/Forms/ExperienceForm";
 import Submit from "@/ui/components/Form/Submit";
 
 async function SideBar({ slug }: { slug: string }) {

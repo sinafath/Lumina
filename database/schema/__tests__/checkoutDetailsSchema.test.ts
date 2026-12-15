@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkoutDetailsSchema } from "@/ui/features/Forms/schema/checkoutDetailsSchema";
+import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
 
 describe("checkoutDetailsSchema", () => {
   it("fails on empty firstName", () => {
