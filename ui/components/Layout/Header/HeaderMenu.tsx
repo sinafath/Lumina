@@ -18,7 +18,7 @@ async function HeaderMenu() {
       <Button
         noStyle
         aria-label={email ? header.profile : header.openMenu}
-        className="flex h-8 w-8 flex-col items-center justify-center cursor-pointer gap-1.5 text-gray-200"
+        className="flex h-9 w-9 flex-col items-center justify-center cursor-pointer gap-1.5 text-gray-200"
       >
         {email ? (
           <PiIcons.PiUserCircleThin aria-hidden className="h-9 w-9" />
