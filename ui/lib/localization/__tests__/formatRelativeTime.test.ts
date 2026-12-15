@@ -21,4 +21,9 @@ describe("formatRelativeTime", () => {
     const date = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
     expect(formatRelativeTime(date, "en")).toMatch(/year/);
   });
+
+  it("does not throw on invalid date", () => {
+    const date = new Date(NaN);
+    expect(() => formatRelativeTime(date, "en")).not.toThrow();
+  });
 });

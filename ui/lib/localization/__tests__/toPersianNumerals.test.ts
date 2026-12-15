@@ -17,4 +17,8 @@ describe("toPersianNumerals", () => {
   it("converts a large number", () => {
     expect(toPersianNumerals(1000000)).toBe("۱۰۰۰۰۰۰");
   });
+
+  it("documents NaN behavior", () => {
+    expect(toPersianNumerals("abc")).toBe("NaN");
+  });
 });
