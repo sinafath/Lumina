@@ -26,7 +26,7 @@ export async function submitCheckoutDetails(
 
     return {
       success: false,
-      error: result.error.issues[0]?.message ?? requiredField,
+      error: result.error.issues[0]?.message,
       fieldErrors,
     };
   }

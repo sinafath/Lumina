@@ -4,15 +4,14 @@ import { H3 } from "@/ui/components/Titles";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
 import { getExperienceCardDataById } from "@/database/repositories";
-import { listExperiencesFilter } from "@/database/services";
+import {
+  listExperiencesFromSearchParams,
+} from "@/database/services";
 import { notFound } from "next/navigation";
-import { searchSchema } from "@/ui/features/Forms/schema/searchSchema";
-import searchParamsToValues from "@/ui/components/Form/parse";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
-import searchValuesToExperienceFilters from "@/ui/lib/search/searchValuesToExperienceFilters";
 import type { Metadata } from "next";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
@@ -70,12 +69,10 @@ async function Experience({ id, createdAt, slug }: ExperienceProps) {
 async function SearchPage({
   searchParams,
 }: PageProps<"/[lang]/search">) {
-  const { experiences, pagination } = await listExperiencesFilter(
-    await searchValuesToExperienceFilters(
-      searchParamsToValues(
-        await searchParams, searchSchema)
-    )
-  )
+  const resolvedSearchParams = await searchParams;
+  const { experiences, pagination } = await listExperiencesFromSearchParams(
+    resolvedSearchParams,
+  );
   if (experiences.length === 0) notFound()
 
   return (
@@ -85,7 +82,7 @@ async function SearchPage({
           props => (<Experience key={props.id} {...props} />)
         )}
       </section >
-      <Pagination pagination={pagination} searchParams={await searchParams} />
+      <Pagination pagination={pagination} searchParams={resolvedSearchParams} />
     </>
   );
 }
