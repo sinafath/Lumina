@@ -12,7 +12,8 @@
     "db:push:test": "prisma db push --config prisma.test.config.ts",
     "db:test": "tsx --conditions=react-server database/scripts/test-database.ts",
     "db:studio": "prisma studio",
-    "test:integration": "vitest run --config vitest.config.mts"
+    "test:integration": "vitest run --config vitest.config.mts",
+    "test:unit": "vitest run --config vitest.unit.config.mts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1157.0",

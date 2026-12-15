@@ -1,34 +1,129 @@
 # Lumina
 
-## Prisma with PostgreSQL
+Lumina is a travel experience booking web app. Users can browse, search, and book experiences. Hosts can apply to list their own experiences. The app supports English and Persian (with RTL layout).
 
-Set `DATABASE_URL` in `.env` to a PostgreSQL TCP connection string (`postgres://` or
-`postgresql://`). Prisma reads the value through `prisma.config.ts`; do not add the URL
-to `prisma/schema.prisma`.
+## Tech stack
 
-The Prisma client is generated automatically before production builds. To sync the
-schema to the database and test connectivity locally, run:
+- Framework: Next.js 16 (App Router, Server Components, Server Actions)
+- Language: TypeScript (strict mode)
+- UI: React 19, Tailwind CSS 4, shadcn/ui, react-aria-components
+- Database: PostgreSQL with Prisma 7
+- Auth: password (argon2) and Google OAuth (arctic), JWT sessions (jose)
+- Storage: S3-compatible object storage (AWS SDK)
+- Email: Nodemailer
+- i18n: English and Persian, with locale-based routing
+- Testing: Vitest (integration tests)
+
+## Prerequisites
+
+- Node.js 20+
+- pnpm 11+
+- PostgreSQL database
+- S3-compatible storage (for image uploads)
+- Google OAuth credentials (optional, for social login)
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+pnpm install
+```
+
+2. Copy the environment template and fill in values:
+
+```bash
+cp .env.example .env
+```
+
+3. Set `DATABASE_URL` in `.env` to a PostgreSQL connection string.
+
+4. Push the database schema:
 
 ```bash
 pnpm db:push
-pnpm db:test
 ```
 
-To sync the schema to the dedicated test database configured by `TEST_DATABASE_URL`
-in `.env.test`, run:
+5. (Optional) Seed the database:
+
+```bash
+pnpm tsx database/scripts/seed/seed.ts
+```
+
+6. Start the dev server:
+
+```bash
+pnpm dev
+```
+
+Open http://localhost:3000.
+
+## Environment variables
+
+| Variable | Description |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `TEST_DATABASE_URL` | PostgreSQL connection string for tests (in `.env.test`) |
+| `S3_REGION` | S3 region |
+| `S3_ENDPOINT` | S3 endpoint URL |
+| `S3_ACCESS_KEY_ID` | S3 access key |
+| `S3_SECRET_ACCESS_KEY` | S3 secret key |
+| `S3_BUCKET_NAME` | S3 bucket name |
+| `NEXT_PUBLIC_STORAGE_CDN_URL` | Public CDN URL for stored images |
+| `NEXT_APP_URL` | Public app URL (used for OAuth callbacks) |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
+| `SESSION_SECRET` | Secret used to sign session JWTs |
+
+## Scripts
+
+| Script | Description |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Generate Prisma client and build for production |
+| `pnpm start` | Start the production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm db:generate` | Regenerate the Prisma client |
+| `pnpm db:push` | Push the schema to the database |
+| `pnpm db:push:test` | Push the schema to the test database |
+| `pnpm db:test` | Test the database connection |
+| `pnpm db:studio` | Open Prisma Studio |
+| `pnpm test:integration` | Run integration tests |
+
+## Database
+
+Prisma reads `DATABASE_URL` through `prisma.config.ts`. Do not add the URL to `prisma/schema.prisma`.
+
+The Prisma client is generated into `database/generated/prisma`.
+
+To sync the schema to a dedicated test database, set `TEST_DATABASE_URL` in `.env.test` and run:
 
 ```bash
 pnpm db:push:test
 ```
 
-Use `pnpm db:studio` to open Prisma Studio or `pnpm db:generate` to regenerate the
-client after schema changes.
+## Project structure
 
-## Database integration tests
+```
+app/            Next.js routes (localized under [lang])
+actions/        Server actions (auth, checkout, host applications)
+database/       Prisma schema, client, repositories, scripts, tests
+ui/             Components, features, sections, lib, styles
+public/         Static assets
+```
 
-The Prisma integration tests use `TEST_DATABASE_URL` from `.env.test`. Ensure it points to a dedicated
-PostgreSQL test database before running the suite.
+## Features
 
-Before the first run, point `DATABASE_URL` at the test database and run
-`pnpm exec prisma db push` to apply the schema. Then run `pnpm test:integration`.
-The tests create uniquely named records and remove them after each test.
+- Browse latest and featured experiences
+- Search experiences by location, category, and filters
+- Experience detail pages with timeline, features, reviews, and availability
+- Booking and checkout flow (details, payment)
+- User accounts
+- Host application form
+- Image upload for experiences
+- Multi-language support (English, Persian) with RTL
+
+## Notes
+
+- Integration tests are currently disabled (commented out). They use `TEST_DATABASE_URL` from `.env.test`.
+- The app runs on `http://localhost:3000` by default.
