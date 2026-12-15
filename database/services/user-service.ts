@@ -8,19 +8,12 @@ import {
   createUser as createUserRepository,
 } from "@/database/repositories";
 import type { Prisma } from "@/database/generated/prisma/client";
-import { checkIpRateLimit } from "@/database/lib/rate-limit";
-
-async function enforceIpRateLimit(scope: string) {
-  const rateLimit = await checkIpRateLimit(scope, 60, 60 * 1000);
-  if (!rateLimit.ok) {
-    throw new Error("Too many requests. Please try again later.");
-  }
-}
+import { enforceIpRateLimit } from "@/database/lib/rate-limit";
 
 export async function getProfile(
   userId: number,
 ) {
-  await enforceIpRateLimit("user-profile");
+  await enforceIpRateLimit("user-profile", 60, 60 * 1000);
   if (!Number.isInteger(userId) || userId <= 0) {
     return null;
   }
@@ -36,7 +29,7 @@ export async function getProfile(
 }
 
 export async function deleteUserAccount(userId: number) {
-  await enforceIpRateLimit("delete-user-account");
+  await enforceIpRateLimit("delete-user-account", 60, 60 * 1000);
   if (!Number.isInteger(userId) || userId <= 0) {
     throw new Error("Invalid user id");
   }
@@ -48,7 +41,7 @@ export async function deleteUserAccount(userId: number) {
 }
 
 export async function createUser(data: Prisma.UserCreateArgs["data"]) {
-  await enforceIpRateLimit("create-user");
+  await enforceIpRateLimit("create-user", 60, 60 * 1000);
   if (data.email) {
     const existing = await getUserByEmail(data.email);
     if (existing) {

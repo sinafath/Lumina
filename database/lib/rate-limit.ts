@@ -40,3 +40,14 @@ export async function checkIpRateLimit(
   const ip = await getClientIp();
   return checkRateLimit(`${scope}:ip:${ip}`, limit, windowMs);
 }
+
+export async function enforceIpRateLimit(
+  scope: string,
+  limit: number,
+  windowMs: number,
+): Promise<void> {
+  const result = await checkIpRateLimit(scope, limit, windowMs);
+  if (!result.ok) {
+    throw new Error("Too many requests. Please try again later.");
+  }
+}
