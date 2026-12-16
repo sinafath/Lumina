@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 
 const mockCreateCheckoutSession = vi.fn();
 vi.mock("@/database/lib/sessions/checkout-session", () => ({
-  createCheckoutSession: (...a: any[]) => mockCreateCheckoutSession(...a),
+  createCheckoutSession: (...args: Parameters<typeof mockCreateCheckoutSession>) => mockCreateCheckoutSession(...args),
 }));
 
 import { submitCheckoutDetails } from "@/database/services/checkout-service";

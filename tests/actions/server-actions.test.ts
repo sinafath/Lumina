@@ -18,9 +18,9 @@ const mockLoginUser = vi.fn();
 const mockRegisterUser = vi.fn();
 const mockSubmitCheckoutDetails = vi.fn();
 vi.mock("@/database/services", () => ({
-  loginUser: (...a: any[]) => mockLoginUser(...a),
-  registerUser: (...a: any[]) => mockRegisterUser(...a),
-  submitCheckoutDetails: (...a: any[]) => mockSubmitCheckoutDetails(...a),
+  loginUser: (...args: Parameters<typeof mockLoginUser>) => mockLoginUser(...args),
+  registerUser: (...args: Parameters<typeof mockRegisterUser>) => mockRegisterUser(...args),
+  submitCheckoutDetails: (...args: Parameters<typeof mockSubmitCheckoutDetails>) => mockSubmitCheckoutDetails(...args),
 }));
 
 const dictionary = {

@@ -11,20 +11,20 @@ vi.mock("next/headers", () => ({
 const mockGetUserByEmail = vi.fn();
 const mockCreateUser = vi.fn();
 vi.mock("@/database/repositories", () => ({
-  getUserByEmail: (...a: any[]) => mockGetUserByEmail(...a),
-  createUser: (...a: any[]) => mockCreateUser(...a),
+  getUserByEmail: (...args: Parameters<typeof mockGetUserByEmail>) => mockGetUserByEmail(...args),
+  createUser: (...args: Parameters<typeof mockCreateUser>) => mockCreateUser(...args),
 }));
 
 const mockVerifyPassword = vi.fn();
 const mockHashPassword = vi.fn();
 vi.mock("@/database/lib/password", () => ({
-  verifyPassword: (...a: any[]) => mockVerifyPassword(...a),
-  hashPassword: (...a: any[]) => mockHashPassword(...a),
+  verifyPassword: (...args: Parameters<typeof mockVerifyPassword>) => mockVerifyPassword(...args),
+  hashPassword: (...args: Parameters<typeof mockHashPassword>) => mockHashPassword(...args),
 }));
 
 const mockCreateUserSession = vi.fn();
 vi.mock("@/database/lib/sessions/user-session", () => ({
-  createUserSession: (...a: any[]) => mockCreateUserSession(...a),
+  createUserSession: (...args: Parameters<typeof mockCreateUserSession>) => mockCreateUserSession(...args),
 }));
 
 const mockCheckRateLimit = vi.fn(() => ({ ok: true }));
