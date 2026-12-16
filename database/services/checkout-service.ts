@@ -67,12 +67,13 @@ export async function submitCheckoutDetails(
     specialRequests: string;
   },
   requiredField: string,
+  tooManyAttempts: string,
 ): Promise<ActionResult> {
   const ipRateLimit = await checkIpRateLimit(
     RATE_LIMIT_POLICIES.checkoutSubmit,
   );
   if (!ipRateLimit.ok) {
-    return { success: false, error: "Too many attempts. Please try again later." };
+    return { success: false, error: tooManyAttempts };
   }
 
   const result = checkoutDetailsSchema(requiredField).safeParse(values);

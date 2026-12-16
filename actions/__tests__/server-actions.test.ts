@@ -39,6 +39,7 @@ const dictionary = {
     success: { register: "Registration successful" },
   },
   checkout: { requiredField: "Required" },
+  common: { tooManyAttempts: "Too many attempts. Please try again later." },
 };
 
 vi.mock("@/database/lib/action-dictionaries", () => ({

@@ -129,6 +129,7 @@ export const messages = {
         emailTaken: "An account with this email already exists",
         nameRequired: "Name is required",
         invalidOrExpiredToken: "Reset link is invalid or has expired.",
+        tooManyAttempts: "Too many attempts. Please try again later.",
       },
       success: {
         register: "Registration successful",
@@ -143,6 +144,7 @@ export const messages = {
       searchFailureTitle: "We couldn't load experiences",
       searchFailureDescription: "Something went wrong while loading experiences. Please try again.",
       citySearchFailure: "We couldn't load cities. Please try again.",
+      tooManyAttempts: "Too many attempts. Please try again later.",
       noCitiesFound: "No cities found",
       searching: "Searching...",
       tryAgain: "Try again",
@@ -399,6 +401,7 @@ export const messages = {
         emailTaken: "حسابی با این ایمیل از قبل وجود دارد",
         nameRequired: "نام الزامی است",
         invalidOrExpiredToken: "لینک بازیابی نامعتبر است یا منقضی شده است.",
+        tooManyAttempts: "تلاش‌های زیاد. لطفاً بعداً دوباره تلاش کنید.",
       },
       success: {
         register: "ثبت‌نام با موفقیت انجام شد",
@@ -413,6 +416,7 @@ export const messages = {
       searchFailureTitle: "بارگذاری تجربه‌ها ناموفق بود",
       searchFailureDescription: "هنگام بارگذاری تجربه‌ها مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
       citySearchFailure: "بارگذاری شهرها ممکن نشد. لطفاً دوباره تلاش کنید.",
+      tooManyAttempts: "تلاش‌های زیاد. لطفاً بعداً دوباره تلاش کنید.",
       noCitiesFound: "شهری پیدا نشد",
       searching: "در حال جستجو...",
       tryAgain: "تلاش دوباره",

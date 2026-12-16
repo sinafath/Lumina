@@ -15,10 +15,13 @@ export async function submitCheckoutDetailsAction(
   },
 ): Promise<ActionResult> {
   const {
-    dictionary: { checkout: { requiredField } },
+    dictionary: {
+      checkout: { requiredField },
+      common: { tooManyAttempts },
+    },
   } = await getCurrentActionDictionary();
 
-  const result = await submitCheckoutDetails(values, requiredField);
+  const result = await submitCheckoutDetails(values, requiredField, tooManyAttempts);
   if (!result.success) {
     return result;
   }

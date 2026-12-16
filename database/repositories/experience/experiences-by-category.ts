@@ -2,7 +2,7 @@ import "server-only";
 import prisma from "../../prisma/prisma";
 import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
-import { REPOSITORY_CACHE_TAGS } from "../../lib/cache-tags";
+import { REPOSITORY_CACHE_TAGS } from "../../lib/cache/cache-tags";
 
 export async function getSimilarExperiencesByCategory(
   slug: string,

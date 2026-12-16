@@ -19,21 +19,23 @@ const createRequestResetSchema = (invalidEmailMessage: string) =>
   });
 
 export async function requestPasswordResetAction(formData: FormData) {
-  const ipRateLimit = await checkIpRateLimit(
-    RATE_LIMIT_POLICIES.resetRequestIp,
-  );
-  if (!ipRateLimit.ok) {
-    return { error: "Too many attempts. Please try again later." };
-  }
-
   const {
     dictionary: {
       auth: {
         error: { emailRequired, sendResetEmailFailed, invalidEmail },
         success: { resetEmailSent },
       },
+      common: { tooManyAttempts },
     },
   } = await getCurrentActionDictionary();
+
+  const ipRateLimit = await checkIpRateLimit(
+    RATE_LIMIT_POLICIES.resetRequestIp,
+  );
+  if (!ipRateLimit.ok) {
+    return { error: tooManyAttempts };
+  }
+
   const requestResetSchema = createRequestResetSchema(invalidEmail);
 
   const rawData = {
@@ -56,7 +58,7 @@ export async function requestPasswordResetAction(formData: FormData) {
     resetRequestEmailPolicy.windowMs,
   );
   if (!rateLimit.ok) {
-    return { error: "Too many attempts. Please try again later." };
+    return { error: tooManyAttempts };
   }
 
   const fakeUser = {
@@ -104,11 +106,6 @@ const createResetPasswordSchema = ({
     });
 
 export async function resetPasswordAction(formData: FormData) {
-  const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.resetIp);
-  if (!ipRateLimit.ok) {
-    return { error: "Too many attempts. Please try again later." };
-  }
-
   const {
     dictionary: {
       auth: {
@@ -118,10 +115,19 @@ export async function resetPasswordAction(formData: FormData) {
           missingResetToken,
           passwordMin,
           passwordsDoNotMatch,
+          tooManyAttempts: authTooManyAttempts,
         },
       },
+      common: { tooManyAttempts: commonTooManyAttempts },
     },
   } = await getCurrentActionDictionary();
+
+  const tooManyAttempts = authTooManyAttempts ?? commonTooManyAttempts;
+
+  const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.resetIp);
+  if (!ipRateLimit.ok) {
+    return { error: tooManyAttempts };
+  }
 
   const resetPasswordSchema = createResetPasswordSchema({
     missingResetToken,
@@ -151,7 +157,7 @@ export async function resetPasswordAction(formData: FormData) {
     resetTokenPolicy.windowMs,
   );
   if (!rateLimit.ok) {
-    return { error: "Too many attempts. Please try again later." };
+    return { error: tooManyAttempts };
   }
 
   const payload = await verifyPasswordResetToken(token);

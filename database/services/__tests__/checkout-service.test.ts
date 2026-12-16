@@ -21,6 +21,7 @@ describe("submitCheckoutDetails", () => {
         specialRequests: "",
       },
       "Required",
+      "Too many attempts. Please try again later.",
     );
     expect(res.success).toBe(false);
     if (!res.success) {
@@ -37,6 +38,7 @@ describe("submitCheckoutDetails", () => {
         specialRequests: "",
       },
       "Required",
+      "Too many attempts. Please try again later.",
     );
     expect(res).toMatchObject({ success: true });
     expect(mockCreateCheckoutSession).toHaveBeenCalled();

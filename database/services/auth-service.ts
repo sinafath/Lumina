@@ -23,6 +23,7 @@ type AuthErrorMessages = {
   emailRequired: string;
   invalidEmail: string;
   passwordRequired: string;
+  tooManyAttempts: string;
 };
 
 type FieldIssue = {
@@ -65,7 +66,7 @@ export async function loginUser(
     loginEmailPolicy.windowMs,
   );
   if (!rateLimit.ok || !ipRateLimit.ok) {
-    return { success: false, error: "Too many attempts. Please try again later." };
+    return { success: false, error: messages.tooManyAttempts };
   }
 
   const user = await getUserByEmail(email);
@@ -118,12 +119,12 @@ export async function registerUser(
     registerEmailPolicy.windowMs,
   );
   if (!rateLimit.ok) {
-    return { success: false, error: "Too many attempts. Please try again later." };
+    return { success: false, error: messages.tooManyAttempts };
   }
 
   const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.registerIp);
   if (!ipRateLimit.ok) {
-    return { success: false, error: "Too many attempts. Please try again later." };
+    return { success: false, error: messages.tooManyAttempts };
   }
 
   const existingUser = await getUserByEmail(email);

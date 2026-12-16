@@ -10,7 +10,7 @@ import {
   revalidateById,
   revalidateExperiencesById,
   revalidateRepositoryCache,
-} from "../../lib/cache-tags";
+} from "../../lib/cache/cache-tags";
 export { listExperiencesFilter } from "./experience-filters";
 
 type ListExperiencesArgs = Pick<

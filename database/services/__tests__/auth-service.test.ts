@@ -45,6 +45,7 @@ const dictionary = {
       emailRequired: "Email is required",
       invalidEmail: "Invalid email format",
       passwordRequired: "Password is required",
+      tooManyAttempts: "Too many attempts. Please try again later.",
     },
   },
 };

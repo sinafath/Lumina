@@ -3,7 +3,7 @@ import prisma from "../prisma/prisma";
 import {
   REPOSITORY_CACHE_TAGS,
   revalidateRepositoryCache,
-} from "../lib/cache-tags";
+} from "../lib/cache/cache-tags";
 import type { Prisma } from "@/database/generated/prisma/client";
 
 export async function listProfiles(args: Prisma.ProfileFindManyArgs = {}) {

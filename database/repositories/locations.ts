@@ -5,7 +5,7 @@ import { Language, type Prisma } from "@/database/generated/prisma/client";
 import {
   REPOSITORY_CACHE_TAGS,
   revalidateRepositoryCache,
-} from "../lib/cache-tags";
+} from "../lib/cache/cache-tags";
 
 type DestinationFilterArgs = {
   pagination: { page: number; pageSize: number };
