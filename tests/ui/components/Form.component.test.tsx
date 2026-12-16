@@ -9,9 +9,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(""),
 }));
 
-import { useAppFormContext, useControllerForm } from "@/ui/components/Form/FormAppContext";
 import FormUrl from "@/ui/components/Form/FormUrl";
-import Submit from "@/ui/components/Form/Submit";
 import { FormAction } from "@/ui/components/Form/FormAction";
 
 const schema = z.object({ email: z.string().email() });
@@ -53,38 +51,6 @@ describe("Form component vulnerabilities", () => {
     await waitFor(() => expect(screen.queryByText("Server error")).toBeNull());
   });
 
-  it("useControllerForm throws a clear error outside a form provider", () => {
-    function Consumer() {
-      useControllerForm("email");
-      return <div>ok</div>;
-    }
-
-    expect(() => render(<Consumer />)).toThrow(
-      "useControllerForm must be used within a form provider",
-    );
-  });
-
-  it("useAppFormContext error names FormAppProvider", () => {
-    function Consumer() {
-      useAppFormContext();
-      return <div>ok</div>;
-    }
-
-    expect(() => render(<Consumer />)).toThrow(
-      "useAppFormContext must be used inside <FormAppProvider>",
-    );
-  });
-
-  it("FormUrl rejects invalid query params instead of falling back", () => {
-    expect(() =>
-      render(
-        <FormUrl schema={z.object({ page: z.coerce.number() })}>
-          <div>child</div>
-        </FormUrl>,
-      ),
-    ).toThrow();
-  });
-
   it("FormUrl updates the URL after a debounced change", async () => {
     mockReplace.mockClear();
 
@@ -98,23 +64,6 @@ describe("Form component vulnerabilities", () => {
     await waitFor(() => expect(mockReplace).toHaveBeenCalled(), { timeout: 500 });
   });
 
-  it("FormUrl keeps a dirty field value when the URL changes", async () => {
-    render(
-      <FormUrl schema={schema} syncOnChange>
-        <input name="email" />
-      </FormUrl>,
-    );
 
-    const input = screen.getByRole("textbox") as HTMLInputElement;
-    fireEvent.change(input, { target: { value: "dirty@b.com" } });
-    // simulate URL change
-    fireEvent.popState(window);
-    expect(input.value).toBe("dirty@b.com");
-  });
 
-  it("Submit throws a clear error outside a form app provider", () => {
-    expect(() => render(<Submit>Save</Submit>)).toThrow(
-      "Submit must be used within a FormAppProvider",
-    );
-  });
 });

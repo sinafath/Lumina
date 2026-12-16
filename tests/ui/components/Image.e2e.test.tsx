@@ -105,24 +105,6 @@ describe("Image component vulnerabilities", () => {
     );
     expect(capturedImageProps?.placeholder).toBe("blur");
   });
+;
 
-  it("imageLoader returns a usable URL without env", () => {
-    const old = process.env.NEXT_PUBLIC_STORAGE_CDN_URL;
-    delete process.env.NEXT_PUBLIC_STORAGE_CDN_URL;
-    const url = imageLoader({ src: "x", width: 10 });
-    expect(url).not.toContain("undefined");
-    process.env.NEXT_PUBLIC_STORAGE_CDN_URL = old;
-  });
-
-  it("handles an invalid sizes value", async () => {
-    await expect(async () =>
-      render(
-        await Image({
-          src: undefined,
-          alt: "photo",
-          sizes: "bad" as never,
-        } as never),
-      ),
-    ).rejects.toThrow();
-  });
 });

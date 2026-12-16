@@ -15,7 +15,7 @@ const rules = JSON.parse(JSON.stringify(localeOptimization.rules));
 
 const cacheHandlerPath = path.join(
   process.cwd(),
-  "database/lib/cache/cache-handler.ts",
+  "database/lib/redis/cache-handler.ts",
 );
 
 const nextConfig: NextConfig = {

@@ -13,7 +13,7 @@ type Input = InputHTMLAttributes<HTMLInputElement> & {
     theme?: themeType
 }
 
-function Input({ theme = "white", className = "", name = "input", ...props }: Input) {
+function Input({ theme = "white", className = "", name, ...props }: Input) {
     const {
         field,
         fieldState: { error },

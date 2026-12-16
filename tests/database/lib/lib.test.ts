@@ -169,7 +169,6 @@ describe("lib vulnerability: storage missing env", () => {
     }
   });
 });
-
 describe("lib vulnerability: google missing env", () => {
   it("throws when google env is missing", async () => {
     const original = process.env.GOOGLE_CLIENT_ID;
