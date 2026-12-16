@@ -41,14 +41,21 @@ describe("hostSchema", () => {
     });
 
     it(`rejects missing ${field}`, () => {
-      const { [field]: _, ...missingField } = valid;
+      const missingField: Partial<typeof valid> = { ...valid };
+      delete missingField[field];
       const result = hostSchema(msgs).safeParse(missingField);
       expect(result.success).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues.some((issue) => issue.message === msgs.requiredField)).toBe(true);
+      }
     });
 
     it(`rejects non-string ${field}`, () => {
       const result = hostSchema(msgs).safeParse({ ...valid, [field]: 123 });
       expect(result.success).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues.some((issue) => issue.message === msgs.requiredField)).toBe(true);
+      }
     });
   }
 
