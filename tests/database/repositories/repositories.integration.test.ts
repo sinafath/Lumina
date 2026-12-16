@@ -46,7 +46,11 @@ describe("repositories: users", () => {
   it("createUser throws on duplicate email (P2002)", async () => {
     const email = `${emailPrefix}dup@example.test`;
     await repositories.createUser({ email });
-    await expect(repositories.createUser({ email })).rejects.toThrow();
+    await expect(
+      repositories.createUser({ email })
+    ).rejects.toMatchObject({
+      code: "P2002",
+    });
   });
 
   it("updateUser changes fields", async () => {
@@ -137,7 +141,7 @@ describe("repositories: experiences & filters", () => {
     expect(result).toBeNull();
   });
 
-  it("createExperience revalidates cache (smoke)", async () => {
+  it("creates an experience in the database", async () => {
     const exp = await repositories.createExperience({
       slug: `exp-create-${runId}`,
       owner: { connect: { id: userId } },
