@@ -29,10 +29,11 @@ export async function getCheckoutSummary(
 
   if (!slug) return null;
 
+  const totalGuests = adults + children;
+  if (totalGuests < 1) return null;
+
   const experience = await getExperienceCardDataBySlug(slug, language);
   if (!experience) return null;
-
-  const totalGuests = adults + children;
 
   return {
     slug,

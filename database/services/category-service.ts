@@ -9,6 +9,9 @@ export async function getFeaturedCategories(
   language: Language,
   take: number = 4,
 ) {
+  if (!Number.isInteger(take) || take < 1 || take > 50) {
+    throw new Error("Invalid take value");
+  }
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.featuredCategories);
   const categories = await getFeaturedCategoriesRepository(language, take);
   return categories.map((category) => ({

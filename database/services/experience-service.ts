@@ -135,6 +135,7 @@ export async function getExperienceCardDataById(
   language: Language,
   currency: Currency = Currency.USD,
 ) {
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experienceCardBySlug);
   const experience = await getExperienceCardDataByIdRepository(
     experienceId,
     language,
@@ -173,7 +174,7 @@ export async function getExperiencePageDataBySlug(
       alt: image.alt ?? "",
     })),
     reviews: experience.reviews.map((review) => {
-      const { user: { profile } } = review;
+      const profile = review.user?.profile ?? null;
       const { firstName, lastName } = profile ?? {
         firstName: "",
         lastName: "",
@@ -201,6 +202,9 @@ export async function getExperiencePageDataBySlug(
 }
 
 export async function getLatestExperiences(language: Language, take: number = 4) {
+  if (!Number.isInteger(take) || take < 1 || take > 100) {
+    throw new Error("Invalid take value");
+  }
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.latestExperiences);
   const experiences = await getLatestExperiencesRepository(language, take);
   return experiences.map((experience) => {
@@ -242,6 +246,9 @@ export async function getSimilarExperiencesByCategory(
   language: Language,
   take: number = 2,
 ) {
+  if (!Number.isInteger(take) || take < 1 || take > 100) {
+    throw new Error("Invalid take value");
+  }
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.similarExperiencesByCategory);
   const experiences = await getSimilarExperiencesByCategoryRepository(
     slug,

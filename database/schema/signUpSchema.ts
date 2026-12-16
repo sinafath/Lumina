@@ -17,16 +17,19 @@ function signUpSchema({
 }) {
   return z
     .object({
-      firstName: z.string({ error: nameRequired }).trim().min(1, nameRequired),
-      lastName: z.string({ error: nameRequired }).trim().min(1, nameRequired),
+      firstName: z.string({ error: nameRequired }).trim().min(1, nameRequired).max(100, nameRequired),
+      lastName: z.string({ error: nameRequired }).trim().min(1, nameRequired).max(100, nameRequired),
       email: z
         .string({ error: emailRequired })
         .trim()
         .min(1, emailRequired)
+        .max(254, invalidEmail)
         .email({ message: invalidEmail }),
       password: z
         .string({ error: passwordRequired })
-        .min(8, passwordMin),
+        .min(8, passwordMin)
+        .max(1000, passwordMin)
+        .regex(/[0-9]/, passwordMin),
       confirmPassword: z.string({ error: passwordRequired }).min(1, passwordRequired),
     })
     .refine((data) => data.password === data.confirmPassword, {

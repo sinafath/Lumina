@@ -32,7 +32,7 @@ const whereFromUrl = (value: unknown): string[] | undefined => {
   return undefined;
 };
 
-const whereSchema = z.array(z.string()).optional();
+const whereSchema = z.array(z.string().max(200)).max(10).optional();
 const withoutFilter = (value: unknown) =>
   value === "none" || (typeof value === "string" && !value.trim())
     ? undefined
@@ -73,8 +73,8 @@ const searchSchema = z.preprocess(
   z.looseObject({
     where: whereSchema,
     guests: guestsSchema,
-    experience: z.string().optional(),
-    category: z.preprocess(withoutFilter, z.string().trim().min(1).optional()),
+    experience: z.string().max(200).optional(),
+    category: z.preprocess(withoutFilter, z.string().trim().min(1).max(200).optional()),
     price: z.preprocess(
       withoutFilter,
       z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
@@ -93,7 +93,7 @@ const searchSchema = z.preprocess(
         },
       )
       .default({}),
-            page: z.coerce.number().optional()
+            page: z.coerce.number().int().min(1).max(1000).optional()
 
   })
 );
@@ -122,8 +122,8 @@ const searchOutputSchema = z
   .looseObject({
     where: whereSchema,
     guests: guestsSchema,
-    experience: z.string().optional(),
-    category: z.preprocess(withoutFilter, z.string().trim().min(1).optional()),
+    experience: z.string().max(200).optional(),
+    category: z.preprocess(withoutFilter, z.string().trim().min(1).max(200).optional()),
     price: z.preprocess(
       withoutFilter,
       z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
