@@ -7,6 +7,7 @@ import {
   type RateLimitResult,
 } from "./rate-limit-core";
 import type { RateLimitPolicy } from "./policies";
+import { headers } from "next/headers";
 
 export {
   checkRateLimit,
@@ -21,7 +22,6 @@ export async function getClientIp(): Promise<string> {
   }
 
   try {
-    const { headers } = await import("next/headers");
     const headerList = await headers();
     return getClientIpFromHeaders(headerList);
   } catch {

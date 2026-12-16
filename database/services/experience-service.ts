@@ -17,6 +17,7 @@ import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
 import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import getCurrentLocale from "../lib/action-dictionaries";
 
 type NextSearchParams = Record<
   string,
@@ -73,7 +74,6 @@ export async function searchValuesToExperienceFilters(
     page,
   } = values;
   const timeZone = getLocalTimeZone();
-  const { getCurrentLocale } = await import("@/ui/lib/i18n/dictionaries");
   return {
     pagination: { page: page ?? 1 },
     spotCount: children + adults,

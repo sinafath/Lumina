@@ -12,6 +12,7 @@ import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import type { Language } from "@/database/generated/prisma/client";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { getProfile } from "./user-service";
+import { getExperienceCardDataBySlug } from "./experience-service";
 
 type NextSearchParams = Record<string, string | string[] | undefined>;
 
@@ -28,7 +29,6 @@ export async function getCheckoutSummary(
 
   if (!slug) return null;
 
-  const { getExperienceCardDataBySlug } = await import("./experience-service");
   const experience = await getExperienceCardDataBySlug(slug, language);
   if (!experience) return null;
 
