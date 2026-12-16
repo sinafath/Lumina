@@ -68,11 +68,5 @@ describe("Buttons and Links vulnerabilities", () => {
     resolveAction();
   });
 
-  it("Button keeps disabled false when loading is true", () => {
-    render(<Button disabled={false} loading>Save</Button>);
-    expect((screen.getByText("Save").closest("button") as HTMLButtonElement).disabled).toBe(
-      false,
-    );
-  });
 
 });

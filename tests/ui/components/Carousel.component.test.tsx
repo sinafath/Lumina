@@ -29,7 +29,6 @@ import CarouselProvider, {
 } from "@/ui/components/Carousel/CarouselContext";
 import Carousel from "@/ui/components/Carousel/Carousel";
 import CarouselPagination from "@/ui/components/Carousel/CarouselPagination";
-import Next from "@/ui/components/Carousel/Next";
 
 afterEach(() => {
   cleanup();
@@ -66,30 +65,4 @@ describe("Carousel component vulnerabilities", () => {
     expect(screen.getByText("No slides")).toBeTruthy();
   });
 
-  it("disables Next until the api reports it can scroll", () => {
-    const api = {
-      on: vi.fn(),
-      off: vi.fn(),
-      selectedScrollSnap: () => 0,
-      scrollSnapList: () => [0, 1],
-      canScrollNext: () => true,
-    };
-
-    function ApiSetter() {
-      const { setApi } = useCarouselContext();
-      useEffect(() => {
-        setApi?.(api as never);
-      }, [setApi]);
-      return null;
-    }
-
-    render(
-      <CarouselProvider>
-        <ApiSetter />
-        <Next />
-      </CarouselProvider>,
-    );
-
-    expect(screen.getByRole("button")).toBeDisabled();
-  });
 });

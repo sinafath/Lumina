@@ -114,7 +114,7 @@ function Button({
                 className,
             )}
             {...props}
-            disabled={props.disabled}
+            disabled={loading || props.disabled}
         >
             {children}
             {loading ? (
