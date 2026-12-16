@@ -22,7 +22,6 @@ describe("action dictionaries behavior", () => {
 
   it("returns the cookie locale when it is valid", async () => {
     mockCookies.mockResolvedValue({ get: () => ({ value: "fa" }) });
-
     await expect(getCurrentLocale()).resolves.toBe("fa");
   });
 
