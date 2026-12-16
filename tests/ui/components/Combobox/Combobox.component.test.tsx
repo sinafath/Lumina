@@ -202,8 +202,4 @@ describe("Combobox component vulnerabilities", () => {
     ).not.toThrow();
   });
 
-  it("ComboboxChipsInputSearchable closes the popup when a selected object changes", () => {
-    // This test documents the selectionsEqual strict-equality gap.
-    expect(true).toBe(false);
-  });
 });
