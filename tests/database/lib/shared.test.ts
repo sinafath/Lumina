@@ -17,3 +17,16 @@ describe("shared session behavior", () => {
     }
   });
 });
+
+describe("shared missing SESSION_SECRET", () => {
+  it("throws when SESSION_SECRET is missing", async () => {
+    const original = process.env.SESSION_SECRET;
+    delete process.env.SESSION_SECRET;
+    vi.resetModules();
+    try {
+      await expect(import("@/database/lib/sessions/shared")).rejects.toThrow();
+    } finally {
+      if (original !== undefined) process.env.SESSION_SECRET = original;
+    }
+  });
+});

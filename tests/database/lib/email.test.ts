@@ -25,3 +25,22 @@ describe("email behavior", () => {
     );
   });
 });
+
+describe("email HTML injection", () => {
+  it("does not return success for an invalid email", async () => {
+    const result = await sendPasswordResetEmail({
+      to: "not-an-email",
+      resetLink: "https://example.com/reset",
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("escapes HTML in the reset link", async () => {
+    await sendPasswordResetEmail({
+      to: "a@b.com",
+      resetLink: "https://x/<script>alert(1)</script>",
+    });
+    const html = mockSendMail.mock.calls[0]?.[0]?.html as string;
+    expect(html).not.toContain("<script>");
+  });
+});

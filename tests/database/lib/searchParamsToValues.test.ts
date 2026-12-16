@@ -20,3 +20,10 @@ describe("search params to values behavior", () => {
     ).toEqual({ page: 2 });
   });
 });
+
+describe("searchParamsToValues fallback", () => {
+  it("throws on invalid input instead of returning {}", () => {
+    const schema = z.object({ page: z.number() });
+    expect(() => searchParamsToValues({ page: "abc" } as never, schema)).toThrow();
+  });
+});

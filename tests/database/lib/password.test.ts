@@ -16,3 +16,17 @@ describe("password behavior", () => {
     await expect(verifyPassword(hashed, "wrong")).resolves.toBe(false);
   });
 });
+
+describe("password empty/large input", () => {
+  it("rejects an empty password", async () => {
+    await expect(hashPassword("")).rejects.toThrow();
+  });
+
+  it("rejects a very large password", async () => {
+    await expect(hashPassword("a".repeat(100000))).rejects.toThrow();
+  });
+
+  it("returns false for a malformed hash instead of throwing", async () => {
+    await expect(verifyPassword("not-a-hash", "password")).resolves.toBe(false);
+  });
+});
