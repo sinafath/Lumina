@@ -2,6 +2,7 @@
 
 import {
     useEffect,
+    useRef,
     useState,
     useTransition,
     type ReactNode,
@@ -55,6 +56,7 @@ export function FormAction<
 
     const [isPending, startTransition] = useTransition();
     const [serverError, setServerError] = useState<string | null>(null);
+    const submittingRef = useRef(false);
 
     useEffect(() => {
         const subscription = form.watch(() => {
@@ -64,7 +66,8 @@ export function FormAction<
     }, [form]);
 
     const onSubmit = form.handleSubmit((values) => {
-        if (isPending) return;
+        if (submittingRef.current) return;
+        submittingRef.current = true;
         startTransition(async () => {
             setServerError(null);
             try {
@@ -88,6 +91,8 @@ export function FormAction<
                 setServerError(
                     err instanceof Error ? err.message : "Something went wrong"
                 );
+            } finally {
+                submittingRef.current = false;
             }
         });
     });

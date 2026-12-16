@@ -22,8 +22,8 @@ function Input({ theme = "white", className = "", name, ...props }: Input) {
     return (
         <div className="relative w-full">
             <input
-                {...props}
                 {...field}
+                {...props}
                 aria-invalid={!!error}
                 className={cn(
                     themeStyles[theme],
@@ -33,9 +33,9 @@ function Input({ theme = "white", className = "", name, ...props }: Input) {
                     className
                 )}
             />
-            {error?.message && (
+            {error && (
                 <p className="absolute inset-s-0 top-full z-10 mt-1 text-xs text-red-500">
-                    {error.message}
+                    {error.message ?? "Invalid value"}
                 </p>
             )}
         </div>

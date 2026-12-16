@@ -9,15 +9,15 @@ type CarouselProps = ComponentProps<typeof CarouselComponent> &
 
 function Carousel({ align = "center", autoPlay = false, breakpoints = true, ...props }: CarouselProps) {
     const { setApi } = useCarouselContext()
-    const plugin = useMemo(
-        () => Autoplay({ delay: 2000, stopOnInteraction: false, jump: false }),
-        []
-    )
-    const autoPlayProps = autoPlay ? {
-        plugins: [plugin],
-        onMouseEnter: plugin.stop,
-        onMouseLeave: plugin.reset
-    } : {}
+    const autoPlayProps = useMemo(() => {
+        if (!autoPlay) return {}
+        const plugin = Autoplay({ delay: 2000, stopOnInteraction: false, jump: false })
+        return {
+            plugins: [plugin],
+            onMouseEnter: plugin.stop,
+            onMouseLeave: plugin.reset,
+        }
+    }, [autoPlay])
 
     return (
         <CarouselComponent

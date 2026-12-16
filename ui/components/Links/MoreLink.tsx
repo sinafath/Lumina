@@ -20,6 +20,10 @@ async function MoreLink(props: MoreLinkProps) {
         </>
     );
 
+    if (props.link === true && props.href === undefined) {
+        throw new Error("MoreLink requires href when link is true");
+    }
+
     if (props.link === false || props.href === undefined) {
         return <span className={className}>{content}</span>;
     }

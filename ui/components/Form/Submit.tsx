@@ -8,7 +8,7 @@ function Submit({children, ...props}: SubmitProps) {
   const { isPending } = useAppFormContext();
 
   return (
-    <Button type="submit" loading={isPending} {...props}>
+    <Button type="submit" loading={isPending} disabled={isPending} {...props}>
       {children}
     </Button>
   );

@@ -1,0 +1,58 @@
+import { describe, expect, it, afterEach } from "vitest";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import React from "react";
+import { FormProvider, useForm } from "react-hook-form";
+
+import Select from "@/ui/components/Select/Select";
+
+afterEach(() => cleanup());
+
+function FormWrapper({
+  children,
+  defaultValues = {},
+}: {
+  children: React.ReactNode;
+  defaultValues?: Record<string, string>;
+}) {
+  const methods = useForm({ defaultValues });
+  return <FormProvider {...methods}>{children}</FormProvider>;
+}
+
+describe("Select component behavior", () => {
+  it("renders the placeholder and items", () => {
+    render(
+      <FormWrapper defaultValues={{ color: "" }}>
+        <Select
+          name="color"
+          placeholder="Pick a color"
+          items={[
+            { label: "Red", value: "red" },
+            { label: "Blue", value: "blue" },
+          ]}
+        />
+      </FormWrapper>,
+    );
+    expect(screen.getByText("Pick a color")).toBeTruthy();
+    expect(screen.getByText("Red")).toBeTruthy();
+    expect(screen.getByText("Blue")).toBeTruthy();
+  });
+
+  it("shows an error style when the field has an error", () => {
+    const Wrapper = ({ children }: { children: React.ReactNode }) => {
+      const methods = useForm({ defaultValues: { color: "" } });
+      methods.setError("color", { type: "required", message: "Required" });
+      return <FormProvider {...methods}>{children}</FormProvider>;
+    };
+    render(
+      <Wrapper>
+        <Select
+          name="color"
+          placeholder="Pick"
+          items={[{ label: "Red", value: "red" }]}
+        />
+      </Wrapper>,
+    );
+    const trigger = screen.getByRole("button");
+    expect(trigger.className).toContain("border-red-500");
+  });
+});

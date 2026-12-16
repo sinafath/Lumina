@@ -1,10 +1,15 @@
 "use client";
 
 import { cn } from "@/ui/lib/utils";
+import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 import { useCarouselContext } from "./CarouselContext";
 
   function CarouselPagination({className}: {className?: string}) {
    const {count,current}= useCarouselContext()
+   const { dictionary } = useDictionary()
+    if (count === 0) {
+        return <div className={cn(`flex justify-center gap-1 p-3`, className)}>{dictionary.common.noSlides}</div>
+    }
     return (
         <div className={cn(`flex justify-center gap-1  p-3`,className)}>
             {Array.from({ length: count }, (_, i) => i).map((dot) => (
