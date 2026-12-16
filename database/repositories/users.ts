@@ -62,15 +62,78 @@ export async function updateUser(id: number, data: Prisma.UserUpdateArgs["data"]
 
 export async function deleteUser(id: number) {
   return prisma.$transaction(async (tx) => {
+    const ownedExperiences = await tx.experience.findMany({
+      where: { ownerId: id },
+      select: { id: true },
+    });
+    const ownedExperienceIds = ownedExperiences.map((e) => e.id);
+
     const bookings = await tx.booking.findMany({
-      where: { userId: id },
+      where: {
+        OR: [
+          { userId: id },
+          { experienceId: { in: ownedExperienceIds } },
+        ],
+      },
       select: { id: true },
     });
     const bookingIds = bookings.map((b) => b.id);
+
     if (bookingIds.length > 0) {
       await tx.payment.deleteMany({ where: { bookingId: { in: bookingIds } } });
-      await tx.booking.deleteMany({ where: { userId: id } });
     }
+    await tx.booking.deleteMany({
+      where: {
+        OR: [
+          { userId: id },
+          { experienceId: { in: ownedExperienceIds } },
+        ],
+      },
+    });
+    await tx.review.deleteMany({
+      where: {
+        OR: [
+          { userId: id },
+          { experienceId: { in: ownedExperienceIds } },
+        ],
+      },
+    });
+    await tx.bookmark.deleteMany({
+      where: {
+        OR: [
+          { userId: id },
+          { experienceId: { in: ownedExperienceIds } },
+        ],
+      },
+    });
+    await tx.image.deleteMany({
+      where: { experienceId: { in: ownedExperienceIds } },
+    });
+    await tx.availability.deleteMany({
+      where: { experienceId: { in: ownedExperienceIds } },
+    });
+    await tx.price.deleteMany({
+      where: { experienceId: { in: ownedExperienceIds } },
+    });
+    await tx.experienceTimeline.deleteMany({
+      where: { experienceId: { in: ownedExperienceIds } },
+    });
+    await tx.experienceFeatureAssignment.deleteMany({
+      where: { experienceId: { in: ownedExperienceIds } },
+    });
+    await tx.experience.deleteMany({
+      where: { id: { in: ownedExperienceIds } },
+    });
+
+    const profile = await tx.profile.findUnique({
+      where: { userId: id },
+      select: { avatarId: true },
+    });
+    if (profile?.avatarId) {
+      await tx.image.deleteMany({ where: { id: profile.avatarId } });
+    }
+    await tx.profile.deleteMany({ where: { userId: id } });
+
     return tx.user.delete({ where: { id } });
   });
 }

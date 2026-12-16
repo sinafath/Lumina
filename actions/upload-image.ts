@@ -1,5 +1,8 @@
 "use server";
 
+// use it for uploading images to S3 and generating thumbnails and resized versions
+// it is not used in the frontend. you should create assignUploadedImage and use that to assign the uploaded image to an experience or category
+
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import { randomUUID } from "crypto";

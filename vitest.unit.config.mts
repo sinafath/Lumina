@@ -18,11 +18,12 @@ export default defineConfig({
       "tests/ui/**/*.test.ts",
       "tests/ui/**/*.test.tsx",
       "tests/database/lib/**/*.test.ts",
+      "tests/database/schema/**/*.test.ts",
       "tests/database/services/**/*.test.ts",
       "tests/actions/**/*.test.ts",
     ],
     setupFiles: [],
-    exclude: ["tests/ui/**/*.component.test.tsx"],
+    exclude: ["tests/ui/**/*.component.test.tsx", "tests/**/*.integration.test.ts"],
     testTimeout: 10_000,
     env: {
       SESSION_SECRET: "test-secret-at-least-32-chars-long!!",
