@@ -52,9 +52,9 @@ export async function getCheckoutSummary(
 
 export async function getCheckoutGuestDetails() {
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.checkoutGuestDetails);
-  const { userId } = await verifyUserSession();
+  const session = await verifyUserSession();
   const { phoneNumber, specialRequests } = await verifyCheckoutSession();
-const profile = userId ? await getProfile(Number(userId)) : null;
+const profile = session?.userId ? await getProfile(Number(session.userId)) : null;
 const data = { firstName: profile?.firstName ?? undefined, lastName: profile?.lastName ?? undefined };
   return { ...data, phoneNumber, specialRequests };
 }

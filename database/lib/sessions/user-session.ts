@@ -16,11 +16,6 @@ const userSessionPayloadSchema = z.object({
 
 type UserSessionPayload = z.infer<typeof userSessionPayloadSchema>;
 
-const emptyUserSession: UserSessionPayload = {
-  userId: "",
-  email: "",
-};
-
 async function createUserSession(payload: UserSessionPayload) {
   const sessionToken = await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
@@ -32,20 +27,20 @@ async function createUserSession(payload: UserSessionPayload) {
   cookieStore.set("session", sessionToken, getCookieOptions());
 }
 
-async function verifyUserSession(): Promise<UserSessionPayload> {
+async function verifyUserSession(){
   const cookieStore = await cookies();
   const sessionCookie = cookieStore.get("session")?.value;
 
-  if (!sessionCookie) return emptyUserSession;
+  if (!sessionCookie) return null;
 
   try {
     const { payload } = await jwtVerify(sessionCookie, encodedKey, {
       algorithms: ["HS256"],
     });
     const { data, success } = userSessionPayloadSchema.safeParse(payload);
-    return success ? data : emptyUserSession;
+    return success ? data : null;
   } catch {
-    return emptyUserSession;
+    return null;
   }
 }
 
@@ -56,7 +51,7 @@ async function deleteUserSession() {
 
 async function requireAuth(): Promise<UserSessionPayload> {
   const session = await verifyUserSession();
-  if (!session.userId) {
+  if (!session?.userId) {
     throw new Error("Unauthorized");
   }
   return session;
