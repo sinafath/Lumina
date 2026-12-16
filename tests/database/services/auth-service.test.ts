@@ -126,21 +126,21 @@ describe("auth-service: loginUser", () => {
     mockVerifyPassword.mockResolvedValue(false);
     const result = await loginUser({ email: "user@example.com", password: "wrong" }, messages);
     expect(result.success).toBe(false);
-    expect(result.error).toBe(messages.invalidCredentials);
+    expect((result as { error?: string }).error).toBe(messages.invalidCredentials);
   });
 
   it("fails with invalid credentials when user is missing", async () => {
     mockGetUserByEmail.mockResolvedValue(null);
     const result = await loginUser({ email: "missing@example.com", password: "secret" }, messages);
     expect(result.success).toBe(false);
-    expect(result.error).toBe(messages.invalidCredentials);
+    expect((result as { error?: string }).error).toBe(messages.invalidCredentials);
   });
 
   it("fails when rate limit is exceeded", async () => {
     mockCheckIpRateLimit.mockResolvedValue({ ok: false });
     const result = await loginUser({ email: "user@example.com", password: "secret" }, messages);
     expect(result.success).toBe(false);
-    expect(result.error).toBe(messages.tooManyAttempts);
+    expect((result as { error?: string }).error).toBe(messages.tooManyAttempts);
   });
 
   it("lowercases email before lookup", async () => {
@@ -169,7 +169,7 @@ describe("auth-service: registerUser", () => {
       messages,
     );
     expect(result.success).toBe(false);
-    expect(result.error).toBe(messages.emailTaken);
+    expect((result as { error?: string }).error).toBe(messages.emailTaken);
   });
 
   it("fails with weak password", async () => {
@@ -188,7 +188,7 @@ describe("auth-service: registerUser", () => {
       messages,
     );
     expect(result.success).toBe(false);
-    expect(result.error).toBe(messages.tooManyAttempts);
+    expect((result as { error?: string }).error).toBe(messages.tooManyAttempts);
   });
 
   it("fails with invalid input", async () => {
@@ -198,6 +198,6 @@ describe("auth-service: registerUser", () => {
       messages,
     );
     expect(result.success).toBe(false);
-    expect(result.error).toBe(messages.nameRequired);
+    expect((result as { error?: string }).error).toBe(messages.nameRequired);
   });
 });

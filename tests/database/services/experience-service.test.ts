@@ -151,7 +151,7 @@ describe("experience-service: getExperienceCardDataBySlug", () => {
 describe("experience-service: getExperienceCardDataById", () => {
   it("returns formatted data for existing experience", async () => {
     const result = await getExperienceCardDataById(1, Language.en);
-    expect(result.id).toBe(1);
+    expect((result as unknown as { id: number }).id).toBe(1);
     expect(result.formattedPrice).toBe("$10.00");
   });
 

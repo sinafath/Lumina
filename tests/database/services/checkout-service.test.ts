@@ -56,7 +56,7 @@ beforeEach(() => {
 describe("checkout-service vulnerability 5: getCheckoutSummary zero guests", () => {
   it("rejects a checkout with zero guests", async () => {
     const result = await getCheckoutSummary(
-      { experience: "exp", guests: { adults: 0, children: 0 } },
+      { experience: "exp", guests: { adults: 0, children: 0 } } as never,
       "en" as never,
     );
     expect(result).toBeNull();
@@ -110,7 +110,7 @@ describe("checkout-service: getCheckoutSummary", () => {
 
   it("returns null when slug is missing", async () => {
     const result = await getCheckoutSummary(
-      { guests: { adults: 1, children: 0 } },
+      { guests: { adults: 1, children: 0 } } as never,
       "en" as never,
     );
     expect(result).toBeNull();
@@ -119,7 +119,7 @@ describe("checkout-service: getCheckoutSummary", () => {
   it("returns null when experience is missing", async () => {
     mockGetExperienceCardDataBySlug.mockResolvedValue(null);
     const result = await getCheckoutSummary(
-      { experience: "missing", guests: { adults: 1, children: 0 } },
+      { experience: "missing", guests: { adults: 1, children: 0 } } as never,
       "en" as never,
     );
     expect(result).toBeNull();
@@ -163,6 +163,6 @@ describe("checkout-service: submitCheckoutDetails", () => {
       "Too many attempts",
     );
     expect(result.success).toBe(false);
-    expect(result.error).toBe("Too many attempts");
+    expect((result as { error?: string }).error).toBe("Too many attempts");
   });
 });
