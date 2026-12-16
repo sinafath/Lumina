@@ -2,16 +2,16 @@ import { describe, expect, it, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import React from "react";
 
-let capturedImageProps: any = null;
+let capturedImageProps: { alt?: string } | null = null;
 vi.mock("@/ui/components/Image/Image", () => ({
-  default: (props: any) => {
+  default: (props: { alt?: string }) => {
     capturedImageProps = props;
     return <div role="img">{props.alt}</div>;
   },
 }));
 
 vi.mock("@/ui/components/Base/carousel", () => ({
-  CarouselItem: ({ children, ...props }: any) => <div {...props}>{children}</div>,
+  CarouselItem: ({ children, ...props }: React.ComponentProps<"div">) => <div {...props}>{children}</div>,
 }));
 
 import {

@@ -8,7 +8,7 @@ import { Textarea, Inputs } from "@/ui/components/Input";
 
 afterEach(() => cleanup());
 
-function FormWrapper({ children, defaultValues = {}, errors = {} }: any) {
+function FormWrapper({ children, defaultValues = {}, errors = {} }: { children: React.ReactNode; defaultValues?: Record<string, string | number | boolean | null | undefined>; errors?: Record<string, { type: string; message?: string }> }) {
   const methods = useForm({ defaultValues });
   Object.keys(errors).forEach((key) => {
     methods.setError(key, errors[key]);

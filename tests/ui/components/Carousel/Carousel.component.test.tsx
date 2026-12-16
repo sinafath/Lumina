@@ -4,17 +4,17 @@ import React, { useEffect } from "react";
 
 const mockGetCurrentLocale = vi.fn();
 vi.mock("@/ui/lib/i18n/dictionaries", () => ({
-  getCurrentLocale: (...args: unknown[]) => mockGetCurrentLocale(...args),
+  getCurrentLocale: mockGetCurrentLocale,
 }));
 
 const mockAutoplay = vi.fn(() => ({ stop: vi.fn(), reset: vi.fn() }));
 vi.mock("embla-carousel-autoplay", () => ({
-  default: (...args: unknown[]) => mockAutoplay(...args),
+  default: mockAutoplay,
 }));
 
-let capturedCarouselProps: any = null;
+let capturedCarouselProps: { opts?: { breakpoints?: object } } | null = null;
 vi.mock("@/ui/components/Base/carousel", () => ({
-  Carousel: (props: any) => {
+  Carousel: (props: { children?: React.ReactNode; opts?: { breakpoints?: object } }) => {
     capturedCarouselProps = props;
     return <div data-testid="base-carousel">{props.children}</div>;
   },
@@ -34,7 +34,7 @@ afterEach(() => {
   capturedCarouselProps = null;
 });
 
-function ContextConsumer({ onContext }: { onContext: (ctx: any) => void }) {
+function ContextConsumer({ onContext }: { onContext: (ctx: ReturnType<typeof useCarouselContext>) => void }) {
   const ctx = useCarouselContext();
   useEffect(() => {
     onContext(ctx);
@@ -53,25 +53,25 @@ describe("Carousel component vulnerabilities", () => {
   });
 
   it("exposes an undefined api safely", () => {
-    let ctx: any;
+    let ctx: ReturnType<typeof useCarouselContext> | undefined;
     render(
       <CarouselProviderServer>
         <ContextConsumer onContext={(c) => (ctx = c)} />
       </CarouselProviderServer>,
     );
-    expect(ctx.api).toBeDefined();
+    expect(ctx?.api).toBeDefined();
   });
 
   it("scrollPrev and scrollNext throw when api is missing", () => {
-    let ctx: any;
+    let ctx: ReturnType<typeof useCarouselContext> | undefined;
     render(
       <CarouselProviderServer>
         <ContextConsumer onContext={(c) => (ctx = c)} />
       </CarouselProviderServer>,
     );
     expect(() => {
-      ctx.scrollPrev();
-      ctx.scrollNext();
+      ctx?.scrollPrev();
+      ctx?.scrollNext();
     }).toThrow();
   });
 
@@ -85,13 +85,13 @@ describe("Carousel component vulnerabilities", () => {
       canScrollPrev: () => true,
     };
 
-    let ctx: any;
-    let setApi: any;
+    let ctx: ReturnType<typeof useCarouselContext> | undefined;
+    let setApi: ReturnType<typeof useCarouselContext>["setApi"] | undefined;
     function ApiSetter() {
       const c = useCarouselContext();
       setApi = c.setApi;
       useEffect(() => {
-        setApi(api);
+        setApi?.(api);
       }, []);
       return null;
     }
@@ -103,7 +103,7 @@ describe("Carousel component vulnerabilities", () => {
       </CarouselProviderServer>,
     );
 
-    expect(ctx.canScrollNext).toBe(true);
+    expect(ctx?.canScrollNext).toBe(true);
   });
 
   it("does not create an autoplay plugin when autoPlay is false", () => {
@@ -114,7 +114,7 @@ describe("Carousel component vulnerabilities", () => {
 
   it("uses no breakpoint config when breakpoints is false", () => {
     render(<Carousel breakpoints={false} />);
-    expect(capturedCarouselProps.opts.breakpoints).toBeUndefined();
+    expect(capturedCarouselProps?.opts?.breakpoints).toBeUndefined();
   });
 
   it("shows a fallback when count is 0", () => {
@@ -137,7 +137,7 @@ describe("Carousel component vulnerabilities", () => {
     function ApiSetter() {
       const { setApi } = useCarouselContext();
       useEffect(() => {
-        setApi(api as any);
+        setApi?.(api as never);
       }, [setApi]);
       return null;
     }
@@ -166,7 +166,7 @@ describe("Carousel component vulnerabilities", () => {
     function ApiSetter() {
       const { setApi, setCanScrollNext } = useCarouselContext();
       useEffect(() => {
-        setApi(api as any);
+        setApi?.(api as never);
         setCanScrollNext(true);
       }, [setApi, setCanScrollNext]);
       return null;
@@ -197,7 +197,7 @@ describe("Carousel component vulnerabilities", () => {
     function ApiSetter() {
       const { setApi } = useCarouselContext();
       useEffect(() => {
-        setApi(api as any);
+        setApi?.(api as never);
       }, [setApi]);
       return null;
     }

@@ -20,7 +20,7 @@ import ComboboxChipsInputSearchable from "@/ui/components/Combobox/ComboboxSearc
 
 afterEach(() => cleanup());
 
-function FormWrapper({ children, defaultValues = {} }: any) {
+function FormWrapper({ children, defaultValues = {} }: { children: React.ReactNode; defaultValues?: Record<string, string | number | boolean | null | undefined | (string | number)[]> }) {
   const methods = useForm({ defaultValues });
   return <FormProvider {...methods}>{children}</FormProvider>;
 }

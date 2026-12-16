@@ -2,9 +2,9 @@ import { describe, expect, it, vi, afterEach, beforeEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import React from "react";
 
-let capturedImageProps: any = null;
+let capturedImageProps: { alt?: string; placeholder?: string } | null = null;
 vi.mock("next/image", () => ({
-  default: (props: any) => {
+  default: (props: { alt?: string; placeholder?: string }) => {
     capturedImageProps = props;
     return <img alt={props.alt} />;
   },

@@ -4,7 +4,7 @@ import React from "react";
 
 const mockGetCurrentDictionary = vi.fn();
 vi.mock("@/ui/lib/i18n/dictionaries", () => ({
-  getCurrentDictionary: (...args: unknown[]) => mockGetCurrentDictionary(...args),
+  getCurrentDictionary: mockGetCurrentDictionary,
 }));
 
 import { Pagination } from "@/ui/components/Pagination";
@@ -14,7 +14,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-function paginationProps(overrides: Partial<any> = {}) {
+function paginationProps(overrides: { pagination?: Partial<{ page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }>; searchParams?: Record<string, string | string[] | undefined> } = {}) {
   return {
     pagination: {
       page: 1,

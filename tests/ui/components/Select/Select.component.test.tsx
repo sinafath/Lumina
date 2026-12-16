@@ -9,7 +9,7 @@ import SelectTriggerStyled from "@/ui/components/Select/SelectTriggerStyled";
 
 afterEach(() => cleanup());
 
-function FormWrapper({ children, defaultValues = {} }: any) {
+function FormWrapper({ children, defaultValues = {} }: { children: React.ReactNode; defaultValues?: Record<string, string | number | boolean | null | undefined> }) {
   const methods = useForm({ defaultValues });
   return <FormProvider {...methods}>{children}</FormProvider>;
 }

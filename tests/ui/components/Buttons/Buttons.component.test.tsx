@@ -10,12 +10,12 @@ vi.mock("next/navigation", () => ({
 
 const mockSignInWithGoogle = vi.fn();
 vi.mock("@/actions/auth/google-auth", () => ({
-  default: (...args: unknown[]) => mockSignInWithGoogle(...args),
+  default: mockSignInWithGoogle,
 }));
 
 const mockGetCurrentDictionary = vi.fn();
 vi.mock("@/ui/lib/i18n/dictionaries", () => ({
-  getCurrentDictionary: (...args: unknown[]) => mockGetCurrentDictionary(...args),
+  getCurrentDictionary: mockGetCurrentDictionary,
 }));
 
 import { Button, Link as ButtonLink } from "@/ui/components/Buttons";
