@@ -2,84 +2,122 @@ import { describe, expect, it } from "vitest";
 
 import hostSchema from "@/database/schema/hostSchema";
 
-describe("schema vulnerabilities 9-10: hostSchema", () => {
-  const hostMessages = {
-    requiredField: "Required",
-    invalidEmail: "Invalid email",
+describe("hostSchema", () => {
+  const msgs = { requiredField: "Required", invalidEmail: "Invalid email" };
+  const valid = {
+    name: "Host",
+    type: "Tour",
+    email: "host@example.com",
+    description: "desc",
   };
 
-  it("rejects an overly long name", () => {
-    const result = hostSchema(hostMessages).safeParse({
-      name: "a".repeat(10000),
-      type: "Tour",
-      email: "host@example.com",
-      description: "desc",
-    });
-    expect(result.success).toBe(false);
+  it("parses a valid host", () => {
+    expect(hostSchema(msgs).safeParse(valid).success).toBe(true);
   });
 
-  it("rejects an overly long type", () => {
-    const result = hostSchema(hostMessages).safeParse({
-      name: "Host",
-      type: "a".repeat(10000),
-      email: "host@example.com",
-      description: "desc",
+  it("trims fields", () => {
+    const result = hostSchema(msgs).safeParse({
+      name: "  Host  ",
+      type: "  Tour  ",
+      email: "  host@example.com  ",
+      description: "  desc  ",
     });
-    expect(result.success).toBe(false);
-  });
 
-  it("rejects an overly long description", () => {
-    const result = hostSchema(hostMessages).safeParse({
-      name: "Host",
-      type: "Tour",
-      email: "host@example.com",
-      description: "a".repeat(10000),
-    });
-    expect(result.success).toBe(false);
-  });
-
-  it("rejects an overly long email", () => {
-    const result = hostSchema(hostMessages).safeParse({
-      name: "Host",
-      type: "Tour",
-      email: `${"a".repeat(10000)}@example.com`,
-      description: "desc",
-    });
-    expect(result.success).toBe(false);
-  });
-});
-
-describe("hostSchema rules", () => {
-  const msgs = { requiredField: "Required", invalidEmail: "Invalid email" };
-  const valid = { name: "Host", type: "Tour", email: "host@example.com", description: "desc" };
-  it("parses valid host", () => {
-    const result = hostSchema(msgs).safeParse(valid);
     expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data).toEqual(valid);
+    }
   });
+
   for (const field of ["name", "type", "email", "description"] as const) {
-    it(`rejects empty ${field}`, () => {
+    it(`rejects an empty ${field}`, () => {
       const result = hostSchema(msgs).safeParse({ ...valid, [field]: "" });
       expect(result.success).toBe(false);
     });
+
+    it(`rejects whitespace-only ${field}`, () => {
+      const result = hostSchema(msgs).safeParse({ ...valid, [field]: "   " });
+      expect(result.success).toBe(false);
+    });
+
+    it(`rejects missing ${field}`, () => {
+      const { [field]: _, ...missingField } = valid;
+      const result = hostSchema(msgs).safeParse(missingField);
+      expect(result.success).toBe(false);
+    });
+
+    it(`rejects non-string ${field}`, () => {
+      const result = hostSchema(msgs).safeParse({ ...valid, [field]: 123 });
+      expect(result.success).toBe(false);
+    });
   }
+
   it("rejects invalid email", () => {
     const result = hostSchema(msgs).safeParse({ ...valid, email: "not-an-email" });
     expect(result.success).toBe(false);
   });
-  it("rejects name over 100 chars", () => {
+
+  it("accepts name at 100 characters", () => {
+    const result = hostSchema(msgs).safeParse({ ...valid, name: "a".repeat(100) });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects name over 100 characters", () => {
     const result = hostSchema(msgs).safeParse({ ...valid, name: "a".repeat(101) });
     expect(result.success).toBe(false);
   });
-  it("rejects type over 100 chars", () => {
+
+  it("accepts type at 100 characters", () => {
+    const result = hostSchema(msgs).safeParse({ ...valid, type: "a".repeat(100) });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects type over 100 characters", () => {
     const result = hostSchema(msgs).safeParse({ ...valid, type: "a".repeat(101) });
     expect(result.success).toBe(false);
   });
-  it("rejects email over 254 chars", () => {
-    const result = hostSchema(msgs).safeParse({ ...valid, email: `${"a".repeat(250)}@example.com` });
+
+  it("accepts email at 254 characters", () => {
+    const email = `${"a".repeat(242)}@example.com`;
+    expect(email).toHaveLength(254);
+    const result = hostSchema(msgs).safeParse({ ...valid, email });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects email over 254 characters", () => {
+    const email = `${"a".repeat(243)}@example.com`;
+    expect(email).toHaveLength(255);
+    const result = hostSchema(msgs).safeParse({ ...valid, email });
     expect(result.success).toBe(false);
   });
-  it("rejects description over 1000 chars", () => {
+
+  it("accepts description at 1000 characters", () => {
+    const result = hostSchema(msgs).safeParse({ ...valid, description: "a".repeat(1000) });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects description over 1000 characters", () => {
     const result = hostSchema(msgs).safeParse({ ...valid, description: "a".repeat(1001) });
     expect(result.success).toBe(false);
+  });
+
+  it("uses requiredField for empty and whitespace-only fields", () => {
+    for (const field of ["name", "type", "email", "description"] as const) {
+      const result = hostSchema(msgs).safeParse({ ...valid, [field]: "   " });
+      expect(result.success).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues.some((issue) => issue.message === msgs.requiredField)).toBe(true);
+      }
+    }
+  });
+
+  it("uses invalidEmail for malformed and overlong email values", () => {
+    for (const email of ["not-an-email", `${"a".repeat(243)}@example.com`]) {
+      const result = hostSchema(msgs).safeParse({ ...valid, email });
+      expect(result.success).toBe(false);
+      if (!result.success) {
+        expect(result.error.issues.some((issue) => issue.message === msgs.invalidEmail)).toBe(true);
+      }
+    }
   });
 });
