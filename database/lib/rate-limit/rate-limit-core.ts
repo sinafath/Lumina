@@ -5,7 +5,7 @@ import {
   type RateLimiterRes,
 } from "rate-limiter-flexible";
 import type { RedisClientType } from "redis";
-import { getRedisClient } from "../redis-client";
+import { getRedisClient } from "../redis/redis-client";
 
 const KEY_PREFIX = "lumina:rate-limit";
 
