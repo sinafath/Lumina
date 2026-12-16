@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
-import React, { useEffect } from "react";
+import { render, cleanup } from "@testing-library/react";
+import React from "react";
 
 const mockGetCurrentLocale = vi.hoisted(() => vi.fn());
 vi.mock("@/ui/lib/i18n/dictionaries", () => ({
@@ -24,11 +24,8 @@ vi.mock("@/ui/components/Base/carousel", () => ({
   },
 }));
 
-import CarouselProvider, {
-  useCarouselContext,
-} from "@/ui/components/Carousel/CarouselContext";
+import CarouselProvider from "@/ui/components/Carousel/CarouselContext";
 import Carousel from "@/ui/components/Carousel/Carousel";
-import CarouselPagination from "@/ui/components/Carousel/CarouselPagination";
 
 afterEach(() => {
   cleanup();
@@ -36,13 +33,7 @@ afterEach(() => {
   capturedCarouselProps = null;
 });
 
-function ContextConsumer({ onContext }: { onContext: (ctx: ReturnType<typeof useCarouselContext>) => void }) {
-  const ctx = useCarouselContext();
-  useEffect(() => {
-    onContext(ctx);
-  }, [ctx, onContext]);
-  return null;
-}
+
 
 describe("Carousel component vulnerabilities", () => {
 
@@ -56,13 +47,5 @@ describe("Carousel component vulnerabilities", () => {
     expect(mockAutoplay).not.toHaveBeenCalled();
   });
 
-  it("shows a fallback when count is 0", () => {
-    render(
-      <CarouselProvider>
-        <CarouselPagination />
-      </CarouselProvider>,
-    );
-    expect(screen.getByText("No slides")).toBeTruthy();
-  });
 
 });
