@@ -135,7 +135,7 @@ export async function getExperienceCardDataById(
   language: Language,
   currency: Currency = Currency.USD,
 ) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experienceCardBySlug);
+  await enforceIpRateLimit(RATE_LIMIT_POLICIES.ExperienceCardById);
   const experience = await getExperienceCardDataByIdRepository(
     experienceId,
     language,

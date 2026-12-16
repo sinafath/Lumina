@@ -32,6 +32,11 @@ export const RATE_LIMIT_POLICIES = {
     limit: 60,
     windowMs: MINUTE,
   },
+  ExperienceCardById:{
+    scope: "experience-card-by-id",
+    limit: 500,
+    windowMs: MINUTE,
+  },
   experiencePageBySlug: {
     scope: "experience-page-by-slug",
     limit: 60,
