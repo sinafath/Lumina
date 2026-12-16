@@ -32,13 +32,13 @@ describe("checkRateLimit fail-open", () => {
   it("does not return ok when the limiter throws", async () => {
     const originalNodeEnv = process.env.NODE_ENV;
     const originalVitest = process.env.VITEST;
-    process.env.NODE_ENV = "development";
+    (process.env as { NODE_ENV?: string }).NODE_ENV = "development";
     delete process.env.VITEST;
     try {
       const result = await checkRateLimit("key", 5, 1000);
       expect(result.ok).toBe(false);
     } finally {
-      process.env.NODE_ENV = originalNodeEnv;
+      (process.env as { NODE_ENV?: string }).NODE_ENV = originalNodeEnv;
       if (originalVitest !== undefined) process.env.VITEST = originalVitest;
     }
   });

@@ -9,11 +9,11 @@ describe("shared session behavior", () => {
 
   it("uses secure cookies in production", () => {
     const originalNodeEnv = process.env.NODE_ENV;
-    process.env.NODE_ENV = "production";
+    (process.env as { NODE_ENV?: string }).NODE_ENV = "production";
     try {
       expect(getCookieOptions().secure).toBe(true);
     } finally {
-      process.env.NODE_ENV = originalNodeEnv;
+      (process.env as { NODE_ENV?: string }).NODE_ENV = originalNodeEnv;
     }
   });
 });

@@ -109,3 +109,95 @@ describe("auth-service vulnerability 4: missing account lockout beyond rate limi
     expect(result.success).toBe(false);
   });
 });
+
+// --- happy paths and normal rules ---
+
+describe("auth-service: loginUser", () => {
+  it("succeeds with valid credentials", async () => {
+    mockGetUserByEmail.mockResolvedValue({ id: 1, email: "user@example.com", passwordHash: "hash", role: "USER" });
+    mockVerifyPassword.mockResolvedValue(true);
+    const result = await loginUser({ email: "user@example.com", password: "secret" }, messages);
+    expect(result.success).toBe(true);
+    expect(mockCreateUserSession).toHaveBeenCalledWith({ userId: "1", email: "user@example.com", role: "USER" });
+  });
+
+  it("fails with invalid credentials when password is wrong", async () => {
+    mockGetUserByEmail.mockResolvedValue({ id: 1, email: "user@example.com", passwordHash: "hash", role: "USER" });
+    mockVerifyPassword.mockResolvedValue(false);
+    const result = await loginUser({ email: "user@example.com", password: "wrong" }, messages);
+    expect(result.success).toBe(false);
+    expect(result.error).toBe(messages.invalidCredentials);
+  });
+
+  it("fails with invalid credentials when user is missing", async () => {
+    mockGetUserByEmail.mockResolvedValue(null);
+    const result = await loginUser({ email: "missing@example.com", password: "secret" }, messages);
+    expect(result.success).toBe(false);
+    expect(result.error).toBe(messages.invalidCredentials);
+  });
+
+  it("fails when rate limit is exceeded", async () => {
+    mockCheckIpRateLimit.mockResolvedValue({ ok: false });
+    const result = await loginUser({ email: "user@example.com", password: "secret" }, messages);
+    expect(result.success).toBe(false);
+    expect(result.error).toBe(messages.tooManyAttempts);
+  });
+
+  it("lowercases email before lookup", async () => {
+    mockGetUserByEmail.mockResolvedValue(null);
+    await loginUser({ email: "User@Example.com", password: "secret" }, messages);
+    expect(mockGetUserByEmail).toHaveBeenCalledWith("user@example.com");
+  });
+});
+
+describe("auth-service: registerUser", () => {
+  it("succeeds with valid input", async () => {
+    mockGetUserByEmail.mockResolvedValue(null);
+    const result = await registerUser(
+      { firstName: "John", lastName: "Doe", email: "new@example.com", password: "password123", confirmPassword: "password123" },
+      messages,
+    );
+    expect(result.success).toBe(true);
+    expect(mockHashPassword).toHaveBeenCalledWith("password123");
+    expect(mockCreateUser).toHaveBeenCalled();
+  });
+
+  it("fails when email is already registered", async () => {
+    mockGetUserByEmail.mockResolvedValue({ id: 1, email: "taken@example.com" });
+    const result = await registerUser(
+      { firstName: "John", lastName: "Doe", email: "taken@example.com", password: "password123", confirmPassword: "password123" },
+      messages,
+    );
+    expect(result.success).toBe(false);
+    expect(result.error).toBe(messages.emailTaken);
+  });
+
+  it("fails with weak password", async () => {
+    mockGetUserByEmail.mockResolvedValue(null);
+    const result = await registerUser(
+      { firstName: "John", lastName: "Doe", email: "new@example.com", password: "password", confirmPassword: "password" },
+      messages,
+    );
+    expect(result.success).toBe(false);
+  });
+
+  it("fails when rate limit is exceeded", async () => {
+    mockCheckRateLimit.mockResolvedValue({ ok: false });
+    const result = await registerUser(
+      { firstName: "John", lastName: "Doe", email: "new@example.com", password: "password123", confirmPassword: "password123" },
+      messages,
+    );
+    expect(result.success).toBe(false);
+    expect(result.error).toBe(messages.tooManyAttempts);
+  });
+
+  it("fails with invalid input", async () => {
+    mockGetUserByEmail.mockResolvedValue(null);
+    const result = await registerUser(
+      { firstName: "", lastName: "Doe", email: "not-an-email", password: "password123", confirmPassword: "password123" },
+      messages,
+    );
+    expect(result.success).toBe(false);
+    expect(result.error).toBe(messages.nameRequired);
+  });
+});

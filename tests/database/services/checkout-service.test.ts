@@ -36,7 +36,7 @@ vi.mock("@/database/lib/sessions/user-session", () => ({
   verifyUserSession: (...args: unknown[]) => mockVerifyUserSession(...args),
 }));
 
-import { getCheckoutSummary, submitCheckoutDetails } from "@/database/services/checkout-service";
+import { getCheckoutSummary, getCheckoutGuestDetails, submitCheckoutDetails } from "@/database/services/checkout-service";
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -92,5 +92,77 @@ describe("checkout-service vulnerability 7: submitCheckoutDetails invalid phone"
       "Too many attempts",
     );
     expect(result.success).toBe(false);
+  });
+});
+
+// --- happy paths and normal rules ---
+
+describe("checkout-service: getCheckoutSummary", () => {
+  it("returns summary for valid checkout", async () => {
+    const result = await getCheckoutSummary(
+      new URLSearchParams("experience=exp&a=1&c=1&from=2024-01-01&to=2024-02-01"),
+      "en" as never,
+    );
+    expect(result).not.toBeNull();
+    expect(result?.slug).toBe("exp");
+    expect(result?.totalGuests).toBe(2);
+  });
+
+  it("returns null when slug is missing", async () => {
+    const result = await getCheckoutSummary(
+      { guests: { adults: 1, children: 0 } },
+      "en" as never,
+    );
+    expect(result).toBeNull();
+  });
+
+  it("returns null when experience is missing", async () => {
+    mockGetExperienceCardDataBySlug.mockResolvedValue(null);
+    const result = await getCheckoutSummary(
+      { experience: "missing", guests: { adults: 1, children: 0 } },
+      "en" as never,
+    );
+    expect(result).toBeNull();
+  });
+});
+
+describe("checkout-service: getCheckoutGuestDetails", () => {
+  it("merges profile and session data when user is logged in", async () => {
+    mockVerifyUserSession.mockResolvedValue({ userId: "1", email: "u@example.com", role: "USER" });
+    mockGetProfile.mockResolvedValue({ firstName: "John", lastName: "Doe" });
+    mockVerifyCheckoutSession.mockResolvedValue({ phoneNumber: "123", specialRequests: "none" });
+    const result = await getCheckoutGuestDetails();
+    expect(result).toMatchObject({ firstName: "John", lastName: "Doe", phoneNumber: "123", specialRequests: "none" });
+  });
+
+  it("returns session data without profile when not logged in", async () => {
+    mockVerifyUserSession.mockResolvedValue(null);
+    mockVerifyCheckoutSession.mockResolvedValue({ phoneNumber: "123", specialRequests: "" });
+    const result = await getCheckoutGuestDetails();
+    expect(result).toMatchObject({ phoneNumber: "123", specialRequests: "" });
+    expect(result.firstName).toBeUndefined();
+  });
+});
+
+describe("checkout-service: submitCheckoutDetails", () => {
+  it("succeeds with valid details", async () => {
+    const result = await submitCheckoutDetails(
+      { firstName: "John", lastName: "Doe", phoneNumber: "123", specialRequests: "" },
+      "Required",
+      "Too many attempts",
+    );
+    expect(result.success).toBe(true);
+    expect(mockCreateCheckoutSession).toHaveBeenCalled();
+  });
+
+  it("fails when rate limit is exceeded", async () => {
+    mockCheckIpRateLimit.mockResolvedValue({ ok: false });
+    const result = await submitCheckoutDetails(
+      { firstName: "John", lastName: "Doe", phoneNumber: "123", specialRequests: "" },
+      "Required",
+      "Too many attempts",
+    );
+    expect(result.success).toBe(false);
+    expect(result.error).toBe("Too many attempts");
   });
 });

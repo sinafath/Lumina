@@ -33,7 +33,7 @@ afterAll(async () => {
   await prisma.user.deleteMany({ where: { email } });
 });
 
-describe("auth-service vulnerability 4: account lockout", () => {
+describe("auth-service vulnerability : account lockout", () => {
   it("rejects a correct login after repeated failed attempts", async () => {
     for (let i = 0; i < 3; i++) {
       await loginUser({ email, password: "wrongpassword" }, messages);
