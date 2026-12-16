@@ -9,8 +9,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["database/tests/**/*.integration.test.ts"],
-    setupFiles: ["database/tests/setup-database.ts"],
+    include: ["tests/**/*.integration.test.ts"],
+    setupFiles: ["tests/database/setup-database.ts"],
     testTimeout: 30_000,
     hookTimeout: 15_000,
     fileParallelism: false,

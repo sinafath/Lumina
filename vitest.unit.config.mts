@@ -1,5 +1,9 @@
+import { config as loadDotenv } from "dotenv";
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
+
+loadDotenv({ path: ".env.test" });
+loadDotenv({ path: ".env" });
 
 export default defineConfig({
   resolve: {
@@ -11,13 +15,14 @@ export default defineConfig({
   test: {
     environment: "node",
     include: [
-      "ui/**/*.test.ts",
-      "ui/**/*.test.tsx",
-      "database/lib/**/*.test.ts",
-      "database/services/**/*.test.ts",
-      "actions/**/*.test.ts",
+      "tests/ui/**/*.test.ts",
+      "tests/ui/**/*.test.tsx",
+      "tests/database/lib/**/*.test.ts",
+      "tests/database/services/**/*.test.ts",
+      "tests/actions/**/*.test.ts",
     ],
     setupFiles: [],
+    exclude: ["tests/ui/**/*.component.test.tsx"],
     testTimeout: 10_000,
     env: {
       SESSION_SECRET: "test-secret-at-least-32-chars-long!!",

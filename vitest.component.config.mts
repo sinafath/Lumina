@@ -10,7 +10,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    include: ["ui/**/*.component.test.tsx"],
+    include: ["tests/ui/**/*.component.test.tsx"],
     setupFiles: ["./ui/test-setup.ts"],
     testTimeout: 15_000,
   },
