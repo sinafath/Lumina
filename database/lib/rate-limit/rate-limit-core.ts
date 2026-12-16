@@ -61,10 +61,6 @@ export async function checkRateLimit(
   limit: number,
   windowMs: number,
 ): Promise<RateLimitResult> {
-  if (process.env.NODE_ENV === "test" || process.env.VITEST) {
-    return { ok: true };
-  }
-
   const durationSeconds = Math.max(1, Math.ceil(windowMs / 1000));
   const limiter = await getLimiter(limit, durationSeconds);
 
@@ -74,7 +70,7 @@ export async function checkRateLimit(
   } catch (rejected) {
     if (rejected instanceof Error) {
       console.error("Rate limit check failed", rejected);
-      return { ok: true };
+      return { ok: false };
     }
 
     const result = rejected as RateLimiterRes;
@@ -88,12 +84,6 @@ export async function checkRateLimit(
 export function getClientIpFromHeaders(
   headerList: Pick<Headers, "get">,
 ): string {
-  const forwarded = headerList.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-
   const realIp = headerList.get("x-real-ip")?.trim();
   if (realIp) return realIp;
 

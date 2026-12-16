@@ -30,11 +30,6 @@ function searchParamsToValues<
         return result.data as TValues;
     }
 
-    const defaults = schema.safeParse({});
-    if (defaults.success) {
-        return defaults.data as TValues;
-    }
-
-    return {} as TValues;
+    throw new Error("Invalid search params");
 }
 export default searchParamsToValues 

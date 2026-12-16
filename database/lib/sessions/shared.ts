@@ -1,6 +1,11 @@
 import "server-only";
 
-const encodedKey = new TextEncoder().encode(process.env.SESSION_SECRET!);
+const secret = process.env.SESSION_SECRET;
+if (!secret) {
+  throw new Error("SESSION_SECRET is required");
+}
+
+const encodedKey = new TextEncoder().encode(secret);
 
 const SESSION_MAX_AGE_SECONDS = 24 * 60 * 60;
 

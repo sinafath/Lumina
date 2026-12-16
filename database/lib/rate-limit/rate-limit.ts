@@ -17,10 +17,6 @@ export {
 };
 
 export async function getClientIp(): Promise<string> {
-  if (process.env.NODE_ENV === "test" || process.env.VITEST) {
-    return "unknown";
-  }
-
   try {
     const headerList = await headers();
     return getClientIpFromHeaders(headerList);
@@ -32,10 +28,6 @@ export async function getClientIp(): Promise<string> {
 export async function checkIpRateLimit(
   policy: RateLimitPolicy,
 ): Promise<RateLimitResult> {
-  if (process.env.NODE_ENV === "test" || process.env.VITEST) {
-    return { ok: true };
-  }
-
   const ip = await getClientIp();
   return checkRateLimit(
     `${policy.scope}:ip:${ip}`,

@@ -11,7 +11,7 @@ import {
 const userSessionPayloadSchema = z.object({
   userId: z.string(),
   email: z.string(),
-  role: z.string().optional(),
+  role: z.enum(["USER", "ADMIN", "HOST"]).optional(),
 });
 
 type UserSessionPayload = z.infer<typeof userSessionPayloadSchema>;

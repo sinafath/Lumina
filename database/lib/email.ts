@@ -1,6 +1,18 @@
 import "server-only";
 // lib/auth/email.ts
 import nodemailer from "nodemailer";
+import { z } from "zod";
+
+const emailSchema = z.string().email();
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || "smtp-relay.brevo.com",
@@ -18,6 +30,12 @@ interface SendPasswordResetParams {
 }
 
 export async function sendPasswordResetEmail({ to, resetLink }: SendPasswordResetParams) {
+  if (!emailSchema.safeParse(to).success) {
+    return { success: false, error: new Error("Invalid email address") };
+  }
+
+  const safeLink = escapeHtml(resetLink);
+
   try {
     const info = await transporter.sendMail({
       from: process.env.EMAIL_FROM || "no-reply@yourdomain.com",
@@ -28,7 +46,7 @@ export async function sendPasswordResetEmail({ to, resetLink }: SendPasswordRese
           <h2 style="color: #333;">Password Reset Request</h2>
           <p>We received a request to reset your password. Click the button below to proceed:</p>
           <p style="margin: 24px 0;">
-            <a href="${resetLink}" 
+            <a href="${safeLink}" 
                style="background-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
               Reset Password
             </a>
