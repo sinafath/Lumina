@@ -34,17 +34,41 @@ describe("rate limit core behavior", () => {
     expect(getClientIpFromHeaders(headers as never)).toBe("unknown");
   });
 
-  it("allows requests under the limit", async () => {
-    const result = await checkRateLimit("behavior-under", 2, 1000);
-
-    expect(result.ok).toBe(true);
-  });
-
   it("rejects requests after the limit is exceeded", async () => {
     await checkRateLimit("behavior-over", 1, 1000);
     const result = await checkRateLimit("behavior-over", 1, 1000);
 
     expect(result.ok).toBe(false);
     expect(result.retryAfter).toBeGreaterThanOrEqual(1);
+  });
+
+  it("returns unknown when no trusted IP header exists", () => {
+    const headers = {
+      get: () => null,
+    };
+
+    expect(getClientIpFromHeaders(headers as never)).toBe("unknown");
+  });
+
+  it("returns unknown when x-real-ip is empty", () => {
+    const headers = {
+      get: (name: string) =>
+        name === "x-real-ip" ? "   " : null,
+    };
+
+    expect(getClientIpFromHeaders(headers as never)).toBe("unknown");
+  });
+
+  it("allows requests up to the configured limit", async () => {
+    expect((await checkRateLimit("boundary", 2, 1000)).ok).toBe(true);
+    expect((await checkRateLimit("boundary", 2, 1000)).ok).toBe(true);
+  });
+
+  it("maintains independent limits for different identifiers", async () => {
+    await checkRateLimit("user-a", 1, 1000);
+
+    const result = await checkRateLimit("user-b", 1, 1000);
+
+    expect(result.ok).toBe(true);
   });
 });

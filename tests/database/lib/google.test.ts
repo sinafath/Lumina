@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from "vitest";
-
 describe("google missing env", () => {
   it("throws when google env is missing", async () => {
     const original = process.env.GOOGLE_CLIENT_ID;

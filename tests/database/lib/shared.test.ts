@@ -1,32 +1,76 @@
-import { describe, expect, it, vi, beforeEach } from "vitest";
 
-import { getCookieOptions } from "@/database/lib/sessions/shared";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import {
+  encodedKey,
+  getCookieOptions,
+  SESSION_MAX_AGE_SECONDS,
+} from "@/database/lib/sessions/shared";
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("shared session behavior", () => {
   it("uses non-secure cookies outside production", () => {
+    vi.stubEnv("NODE_ENV", "development");
+
     expect(getCookieOptions().secure).toBe(false);
   });
 
   it("uses secure cookies in production", () => {
-    const originalNodeEnv = process.env.NODE_ENV;
-    (process.env as { NODE_ENV?: string }).NODE_ENV = "production";
-    try {
-      expect(getCookieOptions().secure).toBe(true);
-    } finally {
-      (process.env as { NODE_ENV?: string }).NODE_ENV = originalNodeEnv;
-    }
+    vi.stubEnv("NODE_ENV", "production");
+
+    expect(getCookieOptions().secure).toBe(true);
+  });
+
+  it("sets the expected cookie security options", () => {
+    expect(getCookieOptions()).toMatchObject({
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+    });
+  });
+
+  it("sets cookie expiration to 24 hours", () => {
+    const before = Date.now();
+    const options = getCookieOptions();
+    const after = Date.now();
+
+    expect(options.expires.getTime()).toBeGreaterThanOrEqual(
+      before + SESSION_MAX_AGE_SECONDS * 1000,
+    );
+
+    expect(options.expires.getTime()).toBeLessThanOrEqual(
+      after + SESSION_MAX_AGE_SECONDS * 1000,
+    );
+  });
+
+  it("sets session maximum age to 24 hours", () => {
+    expect(SESSION_MAX_AGE_SECONDS).toBe(24 * 60 * 60);
+  });
+
+  it("encodes SESSION_SECRET as UTF-8", () => {
+    const expected = new TextEncoder().encode(
+      process.env.SESSION_SECRET,
+    );
+
+    expect(encodedKey).toEqual(expected);
   });
 });
 
-describe("shared missing SESSION_SECRET", () => {
+describe("SESSION_SECRET validation", () => {
   it("throws when SESSION_SECRET is missing", async () => {
-    const original = process.env.SESSION_SECRET;
-    delete process.env.SESSION_SECRET;
+    vi.stubEnv("SESSION_SECRET", "");
+
     vi.resetModules();
+
     try {
-      await expect(import("@/database/lib/sessions/shared")).rejects.toThrow();
+      await expect(
+        import("@/database/lib/sessions/shared"),
+      ).rejects.toThrow("SESSION_SECRET is required");
     } finally {
-      if (original !== undefined) process.env.SESSION_SECRET = original;
+      vi.resetModules();
     }
   });
 });

@@ -1,22 +1,41 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import   { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { afterEach } from "vitest";
 import React from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { CalendarDate } from "@internationalized/date";
 
+import CalendarProvider, {
+  useCalendar,
+} from "@/ui/components/Date/CalendarProvider";
+import CalendarSwitcher from "@/ui/components/Date/CalendarSwitcher";
+
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: "en" }),
 }));
 
-import CalendarProvider from "@/ui/components/Date/CalendarProvider";
 import { DateProvider, useDate } from "@/ui/components/Date/DateProvider";
-import { DateRangeDisplay } from "@/ui/components/Date/DateRangeDisplay";
-import CalendarSwitcher from "@/ui/components/Date/CalendarSwitcher";
+
+vi.mock("@/ui/lib/hooks/useDictionary", () => ({
+  useDictionary: () => ({
+    dictionary: {
+      date: {
+        gregory: "Gregorian",
+        persian: "Persian",
+      },
+    },
+  }),
+}));
+
+function CalendarConsumer() {
+  const { calendar } = useCalendar();
+  return <span data-testid="calendar">{calendar}</span>;
+}
 
 afterEach(() => cleanup());
 
 describe("Date component vulnerabilities", () => {
+  
   it("DateProvider resets pendingStart when the range changes", async () => {
     const start = new CalendarDate(2025, 1, 1);
     const end = new CalendarDate(2025, 1, 5);
@@ -56,22 +75,62 @@ describe("Date component vulnerabilities", () => {
     expect(screen.getByTestId("pending").textContent).toBe("null");
   });
   
-  it("CalendarSwitcher switches calendar and label on click", () => {
-    const Wrapper = ({ children }: { children: React.ReactNode }) => {
-      const methods = useForm({ defaultValues: { dateRange: undefined } });
-      return <FormProvider {...methods}>{children}</FormProvider>;
-    };
+
+
+
+
+describe("CalendarProvider", () => {
+  it("initializes Gregorian calendar for English locale", () => {
     render(
-      <Wrapper>
-        <CalendarProvider locale="en">
-          <CalendarSwitcher />
-        </CalendarProvider>
-      </Wrapper>,
+      <CalendarProvider locale="en">
+        <CalendarConsumer />
+      </CalendarProvider>,
     );
 
-    const button = screen.getByRole("button");
-    const initial = button.textContent;
-    fireEvent.click(button);
-    expect(button.textContent).not.toBe(initial);
+    expect(screen.getByTestId("calendar")).toHaveTextContent("gregory");
   });
+
+  it("initializes Persian calendar for Persian locale", () => {
+    render(
+      <CalendarProvider locale="fa">
+        <CalendarConsumer />
+      </CalendarProvider>,
+    );
+
+    expect(screen.getByTestId("calendar")).toHaveTextContent("persian");
+  });
+});
+
+describe("CalendarSwitcher", () => {
+  it("switches from Gregorian to Persian calendar", async () => {
+
+    render(
+      <CalendarProvider locale="en">
+        <CalendarSwitcher />
+        <CalendarConsumer />
+      </CalendarProvider>,
+    );
+
+    expect(screen.getByTestId("calendar")).toHaveTextContent("gregory");
+
+    await fireEvent.click(screen.getByRole("button"));
+
+    expect(screen.getByTestId("calendar")).toHaveTextContent("persian");
+  });
+
+  it("switches back to Gregorian calendar", async () => {
+
+    render(
+      <CalendarProvider locale="fa">
+        <CalendarSwitcher />
+        <CalendarConsumer />
+      </CalendarProvider>,
+    );
+
+    await fireEvent.click(screen.getByRole("button"));
+
+    expect(screen.getByTestId("calendar")).toHaveTextContent("gregory");
+  });
+});
+
 });

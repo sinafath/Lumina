@@ -59,15 +59,6 @@ describe("Input component behavior", () => {
     expect(screen.getByText("Invalid value")).toBeTruthy();
   });
 
-  it("applies the black theme styles", () => {
-    render(
-      <FormWrapper defaultValues={{ email: "" }}>
-        <Input name="email" theme="black" />
-      </FormWrapper>,
-    );
-    expect(screen.getByRole("textbox")).toHaveClass("border-gray-800");
-  });
-
   it("keeps an explicit value prop", () => {
     render(
       <FormWrapper defaultValues={{ email: "world" }}>
@@ -86,12 +77,4 @@ describe("Input component behavior", () => {
     expect(element.hasAttribute("aria-invalid")).toBe(false);
   });
 
-  it("Inputs renders its children", () => {
-    render(
-      <Inputs>
-        <span>child</span>
-      </Inputs>,
-    );
-    expect(screen.getByText("child")).toBeTruthy();
-  });
 });

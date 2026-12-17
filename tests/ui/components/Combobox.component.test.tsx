@@ -9,14 +9,8 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(""),
 }));
 
-import { ComboboxFormProvider, useComboboxForm } from "@/ui/components/Combobox/ComboboxFormContext";
-import ComboboxClient from "@/ui/components/Combobox/ComboboxClient";
-import ComboboxMultiple from "@/ui/components/Combobox/Combobox";
 import { ComboboxSearchableProvider } from "@/ui/components/Combobox/ComboboxSearchable/ComboboxSearchableContext";
-import ComboboxSearchable from "@/ui/components/Combobox/ComboboxSearchable/ComboboxSearchable";
 import SearchableComboboxList from "@/ui/components/Combobox/ComboboxSearchable/SearchableComboboxList";
-import ComboboxChipsInput from "@/ui/components/Combobox/ComboboxChipsInput";
-import ComboboxChipsInputSearchable from "@/ui/components/Combobox/ComboboxSearchable/ComboboxChipsInputSearchable";
 
 afterEach(() => cleanup());
 

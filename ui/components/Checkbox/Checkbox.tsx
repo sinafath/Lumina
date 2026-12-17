@@ -5,6 +5,7 @@ import { Field, FieldGroup, FieldLabel } from "@/ui/components/Base/field";
 
 export type CheckboxProps = {
   label?: string;
+  
 };
 
 function Checkbox({ label }: CheckboxProps) {

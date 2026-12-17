@@ -100,3 +100,4 @@ export async function Pagination({ pagination, searchParams }: PaginationProps) 
     </PaginationBase>
   )
 }
+export default Pagination

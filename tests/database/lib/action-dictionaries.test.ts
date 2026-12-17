@@ -14,6 +14,7 @@ beforeEach(() => {
 });
 
 describe("action dictionaries behavior", () => {
+  
   it('returns "en" when there is no locale cookie', async () => {
     mockCookies.mockResolvedValue({ get: () => undefined });
 

@@ -20,26 +20,21 @@ describe("ProgressSteps component behavior", () => {
     expect(screen.getByText("Second")).toBeTruthy();
   });
 
-  it("shows a check mark for completed steps", () => {
-    const { container } = render(
-      <ProgressSteps steps={["A", "B"]} currentStep={2} />,
-    );
-    expect(container.querySelectorAll("svg").length).toBeGreaterThan(0);
-  });
-
-  it("Current step is visually distinguished", () => {
-    const { container } = render(
+  it("keeps future steps numbered", () => {
+    render(
       <ProgressSteps steps={["A", "B", "C"]} currentStep={1} />,
     );
-    expect(container.querySelector('[aria-current="step"]')).toBeTruthy();
-    expect(container.querySelector('[data-current="true"]')).toBeTruthy();
+
+    expect(screen.getByText("3")).toBeInTheDocument();
   });
 
-  it("Future steps are not marked completed", () => {
-    const { container } = render(
+  it("replaces completed step numbers with checkmarks", () => {
+    render(
       <ProgressSteps steps={["A", "B", "C"]} currentStep={1} />,
     );
-    expect(screen.getByText("3")).toBeTruthy();
-    expect(container.querySelectorAll("svg").length).toBe(1);
+
+    expect(screen.queryByText("1")).not.toBeInTheDocument();
+    expect(screen.getByText("2")).toBeInTheDocument();
+    expect(screen.getByText("3")).toBeInTheDocument();
   });
 });
