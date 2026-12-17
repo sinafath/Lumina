@@ -14,7 +14,15 @@ function ProgressSteps({
       <div className="flex w-full items-center lg:w-fit">
         {steps.map((step, index) => (
           <div className="contents" key={`${step}-${index}`}>
-            <div className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-md lg:rounded-lg bg-gray-200 lg:h-10 lg:w-10">
+            <div
+              aria-current={index === currentStep ? "step" : undefined}
+              data-current={index === currentStep ? true : undefined}
+              className={`flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-md lg:rounded-lg lg:h-10 lg:w-10 ${
+                index === currentStep
+                  ? "bg-white border-2 border-gray-900 ring-2 ring-gray-900"
+                  : "bg-gray-200"
+              }`}
+            >
               {index < currentStep ? (
                 <svg
                   className="h-7.5 w-7.5 lg:h-10 lg:w-10"

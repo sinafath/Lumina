@@ -26,4 +26,20 @@ describe("ProgressSteps component behavior", () => {
     );
     expect(container.querySelectorAll("svg").length).toBeGreaterThan(0);
   });
+
+  it("Current step is visually distinguished", () => {
+    const { container } = render(
+      <ProgressSteps steps={["A", "B", "C"]} currentStep={1} />,
+    );
+    expect(container.querySelector('[aria-current="step"]')).toBeTruthy();
+    expect(container.querySelector('[data-current="true"]')).toBeTruthy();
+  });
+
+  it("Future steps are not marked completed", () => {
+    const { container } = render(
+      <ProgressSteps steps={["A", "B", "C"]} currentStep={1} />,
+    );
+    expect(screen.getByText("3")).toBeTruthy();
+    expect(container.querySelectorAll("svg").length).toBe(1);
+  });
 });
