@@ -24,7 +24,6 @@ describe("ProgressSteps component behavior", () => {
     const { container } = render(
       <ProgressSteps steps={["A", "B"]} currentStep={2} />,
     );
-    // completed steps render an svg check instead of a number
     expect(container.querySelectorAll("svg").length).toBeGreaterThan(0);
   });
 });

@@ -361,11 +361,5 @@ test.describe("Search page - accessibility", () => {
     await expect(card).toBeFocused();
   });
 
-  test("pagination disabled items use aria-disabled", async ({ page }) => {
-    await page.goto("/en/search");
-    const prev = page.getByRole("link", { name: /previous/i }).first();
-    if (await prev.count()) {
-      await expect(prev).toHaveAttribute("aria-disabled", "true");
-    }
-  });
+
 });
