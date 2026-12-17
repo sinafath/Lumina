@@ -12,6 +12,7 @@ describe("schema vulnerabilities 6-8: checkoutDetailsSchema", () => {
     });
     expect(result.success).toBe(false);
   });
+  
 
   it("rejects an overly long last name", () => {
     const result = checkoutDetailsSchema("Required").safeParse({

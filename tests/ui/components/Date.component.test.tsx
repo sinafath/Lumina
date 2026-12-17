@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import   { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach } from "vitest";
 import React from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -113,7 +114,8 @@ describe("CalendarSwitcher", () => {
 
     expect(screen.getByTestId("calendar")).toHaveTextContent("gregory");
 
-    await fireEvent.click(screen.getByRole("button"));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button"));
 
     expect(screen.getByTestId("calendar")).toHaveTextContent("persian");
   });
@@ -127,7 +129,8 @@ describe("CalendarSwitcher", () => {
       </CalendarProvider>,
     );
 
-    await fireEvent.click(screen.getByRole("button"));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button"));
 
     expect(screen.getByTestId("calendar")).toHaveTextContent("gregory");
   });

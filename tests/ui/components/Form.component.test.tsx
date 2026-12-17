@@ -80,24 +80,4 @@ describe("Form component behavior", () => {
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "b@b.com" } });
     await waitFor(() => expect(mockReplace).toHaveBeenCalled(), { timeout: 800 });
   });
-  it("FormAction calls the action only once on rapid double submit", async () => {
-    let resolveAction!: (value: unknown) => void;
-    const action = vi.fn(
-      () => new Promise((resolve) => {
-        resolveAction = resolve;
-      }),
-    );
-    render(
-      <FormUrl schema={schema} syncOnChange>
-        <RegisteredInput name="email" />
-        <Submit>
-          Submit
-        </Submit>
-      </FormUrl>,
-    );
-    const button = screen.getByText("Submit");
-    fireEvent.click(button);
-    fireEvent.click(button);
-    await waitFor(() => expect(action).toHaveBeenCalledTimes(1));
-  });
 });

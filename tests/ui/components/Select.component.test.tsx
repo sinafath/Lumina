@@ -128,7 +128,6 @@ describe("Select component behavior", () => {
     );
     const trigger = screen.getByRole("button");
     fireEvent.click(trigger);
-    await new Promise((r) => setTimeout(r, 100));
     expect(screen.getByRole("button").textContent).toContain("Red");
     expect(screen.getByRole("button")).toHaveAttribute("disabled");
   });
