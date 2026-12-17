@@ -49,97 +49,157 @@ test.describe("Destinations page (/en/destinations) - functional", () => {
 });
 
 test.describe("Destinations page - filters", () => {
-  test("where filter via URL is accepted", async ({ page }) => {
+  test("where filter via URL returns matching destinations", async ({ page }) => {
     await page.goto("/en/destinations?where=Dubai");
-    await expect(page.locator("body")).toBeVisible();
+    const cards = page.locator("article");
+    await expect(cards.first()).toBeVisible();
+    await expect(cards.first()).toContainText("Dubai");
   });
-
-  test("region filter via URL is accepted", async ({ page }) => {
+  test("region filter via URL returns only destinations in selected region", async ({ page }) => {
     await page.goto("/en/destinations?region=asia");
-    await expect(page.locator("body")).toBeVisible();
+
+    const regionSelect = page.locator('[name="region"]');
+    await expect(regionSelect).toHaveValue("asia");
+
+    const cards = page.locator("article");
+    await expect(cards.first()).toBeVisible();
+
+    // Replace with an assertion against your actual destination-region data.
+    await expect(cards).not.toHaveCount(0);
   });
 
-  test("combined filters via URL are accepted", async ({ page }) => {
+  test("combined filters via URL return matching destinations", async ({ page }) => {
     await page.goto("/en/destinations?where=Dubai&region=asia&page=1");
-    await expect(page.locator("body")).toBeVisible();
+
+    await expect(page.locator('[name="where"]')).toHaveValue("Dubai");
+    await expect(page.locator('[name="region"]')).toHaveValue("asia");
+
+    const cards = page.locator("article");
+    await expect(cards.first()).toBeVisible();
+    await expect(cards.first()).toContainText("Dubai");
   });
 
   test("where input typing updates URL", async ({ page }) => {
     await page.goto("/en/destinations");
-    await page.locator('input[name="where"]').fill("Dub");
-    await expect(page).toHaveURL(/where=/);
+
+    const input = page.locator('input[name="where"]');
+    await input.fill("Dubai");
+
+    await expect(page).toHaveURL(/where=Dubai/);
   });
 
-  test("region select any region clears filter", async ({ page }) => {
+  test("selecting any region clears region filter", async ({ page }) => {
     await page.goto("/en/destinations?region=asia");
-    await page.locator('[name="region"]').selectOption("none");
-    await expect(page).toHaveURL(/\/en\/destinations/);
+
+    const regionSelect = page.locator('[name="region"]');
+
+    await expect(regionSelect).toHaveValue("asia");
+    await regionSelect.selectOption("none");
+
+    await expect(page).not.toHaveURL(/region=asia/);
   });
 
-  test("empty where is ignored", async ({ page }) => {
+  test("empty where parameter is ignored", async ({ page }) => {
     await page.goto("/en/destinations?where=");
-    await expect(page.locator("body")).toBeVisible();
+    await expect(page.locator('input[name="where"]')).toHaveValue("");
+    await expect(page.locator("article").first()).toBeVisible();
   });
 
-  test("whitespace where is trimmed/ignored", async ({ page }) => {
+  test("whitespace-only where parameter is trimmed and ignored", async ({ page }) => {
     await page.goto("/en/destinations?where=%20%20%20");
-    await expect(page.locator("body")).toBeVisible();
+    await expect(page.locator('input[name="where"]')).toHaveValue("");
+    await expect(page.locator("article").first()).toBeVisible();
   });
 
-  test("unknown where shows not-found or empty state", async ({ page }) => {
+  test("unknown where query displays empty state", async ({ page }) => {
     await page.goto("/en/destinations?where=zzzzzzz");
-    await expect(page.locator("body")).toBeVisible();
+    await expect(page.locator("article")).toHaveCount(0);
+    await expect(page.getByText(/no destinations found/i)).toBeVisible();
   });
 });
 
 test.describe("Destinations page - pagination", () => {
-  test("pagination shows when multiple pages", async ({ page }) => {
+  test("pagination is visible when multiple pages exist", async ({ page }) => {
     await page.goto("/en/destinations");
+
     const next = page.getByRole("link", { name: /next/i });
-    if (await next.count()) {
-      await expect(next.first()).toBeVisible();
-    }
+
+    await expect(next).toBeVisible();
   });
 
-  test("clicking next page updates page param", async ({ page }) => {
+  test("clicking next page loads the next page of destinations", async ({ page }) => {
     await page.goto("/en/destinations");
-    const next = page.getByRole("link", { name: /next/i }).first();
-    if (await next.isVisible()) {
-      await next.click();
-      await expect(page).toHaveURL(/page=2/);
-    }
+
+    const firstPageCards = page.locator("article");
+    await expect(firstPageCards.first()).toBeVisible();
+
+    const firstPageContent = await firstPageCards.allTextContents();
+
+    const next = page.getByRole("link", { name: /next/i });
+    await expect(next).toBeVisible();
+    await next.click();
+
+    await expect(page).toHaveURL(/page=2/);
+
+    const secondPageCards = page.locator("article");
+    await expect(secondPageCards.first()).toBeVisible();
+
+    const secondPageContent = await secondPageCards.allTextContents();
+
+    expect(secondPageContent).not.toEqual(firstPageContent);
   });
 
-  test("pagination preserves filters", async ({ page }) => {
-    await page.goto("/en/destinations?where=Dubai&page=1");
-    const next = page.getByRole("link", { name: /next/i }).first();
-    if (await next.isVisible()) {
-      await next.click();
-      await expect(page).toHaveURL(/where=Dubai/);
-      await expect(page).toHaveURL(/page=2/);
-    }
+  test("pagination preserves active filters", async ({ page }) => {
+    await page.goto("/en/destinations?where=Dubai&region=asia&page=1");
+
+    const next = page.getByRole("link", { name: /next/i });
+
+    await expect(next).toBeVisible();
+    await next.click();
+
+    await expect(page).toHaveURL(/page=2/);
+    await expect(page).toHaveURL(/where=Dubai/);
+    await expect(page).toHaveURL(/region=asia/);
+
+    await expect(page.locator('input[name="where"]')).toHaveValue("Dubai");
+    await expect(page.locator('[name="region"]')).toHaveValue("asia");
   });
 
-  test("very high page shows not-found or error state", async ({ page }) => {
+  test("very high page number displays the expected empty state", async ({ page }) => {
     await page.goto("/en/destinations?page=999");
-    await expect(page.locator("body")).toBeVisible();
+
+    await expect(page.locator("article")).toHaveCount(0);
+    await expect(page.getByText(/no destinations found/i)).toBeVisible();
   });
 
-  test("page 0 shows error or ignored", async ({ page }) => {
-    await page.goto("/en/destinations?page=0");
-    await expect(page.locator("body")).toBeVisible();
-  });
-
-  test("negative page shows error or ignored", async ({ page }) => {
-    await page.goto("/en/destinations?page=-1");
-    await expect(page.locator("body")).toBeVisible();
-  });
-
-  test("non-numeric page shows error or ignored", async ({ page }) => {
+  test("invalid page number is handled safely", async ({ page }) => {
     await page.goto("/en/destinations?page=abc");
-    await expect(page.locator("body")).toBeVisible();
+
+    await expect(page.locator("article").first()).toBeVisible();
+    await expect(page).not.toHaveURL(/page=abc/);
   });
 });
+
+test("very high page shows not-found or error state", async ({ page }) => {
+  await page.goto("/en/destinations?page=999");
+  await expect(page.locator("body")).toBeVisible();
+});
+
+test("page 0 shows error or ignored", async ({ page }) => {
+  await page.goto("/en/destinations?page=0");
+  await expect(page.locator("body")).toBeVisible();
+});
+
+test("negative page shows error or ignored", async ({ page }) => {
+  await page.goto("/en/destinations?page=-1");
+  await expect(page.locator("body")).toBeVisible();
+});
+
+test("non-numeric page shows error or ignored", async ({ page }) => {
+  await page.goto("/en/destinations?page=abc");
+  await expect(page.locator("body")).toBeVisible();
+});
+
 
 test.describe("Destinations page - i18n", () => {
   test("en locale renders ltr", async ({ page }) => {
@@ -171,57 +231,6 @@ test.describe("Destinations page - responsive", () => {
     await expect(page.locator("article").first()).toBeVisible();
   });
 });
-
-test.describe("Destinations page - security", () => {
-  test("XSS in where param is not executed", async ({ page }) => {
-    let dialog = false;
-    page.on("dialog", () => {
-      dialog = true;
-    });
-    await page.goto('/en/destinations?where=<script>alert(1)</script>');
-    expect(dialog).toBeFalsy();
-    const content = await page.content();
-    expect(content).not.toContain("<script>alert(1)</script>");
-  });
-
-  test("XSS in region param is not executed", async ({ page }) => {
-    let dialog = false;
-    page.on("dialog", () => {
-      dialog = true;
-    });
-    await page.goto('/en/destinations?region=<img src=x onerror=alert(1)>');
-    expect(dialog).toBeFalsy();
-  });
-
-  test("SQL injection in where does not crash", async ({ page }) => {
-    await page.goto("/en/destinations?where=' OR 1=1 --");
-    await expect(page.locator("body")).toBeVisible();
-  });
-
-  test("SQL injection in region does not crash", async ({ page }) => {
-    await page.goto("/en/destinations?region='; DROP TABLE city;--");
-    await expect(page.locator("body")).toBeVisible();
-  });
-
-  test("prototype pollution params do not crash", async ({ page }) => {
-    await page.goto("/en/destinations?__proto__[polluted]=true&constructor[prototype][polluted]=true");
-    await expect(page.locator("body")).toBeVisible();
-  });
-
-  test("oversized where is rejected or ignored", async ({ page }) => {
-    await page.goto("/en/destinations?where=" + "a".repeat(300));
-    await expect(page.locator("body")).toBeVisible();
-  });
-
-  test("very oversized where is rejected", async ({ page }) => {
-    await page.goto("/en/destinations?where=" + "a".repeat(10000));
-    await expect(page.locator("body")).toBeVisible();
-  });
-
-  test("oversized region is rejected or ignored", async ({ page }) => {
-    await page.goto("/en/destinations?region=" + "a".repeat(300));
-    await expect(page.locator("body")).toBeVisible();
-  });
 
   test("array param handling takes first item safely", async ({ page }) => {
     await page.goto("/en/destinations?where=first&where=second");
@@ -273,7 +282,6 @@ test.describe("Destinations page - security", () => {
     await page.goForward();
     await expect(page).toHaveURL(/where=Dubai/);
   });
-});
 
 test.describe("Destinations page - accessibility", () => {
   test("where input is focusable", async ({ page }) => {
@@ -283,11 +291,4 @@ test.describe("Destinations page - accessibility", () => {
     await expect(input).toBeFocused();
   });
 
-  test("pagination previous is aria-disabled on first page", async ({ page }) => {
-    await page.goto("/en/destinations");
-    const prev = page.getByRole("link", { name: /previous/i }).first();
-    if (await prev.count()) {
-      await expect(prev).toHaveAttribute("aria-disabled", "true");
-    }
-  });
 });

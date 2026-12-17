@@ -10,8 +10,10 @@ import type { themeType } from "../Input/theme";
 
 export type SelectDemoProps = {
   color?: themeType;
-  placeholder: string;
+  placeholder?: string;
   name: string;
+  disabled?: boolean;
+  isDisabled?: boolean;
   items?: readonly {
     label: string;
     value: string;
@@ -36,11 +38,13 @@ const colorSelectedItem = {
               data-focused:bg-primary-300 data-focused:text-black focus:bg-transparent `,
   white: ""
 }
-function Select({ color = "white", placeholder, name, items = [] }: SelectDemoProps) {
+function Select({ color = "white", placeholder = "", name, items = [], disabled, isDisabled }: SelectDemoProps) {
   return (
     <SelectBaseControlled
       name={name}
       placeholder={placeholder}
+      disabled={disabled}
+      isDisabled={isDisabled}
       className="w-full lg:h-8.75"
     >
       <SelectTriggerStyled

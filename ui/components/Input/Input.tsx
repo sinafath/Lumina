@@ -11,6 +11,7 @@ const themeStyles = {
 
 type Input = InputHTMLAttributes<HTMLInputElement> & {
     theme?: themeType
+    name:string
 }
 
 function Input({ theme = "white", className = "", name, ...props }: Input) {

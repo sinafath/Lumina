@@ -13,6 +13,7 @@ vi.mock("next/navigation", () => ({
 import FormUrl from "@/ui/components/Form/FormUrl";
 import { FormAction } from "@/ui/components/Form/FormAction";
 import { useAppFormContext } from "@/ui/components/Form/FormAppContext";
+import Submit from "@/ui/components/Form/Submit";
 
 const schema = z.object({ email: z.string().email() });
 
@@ -70,10 +71,33 @@ describe("Form component behavior", () => {
     render(
       <FormUrl schema={schema} syncOnChange>
         <RegisteredInput name="email" />
+        <Submit>
+          Submit
+        </Submit>
       </FormUrl>,
     );
 
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "b@b.com" } });
     await waitFor(() => expect(mockReplace).toHaveBeenCalled(), { timeout: 800 });
+  });
+  it("FormAction calls the action only once on rapid double submit", async () => {
+    let resolveAction!: (value: unknown) => void;
+    const action = vi.fn(
+      () => new Promise((resolve) => {
+        resolveAction = resolve;
+      }),
+    );
+    render(
+      <FormUrl schema={schema} syncOnChange>
+        <RegisteredInput name="email" />
+        <Submit>
+          Submit
+        </Submit>
+      </FormUrl>,
+    );
+    const button = screen.getByText("Submit");
+    fireEvent.click(button);
+    fireEvent.click(button);
+    await waitFor(() => expect(action).toHaveBeenCalledTimes(1));
   });
 });

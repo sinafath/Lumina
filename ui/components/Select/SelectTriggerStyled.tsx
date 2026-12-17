@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, type ReactNode } from "react";
+import { useContext, useEffect, useRef, type ReactNode } from "react";
 import { SelectTrigger as BaseSelectTrigger } from "@/ui/components/Base/select";
 import { cn } from "cn";
 import type { themeType } from "../Input/theme";
@@ -25,9 +25,21 @@ export default function SelectTriggerStyled({
 }: Props) {
   const ctx = useContext(SelectFieldContext);
   const error = ctx?.error;
+  const ref = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (error) {
+      node.setAttribute("aria-invalid", "true");
+    } else {
+      node.removeAttribute("aria-invalid");
+    }
+  }, [error]);
 
   return (
     <BaseSelectTrigger
+      ref={ref}
       color={color}
       aria-invalid={!!error}
       className={cn(

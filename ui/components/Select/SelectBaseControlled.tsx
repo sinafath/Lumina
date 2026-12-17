@@ -18,6 +18,8 @@ type Props = {
   name: string;
   placeholder?: string;
   className?: string;
+  disabled?: boolean;
+  isDisabled?: boolean;
   children: ReactNode;
 };
 
@@ -25,6 +27,8 @@ export default function SelectBaseControlled({
   name,
   placeholder,
   className,
+  disabled,
+  isDisabled,
   children,
 }: Props) {
   const {
@@ -44,6 +48,7 @@ export default function SelectBaseControlled({
         }
         onSelectionChange={(key) => field.onChange(String(key))}
         onBlur={field.onBlur}
+        isDisabled={disabled || isDisabled}
         aria-invalid={!!error}
         className={className}
       >
