@@ -10,7 +10,6 @@ if (!testDatabaseUrl) {
   throw new Error("TEST_DATABASE_URL must point to a dedicated PostgreSQL test database.");
 }
 
-// Use the test database even though NODE_ENV is not "test", so rate-limit bypass is off.
 (process.env as { DATABASE_URL?: string }).DATABASE_URL = testDatabaseUrl;
 (process.env as { NODE_ENV?: string }).NODE_ENV = "development";
 delete (process.env as { VITEST?: string }).VITEST;

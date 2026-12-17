@@ -97,7 +97,6 @@ export async function listExperiencesFilter(
 export async function listExperiencesFromSearchParams(
   searchParams: URLSearchParams | NextSearchParams,
 ) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listExperiencesFromSearchParams);
   return listExperiencesFilter(await searchValuesToExperienceFilters(searchParamsToValues(searchParams,
      searchSchema)));
 }

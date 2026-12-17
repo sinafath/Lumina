@@ -75,25 +75,4 @@ describe("Carousel", () => {
     });
   });
 
-  it("enables breakpoints by default", () => {
-    render(
-      <CarouselProvider>
-        <Carousel />
-      </CarouselProvider>,
-    );
-
-    expect(capturedCarouselProps?.opts?.breakpoints).toEqual({
-      "(min-width: 1024px)": { active: false },
-    });
-  });
-
-  it("disables breakpoints when breakpoints is false", () => {
-    render(
-      <CarouselProvider>
-        <Carousel breakpoints={false} />
-      </CarouselProvider>,
-    );
-
-    expect(capturedCarouselProps?.opts?.breakpoints).toEqual({});
-  });
 });

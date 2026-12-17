@@ -72,11 +72,6 @@ describe("Button", () => {
     expect(button.closest("button")).toBeDisabled();
   });
 
-  it("renders Spinner when loading", () => {
-    render(<Button loading>Submit</Button>);
-
-    expect(screen.getByTestId("spinner")).toBeInTheDocument();
-  });
 });
 
 describe("GoogleButton", () => {

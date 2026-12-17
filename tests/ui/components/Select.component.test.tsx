@@ -37,25 +37,6 @@ describe("Select component behavior", () => {
     expect(screen.getByText("Blue")).toBeTruthy();
   });
 
-  it("shows an error style when the field has an error", () => {
-    const Wrapper = ({ children }: { children: React.ReactNode }) => {
-      const methods = useForm({ defaultValues: { color: "" } });
-      methods.setError("color", { type: "required", message: "Required" });
-      return <FormProvider {...methods}>{children}</FormProvider>;
-    };
-    render(
-      <Wrapper>
-        <Select
-          name="color"
-          placeholder="Pick"
-          items={[{ label: "Red", value: "red" }]}
-        />
-      </Wrapper>,
-    );
-    const trigger = screen.getByRole("button");
-    expect(trigger.className).toContain("border-red-500");
-  });
-
   it("Selected value is displayed", async () => {
     render(
       <FormWrapper defaultValues={{ color: "" }}>

@@ -22,11 +22,6 @@ export const RATE_LIMIT_POLICIES = {
     limit: 60,
     windowMs: MINUTE,
   },
-  listExperiencesFromSearchParams: {
-    scope: "list-experiences-from-search-params",
-    limit: 60,
-    windowMs: MINUTE,
-  },
   experienceCardBySlug: {
     scope: "experience-card-by-slug",
     limit: 60,
