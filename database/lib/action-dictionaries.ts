@@ -12,7 +12,7 @@ const getCurrentLocale = async (): Promise<Locale> => {
   return "en";
 };
 
-const getCurrentActionDictionary = async (): Promise<{
+const getCurrentServerDictionary = async (): Promise<{
   locale: Locale;
   dictionary: Dictionary;
 }> => {
@@ -23,5 +23,5 @@ const getCurrentActionDictionary = async (): Promise<{
   };
 };
 
-export { getCurrentActionDictionary };
+export { getCurrentServerDictionary };
 export default getCurrentLocale;

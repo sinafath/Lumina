@@ -14,8 +14,7 @@ import {
   listExperiencesFilter as listExperiencesFilterRepository,
 } from "@/database/repositories";
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import { enforceIpRateLimit } from "@/database/lib/rate-limit/rate-limit-guard";
-import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
+import { enforceIpRateLimit,RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import getCurrentLocale from "../lib/action-dictionaries";
 
