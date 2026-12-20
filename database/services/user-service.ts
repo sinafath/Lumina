@@ -22,10 +22,10 @@ export async function getProfile(
   if (!profile) {
     return null;
   }
-  const { firstName, lastName }  = profile
+  const { firstName, lastName } = profile
   return {
-     firstName ,
-    lastName ,
+    firstName,
+    lastName,
   };
 }
 

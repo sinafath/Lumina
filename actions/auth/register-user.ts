@@ -1,6 +1,6 @@
 "use server";
 
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import {  getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { registerUser } from "@/database/services";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 

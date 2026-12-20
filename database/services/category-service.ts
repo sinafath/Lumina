@@ -3,7 +3,7 @@ import "server-only";
 import type { Language } from "@/database/generated/prisma/client";
 import { getFeaturedCategories as getFeaturedCategoriesRepository } from "@/database/repositories";
 import { enforceIpRateLimit ,RATE_LIMIT_POLICIES} from "@/database/lib/rate-limit";
-import { categoriesTransformation } from "../lib/data-transformation";
+import { categoriesMapper } from "../lib/data-transformation";
 
 export async function getFeaturedCategories(
   language: Language,
@@ -13,7 +13,7 @@ export async function getFeaturedCategories(
     throw new Error("Invalid take value");
   }
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.featuredCategories);
-  return categoriesTransformation(await getFeaturedCategoriesRepository(language, take)); 
+  return categoriesMapper(await getFeaturedCategoriesRepository(language, take)); 
 }
 
 export default getFeaturedCategories;

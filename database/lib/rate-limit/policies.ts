@@ -11,12 +11,6 @@ const HOUR = 60 * MINUTE;
 
 export const RATE_LIMIT_POLICIES = {
   proxy: { scope: "proxy", limit: 300, windowMs: MINUTE },
-
-  experienceFiltersTransform: {
-    scope: "experience-filters-transform",
-    limit: 60,
-    windowMs: MINUTE,
-  },
   listExperiencesFilter: {
     scope: "list-experiences-filter",
     limit: 60,

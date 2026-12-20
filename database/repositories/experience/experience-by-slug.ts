@@ -1,8 +1,8 @@
 import "server-only";
 import prisma from "../../prisma/prisma";
-import { cacheTag } from "next/cache";
 import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
-import { REPOSITORY_CACHE_TAGS } from "../../lib/cache/cache-tags";
+import tagExperienceCache from "@/database/lib/cache/experiene";
+
 
 export async function getExperienceCardData(
   where: Prisma.ExperienceWhereUniqueInput,
@@ -10,10 +10,10 @@ export async function getExperienceCardData(
   currency: Currency = Currency.USD,
 ) {
   "use cache";
-  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
   const experience = await prisma.experience.findUnique({
     where,
     select: {
+      id: true,
       slug: true,
       translations: {
         where: { language },
@@ -58,43 +58,16 @@ export async function getExperienceCardData(
   });
 
   if (!experience) return null;
-
-  return {
-    slug: experience.slug,
-    translation: experience.translations[0] ?? null,
-    price: experience.prices[0] ?? null,
-    image: experience.images[0] ?? null,
-    city:
-      experience.location?.translations[0]?.city?.translations[0] ?? null,
-    review:
-      experience._count.reviews > 0
-        ? {
-          averageRating:
-            experience.reviews.reduce((sum, r) => sum + r.rating, 0) /
-            experience._count.reviews,
-          count: experience._count.reviews,
-        }
-        : null,
-  };
+  tagExperienceCache(experience.id);
+  return experience
 }
 
-export async function getExperienceCardDataBySlug(
-  slug: string,
-  language: Language,
-  currency: Currency = Currency.USD,
-) {
-  "use cache";
-  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
-  const experience = await getExperienceCardData({ slug }, language, currency);
-  return experience;
-}
 
 export async function getExperiencePageDataBySlug(
   slug: string,
   language: Language,
 ) {
   "use cache";
-  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities, slug);
   const experience = await prisma.experience.findUnique({
     where: { slug },
     select: {
@@ -160,6 +133,8 @@ export async function getExperiencePageDataBySlug(
       },
     },
   });
-
+  if (!experience) return null
+  const { id } = experience
+  id && tagExperienceCache(id)
   return experience;
 }

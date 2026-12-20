@@ -4,13 +4,10 @@ import { cacheTag, revalidateTag } from "next/cache";
 import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
 import { getExperienceCardData } from "./experience-by-slug";
 import {
-  cacheById,
-  cacheExperiencesById,
   REPOSITORY_CACHE_TAGS,
-  revalidateById,
-  revalidateExperiencesById,
   revalidateRepositoryCache,
 } from "../../lib/cache/cache-tags";
+import tagExperienceCache, { revalidateExperienceCache, tagExperiencesCache } from "@/database/lib/cache/experiene";
 export { listExperiencesFilter } from "./experience-filters";
 
 type ListExperiencesArgs = Pick<
@@ -18,7 +15,6 @@ type ListExperiencesArgs = Pick<
   "take" | "skip" | "where" | "orderBy"
 > & {
   language?: Language;
-  // Domain rules for public browsing. Defaults keep unpublished/empty experiences hidden.
   includeUnpublished?: boolean;
   requireAvailability?: boolean;
 };
@@ -57,53 +53,6 @@ export async function getExperienceById(id: number, language: Language) {
   });
 }
 
-export async function getExperienceCardDataById(
-  experienceId: number,
-  language: Language,
-  currency: Currency = Currency.USD,
-) {
-  "use cache";
-  cacheExperiencesById(experienceId)
-  const experience = await getExperienceCardData(
-    { id: experienceId }, language, currency,
-  );
-
-  return experience;
-}
-
-export async function getCityByExperienceId(
-  experienceId: number,
-  language: Language,
-) {
-  "use cache";
-  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
-  const experience = await prisma.experience.findUnique({
-    where: { id: experienceId },
-    select: {
-      location: {
-        select: {
-          translations: {
-            where: { language },
-            select: {
-              city: {
-                select: {
-                  translations: {
-                    where: { language },
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-  });
-
-  return (
-    experience?.location?.translations[0]?.city?.translations[0] ?? null
-  );
-}
-
 export async function getReviewByExperienceId(
   experienceId: number,
   language: Language,
@@ -116,7 +65,7 @@ export async function getReviewByExperienceId(
 
 export async function getLatestExperiences(language: Language, take: number = 4) {
   "use cache";
-  cacheTag(REPOSITORY_CACHE_TAGS.experiences, REPOSITORY_CACHE_TAGS.cities);
+  tagExperiencesCache();
   const experiences = await prisma.experience.findMany({
     where: { published: true, translations: { some: { language } } },
     take,
@@ -167,7 +116,7 @@ export async function getLatestExperiences(language: Language, take: number = 4)
 
 export async function listExperienceSlugs() {
   "use cache";
-  cacheTag(REPOSITORY_CACHE_TAGS.experiences);
+  tagExperiencesCache();
   const experiences = await prisma.experience.findMany({
     where: { published: true },
     select: { slug: true },
@@ -179,13 +128,8 @@ export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]
   const experience = await prisma.experience.create({
     data,
   });
-  const { slug} = experience
-  revalidateExperiencesById(experience.id)
-  revalidateTag(slug, "max")
-  revalidateRepositoryCache(
-    REPOSITORY_CACHE_TAGS.experiences,
-    REPOSITORY_CACHE_TAGS.cities,
-  );
+  const { id } = experience
+  revalidateExperienceCache(id)
   return experience;
 }
 
@@ -194,24 +138,12 @@ export async function updateExperience(id: number, data: Prisma.ExperienceUpdate
     where: { id },
     data,
   });
-  const { slug } = experience
-  revalidateExperiencesById(experience.id)
-  revalidateTag(slug, "max")
-  revalidateRepositoryCache(
-    REPOSITORY_CACHE_TAGS.experiences,
-    REPOSITORY_CACHE_TAGS.cities,
-  );
+  revalidateExperienceCache(id)
   return experience;
 }
 
 export async function deleteExperience(id: number) {
   const experience = await prisma.experience.delete({ where: { id } });
-  const { slug, id: idNumber } = experience
-  revalidateExperiencesById(experience.id)
-  revalidateTag(slug, "max")
-  revalidateRepositoryCache(
-    REPOSITORY_CACHE_TAGS.experiences,
-    REPOSITORY_CACHE_TAGS.cities,
-  );
+  revalidateExperienceCache(id)
   return experience;
 }

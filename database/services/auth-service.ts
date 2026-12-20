@@ -12,19 +12,8 @@ import { createUser } from "./user-service";
 import { loginSchema } from "@/database/schema/loginSchema";
 import { signUpSchema } from "@/database/schema/signUpSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
+import { Dictionary } from "@/ui/lib/i18n/dictionaries";
 
-type AuthErrorMessages = {
-  invalidInput: string;
-  invalidCredentials: string;
-  emailTaken: string;
-  passwordMin: string;
-  passwordsDoNotMatch: string;
-  nameRequired: string;
-  emailRequired: string;
-  invalidEmail: string;
-  passwordRequired: string;
-  tooManyAttempts: string;
-};
 
 type FieldIssue = {
   path: readonly PropertyKey[];
@@ -44,7 +33,7 @@ function toFieldErrors(issues: readonly FieldIssue[]) {
 
 export async function loginUser(
   values: { email: string; password: string },
-  messages: AuthErrorMessages,
+  messages: Dictionary["auth"]["error"],
 ): Promise<ActionResult> {
   const result = loginSchema(messages).safeParse(values);
 
@@ -98,7 +87,7 @@ export async function registerUser(
     password: string;
     confirmPassword: string;
   },
-  messages: AuthErrorMessages,
+  messages: Dictionary["auth"]["error"],
 ): Promise<ActionResult> {
   const result = signUpSchema(messages).safeParse(values);
   if (!result.success) {

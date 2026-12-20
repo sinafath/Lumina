@@ -7,7 +7,6 @@ import { searchSchema } from "@/database/schema/searchSchema";
 import {
   getExperienceCardDataBySlug as getExperienceCardDataBySlugRepository,
   getExperiencePageDataBySlug as getExperiencePageDataBySlugRepository,
-  getExperienceCardDataById as getExperienceCardDataByIdRepository,
   getLatestExperiences as getLatestExperiencesRepository,
   listExperienceSlugs as listExperienceSlugsRepository,
   getSimilarExperiencesByCategory as getSimilarExperiencesByCategoryRepository,
@@ -60,31 +59,6 @@ export type ListExperiencesFilterArgs = z.input<
 
 
 
-export async function searchValuesToExperienceFilters(
-  values: z.output<typeof searchSchema>,
-): Promise<ListExperiencesFilterArgs> {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experienceFiltersTransform);
-  const {
-    dateRange: { start, end },
-    guests: { adults, children },
-    where,
-    category,
-    price,
-    page,
-  } = values;
-  const timeZone = getLocalTimeZone();
-  return {
-    pagination: { page: page ?? 1 },
-    spotCount: children + adults,
-    cities: where,
-    category,
-    price,
-    language: await getCurrentLocale(),
-    startDate: start?.toDate(timeZone),
-    endDate: end?.toDate(timeZone),
-  } as ListExperiencesFilterArgs;
-}
-
 export async function listExperiencesFilter(
   args: ListExperiencesFilterArgs,
 ) {
@@ -93,12 +67,6 @@ export async function listExperiencesFilter(
   return listExperiencesFilterRepository(validated);
 }
 
-export async function listExperiencesFromSearchParams(
-  searchParams: URLSearchParams | NextSearchParams,
-) {
-  return listExperiencesFilter(await searchValuesToExperienceFilters(searchParamsToValues(searchParams,
-     searchSchema)));
-}
 
 
 export async function getExperienceCardDataBySlug(
@@ -134,7 +102,7 @@ export async function getExperienceCardDataById(
   currency: Currency = Currency.USD,
 ) {
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.ExperienceCardById);
-  const experience = await getExperienceCardDataByIdRepository(
+  const experience = await getExperienceCardData(
     experienceId,
     language,
     currency,
@@ -142,7 +110,6 @@ export async function getExperienceCardDataById(
   if (!experience) {
     throw new Error(`Experience ${experienceId} not found`);
   }
-
   const price = experience.price ?? { amountCents: undefined, currency: undefined };
 
   return {

@@ -14,7 +14,9 @@
     "db:studio": "prisma studio",
     "test:integration": "vitest run --config vitest.config.mts",
     "test:unit": "vitest run --config vitest.unit.config.mts",
-    "test:component": "vitest run --config vitest.component.config.mts"
+    "test:component": "vitest run --config vitest.component.config.mts",
+        "test:e2e": "cross-env NODE_ENV=test playwright test"
+
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1157.0",

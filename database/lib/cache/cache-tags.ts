@@ -1,31 +1,33 @@
 import "server-only";
-import { cacheTag, revalidateTag } from "next/cache";
 
- const REPOSITORY_CACHE_TAGS = {
+import { revalidateTag } from "next/cache";
+
+const REPOSITORY_CACHE_TAGS = {
   experiences: "experiences",
+  experience: (id: number): `experiences-${number}` => `experiences-${id}`,
   categories: "categories",
+  category: (id: number): `categories-${number}` => `categories-${id}`,
+
   cities: "cities",
+  city: (id: number): `cities-${number}` => `cities-${id}`,
 } as const;
 
-const revalidateById= (name:RepositoryCacheTag,id:number)=>  revalidateTag(`${name}-${id.toString()}`, "max")
-const cacheById= (name:RepositoryCacheTag,id:number)=>  cacheTag(`${name}-${id.toString()}`)
-const cacheExperiencesById= (id:number)=>  cacheById(REPOSITORY_CACHE_TAGS.experiences,id)
-const revalidateExperiencesById= (id:number)=>  revalidateById(REPOSITORY_CACHE_TAGS.experiences,id)
+type ResolveCacheTag<T> = T extends (...args: any[]) => infer R ? R : T;
 
-type RepositoryCacheTag =
-  (typeof REPOSITORY_CACHE_TAGS)[keyof typeof REPOSITORY_CACHE_TAGS];
+type RepositoryCacheTag = ResolveCacheTag<
+  (typeof REPOSITORY_CACHE_TAGS)[keyof typeof REPOSITORY_CACHE_TAGS]
+>;
 
 function revalidateRepositoryCache(...tags: RepositoryCacheTag[]) {
-  for (const tag of tags) {
+  for (const tag of new Set(tags)) {
     revalidateTag(tag, "max");
   }
 }
-
 export {
   REPOSITORY_CACHE_TAGS,
-  cacheExperiencesById,
-  revalidateExperiencesById,
-  revalidateById,
   revalidateRepositoryCache,
-  cacheById
-}
+};
+
+export type {
+  RepositoryCacheTag,
+};
