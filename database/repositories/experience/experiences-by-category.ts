@@ -1,8 +1,7 @@
 import "server-only";
 import prisma from "../../prisma/prisma";
-import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
-import { REPOSITORY_CACHE_TAGS } from "../../lib/cache/cache-tags";
+import tagExperienceCache from "@/database/lib/cache/experiene";
 
 export async function getSimilarExperiencesByCategory(
   slug: string,
@@ -10,11 +9,6 @@ export async function getSimilarExperiencesByCategory(
   take: number = 2,
 ) {
   "use cache";
-  cacheTag(
-    REPOSITORY_CACHE_TAGS.experiences,
-    REPOSITORY_CACHE_TAGS.categories,
-    REPOSITORY_CACHE_TAGS.cities,
-  );
   const currentExperience = await prisma.experience.findUnique({
     where: { slug },
     select: {
@@ -24,11 +18,8 @@ export async function getSimilarExperiencesByCategory(
       },
     },
   });
-
   if (!currentExperience) return [];
-
   const categoryIds = currentExperience.categories.map((category) => category.id);
-
   const where: Prisma.ExperienceWhereInput = {
     id: { not: currentExperience.id },
     published: true,
@@ -81,6 +72,6 @@ export async function getSimilarExperiencesByCategory(
       },
     },
   });
-
+  [...experiences, currentExperience].map(({ id }) => tagExperienceCache(id))
   return experiences;
 }

@@ -36,17 +36,9 @@ export type ListDestinationsFilterArgs = z.input<typeof destinationFilterSchema>
 
 export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationsFilter);
-  const validated = destinationFilterSchema.parse(args);
   const { cities, totalItems, experienceCountByCity, page, pageSize } =
-    await listDestinationsFilterRepository({
-      pagination: validated.pagination,
-      language: validated.language,
-      where: validated.where,
-      region: validated.region,
-    });
-
+    await listDestinationsFilterRepository(destinationFilterSchema.parse(args));
   const totalPages = Math.ceil(totalItems / pageSize);
-
   return {
     destinations: cities.map((city) => ({
       id: city.id,

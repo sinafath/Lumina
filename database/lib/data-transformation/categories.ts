@@ -9,13 +9,13 @@ type categories ={
  }[];
 }[]
 
-function categoriesTransformation(categories:categories){
+function categoriesMapper(categories:categories){
     return categories.map((category) => ({
-    id: category.id,
-    slug: category.slug,
-    title: category.translations[0]?.name,
-    image: category.images[0]?.url,
+    id: category?.id,
+    slug: category?.slug,
+    title: category?.translations[0]?.name,
+    image: category?.images[0]?.url,
   }
 ))
 }
-export { categoriesTransformation}
+export { categoriesMapper}

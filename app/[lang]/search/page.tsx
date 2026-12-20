@@ -5,13 +5,30 @@ import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
 import {
   getExperienceCardDataById,
-  listExperiencesFromSearchParams,
+  listExperiencesFilter,
 } from "@/database/services";
 import { notFound } from "next/navigation";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
 import type { Metadata } from "next";
+import { searchValuesToExperienceFilters } from "@/ui/lib/data-transformation/experiences";
+import searchParamsToValues from "@/database/lib/searchParamsToValues";
+import { searchSchema } from "@/database/schema/searchSchema";
+
+
+type NextSearchParams = Record<
+  string,
+  string | string[] | undefined
+>;
+
+
+export async function listExperiencesFromSearchParams(
+  searchParams: URLSearchParams | NextSearchParams,
+) {
+  return listExperiencesFilter(await searchValuesToExperienceFilters(searchParamsToValues(searchParams,
+     searchSchema)));
+}
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
   const { lang } = await params;
