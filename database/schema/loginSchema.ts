@@ -1,14 +1,11 @@
+import { Dictionary } from "@/ui/lib/i18n/dictionary";
 import { z } from "zod";
 
 function loginSchema({
   emailRequired,
   invalidEmail,
   passwordRequired,
-}: {
-  emailRequired: string;
-  invalidEmail: string;
-  passwordRequired: string;
-}) {
+}: Dictionary["auth"]["error"]) {
   return z.object({
     email: z
       .string({error: emailRequired})

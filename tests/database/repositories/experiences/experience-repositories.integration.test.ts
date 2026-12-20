@@ -1,882 +1,1550 @@
-
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import prisma from "@/database/prisma/prisma";
 import * as repositories from "@/database/repositories";
-import { Currency, Language } from "@/database/generated/prisma/client";
+import { Currency, Language, type Prisma } from "@/database/generated/prisma/client";
 
-beforeAll(() => {
-  // @ts-ignore – we are extending the global vitest environment
-  globalThis.workUnitAsyncStorage = {
-    getStore: () => ({ type: "cache", tags: [] }) as any,
-  };
-  process.env.__NEXT_USE_CACHE = "1";
+vi.mock("next/cache", () => ({
+  cacheTag: vi.fn(),
+  revalidateTag: vi.fn(),
+}));
+
+const runId = (Math.random().toString(36) + "000000000").slice(8, 24);
+const prefix = `lumina-test-${runId}-`;
+let fixtureCounter = 0;
+
+function nextTag() {
+  fixtureCounter += 1;
+  return `${prefix}${fixtureCounter}-`;
+}
+
+async function cleanupTestData() {
+  const experiences = await prisma.experience.findMany({
+    where: { slug: { startsWith: prefix } },
+    select: { id: true },
+  });
+  const experienceIds = experiences.map((experience) => experience.id);
+
+  if (experienceIds.length > 0) {
+    await prisma.review.deleteMany({
+      where: { experienceId: { in: experienceIds } },
+    });
+    await prisma.image.deleteMany({
+      where: { experienceId: { in: experienceIds } },
+    });
+    await prisma.availability.deleteMany({
+      where: { experienceId: { in: experienceIds } },
+    });
+    await prisma.experience.deleteMany({
+      where: { id: { in: experienceIds } },
+    });
+  }
+
+  await prisma.location.deleteMany({
+    where: { translations: { some: { name: { startsWith: prefix } } } },
+  });
+  await prisma.category.deleteMany({
+    where: { slug: { startsWith: prefix } },
+  });
+  await prisma.city.deleteMany({
+    where: { translations: { some: { name: { startsWith: prefix } } } },
+  });
+  await prisma.user.deleteMany({
+    where: { email: { startsWith: prefix } },
+  });
+}
+
+afterEach(async () => {
+  await cleanupTestData();
 });
 
 afterAll(async () => {
+  await cleanupTestData();
   await prisma.$disconnect();
 });
 
-const runId = (Math.random().toString(36) + "000000000").slice(8, 24);
-
-const prefix = `lumina-test-${runId}-`;
-
-async function createTestAssets() {
-  const user = await prisma.user.create({
+async function createOwner(tag: string) {
+  return prisma.user.create({
     data: {
-      email: `${prefix}owner@example.test`,
-      role: "USER" as const,
+      email: `${tag}owner@example.test`,
+      role: "USER",
     },
   });
+}
 
-  const category = await prisma.category.create({
-    data: { slug: `${prefix}cat`, translations: { create: { language: Language.en, name: "Adventure" } } },
-  });
-
-  const experience = await prisma.experience.create({
+async function createCity(tag: string, name: string, includeFa = false) {
+  return prisma.city.create({
     data: {
-      slug: `${prefix}exp`,
-      owner: { connect: { id: user.id } },
-      published: true,
-      categories: { connect: [{ id: category.id }] },
-      location: {
-        create: {
-          lat: 0,
-          lng: 0,
-          city: {
-            create: {
-              translations: {
-                create: [
-                  { language: Language.en, name: "Test City" },
-                  { language: Language.fa, name: "شهر تست" },
-                ],
-              },
+      translations: {
+        create: includeFa
+          ? [
+              { language: Language.en, name: `${tag}${name}` },
+              { language: Language.fa, name: `${tag}شهر تست` },
+            ]
+          : [{ language: Language.en, name: `${tag}${name}` }],
+      },
+    },
+  });
+}
+
+async function createCategory(
+  tag: string,
+  name: string,
+  slugSuffix = "cat",
+) {
+  return prisma.category.create({
+    data: {
+      slug: `${tag}${slugSuffix}`,
+      translations: {
+        create: [{ language: Language.en, name: `${tag}${name}` }],
+      },
+    },
+  });
+}
+
+type ExperienceOptions = {
+  tag: string;
+  ownerId: number;
+  slugSuffix?: string;
+  published?: boolean;
+  title?: string;
+  languages?: Language[];
+  categoryIds?: number[];
+  cityId?: number;
+  priceAmountCents?: number;
+  currency?: Currency;
+  availability?: { startDate: Date; endDate: Date; spotCount: number };
+  imageUrl?: string;
+};
+
+async function createExperienceWithOwner(options: ExperienceOptions) {
+  const {
+    tag,
+    ownerId,
+    slugSuffix = "exp",
+    published = true,
+    title = "Test Experience",
+    languages = [Language.en],
+    categoryIds,
+    cityId,
+    priceAmountCents,
+    currency = Currency.USD,
+    availability,
+    imageUrl,
+  } = options;
+
+  const data: Prisma.ExperienceCreateInput = {
+    slug: `${tag}${slugSuffix}`,
+    owner: { connect: { id: ownerId } },
+    published,
+    translations: {
+      create: languages.map((language) => ({
+        language,
+        title:
+          language === Language.en
+            ? title
+            : language === Language.fa
+              ? "تجربه تست"
+              : title,
+        description:
+          language === Language.en
+            ? "A test desc"
+            : language === Language.fa
+              ? "تست"
+              : "Description",
+      })),
+    },
+  };
+
+  if (categoryIds !== undefined) {
+    data.categories = { connect: categoryIds.map((id) => ({ id })) };
+  }
+
+  if (cityId !== undefined) {
+    data.location = {
+      create: {
+        lat: 0,
+        lng: 0,
+        city: { connect: { id: cityId } },
+        translations: {
+          create: [
+            {
+              language: Language.en,
+              name: `${tag}Place`,
+              country: "Testland",
+              city: { connect: { id: cityId } },
             },
-          },
+          ],
         },
       },
-      translations: {
-        create: [
-          { language: Language.en, title: "Test Experience", description: "A test desc" },
-          { language: Language.fa, title: "تجربه تست", description: "تست" },
-        ],
-      },
-      prices: {
-        create: [{ amountCents: 5_000, currency: Currency.USD }],
-      },
-      availability: {
-        create: [{ startDate: new Date("2025-01-01"), endDate: new Date("2025-12-31"), spotCount: 10 }],
-      },
-    },
-    include: {
-      categories: true,
-      location: { include: { city: true } },
-      prices: true,
-      translations: true,
-    },
+    };
+  }
+
+  if (priceAmountCents !== undefined) {
+    data.prices = {
+      create: [{ amountCents: priceAmountCents, currency }],
+    };
+  }
+
+  if (availability !== undefined) {
+    data.availability = { create: [availability] };
+  }
+
+  if (imageUrl !== undefined) {
+    data.images = {
+      create: [{ url: imageUrl, alt: `${title} image` }],
+    };
+  }
+
+  return prisma.experience.create({
+    data,
+    include: { translations: true, prices: true, images: true },
+  });
+}
+
+type TestAssetsOptions = {
+  published?: boolean;
+  withLocation?: boolean;
+  withImage?: boolean;
+  withPrice?: boolean;
+  withAvailability?: boolean;
+  availabilitySpotCount?: number;
+  priceAmountCents?: number;
+  currency?: Currency;
+  languages?: Language[];
+  title?: string;
+};
+
+async function createTestAssets(options: TestAssetsOptions = {}) {
+  const {
+    published = true,
+    withLocation = true,
+    withImage = true,
+    withPrice = true,
+    withAvailability = false,
+    availabilitySpotCount = 10,
+    priceAmountCents = 5_000,
+    currency = Currency.USD,
+    languages = [Language.en, Language.fa],
+    title = "Test Experience",
+  } = options;
+
+  const tag = nextTag();
+  const user = await createOwner(tag);
+  const city = withLocation
+    ? await createCity(tag, "Test City", true)
+    : null;
+
+  const experience = await createExperienceWithOwner({
+    tag,
+    ownerId: user.id,
+    published,
+    title,
+    languages,
+    cityId: city?.id,
+    priceAmountCents: withPrice ? priceAmountCents : undefined,
+    currency,
+    availability: withAvailability
+      ? {
+          startDate: new Date("2025-01-01"),
+          endDate: new Date("2025-12-31"),
+          spotCount: availabilitySpotCount,
+        }
+      : undefined,
+    imageUrl: withImage
+      ? `https://example.test/${tag}image.jpg`
+      : undefined,
   });
 
-  return { user, category, experience };
+  return { user, city, experience, tag };
 }
 
 /* ---------------------------------------------------------------------------
- *  #1‑#5  listExperiments (default flags, unpublished, language, availability, pagination)
- * --------------------------------------------------------------------------- */
-describe("repositories: experiences – listExperiences", () => {
-  let assets: Awaited<ReturnType<typeof createTestAssets>>;
-
-  beforeAll(async () => {
-    assets = await createTestAssets();
-  });
-
-  it("hides unpublished by default", async () => {
-    const unpublished = await prisma.experience.create({
-      data: {
-        slug: `${prefix}unpub`,
-        owner: { connect: { id: assets.user.id } },
-        published: false,
-        translations: { create: [{ language: Language.en, title: "Unpublished" }] },
-      },
+ *  listExperiences
+ * ------------------------------------------------------------------------- */
+describe("repositories: listExperiences", () => {
+  it("hides unpublished experiences by default", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const published = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "pub",
+      published: true,
+    });
+    const unpublished = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "unpub",
+      published: false,
     });
 
     const result = await repositories.listExperiences({
       language: Language.en,
+      where: { slug: { startsWith: tag } },
       take: 100,
     });
 
-    const ids = result.map((e) => e.id);
+    const ids = result.map((experience) => experience.id);
+    expect(ids).toContain(published.id);
     expect(ids).not.toContain(unpublished.id);
   });
 
-  it("includes unpublished when includeUnpublished=true", async () => {
-    const published = await prisma.experience.create({
-      data: { slug: `${prefix}pub`, owner: { connect: { id: assets.user.id } }, published: true },
+  it("includes unpublished experiences when includeUnpublished is true", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const published = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "pub",
+      published: true,
+    });
+    const unpublished = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "unpub",
+      published: false,
     });
 
     const result = await repositories.listExperiences({
       language: Language.en,
+      where: { slug: { startsWith: tag } },
       includeUnpublished: true,
       take: 100,
     });
 
-    const ids = result.map((e) => e.id);
+    const ids = result.map((experience) => experience.id);
     expect(ids).toContain(published.id);
-    expect(ids).toContain(unpublished.id); // created above
+    expect(ids).toContain(unpublished.id);
   });
 
   it("filters by language", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const english = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "en",
+      languages: [Language.en, Language.fa],
+    });
+    const persianOnly = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "fa",
+      languages: [Language.fa],
+    });
+
     const result = await repositories.listExperiences({
       language: Language.en,
+      where: { slug: { startsWith: tag } },
       take: 100,
     });
-    const allHaveEn = result.every((e) => e.translations.some((t) => t.language === Language.en));
-    expect(allHaveEn).toBe(true);
+
+    const ids = result.map((experience) => experience.id);
+    expect(ids).toContain(english.id);
+    expect(ids).not.toContain(persianOnly.id);
   });
 
-  it("requires availability when requireAvailability=true", async () => {
-    const noSpots = await prisma.experience.create({
-      data: {
-        slug: `${prefix}nospots}`,
-        owner: { connect: { id: assets.user.id } },
-        published: true,
-        availability: { create: [{ spotCount: 0 }] },
-        translations: { create: [{ language: Language.en, title: "No spots" }] },
+  it("requires availability with positive spots when requireAvailability is true", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const available = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "available",
+      availability: {
+        startDate: new Date("2025-01-01"),
+        endDate: new Date("2025-12-31"),
+        spotCount: 5,
+      },
+    });
+    const noSpots = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "nospots",
+      availability: {
+        startDate: new Date("2025-01-01"),
+        endDate: new Date("2025-12-31"),
+        spotCount: 0,
       },
     });
 
     const result = await repositories.listExperiences({
       language: Language.en,
+      where: { slug: { startsWith: tag } },
       requireAvailability: true,
       take: 100,
     });
-    const ids = result.map((e) => e.id);
+
+    const ids = result.map((experience) => experience.id);
+    expect(ids).toContain(available.id);
     expect(ids).not.toContain(noSpots.id);
   });
 
-  it("respects take / skip pagination", async () => {
+  it("respects take and skip pagination", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const createdIds: number[] = [];
+
+    for (let i = 0; i < 5; i += 1) {
+      const experience = await createExperienceWithOwner({
+        tag,
+        ownerId: user.id,
+        slugSuffix: `page${i}`,
+      });
+      createdIds.push(experience.id);
+    }
+
+    const sortedIds = [...createdIds].sort((a, b) => a - b);
     const first = await repositories.listExperiences({
       language: Language.en,
-      take: 3,
+      where: { slug: { startsWith: tag } },
+      orderBy: { id: "asc" },
+      take: 2,
       skip: 0,
     });
     const second = await repositories.listExperiences({
       language: Language.en,
-      take: 3,
-      skip: 3,
+      where: { slug: { startsWith: tag } },
+      orderBy: { id: "asc" },
+      take: 2,
+      skip: 2,
     });
-    expect(first.length).toBe(3);
-    expect(second.length).toBeLessThanOrEqual(3);
+
+    expect(first.map((experience) => experience.id)).toEqual(
+      sortedIds.slice(0, 2),
+    );
+    expect(second.map((experience) => experience.id)).toEqual(
+      sortedIds.slice(2, 4),
+    );
   });
-});
 
-/* ---------------------------------------------------------------------------
- *  #6  listExperiences – where clause combined with domain filters
- * --------------------------------------------------------------------------- */
-it("applies a custom where filter together with domain filters", async () => {
-  const { experience } = await createTestAssets();
-
-  const result = await repositories.listExperiences({
-    language: Language.en,
-    where: { slug: experience.slug }, // very specific filter
-    take: 1,
-  });
-  expect(result.length).toBe(1);
-  expect(result[0].slug).toBe(experience.slug);
-});
-
-/* ---------------------------------------------------------------------------
- *  #7  listExperiences – empty result when nothing matches
- * --------------------------------------------------------------------------- */
-it("returns empty array when no experience matches the filter", async () => {
-  const result = await repositories.listExperiences({
-    language: Language.en,
-    where: { slug: "non-existent-slug-xyz" },
-    take: 10,
-  });
-  expect(result).toEqual([]);
-});
-
-/* ---------------------------------------------------------------------------
- *  #8‑#10  getExperienceById
- * --------------------------------------------------------------------------- */
-describe("repositories: getExperienceById", () => {
-  let expId: number;
-
-  beforeAll(async () => {
+  it("applies a custom where filter together with domain filters", async () => {
     const { experience } = await createTestAssets();
-    expId = experience.id;
+
+    const result = await repositories.listExperiences({
+      language: Language.en,
+      where: { slug: experience.slug },
+      take: 1,
+    });
+
+    expect(result).toHaveLength(1);
+    expect(result[0].slug).toBe(experience.slug);
   });
 
-  it("returns experience with translation when id exists", async () => {
-    const result = await repositories.getExperienceById(expId, Language.en);
+  it("returns an empty array when no experience matches", async () => {
+    const result = await repositories.listExperiences({
+      language: Language.en,
+      where: { slug: `${prefix}non-existent-slug` },
+      take: 10,
+    });
+
+    expect(result).toEqual([]);
+  });
+});
+
+/* ---------------------------------------------------------------------------
+ *  getExperienceById
+ * ------------------------------------------------------------------------- */
+describe("repositories: getExperienceById", () => {
+  it("returns the experience with the requested translation", async () => {
+    const { experience } = await createTestAssets();
+
+    const result = await repositories.getExperienceById(
+      experience.id,
+      Language.en,
+    );
+
     expect(result).not.toBeNull();
+    expect(result?.id).toBe(experience.id);
     expect(result?.translations).toHaveLength(1);
-    expect(result?.translations[0].title).toBe("Test Experience");
+    expect(result?.translations[0]?.language).toBe(Language.en);
+    expect(result?.translations[0]?.title).toBe("Test Experience");
+    expect(result?.translations[0]?.description).toBe("A test desc");
   });
 
   it("returns null for a missing id", async () => {
     const result = await repositories.getExperienceById(999999, Language.en);
+
     expect(result).toBeNull();
   });
 
-  it("returns null when the experience has no translation for the requested language", async () => {
-    // Create an experience without English translation
-    await prisma.experience.create({
-      data: {
-        slug: `${prefix}noen}`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        translations: { create: [{ language: Language.fa, title: "فارسی" }] },
-      },
+  it("returns null when the experience has no translation for the language", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const experience = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      languages: [Language.fa],
     });
-    const result = await repositories.getExperienceById(0, Language.en); // id 0 will not exist → null
-    expect(result).toBeNull();
+
+    const englishResult = await repositories.getExperienceById(
+      experience.id,
+      Language.en,
+    );
+    const persianResult = await repositories.getExperienceById(
+      experience.id,
+      Language.fa,
+    );
+
+    expect(englishResult).toBeNull();
+    expect(persianResult?.translations[0]?.language).toBe(Language.fa);
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #11‑#12  getExperienceCardDataById
- * --------------------------------------------------------------------------- */
+ *  getExperienceCardDataById
+ * ------------------------------------------------------------------------- */
 describe("repositories: getExperienceCardDataById", () => {
-  let expId: number;
+  it("returns exact card data for an existing experience", async () => {
+    const { experience, tag } = await createTestAssets();
 
-  beforeAll(async () => {
-    const { experience } = await createTestAssets();
-    expId = experience.id;
-  });
+    const result = await repositories.getExperienceCardDataById(
+      experience.id,
+      Language.en,
+      Currency.USD,
+    );
 
-  it("returns a card‑shaped object for an existing experience", async () => {
-    const result = await repositories.getExperienceCardDataById(expId, Language.en, Currency.USD);
-    expect(result).not.toBeNull();
-    expect(result).toHaveProperty("slug");
-    expect(result).toHaveProperty("translation");
-    expect(result).toHaveProperty("price");
-    expect(result).toHaveProperty("image");
-    expect(result).toHaveProperty("city");
-    expect(result).toHaveProperty("review");
+    expect(result).toEqual({
+      slug: experience.slug,
+      translation: { title: "Test Experience" },
+      price: { amountCents: 5_000, currency: Currency.USD },
+      image: {
+        url: `https://example.test/${tag}image.jpg`,
+        alt: "Test Experience image",
+      },
+      city: { name: `${tag}Test City` },
+      review: null,
+    });
   });
 
   it("returns null for a missing id", async () => {
-    const result = await repositories.getExperienceCardDataById(999999, Language.en);
+    const result = await repositories.getExperienceCardDataById(
+      999999,
+      Language.en,
+    );
+
     expect(result).toBeNull();
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #13‑#14  getCityByExperienceId
- * --------------------------------------------------------------------------- */
+ *  getCityByExperienceId
+ * ------------------------------------------------------------------------- */
 describe("repositories: getCityByExperienceId", () => {
-  let expId: number;
+  it("returns the city translation when the experience has a city", async () => {
+    const { experience, tag } = await createTestAssets();
 
-  beforeAll(async () => {
-    const { experience } = await createTestAssets();
-    expId = experience.id;
-  });
+    const city = await repositories.getCityByExperienceId(
+      experience.id,
+      Language.en,
+    );
 
-  it("returns the city name when experience has a location", async () => {
-    const city = await repositories.getCityByExperienceId(expId, Language.en);
     expect(city).not.toBeNull();
-    expect(typeof city).toBe("string");
+    expect(city?.name).toBe(`${tag}Test City`);
   });
 
-  it("returns null when experience has no location", async () => {
-    const { experience: noLoc } = await createTestAssets();
-    // delete location to test – easier: create a fresh one without city
-    const alt = await prisma.experience.create({
-      data: {
-        slug: `${prefix}nocity}`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        translations: { create: [{ language: Language.en, title: "No City" }] },
-        // no location field → city will be null
-      },
+  it("returns null when the experience has no location", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const experience = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
     });
-    const city = await repositories.getCityByExperienceId(alt.id, Language.en);
+
+    const city = await repositories.getCityByExperienceId(
+      experience.id,
+      Language.en,
+    );
+
     expect(city).toBeNull();
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #15‑#16  getReviewByExperienceId
- * --------------------------------------------------------------------------- */
+ *  getReviewByExperienceId
+ * ------------------------------------------------------------------------- */
 describe("repositories: getReviewByExperienceId", () => {
-  let expId: number;
+  it("returns the most recent review ordered by createdAt desc and id desc", async () => {
+    const { experience, user } = await createTestAssets();
 
-  beforeAll(async () => {
-    const { experience } = await createTestAssets();
-    expId = experience.id;
-    // add a couple of reviews
-    await prisma.review.createMany({
-      data: [
-        { experienceId: expId, language: Language.en, rating: 4, title: "Good", body: "Nice" },
-        { experienceId: expId, language: Language.en, rating: 5, title: "Great", body: "Excellent" },
-      ],
+    await prisma.review.create({
+      data: {
+        experienceId: experience.id,
+        userId: user.id,
+        language: Language.en,
+        rating: 3,
+        title: "Older",
+        body: "Older review",
+        createdAt: new Date("2025-01-01T00:00:00Z"),
+      },
     });
-  });
+    await prisma.review.create({
+      data: {
+        experienceId: experience.id,
+        userId: user.id,
+        language: Language.en,
+        rating: 4,
+        title: "Newest first",
+        body: "First newest review",
+        createdAt: new Date("2025-01-03T00:00:00Z"),
+      },
+    });
+    const newestTie = await prisma.review.create({
+      data: {
+        experienceId: experience.id,
+        userId: user.id,
+        language: Language.en,
+        rating: 5,
+        title: "Newest tie",
+        body: "Second newest review",
+        createdAt: new Date("2025-01-03T00:00:00Z"),
+      },
+    });
 
-  it("returns the most recent review (by createdAt desc, id desc)", async () => {
-    const result = await repositories.getReviewByExperienceId(expId, Language.en);
+    const result = await repositories.getReviewByExperienceId(
+      experience.id,
+      Language.en,
+    );
+
     expect(result).not.toBeNull();
-    expect(result?.rating).toBe(5); // the later one has rating 5
+    expect(result?.id).toBe(newestTie.id);
+    expect(result?.rating).toBe(5);
   });
 
   it("returns null when no reviews exist", async () => {
-    const { experience: noRev } = await createTestAssets();
-    const result = await repositories.getReviewByExperienceId(noRev.id, Language.en);
+    const { experience } = await createTestAssets();
+
+    const result = await repositories.getReviewByExperienceId(
+      experience.id,
+      Language.en,
+    );
+
     expect(result).toBeNull();
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #17‑#19  getLatestExperiences
- * --------------------------------------------------------------------------- */
+ *  getLatestExperiences
+ * ------------------------------------------------------------------------- */
 describe("repositories: getLatestExperiences", () => {
-  it("returns up to `take` published experiences with English translation", async () => {
-    // seed a few published experiences
-    for (let i = 0; i < 7; i++) {
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}latest${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          translations: { create: [{ language: Language.en, title: `Latest ${i}` }] },
-          availability: { create: [{ spotCount: 2 }] },
-        },
-      });
+  it("returns up to take published experiences with English translation, newest first", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const created = [];
+
+    for (let i = 0; i < 7; i += 1) {
+      created.push(
+        await createExperienceWithOwner({
+          tag,
+          ownerId: user.id,
+          slugSuffix: `latest${i}`,
+          title: `Latest ${i}`,
+        }),
+      );
     }
+
     const result = await repositories.getLatestExperiences(Language.en, 4);
-    expect(result.length).toBe(4);
-    // newest first
-    expect(result[0].slug).toContain("latest6");
-    expect(result[3].slug).toContain("latest2");
+
+    expect(result).toHaveLength(4);
+    expect(result.map((experience) => experience.slug)).toEqual([
+      created[6].slug,
+      created[5].slug,
+      created[4].slug,
+      created[3].slug,
+    ]);
   });
 
-  it("respects a custom `take` value", async () => {
+  it("respects a custom take value", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const created = [];
+
+    for (let i = 0; i < 3; i += 1) {
+      created.push(
+        await createExperienceWithOwner({
+          tag,
+          ownerId: user.id,
+          slugSuffix: `take${i}`,
+          title: `Take ${i}`,
+        }),
+      );
+    }
+
     const result = await repositories.getLatestExperiences(Language.en, 2);
-    expect(result.length).toBe(2);
+
+    expect(result).toHaveLength(2);
+    expect(result.map((experience) => experience.slug)).toEqual([
+      created[2].slug,
+      created[1].slug,
+    ]);
   });
 
   it("excludes unpublished experiences", async () => {
-    await prisma.experience.create({
-      data: {
-        slug: `${prefix}unpub-latest}`,
-        owner: { connect: { id: 0 } },
-        published: false,
-        translations: { create: [{ language: Language.en, title: "Unpublished Latest" }] },
-      },
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const published = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "pub",
+      published: true,
     });
+    const unpublished = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "unpub-latest",
+      published: false,
+    });
+
     const result = await repositories.getLatestExperiences(Language.en, 10);
-    const ids = result.map((e) => e.id);
-    expect(ids).not.toContain(
-      // the id of the unpublished we just created – we need its id; simplify by checking count
+    const ids = result.map((experience) => experience.id);
+
+    expect(ids).toContain(published.id);
+    expect(ids).not.toContain(unpublished.id);
+  });
+});
+
+/* ---------------------------------------------------------------------------
+ *  listExperienceSlugs
+ * ------------------------------------------------------------------------- */
+describe("repositories: listExperienceSlugs", () => {
+  it("returns slugs of published experiences only", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const published = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "pub-slugs",
+      published: true,
+    });
+    const unpublished = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "unpub-slugs",
+      published: false,
+    });
+
+    const slugs = (await repositories.listExperienceSlugs()).map(
+      (experience) => experience.slug,
     );
-    // Instead we just verify the count is still ≤ total published we have
-    expect(result.length).toBeLessThanOrEqual(7); // 7 published we created earlier
+
+    expect(slugs).toContain(published.slug);
+    expect(slugs).not.toContain(unpublished.slug);
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #20  listExperienceSlugs – published only
- * --------------------------------------------------------------------------- */
-it("returns slugs of published experiences only", async () => {
-  // seed one published, one unpublished
-  await prisma.experience.create({ data: { slug: `${prefix}pub-slugs`, owner: { connect: { id: 0 } }, published: true } });
-  await prisma.experience.create({ data: { slug: `${prefix}unpub-slugs`, owner: { connect: { id: 0 } }, published: false } });
-
-  const slugs = await repositories.listExperienceSlugs();
-  const publishedSlugs = slugs.map((s) => s.slug);
-  expect(publishedSlugs).toContain(`${prefix}pub-slugs`);
-  expect(publishedSlugs).not.toContain(`${prefix}unpub-slugs`);
-});
-
-/* ---------------------------------------------------------------------------
- *  #21‑#23  createExperience / updateExperience / deleteExperience
- * --------------------------------------------------------------------------- */
-describe("repositories: createExperience • updateExperience • deleteExperience", () => {
-  let createdId: number;
-
-  beforeAll(async () => {
-    const { experience } = await createTestAssets();
-    createdId = experience.id;
-  });
-
+ *  createExperience / updateExperience / deleteExperience
+ * ------------------------------------------------------------------------- */
+describe("repositories: createExperience, updateExperience, deleteExperience", () => {
   it("creates an experience and returns it with id > 0", async () => {
-    const newExp = await repositories.createExperience({
-      data: {
-        slug: `${prefix}new-exp`,
-        owner: { connect: { id: 0 } },
-        published: false,
-        translations: { create: [{ language: Language.en, title: "Brand New" }] },
+    const tag = nextTag();
+    const user = await createOwner(tag);
+
+    const newExperience = await repositories.createExperience({
+      slug: `${tag}new-exp`,
+      owner: { connect: { id: user.id } },
+      published: false,
+      translations: {
+        create: [
+          { language: Language.en, title: "Brand New", description: "" },
+        ],
       },
     });
-    expect(newExp.id).toBeGreaterThan(0);
-    expect(newExp.slug).toBe(`${prefix}new-exp`);
-    // clean up
-    await repositories.deleteExperience(newExp.id);
+
+    expect(newExperience.id).toBeGreaterThan(0);
+    expect(newExperience.slug).toBe(`${tag}new-exp`);
   });
 
-  it("throws when duplicate slug is used", async () => {
-    // First create the slug
+  it("throws P2002 when a duplicate slug is used", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+
     await repositories.createExperience({
-      data: { slug: `${prefix}dup-slug`, owner: { connect: { id: 0 } }, published: false },
+      slug: `${tag}dup-slug`,
+      owner: { connect: { id: user.id } },
+      published: false,
     });
-    // Second create with same slug should throw P2002
+
     await expect(
-      repositories.createExperience({ data: { slug: `${prefix}dup-slug`, owner: { connect: { id: 0 } }, published: false } })
+      repositories.createExperience({
+        slug: `${tag}dup-slug`,
+        owner: { connect: { id: user.id } },
+        published: false,
+      }),
     ).rejects.toMatchObject({ code: "P2002" });
   });
 
   it("updates an existing experience", async () => {
-    const updated = await repositories.updateExperience(createdId, {
-      translations: { create: [{ language: Language.en, title: "Updated Title" }] },
+    const { experience } = await createTestAssets();
+
+    const updated = await repositories.updateExperience(experience.id, {
+      published: false,
+      translations: {
+        updateMany: {
+          where: { language: Language.en },
+          data: { title: "Updated Title" },
+        },
+      },
     });
-    expect(updated.translations[0].title).toBe("Updated Title");
+
+    expect(updated.published).toBe(false);
+    expect(updated.slug).toBe(experience.slug);
+
+    const refreshed = await repositories.getExperienceById(
+      experience.id,
+      Language.en,
+    );
+    expect(refreshed?.translations[0]?.title).toBe("Updated Title");
   });
 
-  it("throws when updating a missing id", async () => {
-    await expect(repositories.updateExperience(999999, { translations: { create: [{ language: Language.en, title: "nope" }] } })).rejects.toThrow();
+  it("throws P2025 when updating a missing id", async () => {
+    await expect(
+      repositories.updateExperience(999999, { published: false }),
+    ).rejects.toMatchObject({ code: "P2025" });
   });
 
-  it("deletes an experience and cascades translations/images etc.", async () => {
-    // create another one just to delete
-    const toDelete = await repositories.createExperience({
-      data: { slug: `${prefix}to-del`, owner: { connect: { id: 0 } }, published: false },
+  it("deletes an experience and cascades translations, timeline, and prices", async () => {
+    const { experience } = await createTestAssets({ withImage: false });
+    const locationId = experience.locationId;
+
+    if (locationId === null) {
+      throw new Error("Test fixture is missing a location.");
+    }
+
+    await prisma.experienceTimeline.create({
+      data: {
+        experienceId: experience.id,
+        locationId,
+        position: 1,
+        translations: {
+          create: [
+            { language: Language.en, time: "09:00", description: "Step" },
+          ],
+        },
+      },
     });
-    const delResult = await repositories.deleteExperience(toDelete.id);
-    expect(delResult.id).toBeGreaterThan(0);
 
-    // verify it's gone
-    const remaining = await prisma.experience.findUnique({ where: { id: toDelete.id } });
-    expect(remaining).toBeNull();
+    expect(experience.translations).toHaveLength(2);
+    expect(experience.prices).toHaveLength(1);
+
+    const deleted = await repositories.deleteExperience(experience.id);
+
+    expect(deleted.id).toBe(experience.id);
+    expect(
+      await prisma.experience.findUnique({ where: { id: experience.id } }),
+    ).toBeNull();
+    expect(
+      await prisma.experienceTranslation.count({
+        where: { experienceId: experience.id },
+      }),
+    ).toBe(0);
+    expect(
+      await prisma.experienceTimeline.count({
+        where: { experienceId: experience.id },
+      }),
+    ).toBe(0);
+    expect(
+      await prisma.price.count({ where: { experienceId: experience.id } }),
+    ).toBe(0);
   });
 
-  it("throws when deleting a missing id", async () => {
-    await expect(repositories.deleteExperience(999999)).rejects.toThrow();
+  it("throws P2025 when deleting a missing id", async () => {
+    await expect(repositories.deleteExperience(999999)).rejects.toMatchObject({
+      code: "P2025",
+    });
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #24‑#28  getExperienceCardDataBySlug
- * --------------------------------------------------------------------------- */
+ *  getExperienceCardDataBySlug
+ * ------------------------------------------------------------------------- */
 describe("repositories: getExperienceCardDataBySlug", () => {
-  let expId: number;
-  let slug: string;
+  it("returns exact card data for an existing slug and language", async () => {
+    const { experience, tag } = await createTestAssets();
 
-  beforeAll(async () => {
-    const { experience } = await createTestAssets();
-    expId = experience.id;
-    slug = experience.slug;
-  });
-
-  it("returns card data for an existing slug + language", async () => {
     const result = await repositories.getExperienceCardDataBySlug(
-      // slug of the experience we created in createTestAssets
-      // we'll reuse the same slug via prisma; better: fetch from db
-      // For simplicity use the known slug from the asset
-      slug,
+      experience.slug,
       Language.en,
-      Currency.USD
+      Currency.USD,
     );
-    expect(result).not.toBeNull();
-    expect(result?.slug).toBe(slug);
-    expect(result?.price).toHaveProperty("amountCents", 5_000);
-    expect(result?.image).toBeInstanceOf(Object);
-    expect(result?.city).toBeInstanceOf(Object);
-    expect(result?.review).toBeNull(); // no reviews in our test asset
+
+    expect(result).toEqual({
+      slug: experience.slug,
+      translation: { title: "Test Experience" },
+      price: { amountCents: 5_000, currency: Currency.USD },
+      image: {
+        url: `https://example.test/${tag}image.jpg`,
+        alt: "Test Experience image",
+      },
+      city: { name: `${tag}Test City` },
+      review: null,
+    });
   });
 
   it("returns null for a missing slug", async () => {
-    const result = await repositories.getExperienceCardDataBySlug("no-such-slug-xyz", Language.en);
+    const result = await repositories.getExperienceCardDataBySlug(
+      `${prefix}no-such-slug`,
+      Language.en,
+    );
+
     expect(result).toBeNull();
   });
 
-  it("returns price null when currency not available", async () => {
-    const result = await repositories.getExperienceCardDataBySlug(slug, Language.en, Currency.TOMAN);
-    // TOMAN is not in our test data → price should be null
+  it("returns price null when the currency is not available", async () => {
+    const { experience } = await createTestAssets();
+
+    const result = await repositories.getExperienceCardDataBySlug(
+      experience.slug,
+      Language.en,
+      Currency.TOMAN,
+    );
+
+    expect(result).not.toBeNull();
     expect(result?.price).toBeNull();
   });
 
-  it("includes review aggregate when reviews exist", async () => {
-    // add a review first
-    await prisma.review.create({
-      data: { experienceId: expId, language: Language.en, rating: 4, title: "Nice", body: "Good" },
+  it("returns the review aggregate when reviews exist", async () => {
+    const { experience, user } = await createTestAssets();
+
+    await prisma.review.createMany({
+      data: [
+        {
+          experienceId: experience.id,
+          userId: user.id,
+          language: Language.en,
+          rating: 4,
+          title: "Good",
+          body: "Nice",
+        },
+        {
+          experienceId: experience.id,
+          userId: user.id,
+          language: Language.en,
+          rating: 5,
+          title: "Great",
+          body: "Excellent",
+        },
+      ],
     });
-    const result = await repositories.getExperienceCardDataBySlug(slug, Language.en, Currency.USD);
-    expect(result?.review).not.toBeNull();
-    expect(result?.review?.averageRating).toBe(4);
-    expect(result?.review?.count).toBe(1);
+
+    const result = await repositories.getExperienceCardDataBySlug(
+      experience.slug,
+      Language.en,
+      Currency.USD,
+    );
+
+    expect(result?.review).toEqual({ averageRating: 4.5, count: 2 });
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #29‑#32  getExperiencePageDataBySlug
- * --------------------------------------------------------------------------- */
+ *  getExperiencePageDataBySlug
+ * ------------------------------------------------------------------------- */
 describe("repositories: getExperiencePageDataBySlug", () => {
-  let expId: number;
-  let slug: string;
+  it("returns full page data for an existing slug and language", async () => {
+    const { experience, tag } = await createTestAssets();
 
-  beforeAll(async () => {
-    const { experience } = await createTestAssets();
-    expId = experience.id;
-    slug = experience.slug;
-  });
+    const result = await repositories.getExperiencePageDataBySlug(
+      experience.slug,
+      Language.en,
+    );
 
-  it("returns full page data for an existing slug + language", async () => {
-    const result = await repositories.getExperiencePageDataBySlug(slug, Language.en);
     expect(result).not.toBeNull();
-    expect(result?.images).toBeInstanceOf(Array);
-    expect(result?.location).toBeInstanceOf(Object);
-    expect(result?.reviews).toBeInstanceOf(Array);
-    expect(result?.features).toBeInstanceOf(Array);
-    expect(result?.timeline).toBeInstanceOf(Array);
-    expect(result?.prices).toBeInstanceOf(Array);
+    expect(result?.slug).toBe(experience.slug);
+    expect(result?.translations).toEqual([
+      { title: "Test Experience", description: "A test desc" },
+    ]);
+    expect(result?.images).toHaveLength(1);
+    expect(result?.images[0]).toMatchObject({
+      url: `https://example.test/${tag}image.jpg`,
+      alt: "Test Experience image",
+    });
+    expect(result?.location).not.toBeNull();
+    expect(result?.location?.translations).toHaveLength(1);
+    expect(result?.location?.translations[0]?.name).toBe(`${tag}Place`);
+    expect(
+      result?.location?.translations[0]?.city?.translations[0]?.name,
+    ).toBe(`${tag}Test City`);
+    expect(result?.reviews).toEqual([]);
+    expect(result?.features).toEqual([]);
+    expect(result?.timeline).toEqual([]);
+    expect(result?.prices).toEqual([
+      { amountCents: 5_000, currency: Currency.USD },
+    ]);
   });
 
   it("returns null for a missing slug", async () => {
-    const result = await repositories.getExperiencePageDataBySlug("non-existent-slug", Language.en);
+    const result = await repositories.getExperiencePageDataBySlug(
+      `${prefix}non-existent-slug`,
+      Language.en,
+    );
+
     expect(result).toBeNull();
   });
 
-  it("reviews are ordered by createdAt desc, id desc and limited to 2", async () => {
-    // add three reviews
-    await prisma.review.createMany({
-      data: [
-        { experienceId: expId, language: Language.en, rating: 3, title: "Oldest", body: "a" },
-        { experienceId: expId, language: Language.en, rating: 5, title: "Newest", body: "c" },
-        { experienceId: expId, language: Language.en, rating: 4, title: "Middle", body: "b" },
-      ],
+  it("returns reviews ordered by createdAt desc and id desc, limited to 2", async () => {
+    const { experience, user } = await createTestAssets();
+    const baseTime = new Date("2025-01-01T00:00:00Z");
+
+    await prisma.review.create({
+      data: {
+        experienceId: experience.id,
+        userId: user.id,
+        language: Language.en,
+        rating: 1,
+        title: "Oldest",
+        body: "a",
+        createdAt: baseTime,
+      },
     });
-    const result = await repositories.getExperiencePageDataBySlug(slug, Language.en);
-    const revs = result?.reviews ?? [];
-    expect(revs.length).toBe(2); // only the two newest
-    expect(revs[0]?.rating).toBe(5); // newest
-    expect(revs[1]?.rating).toBe(4); // middle
+    await prisma.review.create({
+      data: {
+        experienceId: experience.id,
+        userId: user.id,
+        language: Language.en,
+        rating: 3,
+        title: "Middle",
+        body: "b",
+        createdAt: new Date(baseTime.getTime() + 60_000),
+      },
+    });
+    const newestFirst = await prisma.review.create({
+      data: {
+        experienceId: experience.id,
+        userId: user.id,
+        language: Language.en,
+        rating: 4,
+        title: "Newest first",
+        body: "c",
+        createdAt: new Date(baseTime.getTime() + 120_000),
+      },
+    });
+    const newestSecond = await prisma.review.create({
+      data: {
+        experienceId: experience.id,
+        userId: user.id,
+        language: Language.en,
+        rating: 5,
+        title: "Newest second",
+        body: "d",
+        createdAt: new Date(baseTime.getTime() + 120_000),
+      },
+    });
+
+    const result = await repositories.getExperiencePageDataBySlug(
+      experience.slug,
+      Language.en,
+    );
+    const reviews = result?.reviews ?? [];
+
+    expect(reviews).toHaveLength(2);
+    expect(reviews.map((review) => review.id)).toEqual([
+      newestSecond.id,
+      newestFirst.id,
+    ]);
+    expect(reviews.map((review) => review.rating)).toEqual([5, 4]);
   });
 
-  it("timeline items are ordered by position asc", async () => {
-    // create two timeline entries with positions
-    await prisma.experienceTimeline.createMany({
-      data: [
-        { experienceId: expId, position: 2, translations: { create: [{ language: Language.en, time: "10:00", description: "Second" }] } },
-        { experienceId: expId, position: 1, translations: { create: [{ language: Language.en, time: "09:00", description: "First" }] } },
-      ],
+  it("returns timeline items ordered by position asc", async () => {
+    const { experience } = await createTestAssets();
+    const locationId = experience.locationId;
+
+    if (locationId === null) {
+      throw new Error("Test fixture is missing a location.");
+    }
+
+    await prisma.experienceTimeline.create({
+      data: {
+        experienceId: experience.id,
+        locationId,
+        position: 2,
+        translations: {
+          create: [
+            { language: Language.en, time: "10:00", description: "Second" },
+          ],
+        },
+      },
     });
-    const result = await repositories.getExperiencePageDataBySlug(slug, Language.en);
-    const times = result?.timeline ?? [];
-    expect(times.length).toBe(2);
-    expect(times[0]?.translations[0]?.description).toBe("First"); // position 1 comes first
-    expect(times[1]?.translations[0]?.description).toBe("Second");
+    await prisma.experienceTimeline.create({
+      data: {
+        experienceId: experience.id,
+        locationId,
+        position: 1,
+        translations: {
+          create: [
+            { language: Language.en, time: "09:00", description: "First" },
+          ],
+        },
+      },
+    });
+
+    const result = await repositories.getExperiencePageDataBySlug(
+      experience.slug,
+      Language.en,
+    );
+    const timeline = result?.timeline ?? [];
+
+    expect(timeline).toHaveLength(2);
+    expect(
+      timeline.map((item) => item.translations[0]?.description),
+    ).toEqual(["First", "Second"]);
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #33‑#35  getSimilarExperiencesByCategory
- * --------------------------------------------------------------------------- */
+ *  getSimilarExperiencesByCategory
+ * ------------------------------------------------------------------------- */
 describe("repositories: getSimilarExperiencesByCategory", () => {
-  let currentId: number;
-  let currentSlug: string;
+  it("returns other published experiences in the same category, up to take", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const category = await createCategory(tag, "Adventure");
 
-  beforeAll(async () => {
-    // create a category and an experience in it
-    const cat = await prisma.category.create({
-      data: { slug: `${prefix}simcat`, translations: { create: { language: Language.en, name: "Adventure" } } },
+    const current = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "current",
+      categoryIds: [category.id],
     });
-    const current = await prisma.experience.create({
-      data: {
-        slug: `${prefix}currexp`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        categories: { connect: [{ id: cat.id }] },
-        translations: { create: { language: Language.en, title: "Current Exp" } },
-      },
-      include: { categories: true },
+    const similarA = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "sim-a",
+      categoryIds: [category.id],
     });
-    currentId = current.id;
-    currentSlug = current.slug;
+    const similarB = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "sim-b",
+      categoryIds: [category.id],
+    });
+    const unpublished = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "sim-unpub",
+      published: false,
+      categoryIds: [category.id],
+    });
+    const unrelated = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "sim-unrelated",
+    });
+
+    const result = await repositories.getSimilarExperiencesByCategory(
+      current.slug,
+      Language.en,
+      2,
+    );
+    const ids = result.map((experience) => experience.id);
+
+    expect(result).toHaveLength(2);
+    expect(ids).toEqual(expect.arrayContaining([similarA.id, similarB.id]));
+    expect(ids).not.toContain(current.id);
+    expect(ids).not.toContain(unpublished.id);
+    expect(ids).not.toContain(unrelated.id);
   });
 
-  it("returns other published experiences sharing a category, up to `take`", async () => {
-    // create two more experiences in the same category
-    for (let i = 0; i < 3; i++) {
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}sim${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          categories: { connect: [{ id: currentId }] }, // same category
-          translations: { create: { language: Language.en, title: `Similar ${i}` } },
-          availability: { create: [{ spotCount: 1 }] },
-        },
-      });
-    }
-    const result = await repositories.getSimilarExperiencesByCategory(currentSlug, Language.en, 2);
-    expect(result.length).toBe(2);
-    // none should be the current experience
-    const ids = result.map((e) => e.id);
-    expect(ids).not.toContain(currentId);
+  it("returns an empty array for a missing current slug", async () => {
+    const result = await repositories.getSimilarExperiencesByCategory(
+      `${prefix}missing-slug`,
+      Language.en,
+      5,
+    );
+
+    expect(result).toEqual([]);
   });
 
-  it("returns empty array when the current experience has no categories", async () => {
-    // create an experience without categories
-    const noCat = await prisma.experience.create({
-      data: {
-        slug: `${prefix}nocat}`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        translations: { create: { language: Language.en, title: "No Category" } },
-      },
-    });
-    const result = await repositories.getSimilarExperiencesByCategory(noCat.slug, Language.en, 5);
-    expect(result.length).toBe(0);
-  });
+  it("falls back to other published experiences when current has no categories", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
 
-  it("returns published experiences (no category filter) when current has no categories", async () => {
-    // seed a couple of published experiences outside any category
-    for (let i = 0; i < 3; i++) {
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}oth${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          translations: { create: { language: Language.en, title: "Other" } },
-          availability: { create: [{ spotCount: 1 }] },
-        },
-      });
-    }
-    // current experience with no categories
-    const noCat = await prisma.experience.create({
-      data: {
-        slug: `${prefix}nocat2}`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        translations: { create: { language: Language.en, title: "No Category 2" } },
-      },
+    const current = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "current",
     });
-    const result = await repositories.getSimilarExperiencesByCategory(noCat.slug, Language.en, 10);
-    // should return all published experiences excluding current
-    expect(result.length).toBeGreaterThan(0);
-    expect(result.length).toBeLessThanOrEqual(3 + 1); // 3 “other” + maybe current excluded
+    const otherA = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "other-a",
+    });
+    const otherB = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "other-b",
+    });
+    const unpublished = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "unpublished",
+      published: false,
+    });
+
+    const result = await repositories.getSimilarExperiencesByCategory(
+      current.slug,
+      Language.en,
+      100,
+    );
+    const ids = result.map((experience) => experience.id);
+
+    expect(ids).toContain(otherA.id);
+    expect(ids).toContain(otherB.id);
+    expect(ids).not.toContain(current.id);
+    expect(ids).not.toContain(unpublished.id);
+    expect(result.length).toBeLessThanOrEqual(100);
   });
 });
 
 /* ---------------------------------------------------------------------------
- *  #36‑#44  listExperiencesFilter (filter + pagination)
- * --------------------------------------------------------------------------- */
+ *  listExperiencesFilter
+ * ------------------------------------------------------------------------- */
 describe("repositories: listExperiencesFilter", () => {
   it("returns the expected shape with minimal args", async () => {
     const result = await repositories.listExperiencesFilter({
       pagination: { page: 1, pageSize: 5 },
       language: Language.en,
     });
-    expect(result).toHaveProperty("experiences");
-    expect(result).toHaveProperty("pagination");
+
     expect(Array.isArray(result.experiences)).toBe(true);
-    expect(result.pagination).toHaveProperty("page", 1);
-    expect(result.pagination).toHaveProperty("pageSize", 5);
+    expect(result.pagination.page).toBe(1);
+    expect(result.pagination.pageSize).toBe(5);
+    expect(typeof result.pagination.totalItems).toBe("number");
+    expect(typeof result.pagination.totalPages).toBe("number");
+    expect(result.pagination.hasPreviousPage).toBe(false);
+    expect(result.pagination.hasNextPage).toBe(
+      1 < result.pagination.totalPages,
+    );
   });
 
-  it("pagination fields are correct (totalPages, hasNextPage, hasPreviousPage)", async () => {
-    // Seed enough experiences to exceed pageSize
-    for (let i = 0; i < 12; i++) {
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}filter${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          translations: { create: { language: Language.en, title: `Filter ${i}` } },
-          availability: { create: [{ spotCount: 1 }] },
-        },
+  it("computes pagination fields correctly", async () => {
+    const baseline = await repositories.listExperiencesFilter({
+      pagination: { page: 1, pageSize: 5 },
+      language: Language.en,
+    });
+    const baselineTotal = baseline.pagination.totalItems;
+
+    const tag = nextTag();
+    const user = await createOwner(tag);
+
+    for (let i = 0; i < 12; i += 1) {
+      await createExperienceWithOwner({
+        tag,
+        ownerId: user.id,
+        slugSuffix: `filter${i}`,
+        title: `Filter ${i}`,
       });
     }
+
     const result = await repositories.listExperiencesFilter({
       pagination: { page: 1, pageSize: 5 },
       language: Language.en,
     });
-    expect(result.pagination.totalItems).toBe(12);
-    expect(result.pagination.totalPages).toBe(3);
+    const expectedTotal = baselineTotal + 12;
+
+    expect(result.pagination.totalItems).toBe(expectedTotal);
+    expect(result.pagination.totalPages).toBe(
+      Math.ceil(expectedTotal / 5),
+    );
     expect(result.pagination.hasNextPage).toBe(true);
     expect(result.pagination.hasPreviousPage).toBe(false);
   });
 
-  it("applies startDate / endDate / spotCount availability filter", async () => {
-    // Create one experience available only in 2025
-    const restricted = await prisma.experience.create({
-      data: {
-        slug: `${prefix}restrict}`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        translations: { create: { language: Language.en, title: "Restricted" } },
-        availability: {
-          create: [{ startDate: new Date("2025-06-01"), endDate: new Date("2025-08-01"), spotCount: 5 }],
-        },
+  it("applies startDate, endDate, and spotCount availability filters", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const matching = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "match",
+      availability: {
+        startDate: new Date("2025-06-01"),
+        endDate: new Date("2025-08-01"),
+        spotCount: 5,
       },
     });
+    const outsideDates = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "outside",
+      availability: {
+        startDate: new Date("2024-01-01"),
+        endDate: new Date("2024-02-01"),
+        spotCount: 5,
+      },
+    });
+    const noSpots = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "nospots",
+      availability: {
+        startDate: new Date("2025-06-01"),
+        endDate: new Date("2025-08-01"),
+        spotCount: 0,
+      },
+    });
+    const noAvailability = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "noavailability",
+    });
+
     const result = await repositories.listExperiencesFilter({
-      pagination: { page: 1, pageSize: 10 },
+      pagination: { page: 1, pageSize: 100 },
       language: Language.en,
       startDate: new Date("2025-01-01"),
       endDate: new Date("2025-12-31"),
       spotCount: 1,
     });
-    const ids = result.experiences.map((e) => e.id);
-    expect(ids).toContain(restricted.id);
+    const ids = result.experiences.map((experience) => experience.id);
+
+    expect(ids).toContain(matching.id);
+    expect(ids).not.toContain(outsideDates.id);
+    expect(ids).not.toContain(noSpots.id);
+    expect(ids).not.toContain(noAvailability.id);
   });
 
-  it("applies city filter (case‑insensitive contains)", async () => {
-    // Create an experience in a city called "Tehran"
-    const tehran = await prisma.city.create({
-      data: {
-        translations: { create: [{ language: Language.en, name: "Tehran" }] },
-        regionMemberships: { create: { regionId: 1 } }, // simplified
-      },
+  it("applies city filter as case-insensitive contains", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const tehran = await createCity(tag, "Tehran City");
+    const shiraz = await createCity(tag, "Shiraz City");
+    const tehranExperience = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "tehran",
+      cityId: tehran.id,
     });
-    const expTehran = await prisma.experience.create({
-      data: {
-        slug: `${prefix}tehran}`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        location: { connect: { cityId: tehran.id } },
-        translations: { create: { language: Language.en, title: "Tehran Exp" } },
-        availability: { create: [{ spotCount: 2 }] },
-      },
+    const shirazExperience = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "shiraz",
+      cityId: shiraz.id,
     });
+
     const result = await repositories.listExperiencesFilter({
-      pagination: { page: 1, pageSize: 10 },
+      pagination: { page: 1, pageSize: 100 },
       language: Language.en,
-      cities: ["Tehran"],
+      cities: ["tehran"],
     });
-    const ids = result.experiences.map((e) => e.id);
-    expect(ids).toContain(expTehran.id);
+    const ids = result.experiences.map((experience) => experience.id);
+
+    expect(ids).toContain(tehranExperience.id);
+    expect(ids).not.toContain(shirazExperience.id);
   });
 
-  it("applies category filter (slug or English name)", async () => {
-    const cat = await prisma.category.create({
-      data: { slug: `${prefix}catflt`, translations: { create: { language: Language.en, name: "Adventure" } } },
+  it("applies category filter by slug or English name", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const category = await createCategory(tag, "Adventure", "cat1");
+    const otherCategory = await createCategory(tag, "Culture", "cat2");
+    const inCategory = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "in-category",
+      categoryIds: [category.id],
     });
-    const expInCat = await prisma.experience.create({
-      data: {
-        slug: `${prefix}incat}`,
-        owner: { connect: { id: 0 } },
-        published: true,
-        categories: { connect: [{ id: cat.id }] },
-        translations: { create: { language: Language.en, title: "In Category" } },
-        availability: { create: [{ spotCount: 1 }] },
-      },
+    const inOtherCategory = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "in-other-category",
+      categoryIds: [otherCategory.id],
     });
-    // filter by category slug
-    const resultBySlug = await repositories.listExperiencesFilter({
-      pagination: { page: 1, pageSize: 10 },
-      language: Language.en,
-      category: cat.slug,
-    });
-    expect(resultBySlug.experiences.map((e) => e.id).includes(expInCat.id)).toBe(true);
 
-    // filter by English name
-    const resultByName = await repositories.listExperiencesFilter({
-      pagination: { page: 1, pageSize: 10 },
+    const bySlug = await repositories.listExperiencesFilter({
+      pagination: { page: 1, pageSize: 100 },
       language: Language.en,
-      category: "Adventure",
+      category: category.slug,
     });
-    expect(resultByName.experiences.map((e) => e.id).includes(expInCat.id)).toBe(true);
+    const bySlugIds = bySlug.experiences.map((experience) => experience.id);
+
+    expect(bySlugIds).toContain(inCategory.id);
+    expect(bySlugIds).not.toContain(inOtherCategory.id);
+
+    const byName = await repositories.listExperiencesFilter({
+      pagination: { page: 1, pageSize: 100 },
+      language: Language.en,
+      category: `${tag}Adventure`,
+    });
+    const byNameIds = byName.experiences.map((experience) => experience.id);
+
+    expect(byNameIds).toContain(inCategory.id);
+    expect(byNameIds).not.toContain(inOtherCategory.id);
   });
 
-  it("applies price range filter", async () => {
-    // create experiences in different price brackets
-    await prisma.price.createMany({
-      data: [
-        { amountCents: 3_000, currency: Currency.USD, experienceId: 0 }, // 0‑50 range
-        { amountCents: 7_000, currency: Currency.USD, experienceId: 0 }, // 50‑100 range
-        { amountCents: 12_000, currency: Currency.USD, experienceId: 0 }, // 100‑150 range
-        { amountCents: 20_000, currency: Currency.USD, experienceId: 0 }, // more‑than‑150 range
-      ],
+  it("applies price range filters", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const price3k = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "price3k",
+      priceAmountCents: 3_000,
     });
-    // We need experiences linked; simplify by creating four experiences each with one price.
-    for (let i = 0; i < 4; i++) {
-      const p = i * 1_000;
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}price${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          translations: { create: { language: Language.en, title: `Price ${i}` } },
-          prices: { create: [{ amountCents: p, currency: Currency.USD }] },
-          availability: { create: [{ spotCount: 1 }] },
-        },
+    const price7k = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "price7k",
+      priceAmountCents: 7_000,
+    });
+    const price12k = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "price12k",
+      priceAmountCents: 12_000,
+    });
+    const price20k = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "price20k",
+      priceAmountCents: 20_000,
+    });
+
+    const idsFor = async (
+      price: "0-50" | "50-100" | "100-150" | "more-than-150",
+    ) => {
+      const result = await repositories.listExperiencesFilter({
+        pagination: { page: 1, pageSize: 100 },
+        language: Language.en,
+        price,
+      });
+      return result.experiences.map((experience) => experience.id);
+    };
+
+    const ids0To50 = await idsFor("0-50");
+    expect(ids0To50).toContain(price3k.id);
+    expect(ids0To50).not.toContain(price7k.id);
+
+    const ids50To100 = await idsFor("50-100");
+    expect(ids50To100).toContain(price7k.id);
+    expect(ids50To100).not.toContain(price3k.id);
+    expect(ids50To100).not.toContain(price12k.id);
+
+    const ids100To150 = await idsFor("100-150");
+    expect(ids100To150).toContain(price12k.id);
+    expect(ids100To150).not.toContain(price7k.id);
+    expect(ids100To150).not.toContain(price20k.id);
+
+    const idsMoreThan150 = await idsFor("more-than-150");
+    expect(idsMoreThan150).toContain(price20k.id);
+    expect(idsMoreThan150).not.toContain(price12k.id);
+  });
+
+  it("returns an empty page with hasNextPage false after the last page", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+
+    for (let i = 0; i < 3; i += 1) {
+      await createExperienceWithOwner({
+        tag,
+        ownerId: user.id,
+        slugSuffix: `page${i}`,
       });
     }
-    // test "0-50" range → only the first experience (3000 cents)
-    const result0_50 = await repositories.listExperiencesFilter({
+
+    const firstPage = await repositories.listExperiencesFilter({
       pagination: { page: 1, pageSize: 10 },
       language: Language.en,
-      price: "0-50",
     });
-    const ids0_50 = result0_50.experiences.map((e) => e.id);
-    // only the experience with 3000 cents should appear
-    expect(ids0_50.length).toBe(1);
-    expect(ids0_50[0]).toContain("price0");
-  });
-
-  it("handles page beyond last page → empty experiences, hasNextPage false", async () => {
-    // only 3 experiences total, pageSize 10
-    for (let i = 0; i < 3; i++) {
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}page${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          translations: { create: { language: Language.en, title: `Page ${i}` } },
-          availability: { create: [{ spotCount: 1 }] },
-        },
-      });
-    }
+    const beyondPage = firstPage.pagination.totalPages + 1;
     const result = await repositories.listExperiencesFilter({
-      pagination: { page: 2, pageSize: 10 },
+      pagination: { page: beyondPage, pageSize: 10 },
       language: Language.en,
     });
+
+    expect(firstPage.pagination.totalItems).toBeGreaterThanOrEqual(3);
     expect(result.experiences).toEqual([]);
     expect(result.pagination.hasNextPage).toBe(false);
+    expect(result.pagination.hasPreviousPage).toBe(true);
   });
 
-  it("orders by createdAt desc, id desc", async () => {
-    // create experiences at different times (via createdAt default now)
-    for (let i = 0; i < 3; i++) {
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}order${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          translations: { create: { language: Language.en, title: `Order ${i}` } },
-          availability: { create: [{ spotCount: 1 }] },
-        },
-      });
+  it("orders experiences by createdAt desc and id desc", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const created = [];
+
+    for (let i = 0; i < 3; i += 1) {
+      created.push(
+        await createExperienceWithOwner({
+          tag,
+          ownerId: user.id,
+          slugSuffix: `order${i}`,
+          title: `Order ${i}`,
+        }),
+      );
     }
+
     const result = await repositories.listExperiencesFilter({
+      pagination: { page: 1, pageSize: 100 },
+      language: Language.en,
+    });
+    const ids = result.experiences.map((experience) => experience.id);
+    const positions = created.map((experience) => ids.indexOf(experience.id));
+
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions[2]).toBeLessThan(positions[1]);
+    expect(positions[1]).toBeLessThan(positions[0]);
+  });
+
+  it("returns all experiences when no filters beyond language are set", async () => {
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const created = [];
+
+    for (let i = 0; i < 5; i += 1) {
+      created.push(
+        await createExperienceWithOwner({
+          tag,
+          ownerId: user.id,
+          slugSuffix: `all${i}`,
+          title: `All ${i}`,
+        }),
+      );
+    }
+
+    const result = await repositories.listExperiencesFilter({
+      pagination: { page: 1, pageSize: 100 },
+      language: Language.en,
+    });
+    const ids = result.experiences.map((experience) => experience.id);
+
+    expect(result.pagination.totalItems).toBeGreaterThanOrEqual(5);
+    for (const experience of created) {
+      expect(ids).toContain(experience.id);
+    }
+  });
+
+  it("hides unpublished experiences", async () => {
+    const before = await repositories.listExperiencesFilter({
       pagination: { page: 1, pageSize: 10 },
       language: Language.en,
     });
-    const titles = result.experiences.map((e) => e.translations[0]?.title);
-    // newest first → order0, order1, order2 (since all created sequentially, ids also increase)
-    expect(titles[0]).toBe("Order 2"); // last created → highest id → first in desc
-    expect(titles[2]).toBe("Order 0");
-  });
 
-  it("returns all experiences when no filters beyond language", async () => {
-    // seed 5 experiences
-    for (let i = 0; i < 5; i++) {
-      await prisma.experience.create({
-        data: {
-          slug: `${prefix}all${i}`,
-          owner: { connect: { id: 0 } },
-          published: true,
-          translations: { create: { language: Language.en, title: `All ${i}` } },
-          availability: { create: [{ spotCount: 1 }] },
-        },
-      });
-    }
-    const result = await repositories.listExperiencesFilter({
-      pagination: { page: 1, pageSize: 10 },
+    const tag = nextTag();
+    const user = await createOwner(tag);
+    const published = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "pub",
+      published: true,
+    });
+    const unpublished = await createExperienceWithOwner({
+      tag,
+      ownerId: user.id,
+      slugSuffix: "unpub",
+      published: false,
+    });
+
+    const after = await repositories.listExperiencesFilter({
+      pagination: { page: 1, pageSize: 100 },
       language: Language.en,
     });
-    expect(result.experiences.length).toBe(5);
-    expect(result.pagination.totalItems).toBe(5);
+    const ids = after.experiences.map((experience) => experience.id);
+
+    expect(ids).toContain(published.id);
+    expect(ids).not.toContain(unpublished.id);
+    expect(after.pagination.totalItems).toBe(
+      before.pagination.totalItems + 1,
+    );
   });
 });

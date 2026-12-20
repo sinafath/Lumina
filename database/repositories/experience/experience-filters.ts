@@ -125,6 +125,7 @@ export async function listExperiencesFilter(
   } = args;
   const skip = (page - 1) * pageSize;
   const filters = [
+    { published: true },
     buildAvailabilityFilter({ startDate, endDate, spotCount }),
     buildCityFilter(cities),
     buildCategoryFilter(category),
