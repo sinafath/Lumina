@@ -110,8 +110,10 @@ export const messages = {
       signUp: {
         title: "Create your account",
         createAccount: "Create Account",
-                confirmPassword:"Confirm Password",
-
+        confirmPassword: "Confirm Password",
+        agreeToTerms: "I agree to the Terms of Service and Privacy Policy",
+        hasAccount: "Already have an account?",
+        signIn: "Sign in",
       },
       logout: "Sign out",
       error: {
@@ -169,6 +171,8 @@ export const messages = {
       ],
       experienceType: "Experience type",
       moreOptions: "More options",
+      firstName: "First Name *",
+      lastName: "Last Name *",
     },
     pagination: {
       previous: "Previous",
@@ -189,8 +193,6 @@ export const messages = {
       payment: "Payment",
       guestInformation: "Guest Information",
       paymentMethod: "Payment Method",
-      firstName: "First Name *",
-      lastName: "Last Name *",
       phoneNumber: "Phone Number",
       specialRequests: "Special Requests",
       requiredField: "This field is required",
@@ -385,8 +387,10 @@ export const messages = {
       signUp: {
         title: "حساب خود را بسازید",
         createAccount: "ایجاد حساب",
-                confirmpassword: "تایید رمز عبور",
-
+        confirmPassword: "تایید رمز عبور",
+        agreeToTerms: "با شرایط استفاده و سیاست حریم خصوصی موافقم",
+        hasAccount: "حساب کاربری دارید؟",
+        signIn: "وارد شوید",
       },
       logout: "خروج",
       error: {
@@ -444,6 +448,8 @@ export const messages = {
       ],
       experienceType: "نوع تجربه",
       moreOptions: "گزینه‌های بیشتر",
+      firstName: "نام *",
+      lastName: "نام خانوادگی *",
     },
     pagination: {
       previous: "قبلی",
@@ -464,8 +470,6 @@ export const messages = {
       payment: "پرداخت",
       guestInformation: "اطلاعات مهمان",
       paymentMethod: "روش پرداخت",
-      firstName: "نام *",
-      lastName: "نام خانوادگی *",
       phoneNumber: "شماره تلفن",
       specialRequests: "درخواست‌های ویژه",
       requiredField: "تکمیل این فیلد الزامی است",

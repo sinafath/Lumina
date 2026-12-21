@@ -40,11 +40,9 @@ async function DetailsContent({
 
   const {
     dictionary: {
-      common: { submit },
+      common: { submit, firstName: firstNameLabel, lastName: lastNameLabel },
       checkout: {
         guestInformation,
-        firstName: firstNameLabel,
-        lastName: lastNameLabel,
         phoneNumber: phoneNumberLabel,
         specialRequests: specialRequestsLabel,
         requiredField,
