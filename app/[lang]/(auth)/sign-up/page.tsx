@@ -33,8 +33,8 @@ async function SignupPage() {
                  login:
                 { email, password,
                     google, phoneNumber },
-                signUp: { title, confirmPassword } }, 
-                checkout: { firstName, lastName } },
+                signUp: { title, confirmPassword, agreeToTerms, hasAccount, signIn } },
+                common: { firstName, lastName } },
 
     }
         = await getCurrentDictionary();
@@ -44,8 +44,8 @@ async function SignupPage() {
                 <FormTitle>{title}</FormTitle>
                 <FieldGroup>
                     <div className="flex gap-2 w-full flex-col sm:flex-row">
-                        <Input name="firstName" placeholder={firstName} aria-label={"First Name"} required />
-                        <Input name="lastName" placeholder={lastName} aria-label={"Last Name"} required />
+                        <Input name="firstName" placeholder={firstName} aria-label={firstName} required />
+                        <Input name="lastName" placeholder={lastName} aria-label={lastName} required />
                     </div>
                     <Input name="email" type="email" placeholder={email} aria-label={email} required />
                     <div className="flex gap-2 w-full  flex-col sm:flex-row">
@@ -55,7 +55,7 @@ async function SignupPage() {
 
                 </FieldGroup>
                 <RememberRow>
-                    <Checkbox label={"I agree to the Terms of Service and Privacy Policy"} />
+                    <Checkbox label={agreeToTerms} />
                 </RememberRow>
             </SignUpForm>
             <SocialRow>
@@ -66,9 +66,9 @@ async function SignupPage() {
                 </TransparentButton>
             </SocialRow>
             <FooterText>
-                Already have an account?
+                {hasAccount}
                 <Link href={`/login`}>
-                    <FooterLink>Sign in</FooterLink>
+                    <FooterLink>{signIn}</FooterLink>
                 </Link>
             </FooterText>
         </FormCard>
