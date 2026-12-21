@@ -31,7 +31,7 @@ async function DestinationsPage({
         <>
             <div className="grid w-full gap-4 md:grid-cols-2">
                 {destinations.map(({ id, name, regions, experienceCount,
-                image: { url, alt } }) => (
+                coverImage }) => (
                     <article className="w-full border border-gray-400" key={id}>
                         <CardDetails>
                             <DetailsRow>
@@ -46,8 +46,8 @@ async function DestinationsPage({
                         </CardDetails>
                         <WrapperImage>
                             <CardImage
-                                src={url ?? ""}
-                                alt={alt ?? ""}
+                                src={coverImage?.url}
+                                alt={coverImage?.alt ?? ""}
                                 sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                             />
                         </WrapperImage>

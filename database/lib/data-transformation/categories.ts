@@ -10,11 +10,10 @@ type categories ={
 }[]
 
 function categoriesMapper(categories:categories){
-    return categories.map((category) => ({
-    id: category?.id,
-    slug: category?.slug,
-    title: category?.translations[0]?.name,
-    image: category?.images[0]?.url,
+    return categories.map(({images,translations:[{name}],...rest}) => ({
+    title: name,
+    image: images[0]?.url,
+    ...rest
   }
 ))
 }

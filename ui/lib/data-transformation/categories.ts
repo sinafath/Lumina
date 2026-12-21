@@ -1,21 +1,11 @@
-type categories ={
- id: number;
- slug: string;
- translations: {
- name: string;
- }[];
- images: {
- url: string;
- }[];
-}[]
+import { getFeaturedCategories } from "@/database/repositories";
 
-function categoriesTransformation(categories:categories){
-    return categories.map((category) => ({
-    id: category.id,
-    slug: category.slug,
-    title: category.translations[0]?.name,
-    image: category.images[0]?.url,
+function categoriesTransformation(categories: Awaited<ReturnType<typeof getFeaturedCategories>>) {
+  return categories.map(({ translations: [name], images: [image], ...rest }) => ({
+    title: name,
+    image,
+    ...rest
   }
-))
+  ))
 }
-export { categoriesTransformation}
+export { categoriesTransformation }

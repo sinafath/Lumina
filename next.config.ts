@@ -21,13 +21,7 @@ const cacheHandlerPath = path.join(
 const nextConfig: NextConfig = {
   cacheComponents: true,
   cacheHandlers: {
-    default: cacheHandlerPath,
     remote: cacheHandlerPath,
-  },
-  experimental: {
-    serverActions: {
-      bodySizeLimit: "20mb",
-    },
   },
   images: {
     remotePatterns: [

@@ -11,14 +11,14 @@ import {
   Section,
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
-import { getCurrentDictionary, getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getCheckoutSummary } from "@/database/services";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { Button } from "@/ui/components/Buttons";
 import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/payment">): Promise<Metadata> {
   const { lang } = await params;
@@ -30,10 +30,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/p
 async function PaymentContent({
   searchParams,
 }: Pick<PageProps<"/[lang]/checkout/payment">, "searchParams">) {
-  const locale = await getCurrentLocale();
-  const summary = await getCheckoutSummary(await searchParams, locale);
+  const summary = await getCheckoutSummaryFromSearchParams(await searchParams);
   if (!summary) notFound();
-  const { experience: { image: { url, alt } } } = summary;
+  const { coverImage} = summary;
   const {
     dictionary: {
       common: { submit },
@@ -49,11 +48,11 @@ async function PaymentContent({
             <CheckoutImageViewport>
               <ImageFrame>
                 <Image
-                  src={url}
+                  src={coverImage?.url}
                   fill
                   sizes="(min-width: 1280px) 66vw, 100vw"
                   objectFit="cover"
-                  alt={alt ?? ""}
+                  alt={coverImage?.alt ?? ""}
                 />
               </ImageFrame>
             </CheckoutImageViewport>

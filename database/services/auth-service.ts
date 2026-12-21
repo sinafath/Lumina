@@ -1,3 +1,4 @@
+
 import "server-only";
 
 import { verifyPassword, hashPassword } from "@/database/lib/password";
@@ -6,77 +7,131 @@ import {
   checkIpRateLimit,
   checkRateLimit,
 } from "@/database/lib/rate-limit/rate-limit";
-import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
+import {
+  RATE_LIMIT_POLICIES,
+  type RateLimitPolicy,
+} from "@/database/lib/rate-limit/policies";
 import { getUserByEmail } from "@/database/repositories";
 import { createUser } from "./user-service";
 import { loginSchema } from "@/database/schema/loginSchema";
 import { signUpSchema } from "@/database/schema/signUpSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
-import { Dictionary } from "@/ui/lib/i18n/dictionaries";
+import type { Dictionary } from "@/ui/lib/i18n/dictionaries";
+import schemaError from "../lib/error/zod-errors";
+import isPrismaUniqueConstraintError from "../lib/error/prisma-error";
 
+async function checkUserRateLimit(
+  emailPolicy: RateLimitPolicy,
+  ipPolicy: RateLimitPolicy,
+  email: string,
+) {
+  const [emailResult, ipResult] = await Promise.all([
+    checkRateLimit(
+      `${emailPolicy.scope}:${email.toLowerCase()}`,
+      emailPolicy.limit,
+      emailPolicy.windowMs,
+    ),
+    checkIpRateLimit(ipPolicy),
+  ]);
 
-type FieldIssue = {
-  path: readonly PropertyKey[];
-  message: string;
-};
+  return {
+    isAllowed: emailResult.ok && ipResult.ok,
+  };
+}
 
-function toFieldErrors(issues: readonly FieldIssue[]) {
-  const fieldErrors: Record<string, string[]> = {};
-  for (const issue of issues) {
-    const field = issue.path[0];
-    if (typeof field === "string") {
-      fieldErrors[field] = [issue.message];
-    }
-  }
-  return fieldErrors;
+function tooManyAttemptsError(
+  message: Dictionary["auth"]["error"]["tooManyAttempts"],
+) {
+  return {
+    code: "RATE_LIMITED" as const,
+    success: false,
+    error: message,
+  };
+}
+
+function emailTakenError(
+  message: Dictionary["auth"]["error"]["emailTaken"],
+) {
+  return {
+    code: "EMAIL_TAKEN" as const,
+    success: false,
+    error: message,
+    fieldErrors: { email: [message] },
+  };
+}
+
+function unexpectedError(
+  message: Dictionary["auth"]["error"]["unexpected"],
+): Awaited<Promise<ActionResult>> {
+  return {
+    success: false,
+    code: "UNEXPECTED" as const,
+
+    error: message,
+  };
 }
 
 export async function loginUser(
   values: { email: string; password: string },
   messages: Dictionary["auth"]["error"],
 ): Promise<ActionResult> {
-  const result = loginSchema(messages).safeParse(values);
+  const {
+    invalidInput,
+    tooManyAttempts,
+    invalidCredentials,
+    unexpected,
+  } = messages;
 
-  if (!result.success) {
-    return {
-      success: false,
-      error: result.error.issues[0]?.message ?? messages.invalidInput,
-      fieldErrors: toFieldErrors(result.error.issues),
-    };
+  const { success, data, error } = loginSchema(messages).safeParse(values);
+
+  if (!success) {
+    return schemaError(error, invalidInput);
   }
 
-  const email = result.data.email.toLowerCase();
-  const { password } = result.data;
-  const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.loginIp);
-  const loginEmailPolicy = RATE_LIMIT_POLICIES.loginEmail;
-  const rateLimit = await checkRateLimit(
-    `${loginEmailPolicy.scope}:${email}`,
-    loginEmailPolicy.limit,
-    loginEmailPolicy.windowMs,
-  );
-  if (!rateLimit.ok || !ipRateLimit.ok) {
-    return { success: false, error: messages.tooManyAttempts };
+  const { loginEmail, loginIp } = RATE_LIMIT_POLICIES;
+  const { password } = data;
+  const email = data.email.toLowerCase();
+
+  try {
+    const { isAllowed } = await checkUserRateLimit(
+      loginEmail,
+      loginIp,
+      email,
+    );
+
+    if (!isAllowed) {
+      return tooManyAttemptsError(tooManyAttempts);
+    }
+
+    const user = await getUserByEmail(email);
+
+    if (!user?.passwordHash) {
+      return {
+        success: false,
+        error: invalidCredentials,
+      };
+    }
+
+    const { role, passwordHash } = user;
+    const isValid = await verifyPassword(passwordHash, password);
+
+    if (!isValid) {
+      return {
+        success: false,
+        error: invalidCredentials,
+      };
+    }
+
+    await createUserSession({
+      userId: String(user.id),
+      email: user.email,
+      role,
+    });
+
+    return { success: true };
+  } catch (error) {
+    return unexpectedError(unexpected);
   }
-
-  const user = await getUserByEmail(email);
-
-  if (!user?.passwordHash) {
-    return { success: false, error: messages.invalidCredentials };
-  }
-
-  const isValid = await verifyPassword(user.passwordHash, password);
-
-  if (!isValid) {
-    return { success: false, error: messages.invalidCredentials };
-  }
-
-  await createUserSession({
-    userId: String(user.id),
-    email: user.email,
-    role: user.role,
-  });
-
-  return { success: true };
 }
 
 export async function registerUser(
@@ -89,46 +144,42 @@ export async function registerUser(
   },
   messages: Dictionary["auth"]["error"],
 ): Promise<ActionResult> {
-  const result = signUpSchema(messages).safeParse(values);
-  if (!result.success) {
-    return {
-      success: false,
-      error: result.error.issues[0]?.message ?? messages.invalidInput,
-      fieldErrors: toFieldErrors(result.error.issues),
-    };
+  const {
+    invalidInput,
+    tooManyAttempts,
+    emailTaken,
+    unexpected,
+  } = messages;
+
+  const { success, error, data } = signUpSchema(messages).safeParse(values);
+
+  if (!success) {
+    return schemaError(error, invalidInput);
   }
 
-  const { firstName, lastName, password } = result.data;
-  const email = result.data.email.toLowerCase();
-
-  const registerEmailPolicy = RATE_LIMIT_POLICIES.registerEmail;
-  const rateLimit = await checkRateLimit(
-    `${registerEmailPolicy.scope}:${email}`,
-    registerEmailPolicy.limit,
-    registerEmailPolicy.windowMs,
-  );
-  if (!rateLimit.ok) {
-    return { success: false, error: messages.tooManyAttempts };
-  }
-
-  const ipRateLimit = await checkIpRateLimit(RATE_LIMIT_POLICIES.registerIp);
-  if (!ipRateLimit.ok) {
-    return { success: false, error: messages.tooManyAttempts };
-  }
-
-  const existingUser = await getUserByEmail(email);
-
-  if (existingUser) {
-    return {
-      success: false,
-      error: messages.emailTaken,
-      fieldErrors: { email: [messages.emailTaken] },
-    };
-  }
-
-  const passwordHash = await hashPassword(password);
+  const { firstName, lastName, password } = data;
+  const email = data.email.toLowerCase();
+  const { registerEmail, registerIp } = RATE_LIMIT_POLICIES;
 
   try {
+    const { isAllowed } = await checkUserRateLimit(
+      registerEmail,
+      registerIp,
+      email,
+    );
+
+    if (!isAllowed) {
+      return tooManyAttemptsError(tooManyAttempts);
+    }
+
+    const existingUser = await getUserByEmail(email);
+
+    if (existingUser) {
+      return emailTakenError(emailTaken);
+    }
+
+    const passwordHash = await hashPassword(password);
+
     await createUser({
       email,
       passwordHash,
@@ -136,23 +187,12 @@ export async function registerUser(
         create: { firstName, lastName },
       },
     });
-  } catch (caughtError) {
-    const code =
-      typeof caughtError === "object" &&
-      caughtError !== null &&
-      "code" in caughtError
-        ? (caughtError as { code?: string }).code
-        : undefined;
-    if (code === "P2002") {
-      return {
-        success: false,
-        error: messages.emailTaken,
-        fieldErrors: { email: [messages.emailTaken] },
-      };
-    }
-    console.error("registerUser failed", caughtError);
-    return { success: false, error: messages.invalidInput };
-  }
 
-  return { success: true };
+    return { success: true };
+  } catch (error) {
+    if (isPrismaUniqueConstraintError(error)) {
+      return emailTakenError(emailTaken);
+    }
+    return unexpectedError(unexpected);
+  }
 }

@@ -24,7 +24,11 @@ import Image from "@/ui/components/Image/Image";
 type DetailSectionProps = {
     title: string;
     locationDuration: string;
-    images: { id: number; url: string; alt: string }[];
+    images: {
+    id: number;
+    url: string;
+    alt: string | null;
+}[];
     preview: string;
     remainingDescription: string;
 };
@@ -61,7 +65,7 @@ async function DetailSection({
                                                     fill
                                                     sizes="(min-width: 1280px) 66vw, 100vw"
                                                     objectFit="cover"
-                                                    alt={alt}
+                                                    alt={alt ?? ""}
                                                 />
                                             </ImageFrame>
                                         </CarouselItem>

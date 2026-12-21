@@ -29,10 +29,14 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/sign-up">)
 async function SignupPage() {
     const { dictionary:
         { auth:
-            { login:
+            {
+                 login:
                 { email, password,
                     google, phoneNumber },
-                signUp: { title } } } }
+                signUp: { title, confirmPassword } }, 
+                checkout: { firstName, lastName } },
+
+    }
         = await getCurrentDictionary();
     return (
         <FormCard>
@@ -40,13 +44,13 @@ async function SignupPage() {
                 <FormTitle>{title}</FormTitle>
                 <FieldGroup>
                     <div className="flex gap-2 w-full flex-col sm:flex-row">
-                        <Input name="firstName" placeholder={"First Name"} aria-label={"First Name"} required />
-                        <Input name="lastName" placeholder={"Last Name"} aria-label={"Last Name"} required />
+                        <Input name="firstName" placeholder={firstName} aria-label={"First Name"} required />
+                        <Input name="lastName" placeholder={lastName} aria-label={"Last Name"} required />
                     </div>
                     <Input name="email" type="email" placeholder={email} aria-label={email} required />
                     <div className="flex gap-2 w-full  flex-col sm:flex-row">
                         <PasswordInput name="password" placeholder={password} aria-label={password} required />
-                        <PasswordInput name="confirmPassword" placeholder={"Confirm Password"} aria-label={"Confirm Password"} required />
+                        <PasswordInput name="confirmPassword" placeholder={confirmPassword} required />
                     </div>
 
                 </FieldGroup>

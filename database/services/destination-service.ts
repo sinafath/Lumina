@@ -9,6 +9,10 @@ import {
   listDestinationsFilter as listDestinationsFilterRepository,
   listDestinationRegions as listDestinationRegionsRepository,
 } from "@/database/repositories";
+import {
+  destinationRegionsTransformation,
+  destinationsFilterTransformation,
+} from "@/ui/lib/data-transformation/destinations";
 
 type NextSearchParams = Record<string, string | string[] | undefined>;
 
@@ -36,47 +40,16 @@ export type ListDestinationsFilterArgs = z.input<typeof destinationFilterSchema>
 
 export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationsFilter);
-  const { cities, totalItems, experienceCountByCity, page, pageSize } =
-    await listDestinationsFilterRepository(destinationFilterSchema.parse(args));
-  const totalPages = Math.ceil(totalItems / pageSize);
-  return {
-    destinations: cities.map((city) => ({
-      id: city.id,
-      name: city.translations[0]?.name ?? "",
-      regions: city.regionMemberships.flatMap(
-        ({ region }) =>
-          region.translations[0]
-            ? [{ slug: region.slug, name: region.translations[0].name }]
-            : [],
-      ),
-      experienceCount: experienceCountByCity.get(city.id) ?? 0,
-      image:
-        city.locationRecords
-          .flatMap((location) => location.experiences)
-          .flatMap((experience) => experience.images)[0] ?? {
-          url: "",
-          alt: null,
-        },
-    })),
-    pagination: {
-      page,
-      pageSize,
-      totalItems,
-      totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
-    },
-  };
+  const result = await listDestinationsFilterRepository(
+    destinationFilterSchema.parse(args),
+  );
+  return destinationsFilterTransformation(result);
 }
 
 export async function listDestinationRegions(language: Language) {
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationRegions);
   const regions = await listDestinationRegionsRepository(language);
-  return regions.flatMap((region) =>
-    region.translations[0]
-      ? [{ slug: region.slug, name: region.translations[0].name }]
-      : [],
-  );
+  return destinationRegionsTransformation(regions);
 }
 
 export async function listDestinationsFromSearchParams(

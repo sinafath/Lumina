@@ -2,16 +2,11 @@ import Link from "next/link";
 import { CardDetails, CardImage, CarouselCard, DetailsRow, WrapperImage } from "@/ui/components/Card";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { H3 } from "@/ui/components/Titles";
+import { getFeaturedCategories } from "@/database/services";
 
-export type FeaturedCategory = {
-    title: string;
-    slug: string;
-    image: string;
-};
 
-type FeaturedCategoryItemProps = FeaturedCategory;
-
-async function FeaturedCategoryItem({ title, slug, image }: FeaturedCategoryItemProps) {
+async function FeaturedCategoryItem({ title: { name }, slug, image: { url } }: 
+    Awaited<ReturnType<typeof getFeaturedCategories>>[number]) {
     return (
         <CarouselCard className="ps-0">
             <Link
@@ -20,17 +15,17 @@ async function FeaturedCategoryItem({ title, slug, image }: FeaturedCategoryItem
             >
                 <CardDetails className="p-0 pb-2 lg:p-0 lg:pb-3">
                     <DetailsRow>
-                        <H3>{title}</H3>
+                        <H3>{name}</H3>
                         <MoreLink link={false} />
                     </DetailsRow>
                 </CardDetails>
                 <WrapperImage className="border-t-0 p-0 lg:p-0" >
-                        <CardImage
-                            className="lg:h-115.75 h-70.75"
-                            src={image}
-                            alt={title}
-                            sizes="(min-width: 1024px) 50vw, 100vw"
-                        />
+                    <CardImage
+                        className="lg:h-115.75 h-70.75"
+                        src={url}
+                        alt={name}
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                    />
                 </WrapperImage>
             </Link>
         </CarouselCard>

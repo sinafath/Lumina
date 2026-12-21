@@ -3,18 +3,14 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titles";
 import "@/ui/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
-import {
-  getExperienceCardDataById,
-  listExperiencesFilter,
-} from "@/database/services";
 import { notFound } from "next/navigation";
-import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
-import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
 import type { Metadata } from "next";
-import { searchValuesToExperienceFilters } from "@/ui/lib/data-transformation/experiences";
-import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import { searchSchema } from "@/database/schema/searchSchema";
+import tagExperienceCache from "@/database/lib/cache/experiene";
+import { listExperiencesFromSearchParams } from "@/ui/lib/adapter/listExperiencesFromSearchParams";
+import { getExperienceCardDataByIdLocalized } from "@/database/services/experience/getExperienceCardDataByIdLocalized";
+import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 
 
 type NextSearchParams = Record<
@@ -23,12 +19,7 @@ type NextSearchParams = Record<
 >;
 
 
-export async function listExperiencesFromSearchParams(
-  searchParams: URLSearchParams | NextSearchParams,
-) {
-  return listExperiencesFilter(await searchValuesToExperienceFilters(searchParamsToValues(searchParams,
-     searchSchema)));
-}
+
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
   const { lang } = await params;
@@ -44,10 +35,13 @@ type ExperienceProps = {
 };
 
 async function Experience({ id, createdAt, slug }: ExperienceProps) {
-  const locale = await getCurrentLocale()
-  const { translation: { title }, formattedPrice,
-    city, review: { count, averageRating }, image: { url, alt } } =
-    await getExperienceCardDataById(id, locale)
+  "use cache"
+  tagExperienceCache(id)
+  const experienceCardData =
+    await getExperienceCardDataByIdLocalized(id)
+  if (!experienceCardData) return null;
+  const { city, coverImage, language, price,
+     review: { averageRating, count }, title } = experienceCardData
   return (
     <Link href={`/experience/${slug}`}>
       <article className="border w-full border-gray-400">
@@ -59,21 +53,21 @@ async function Experience({ id, createdAt, slug }: ExperienceProps) {
             )}
           </DetailsRow>
           <DetailsRow>
-            {formattedPrice && (
+            {price && (
               <ParagraphGray>
-                {formattedPrice}
+                {price}
               </ParagraphGray>
             )}
             <ParagraphGray>
               {city ? `${city.name} · ` : ""}
-              {formatRelativeTime(createdAt, locale)}
+              {await formatRelativeTime(createdAt, language)}
             </ParagraphGray>
           </DetailsRow>
         </CardDetails>
         <WrapperImage>
           <CardImage
-            src={url}
-            alt={alt ?? ""}
+            src={coverImage?.url}
+            alt={coverImage?.alt ?? ""}
             sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
           />
         </WrapperImage>
@@ -90,7 +84,6 @@ async function SearchPage({
     resolvedSearchParams,
   );
   if (experiences.length === 0) notFound()
-
   return (
     <>
       <section className="w-full flex md:grid md:grid-cols-2 flex-col gap-4 ">

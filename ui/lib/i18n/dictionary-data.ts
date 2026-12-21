@@ -110,6 +110,8 @@ export const messages = {
       signUp: {
         title: "Create your account",
         createAccount: "Create Account",
+                confirmPassword:"Confirm Password",
+
       },
       logout: "Sign out",
       error: {
@@ -128,6 +130,7 @@ export const messages = {
         passwordsDoNotMatch: "Passwords do not match",
         emailTaken: "An account with this email already exists",
         nameRequired: "Name is required",
+        unexpected: "An unexpected error occurred. Please try again later.",
         invalidOrExpiredToken: "Reset link is invalid or has expired.",
         tooManyAttempts: "Too many attempts. Please try again later.",
       },
@@ -232,7 +235,7 @@ export const messages = {
       trustedBy: "Trusted by",
       travelers: "discerning travelers",
       explore: "Explore Experiences",
-           features: {
+      features: {
         flawless: "Flawless",
         flawlessDescription: "White-glove concierge service and seamless booking experience.",
         exclusivity: "Exclusivity Redefined",
@@ -382,6 +385,8 @@ export const messages = {
       signUp: {
         title: "حساب خود را بسازید",
         createAccount: "ایجاد حساب",
+                confirmpassword: "تایید رمز عبور",
+
       },
       logout: "خروج",
       error: {
@@ -395,6 +400,7 @@ export const messages = {
         passwordNumber: "رمز عبور باید حداقل شامل یک عدد (0-9) باشد",
         passwordSpecial: "رمز عبور باید حداقل شامل یک کاراکتر ویژه (مانند @$!%*?&#) باشد",
         emailRequired: "ایمیل الزامی است",
+        unexpected: "An unexpected error occurred. Please try again later.",
         sendResetEmailFailed: "ارسال ایمیل بازیابی ناموفق بود. لطفاً بعداً دوباره تلاش کنید.",
         missingResetToken: "توکن بازیابی وجود ندارد",
         passwordsDoNotMatch: "رمزهای عبور یکسان نیستند",
@@ -504,7 +510,7 @@ export const messages = {
       trustedBy: "مورد اعتماد",
       travelers: "مسافر خوش‌سلیقه",
       explore: "کاوش تجربه‌ها",
-         features: {
+      features: {
         flawless: "بی‌نقص",
         flawlessDescription: "خدمات راهنمایی اختصاصی و رزرو آسان و بی‌دردسر.",
         exclusivity: "تعریف متفاوت دسترسی",
