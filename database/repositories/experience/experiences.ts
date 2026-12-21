@@ -63,11 +63,18 @@ export async function getReviewByExperienceId(
   });
 }
 
-export async function getLatestExperiences(language: Language, take: number = 4) {
+export async function getLatestExperiences(
+  language: Language,
+  take: number = 4,
+) {
   "use cache";
   tagExperiencesCache();
+
   const experiences = await prisma.experience.findMany({
-    where: { published: true, translations: { some: { language } } },
+    where: {
+      published: true,
+      translations: { some: { language } },
+    },
     take,
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     select: {
@@ -78,10 +85,7 @@ export async function getLatestExperiences(language: Language, take: number = 4)
         select: { title: true },
         take: 1,
       },
-      images: {
-        select: { url: true },
-        take: 1,
-      },
+      coverImage: true,
       location: {
         select: {
           translations: {
@@ -105,13 +109,30 @@ export async function getLatestExperiences(language: Language, take: number = 4)
       _count: {
         select: { reviews: true },
       },
-      reviews: {
-        select: { rating: true },
-      },
     },
   });
 
-  return experiences;
+  const reviewAggregates = await prisma.review.groupBy({
+    by: ["experienceId"],
+    where: {
+      experienceId: { in: experiences.map((e) => e.id) },
+    },
+    _avg: {
+      rating: true,
+    },
+  });
+
+  const averageRatings = new Map(
+    reviewAggregates.map(({ experienceId, _avg: { rating } }) => [
+      experienceId,
+      rating,
+    ]),
+  );
+
+  return experiences.map((experience) => ({
+    ...experience,
+    averageRating: averageRatings.get(experience.id) ?? null,
+  }));
 }
 
 export async function listExperienceSlugs() {

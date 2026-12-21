@@ -9,6 +9,7 @@ export async function getSimilarExperiencesByCategory(
   take: number = 2,
 ) {
   "use cache";
+
   const currentExperience = await prisma.experience.findUnique({
     where: { slug },
     select: {
@@ -18,11 +19,30 @@ export async function getSimilarExperiencesByCategory(
       },
     },
   });
+
   if (!currentExperience) return [];
-  const categoryIds = currentExperience.categories.map((category) => category.id);
+
+  const categoryIds = currentExperience.categories.map(
+    (category) => category.id,
+  );
+
   const where: Prisma.ExperienceWhereInput = {
     id: { not: currentExperience.id },
     published: true,
+    translations: {
+      some: { language },
+    },
+    location: {
+      is: {
+        city: {
+          is: {
+            translations: {
+              some: { language },
+            },
+          },
+        },
+      },
+    },
     ...(categoryIds.length > 0
       ? { categories: { some: { id: { in: categoryIds } } } }
       : {}),
@@ -40,38 +60,56 @@ export async function getSimilarExperiencesByCategory(
         select: { title: true },
         take: 1,
       },
-      images: {
-        select: { url: true, alt: true },
-        take: 1,
+      coverImage: {
+        select: {
+          url: true,
+          alt: true
+        }
       },
       location: {
         select: {
-          translations: {
-            where: { language },
+          city: {
             select: {
-              name: true,
-              city: {
-                select: {
-                  translations: {
-                    where: { language },
-                    select: { name: true },
-                    take: 1,
-                  },
-                },
+              translations: {
+                where: { language },
+                select: { name: true },
+                take: 1,
               },
             },
-            take: 1,
           },
         },
       },
       _count: {
         select: { reviews: true },
       },
-      reviews: {
-        select: { rating: true },
-      },
     },
   });
-  [...experiences, currentExperience].map(({ id }) => tagExperienceCache(id))
-  return experiences;
+
+  const reviewAggregates = await prisma.review.groupBy({
+    by: ["experienceId"],
+    where: {
+      experienceId: {
+        in: experiences.map((experience) => experience.id),
+      },
+    },
+    _avg: {
+      rating: true,
+    },
+  });
+
+  const averageRatings = new Map(
+    reviewAggregates.map((item) => [
+      item.experienceId,
+      item._avg.rating,
+    ]),
+  );
+
+  [...experiences, currentExperience].forEach(({ id }) =>
+    tagExperienceCache(id),
+  );
+
+  return experiences.map((experience) => ({
+    ...experience,
+    averageRating: averageRatings.get(experience.id) ?? null,
+  }));
 }

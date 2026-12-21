@@ -47,7 +47,7 @@ export async function getFeaturedCategories(language: Language, take: number = 4
         take: 1,
       },
       images: {
-        select: { url: true },
+        select: { url: true,alt:true },
         take: 1,
       },
     },

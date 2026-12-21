@@ -16,7 +16,7 @@ export type ListExperiencesFilterArgs = {
   price?: PriceRange;
 };
 
-const MAX_PAGE_SIZE = 100;
+export const MAX_PAGE_SIZE = 100;
 
 function buildAvailabilityFilter({
   startDate,

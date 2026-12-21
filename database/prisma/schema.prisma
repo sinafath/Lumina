@@ -37,8 +37,8 @@ model Experience {
   slug         String                        @unique
   owner        User                          @relation("owner_experiences", fields: [ownerId], references: [id])
   ownerId      Int
-  location     Location?                     @relation(fields: [locationId], references: [id])
-  locationId   Int?
+  location     Location                      @relation(fields: [locationId], references: [id])
+  locationId   Int
   translations ExperienceTranslation[]
   features     ExperienceFeatureAssignment[]
   timeline     ExperienceTimeline[]
@@ -46,9 +46,11 @@ model Experience {
   categories   Category[]                    @relation("ExperienceCategories")
   tags         Tag[]                         @relation("ExperienceTags")
   // price is defined on the Price model (one-to-many)
-  prices       Price[]
+  prices       Price[]                        
   availability Availability[]
   reviews      Review[]
+  coverImageId Int?
+  coverImage   Image?                        @relation("ExperienceCoverImage", fields: [coverImageId], references: [id], onDelete: SetNull)
   bookings     Booking[]
   bookmarks    Bookmark[]
   published    Boolean                       @default(false)
@@ -129,6 +131,7 @@ model Image {
   height        Int?
   createdAt     DateTime    @default(now())
   profileAvatar Profile?    @relation("ProfileAvatar")
+  coverFor    Experience[] @relation("ExperienceCoverImage")
   experience    Experience? @relation(fields: [experienceId], references: [id])
   experienceId  Int?
   category      Category?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
@@ -139,8 +142,8 @@ model Location {
   id           Int                   @id @default(autoincrement())
   lat          Float?
   lng          Float?
-  cityId       Int?
-  city         City?                 @relation("LocationCity", fields: [cityId], references: [id], onDelete: SetNull)
+  cityId Int
+  city         City @relation("LocationCity", fields: [cityId], references: [id], onDelete: Restrict) 
   regionId     Int?
   region       Region?               @relation(fields: [regionId], references: [id], onDelete: SetNull)
   translations LocationTranslation[]

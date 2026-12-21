@@ -42,7 +42,7 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
     const {
         features,
         images,
-        location:{ translations: [{ name }]  },
+        location:{ name },
         reviews,
         timeline,
         translations: [{ description, title }],

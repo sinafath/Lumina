@@ -1,6 +1,8 @@
-function formatRelativeTime(date: Date, locale: string) {
+import {  Locale } from "../i18n/dictionaries";
+
+async function formatRelativeTime(date: Date, locale: Locale) {
   const elapsedSeconds = Math.floor((date.getTime() - Date.now()) / 1000);
-  const formatter = new Intl.RelativeTimeFormat(locale, { numeric: "always" });
+  const formatter = new Intl.RelativeTimeFormat(locale , { numeric: "always" });
   const ranges = [
     { unit: "year" as const, seconds: 60 * 60 * 24 * 365 },
     { unit: "month" as const, seconds: 60 * 60 * 24 * 30 },
@@ -18,5 +20,5 @@ function formatRelativeTime(date: Date, locale: string) {
   }
   return formatter.format(elapsedSeconds, "second");
 }
-
+export { formatRelativeTime }
 export default formatRelativeTime

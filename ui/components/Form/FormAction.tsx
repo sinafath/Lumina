@@ -23,6 +23,12 @@ export type ActionResult<TData = unknown> =
     | { success: true; data?: TData }
     | {
         success: false;
+        code?:
+        | "RATE_LIMITED"
+        | "EMAIL_TAKEN"
+        | "INVALID_INPUT"
+        | "UNEXPECTED"
+        | "INVALID_CREDENTIALS";
         error: string;
         fieldErrors?: Record<string, string[]>;
     };

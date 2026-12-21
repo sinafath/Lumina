@@ -12,7 +12,6 @@ import {
 } from "@/ui/sections/Checkout";
 import AsideDetails from "@/ui/sections/Checkout/AsideDetails";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getCheckoutSummary, getCheckoutGuestDetails } from "@/database/services";
 import { notFound } from "next/navigation";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { Button } from "@/ui/components/Buttons";
@@ -23,6 +22,8 @@ import Image from "@/ui/components/Image/Image";
 import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
 import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
 import type { Metadata } from "next";
+import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
+import { getCheckoutGuestDetails } from "@/database/services/checkout/checkout-service";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/details">): Promise<Metadata> {
   const { lang } = await params;
@@ -38,7 +39,6 @@ async function DetailsContent({
   const searchUrl = buildFormUrl("/checkout/payment", query).url;
 
   const {
-    locale,
     dictionary: {
       common: { submit },
       checkout: {
@@ -51,16 +51,15 @@ async function DetailsContent({
       },
     },
   } = await getCurrentDictionary();
-  const summary = await getCheckoutSummary(query, locale);
+  const summary = await getCheckoutSummaryFromSearchParams(query);
   if (!summary) notFound();
-  const { experience: { image: { url, alt } } } = summary;
+  const {coverImage} = summary;
   const userDetails =
     await getCheckoutGuestDetails();
   const {
     firstName,
     lastName,
     phoneNumber,
-    specialRequests,
   } = userDetails;
   return (
     <Section className="lg:gap-0">
@@ -70,11 +69,11 @@ async function DetailsContent({
             <CheckoutImageViewport>
               <ImageFrame>
                 <Image
-                  src={url}
+                  src={coverImage?.url}
                   fill
                   sizes="(min-width: 1280px) 66vw, 100vw"
                   objectFit="cover"
-                  alt={alt ?? ""}
+                  alt={coverImage?.alt ?? ""}
                 />
               </ImageFrame>
             </CheckoutImageViewport>

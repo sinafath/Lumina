@@ -1,7 +1,6 @@
 import "server-only";
 export * from './experience/experiences';
 export {
-  getExperienceCardDataBySlug,
   getExperiencePageDataBySlug,
 } from './experience/experience-by-slug';
 export { getSimilarExperiencesByCategory } from './experience/experiences-by-category';

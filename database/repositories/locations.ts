@@ -97,32 +97,33 @@ export async function listDestinationsFilter(args: DestinationFilterArgs) {
             },
           },
         },
-        locationRecords: {
-          where: {
-            experiences: {
-              some: {
-                published: true,
-                translations: { some: { language } },
-              },
-            },
-          },
-          select: {
-            experiences: {
-              where: {
-                published: true,
-                translations: { some: { language } },
-              },
-              orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-              take: 1,
-              select: {
-                images: {
-                  select: { url: true, alt: true },
-                  take: 1,
-                },
-              },
-            },
-          },
+ locationRecords: {
+  where: {
+    experiences: {
+      some: {
+        published: true,
+        translations: { some: { language } },
+        coverImageId: { not: null },
+      },
+    },
+  },
+  select: {
+    experiences: {
+      where: {
+        published: true,
+        translations: { some: { language } },
+        coverImageId: { not: null },
+      },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      select: {
+        coverImage: {
+          select: { url: true, alt: true },
         },
+      },
+      take: 1,
+    },
+  },
+},
       },
     }),
     prisma.city.count({ where }),
@@ -133,13 +134,13 @@ export async function listDestinationsFilter(args: DestinationFilterArgs) {
     cityIds.length === 0
       ? []
       : await prisma.experience.findMany({
-          where: {
-            published: true,
-            translations: { some: { language } },
-            location: { cityId: { in: cityIds } },
-          },
-          select: { location: { select: { cityId: true } } },
-        });
+        where: {
+          published: true,
+          translations: { some: { language } },
+          location: { cityId: { in: cityIds } },
+        },
+        select: { location: { select: { cityId: true } } },
+      });
   const experienceCountByCity = new Map<number, number>();
   for (const experience of experienceRows) {
     const cityId = experience.location?.cityId;

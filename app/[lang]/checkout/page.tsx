@@ -13,14 +13,14 @@ import {
     CheckoutImageViewport,
     Section,
 } from "@/ui/sections/Checkout";
-import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
-import { getCheckoutSummary } from "@/database/services";
+import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import Image from "@/ui/components/Image/Image";
 import CheckoutReviewSkeleton from "@/ui/features/Skeleton/Checkout/CheckoutReviewSkeleton";
 import type { Metadata } from "next";
+import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/checkout">): Promise<Metadata> {
     const { lang } = await params;
@@ -33,20 +33,19 @@ async function CheckoutPageContent({
     searchParams,
 }: Pick<PageProps<"/[lang]/checkout">, "searchParams">) {
     const rawSearchParams = await searchParams;
-    const locale = await getCurrentLocale();
-    const summary = await getCheckoutSummary(rawSearchParams, locale);
+    const summary = await getCheckoutSummaryFromSearchParams(rawSearchParams);
     if (!summary) notFound();
     const {
-        experience,
+        city,
+        coverImage,
+        title,
         dateRange: { start, end },
         subtotal,
         pricePerPerson,
+        language,
         numberOfGuests,
     } = summary;
-    const {
-        translation: { title },
-        image: { url, alt },
-        city } = experience;
+
     return (
         <>
             <Section className="lg:gap-0">
@@ -56,11 +55,11 @@ async function CheckoutPageContent({
                             <CheckoutImageViewport>
                                 <ImageFrame>
                                     <Image
-                                        src={url}
+                                        src={coverImage?.url}
                                         fill
                                         sizes="(min-width: 1280px) 66vw, 100vw"
                                         objectFit="cover"
-                                        alt={alt ?? ""}
+                                        alt={coverImage?.alt ?? ""}
                                     />
                                 </ImageFrame>
                             </CheckoutImageViewport>
@@ -75,7 +74,7 @@ async function CheckoutPageContent({
                             selectedDate={start && end
                                 ? [start, end]
                                     .map((date) =>
-                                        new Intl.DateTimeFormat(locale,
+                                        new Intl.DateTimeFormat(language,
                                             { dateStyle: "medium" })
                                             .format(
                                                 date.toDate(getLocalTimeZone()),
