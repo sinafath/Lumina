@@ -4,7 +4,7 @@ import formatCurrency from "../../../ui/lib/localization/formatCurrency";
 import formatNumber from "../../../ui/lib/localization/formatNumber";
 import { getExperienceCardDataBySlugLocalized } from "../../../ui/lib/localization/services/getExperienceCardDataBySlugLocalized";
 import z from "zod";
-import { getExperienceCardDataBySlug } from "../experience/experience-service";
+import { getExperienceCardDataBySlug } from "../experience/get-experience-card-data-by-slug";
 import { Locale } from "@/ui/lib/i18n/locales";
 
 async function getCheckoutSummary(

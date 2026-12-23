@@ -18,6 +18,8 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { FormAppProvider } from "./FormAppContext";
+import { toast } from "sonner";
+import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 
 type code = 
         | "RATE_LIMITED"
@@ -60,6 +62,7 @@ type code =
         mode: "onBlur",
         reValidateMode: "onChange"
     });
+    useDictionary()
 
     const [isPending, startTransition] = useTransition();
     const [serverError, setServerError] = useState<string | null>(null);
@@ -90,6 +93,9 @@ type code =
                                 });
                             }
                         }
+                    }
+                    if(result.code === "RATE_LIMITED"){
+                        toast()
                     }
                     return;
                 }

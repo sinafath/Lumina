@@ -9,6 +9,7 @@ import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
 import  CalendarProvider  from "@/ui/components/Date/CalendarProvider";
 import { locales } from "@/ui/lib/i18n/locales";
+import { Toaster } from "@/ui/components/Base/sonner";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -58,6 +59,8 @@ export default async function RootLayout({
       <body className="flex w-full layout flex-col items-start bg-black px-4 py-6 xl:px-22.5 xl:py-12.5">
         <CalendarProvider locale={lang}>
           <ThemeProvider>
+                    <Toaster />
+
             <Header />
             {children}
             <Footer>
