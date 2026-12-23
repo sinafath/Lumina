@@ -12,7 +12,8 @@ model User {
   email        String       @unique
   passwordHash String? // optional if using OAuth
   role         Role         @default(USER)
-  profile      Profile?
+  profileId    Int          @unique
+  profile      Profile      @relation(fields: [profileId], references: [id])
   experiences  Experience[] @relation("owner_experiences")
   bookings     Booking[]
   bookmarks    Bookmark[]
@@ -23,8 +24,7 @@ model User {
 
 model Profile {
   id       Int     @id @default(autoincrement())
-  user     User    @relation(fields: [userId], references: [id])
-  userId   Int     @unique
+  user     User?
   firstName String?
   lastName  String?
   bio       String?

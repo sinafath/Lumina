@@ -3,7 +3,7 @@ import prisma from "../../prisma/prisma";
 import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
 import tagExperienceCache from "@/database/lib/cache/experiene";
 
-export async function getExperienceCardData(
+export async function getExperienceCardDataNotCached(
   where: Prisma.ExperienceWhereUniqueInput,
   language: Language,
   currency: Currency = Currency.USD,
@@ -20,7 +20,7 @@ export async function getExperienceCardData(
       },
     },
     select: {
-      language,
+      createdAt: true,
       coverImage: true,
       id: true,
       slug: true,
@@ -31,7 +31,7 @@ export async function getExperienceCardData(
       },
       prices: {
         where: { currency },
-        select: { amountCents: true, currency: true },
+        select: { amountCents: true },
         take: 1,
       },
       location: {
@@ -60,7 +60,7 @@ export async function getExperienceCardData(
     ...rest
   } = experience;
 
-  const { _avg } = await prisma.review.aggregate({
+  const { _avg: { rating } } = await prisma.review.aggregate({
     where: { experienceId: experience.id },
     _avg: { rating: true },
   });
@@ -69,18 +69,18 @@ export async function getExperienceCardData(
     ...rest,
     language,
     review: {
-      averageRating: _avg.rating ?? 0,
+      averageRating: rating,
       count: reviewCount,
     },
   };
 }
 
 type GetExperienceCardDataArgs = Parameters<
-  typeof getExperienceCardData
+  typeof getExperienceCardDataNotCached
 >
-export async function getExperienceCardDataCached(...args: GetExperienceCardDataArgs) {
+export async function getExperienceCardData(...args: GetExperienceCardDataArgs) {
   "use cache";
-  const experience = await getExperienceCardData(...args)
+  const experience = await getExperienceCardDataNotCached(...args)
   if (!experience) return null;
   tagExperienceCache(experience.id);
   return experience
@@ -215,7 +215,6 @@ export async function getExperiencePageDataBySlug(
   });
 
   if (!experience) return null;
-experience.reviews.map((review)=>review.user.profile?.firstName)
   tagExperienceCache(experience.id);
 
   return experience;

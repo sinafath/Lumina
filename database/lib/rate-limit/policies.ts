@@ -62,11 +62,6 @@ export const RATE_LIMIT_POLICIES = {
     limit: 60,
     windowMs: MINUTE,
   },
-  listDestinationsFromSearchParams: {
-    scope: "list-destinations-from-search-params",
-    limit: 60,
-    windowMs: MINUTE,
-  },
 
   userProfile: { scope: "user-profile", limit: 60, windowMs: MINUTE },
   deleteUserAccount: {

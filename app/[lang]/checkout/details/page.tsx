@@ -23,7 +23,7 @@ import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSk
 import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
 import type { Metadata } from "next";
 import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
-import { getCheckoutGuestDetails } from "@/database/services/checkout/checkout-service";
+import { getCheckoutGuestDetails } from "@/database/services/checkout/get-checkout-details";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/details">): Promise<Metadata> {
   const { lang } = await params;
@@ -36,7 +36,6 @@ async function DetailsContent({
   searchParams,
 }: Pick<PageProps<"/[lang]/checkout/details">, "searchParams">) {
   const query = await searchParams;
-  const searchUrl = buildFormUrl("/checkout/payment", query).url;
 
   const {
     dictionary: {
@@ -45,7 +44,6 @@ async function DetailsContent({
         guestInformation,
         phoneNumber: phoneNumberLabel,
         specialRequests: specialRequestsLabel,
-        requiredField,
       },
     },
   } = await getCurrentDictionary();
@@ -80,8 +78,7 @@ async function DetailsContent({
         <DetailArticle gap={3}>
           <H2>{guestInformation}</H2>
           <CheckoutDetailsForm
-            requiredField={requiredField}
-            searchUrl={searchUrl}
+            searchUrl={buildFormUrl("/checkout/payment", query).url}
             initialValues={userDetails}
           >
             <Input

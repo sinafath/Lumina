@@ -1,20 +1,20 @@
+import { getDictionary } from "@/ui/lib/i18n/dictionary";
+import { Locale } from "@/ui/lib/i18n/locales";
 import { z } from "zod";
 
-function signUpSchema({
-  nameRequired,
-  emailRequired,
-  invalidEmail,
-  passwordRequired,
-  passwordMin,
-  passwordsDoNotMatch,
-}: {
-  nameRequired: string;
-  emailRequired: string;
-  invalidEmail: string;
-  passwordRequired: string;
-  passwordMin: string;
-  passwordsDoNotMatch: string;
-}) {
+async function signUpSchema(locale: Locale) {
+  const {
+    auth: {
+      error: {
+        emailRequired,
+        passwordRequired,
+        invalidEmail,
+        nameRequired,
+        passwordMin,
+        passwordsDoNotMatch }
+    }
+  } = await getDictionary(locale)
+
   return z
     .object({
       firstName: z.string({ error: nameRequired }).trim().min(1, nameRequired).max(100, nameRequired),

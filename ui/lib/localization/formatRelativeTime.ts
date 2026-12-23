@@ -1,6 +1,6 @@
 import {  Locale } from "../i18n/dictionaries";
 
-async function formatRelativeTime(date: Date, locale: Locale) {
+ function formatRelativeTime(date: Date, locale: Locale) {
   const elapsedSeconds = Math.floor((date.getTime() - Date.now()) / 1000);
   const formatter = new Intl.RelativeTimeFormat(locale , { numeric: "always" });
   const ranges = [

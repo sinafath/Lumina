@@ -2,21 +2,8 @@ import "server-only";
 
 import prisma from "../../prisma/prisma";
 import { Language, Prisma } from "@/database/generated/prisma/client";
-
-type PriceRange = "0-50" | "50-100" | "100-150" | "more-than-150";
-
-export type ListExperiencesFilterArgs = {
-  pagination: { page: number; pageSize: number };
-  language: Language;
-  startDate?: Date;
-  endDate?: Date;
-  spotCount?: number;
-  cities?: string[];
-  category?: string;
-  price?: PriceRange;
-};
-
-export const MAX_PAGE_SIZE = 100;
+import { priceRangeType } from "@/database/schema/experienceFilter";
+import { ExperienceWhereInput } from "@/database/generated/prisma/models";
 
 function buildAvailabilityFilter({
   startDate,
@@ -96,7 +83,7 @@ function buildCategoryFilter(
 }
 
 function buildPriceFilter(
-  price?: PriceRange,
+  price?: priceRangeType[number],
 ): Prisma.ExperienceWhereInput | undefined {
   if (!price) return undefined;
 
@@ -111,27 +98,12 @@ function buildPriceFilter(
 }
 
 export async function listExperiencesFilter(
-  args: ListExperiencesFilterArgs,
+  filtersArgs: (ExperienceWhereInput | undefined)[],
+  skip:number,
+  take:number
 ) {
-  const {
-    pagination: { page, pageSize },
-    language,
-    startDate,
-    endDate,
-    spotCount,
-    cities,
-    category,
-    price,
-  } = args;
-  const skip = (page - 1) * pageSize;
-  const filters = [
-    { published: true },
-    buildAvailabilityFilter({ startDate, endDate, spotCount }),
-    buildCityFilter(cities),
-    buildCategoryFilter(category),
-    buildPriceFilter(price),
-    buildLanguageFilter(language),
-  ].filter(
+
+  const filters = filtersArgs.filter(
     (filter): filter is Prisma.ExperienceWhereInput =>
       filter !== undefined,
   );
@@ -139,11 +111,11 @@ export async function listExperiencesFilter(
   const where: Prisma.ExperienceWhereInput | undefined =
     filters.length ? { AND: filters } : undefined;
 
-  const [experiences, totalItems] = await prisma.$transaction([
+  return await prisma.$transaction([
     prisma.experience.findMany({
       where,
       skip,
-      take: pageSize,
+      take,
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],
 
     }),
@@ -151,17 +123,6 @@ export async function listExperiencesFilter(
   ]);
 
 
-  const totalPages = Math.ceil(totalItems / pageSize);
-
-  return {
-    experiences: experiences,
-    pagination: {
-      page,
-      pageSize,
-      totalItems,
-      totalPages,
-      hasNextPage: page < totalPages,
-      hasPreviousPage: page > 1,
-    },
-  };
 }
+
+export {buildPriceFilter,buildLanguageFilter,buildCityFilter,buildAvailabilityFilter,buildCategoryFilter}

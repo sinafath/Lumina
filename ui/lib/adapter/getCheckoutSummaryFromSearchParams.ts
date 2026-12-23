@@ -1,14 +1,15 @@
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { searchSchema } from "@/database/schema/searchSchema";
-import getCheckoutSummary from "@/database/services/checkout/getCheckoutSummary";
+import getCheckoutSummary from "@/database/services/checkout/get-checkout-summary";
+import { getCurrentLocale } from "../i18n/dictionaries";
 
 type NextSearchParams = Record<string, string | string[] | undefined>;
 
-function getCheckoutSummaryFromSearchParams(
+async function getCheckoutSummaryFromSearchParams(
       searchParams: NextSearchParams | URLSearchParams,
 ){
     
   const paramsValues = searchParamsToValues(searchParams, searchSchema)
-    return getCheckoutSummary(paramsValues)
+    return getCheckoutSummary(paramsValues,await getCurrentLocale())
 }
 export default getCheckoutSummaryFromSearchParams

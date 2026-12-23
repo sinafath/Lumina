@@ -69,7 +69,7 @@ async function ExperiencePage({ params }: PageProps<"/[lang]/experience/[slug]">
                         key={id}
                         firstName={firstName}
                         lastName={lastName}
-                        quote={body ?? ""}
+                        quote={body}
                         date={createdAt.toLocaleDateString(locale, {
                             year: "numeric",
                             month: "long",

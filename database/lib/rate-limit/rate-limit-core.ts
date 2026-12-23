@@ -6,12 +6,15 @@ import {
 } from "rate-limiter-flexible";
 import type { RedisClientType } from "redis";
 import { getRedisClient } from "../redis/redis-client";
+import { Dictionary, getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
+import { code } from "@/ui/components/Form/FormAction";
 
 const KEY_PREFIX = "lumina:rate-limit";
 
-export interface RateLimitResult {
+interface RateLimitResult {
   ok: boolean;
   retryAfter?: number;
+  code?:code
 }
 
 const limiters = new Map<string, RateLimiterAbstract>();
@@ -56,7 +59,7 @@ async function getLimiter(
   return limiter;
 }
 
-export async function checkRateLimit(
+async function checkRateLimit(
   key: string,
   limit: number,
   windowMs: number,
@@ -75,13 +78,14 @@ export async function checkRateLimit(
 
     const result = rejected as RateLimiterRes;
     return {
+      code:"RATE_LIMITED",
       ok: false,
       retryAfter: Math.max(1, Math.ceil(result.msBeforeNext / 1000)),
     };
   }
 }
 
-export function getClientIpFromHeaders(
+function getClientIpFromHeaders(
   headerList: Pick<Headers, "get">,
 ): string {
   const realIp = headerList.get("x-real-ip")?.trim();
@@ -90,7 +94,7 @@ export function getClientIpFromHeaders(
   return "unknown";
 }
 
-export async function resetRateLimit(key?: string): Promise<void> {
+async function resetRateLimit(key?: string): Promise<void> {
   if (!key) {
     limiters.clear();
     fallbackLimiters.clear();
@@ -120,4 +124,14 @@ export async function resetRateLimit(key?: string): Promise<void> {
   })) {
     await client.del(redisKey);
   }
+}
+
+export type {
+  RateLimitResult
+}
+
+export {
+  resetRateLimit,
+  getClientIpFromHeaders,
+  checkRateLimit
 }

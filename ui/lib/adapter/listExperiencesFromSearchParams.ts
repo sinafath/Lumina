@@ -4,11 +4,7 @@ import { getLocalTimeZone } from "@internationalized/date";
 import { getCurrentLocale } from "../i18n/dictionaries";
 import { searchSchema } from "@/database/schema/searchSchema";
 import z from "zod";
-
-type NextSearchParams = Record<
-  string,
-  string | string[] | undefined
->;
+import { NextSearchParams } from "./NextSearchParams";
 
 
 export async function searchValuesToExperienceFilters(
@@ -32,7 +28,7 @@ export async function searchValuesToExperienceFilters(
     language: await getCurrentLocale(),
     startDate: start?.toDate(timeZone),
     endDate: end?.toDate(timeZone),
-  } as ListExperiencesFilterArgs;
+  };
 }
 
 export async function listExperiencesFromSearchParams(
@@ -40,4 +36,5 @@ export async function listExperiencesFromSearchParams(
 ) {
   return listExperiencesFilter(await searchValuesToExperienceFilters(searchParamsToValues(searchParams,
      searchSchema)));
+     
 }

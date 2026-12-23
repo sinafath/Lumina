@@ -106,7 +106,6 @@ async function main() {
       prisma.experienceTimelineTranslation.deleteMany(),
       prisma.experienceTimeline.deleteMany(),
       prisma.experienceTranslation.deleteMany(),
-      prisma.profile.deleteMany(),
       prisma.image.updateMany({
         where: { categoryId: { not: null }, experienceId: { not: null } },
         data: { experienceId: null },
@@ -122,6 +121,7 @@ async function main() {
       prisma.tagTranslation.deleteMany(),
       prisma.tag.deleteMany(),
       prisma.user.deleteMany(),
+      prisma.profile.deleteMany(),
     ], { timeout: 120_000 });
   }
 
