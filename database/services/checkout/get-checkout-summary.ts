@@ -1,11 +1,11 @@
-import type { Language } from "@/database/generated/prisma/client";
-import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { enforceIpRateLimit, RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import { searchSchema } from "@/database/schema/searchSchema";
 import formatCurrency from "../../../ui/lib/localization/formatCurrency";
 import formatNumber from "../../../ui/lib/localization/formatNumber";
-import { getExperienceCardDataBySlugLocalized } from "../experience/getExperienceCardDataBySlugLocalized";
+import { getExperienceCardDataBySlugLocalized } from "../../../ui/lib/localization/services/getExperienceCardDataBySlugLocalized";
 import z from "zod";
+import { getExperienceCardDataBySlug } from "../experience/experience-service";
+import { Locale } from "@/ui/lib/i18n/locales";
 
 async function getCheckoutSummary(
   {
@@ -13,6 +13,7 @@ async function getCheckoutSummary(
     guests: { adults, children },
     dateRange,
   }: z.output<typeof searchSchema>,
+  locale:Locale
 ) {
   await enforceIpRateLimit(RATE_LIMIT_POLICIES.checkoutSummary);
 
@@ -21,7 +22,7 @@ async function getCheckoutSummary(
   const totalGuests = adults + children;
   if (totalGuests < 1) return null;
 
-  const experience = await getExperienceCardDataBySlugLocalized(slug);
+  const experience = await getExperienceCardDataBySlug(locale ,slug);
   if (!experience) return null;
   const { price, amountCents, currency, language,...rest } = experience
 

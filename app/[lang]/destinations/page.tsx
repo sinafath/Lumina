@@ -3,12 +3,10 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titles";
 import "@/ui/components/Layout/Footer/footer.css";
 import { notFound } from "next/navigation";
-import {
-    listDestinationsFromSearchParams,
-} from "@/database/services";
 import { Pagination } from "@/ui/components/Pagination";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import type { Metadata } from "next";
+import { listDestinationsFromSearchParams } from "@/ui/lib/adapter/listDestinationsFromSearchParams";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/destinations">): Promise<Metadata> {
     const { lang } = await params;
@@ -21,7 +19,7 @@ async function DestinationsPage({
     searchParams,
 }: PageProps<"/[lang]/destinations">) {
     const query = await searchParams;
-    const { locale, dictionary: { header: { experiences } } } = await getCurrentDictionary();
+    const {locale, dictionary: { header: { experiences } } } = await getCurrentDictionary();
     const { destinations, pagination } = await listDestinationsFromSearchParams(
         query,
         locale,

@@ -51,6 +51,9 @@ async function cleanupTestData() {
   await prisma.user.deleteMany({
     where: { email: { startsWith: prefix } },
   });
+  await prisma.profile.deleteMany({
+    where: { user: { is: null } },
+  });
 }
 
 afterEach(async () => {
@@ -67,6 +70,7 @@ async function createOwner(tag: string) {
     data: {
       email: `${tag}owner@example.test`,
       role: "USER",
+      profile: { create: {} },
     },
   });
 }

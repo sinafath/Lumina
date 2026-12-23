@@ -1,9 +1,10 @@
 "use server";
 
 import { createHostApplication } from "@/database/repositories/host-applications";
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import getCurrentLocale from "@/database/lib/action-dictionaries";
 import { hostSchema } from "@/database/schema/hostSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
+import {  schemaError, unexpectedError } from "@/database/lib/error";
 
 async function submitHostApplicationAction(values: {
   name: string;
@@ -11,44 +12,23 @@ async function submitHostApplicationAction(values: {
   email: string;
   description: string;
 }): Promise<ActionResult> {
-  const {
-    dictionary: {
-      host: {
-        error: { requiredField, invalidEmail },
-      },
-    },
-  } = await getCurrentActionDictionary();
-
-  const result = hostSchema({ requiredField, invalidEmail }).safeParse(values);
-
+  const locale = await getCurrentLocale();
+  const result = (await hostSchema(locale)).safeParse(values);
   if (!result.success) {
-    const fieldErrors: Record<string, string[]> = {};
-    for (const issue of result.error.issues) {
-      const field = issue.path[0];
-      if (typeof field === "string") {
-        fieldErrors[field] = [issue.message];
-      }
-    }
-
-    return {
-      success: false,
-      error: result.error.issues[0]?.message ?? requiredField,
-      fieldErrors,
-    };
+    return schemaError(result.error, locale);
   }
-
+  const { data: { description, email, name, type } } = result
   try {
     await createHostApplication({
-      name: result.data.name,
-      experienceType: result.data.type,
-      email: result.data.email.toLowerCase(),
-      description: result.data.description,
+      name,
+      experienceType: type,
+      email,
+      description,
     });
   } catch (caughtError) {
     console.error("submitHostApplicationAction failed", caughtError);
-    return { success: false, error: requiredField };
+    return unexpectedError(locale);
   }
-
   return { success: true };
 }
 

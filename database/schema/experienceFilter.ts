@@ -1,14 +1,17 @@
 import z from "zod";
-import { MAX_PAGE_SIZE } from "../repositories/experience/experience-filters";
 import { Language } from "../generated/prisma/enums";
+ const MAX_PAGE_SIZE = 100;
+
 const paginationSchema = z.object({
-  page: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).default(1),
+  page: z.number().int().positive().max(20).default(1),
   pageSize: z.number().int().positive().max(MAX_PAGE_SIZE).default(10),
 });
 
-const priceRangeSchema = z.enum(["0-50", "50-100", "100-150", "more-than-150"]);
+const priceRange = ["0-50", "50-100", "100-150", "more-than-150"] as const
 
-export const listExperiencesFilterSchema = z
+const priceRangeSchema = z.enum(priceRange);
+
+ const listExperiencesFilterSchema = z
   .object({
     pagination: paginationSchema.default({
       page: 1,
@@ -17,9 +20,9 @@ export const listExperiencesFilterSchema = z
     language: z.enum(Language),
     startDate: z.date().optional(),
     endDate: z.date().optional(),
-    spotCount: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
-    cities: z.array(z.string().trim().min(1)).optional(),
-    category: z.string().trim().min(1).optional(),
+    spotCount: z.number().int().nonnegative().max(20).optional(),
+    cities: z.array(z.string().trim().min(1)).max(20).optional(),
+    category: z.string().trim().min(1).max(20).optional(),
     price: priceRangeSchema.optional(),
   })
   .refine(
@@ -30,4 +33,7 @@ export const listExperiencesFilterSchema = z
       path: ["endDate"],
     },
   );
+
+  type priceRangeType = typeof priceRange
+  export {priceRange,listExperiencesFilterSchema, type priceRangeType}
   

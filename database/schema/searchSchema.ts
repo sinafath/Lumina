@@ -4,6 +4,7 @@ import {
   CalendarDate, parseDate
 } from "@internationalized/date";
 import { toGregorian, toPersian } from "@/ui/lib/localization/toCalendar";
+import { priceRange } from "./experienceFilter";
 
 
 const dateFromUrlOrForm = z.union([
@@ -77,7 +78,7 @@ const searchSchema = z.preprocess(
     category: z.preprocess(withoutFilter, z.string().trim().min(1).max(200).optional()),
     price: z.preprocess(
       withoutFilter,
-      z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
+      z.enum(priceRange).optional(),
     ),
     dateRange: z
       .object({
@@ -126,7 +127,7 @@ const searchOutputSchema = z
     category: z.preprocess(withoutFilter, z.string().trim().min(1).max(200).optional()),
     price: z.preprocess(
       withoutFilter,
-      z.enum(["0-50", "50-100", "100-150", "more-than-150"]).optional(),
+      z.enum(priceRange).optional(),
     ),
     dateRange: z
       .object({

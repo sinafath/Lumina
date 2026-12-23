@@ -8,9 +8,9 @@ import {
 } from "@/ui/features/Comments/index";
 
 type CommentProps = {
-  firstName: string;
-  lastName: string;
-  quote: string;
+  firstName: string | null;
+  lastName: string | null;
+  quote: string | null;
   date: string;
 };
 

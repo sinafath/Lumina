@@ -1,5 +1,5 @@
 import { Currency, Language } from "@/database/generated/prisma/enums";
-import { getCurrentLocale } from "../../../ui/lib/i18n/dictionaries";
+import { getCurrentLocale } from "../../i18n/dictionaries";
 import { getExperienceCardDataById } from "@/database/services";
 
 type GetExperienceCardDataByIdArgs = [

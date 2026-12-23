@@ -19,21 +19,22 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { FormAppProvider } from "./FormAppContext";
 
-export type ActionResult<TData = unknown> =
-    | { success: true; data?: TData }
-    | {
-        success: false;
-        code?:
+type code = 
         | "RATE_LIMITED"
         | "EMAIL_TAKEN"
         | "INVALID_INPUT"
         | "UNEXPECTED"
-        | "INVALID_CREDENTIALS";
+        | "INVALID_CREDENTIALS"
+ type ActionResult<TData = unknown> =
+    | { success: true; data?: TData }
+    | {
+        success: false;
+        code?:code;
         error: string;
         fieldErrors?: Record<string, string[]>;
     };
 
-export function FormAction<
+ function FormAction<
     TSchema extends z.ZodType<any, any, any>,
     TData = unknown
 >({
@@ -94,6 +95,7 @@ export function FormAction<
                 }
                 onSuccess?.(result.data, form);
             } catch (err) {
+                
                 setServerError(
                     err instanceof Error ? err.message : "Something went wrong"
                 );
@@ -116,3 +118,6 @@ export function FormAction<
         </FormProvider>
     );
 }
+
+
+export  {type ActionResult,type code, FormAction}

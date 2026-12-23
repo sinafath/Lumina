@@ -1,7 +1,7 @@
 "use server";
 
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
-import { submitCheckoutDetails } from "@/database/services";
+import getCurrentLocale, { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { submitCheckoutDetails } from "@/database/services/checkout/get-checkout-details";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { redirect } from "next/navigation";
 
@@ -14,14 +14,8 @@ export async function submitCheckoutDetailsAction(
     specialRequests: string;
   },
 ): Promise<ActionResult> {
-  const {
-    dictionary: {
-      checkout: { requiredField },
-      common: { tooManyAttempts },
-    },
-  } = await getCurrentActionDictionary();
-
-  const result = await submitCheckoutDetails(values, requiredField, tooManyAttempts);
+  const locale = await getCurrentLocale()
+  const result = await submitCheckoutDetails(values,locale);
   if (!result.success) {
     return result;
   }

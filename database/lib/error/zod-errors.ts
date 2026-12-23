@@ -1,4 +1,6 @@
+import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
 import z from "zod";
+import ErrorPromise from "./type";
 
 
 export function getFieldErrors<T>(
@@ -14,14 +16,18 @@ export function getFieldErrors<T>(
   return fieldErrors;
 }
 
-function schemaError<TOutput extends z.ZodType>(
+async function schemaError<TOutput extends z.ZodType>(
     error: z.ZodError<z.output<TOutput>>,
-    defaultError: string,
-) {
-  const errors = z.treeifyError(error);
+    locale: Locale,
+):ErrorPromise {
+
+  const { auth: { error: {
+    invalidInput
+  } } } = await getDictionary(locale)
    return {
+    code:"INVALID_INPUT",
       success: false,
-      error: error.issues[0]?.message ?? defaultError,
+      error: error.issues[0]?.message ?? invalidInput,
       fieldErrors: getFieldErrors(error),
     }
 }

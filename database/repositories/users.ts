@@ -20,7 +20,7 @@ export async function getProfileByUserId(
     where: { id },
     include: { profile: true },
   });
-  if (!(user?.profile)) return null;
+  if (!user) return null;
   return user.profile;
 }
 
@@ -62,6 +62,13 @@ export async function updateUser(id: number, data: Prisma.UserUpdateArgs["data"]
 
 export async function deleteUser(id: number) {
   return prisma.$transaction(async (tx) => {
+    const user = await tx.user.findUnique({
+      where: { id },
+      select: { profileId: true, profile: { select: { avatarId: true } } },
+    });
+    if (!user) {
+      throw new Error("User not found");
+    }
     const ownedExperiences = await tx.experience.findMany({
       where: { ownerId: id },
       select: { id: true },
@@ -125,15 +132,12 @@ export async function deleteUser(id: number) {
       where: { id: { in: ownedExperienceIds } },
     });
 
-    const profile = await tx.profile.findUnique({
-      where: { userId: id },
-      select: { avatarId: true },
-    });
-    if (profile?.avatarId) {
-      await tx.image.deleteMany({ where: { id: profile.avatarId } });
+    const deletedUser = await tx.user.delete({ where: { id } });
+    await tx.profile.deleteMany({ where: { id: user.profileId } });
+    if (user.profile.avatarId) {
+      await tx.image.deleteMany({ where: { id: user.profile.avatarId } });
     }
-    await tx.profile.deleteMany({ where: { userId: id } });
 
-    return tx.user.delete({ where: { id } });
+    return deletedUser;
   });
 }
