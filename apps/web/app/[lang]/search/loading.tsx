@@ -1,6 +1,6 @@
-import ResultCardSkeleton from "@/ui/features/Skeleton/ResultCardSkeleton"
-import PaginationSkeleton from "@/ui/features/Skeleton/PaginationSkeleton"
-import LoadingWrapper from "@/ui/features/Skeleton/LoadingWrapper"
+import ResultCardSkeleton from "@/web/ui/features/Skeleton/ResultCardSkeleton"
+import PaginationSkeleton from "@/web/ui/features/Skeleton/PaginationSkeleton"
+import LoadingWrapper from "@/web/ui/features/Skeleton/LoadingWrapper"
 
 const resultPlaceholders = Array.from({ length: 10 })
 

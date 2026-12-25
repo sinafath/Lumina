@@ -1,5 +1,5 @@
 import { CheckIcon, PiIcons } from "@/ui/components/Icons";
-import { Description, FeatureCard } from "@/ui/features/TrustFeatures";
+import { Description, FeatureCard } from "@/web/ui/features/TrustFeatures";
 
 type FeatureItemProps = {
   description: string;

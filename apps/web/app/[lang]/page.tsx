@@ -1,16 +1,17 @@
-import { Footer, HostForm, Links } from "@/ui/components/Layout";
+import { Footer, Links } from "@/web/ui/Layout";
+import HostForm from "@/web/ui/Layout/Footer/HostForm";
 import {
     AsSeenIn, ExperienceItem, ExperienceSection,
     FeaturedCategoryItem, FeaturedCategorySection, Hero,
     VideoHero, FormSearch,
     Testimonial, TravelerTrustMessage,
     TrustFeature
-} from "@/ui/pages/Home";
+} from "@/web/ui/pages/Home";
 import { getFeaturedCategories, getLatestExperiences } from "@/database/services";
-import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Main from "@/ui/pages/Home/Main";
+import Main from "@/web/ui/pages/Home/Main";
 
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {

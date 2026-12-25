@@ -1,11 +1,11 @@
-import Inputs from "@/ui/styles/shares/Inputs/Inputs"
+import Inputs from "@/web/ui/styles/shares/Inputs/Inputs"
 import { DetailsRow, Rating } from "@/ui/components/Card";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
+import GuestInput from "@/web/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { getExperienceCardDataBySlug } from "@/database/services";
 import { notFound } from "next/navigation";
-import ExperienceForm from "@/ui/features/Forms/ExperienceForm";
+import ExperienceForm from "@/web/ui/features/Forms/ExperienceForm";
 import Submit from "@/ui/components/Form/Submit";
 
 async function SideBar({ slug }: { slug: string }) {

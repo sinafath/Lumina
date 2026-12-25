@@ -7,7 +7,7 @@ import {
     Quote,
     Role,
     Section,
-} from "@/ui/features/Comments";
+} from "@/web/ui/features/Comments";
 import {
     Carousel,
     CarouselProviderServer,
@@ -15,7 +15,7 @@ import {
     Previous,
 } from "@/ui/components/Carousel";
 import { Cards } from "@/ui/components/Card";
-import Pagination from "@/ui/features/Pagination/Pagination";
+import Pagination from "@/web/ui/features/Pagination/Pagination";
 const testimonials = [
     {
         name: "Sophia Laurent",

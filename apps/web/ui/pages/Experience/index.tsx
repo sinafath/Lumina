@@ -1,7 +1,7 @@
-export { Aside  } from "@/ui/components/Layout";
+export { Aside  } from "@/components/Layout";
 export { default as  Comments} from "./Comments";
 export { default as TrustFeature } from "./TrustFeature";
-export { ExperienceArticle, ExperienceSection } from "@/ui/styles/Experience/Experinece";
+export { ExperienceArticle, ExperienceSection } from "@/web/ui/styles/Experience/Experinece";
 export { default as ExperienceDescription } from "./ExperienceDescription";
 export { default as Timeline } from "./Timeline";
 export { default as DetailSection } from "./DetailSection";

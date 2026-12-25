@@ -4,14 +4,14 @@ import { notFound } from "next/navigation";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/ui/lib/utils";
-import { Header } from "@/ui/components/Layout";
-import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import Header from "@/web/ui/Layout/Header/Header";
+import { getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
 import CalendarProvider from "@/ui/components/Date/CalendarProvider";
-import { locales } from "@/ui/lib/i18n/locales";
+import { locales } from "@/shared/i18n/locales";
 import { Toaster } from "@/ui/components/Base/sonner";
 import { DictionaryProvider } from "@/ui/lib/hooks/useDictionary";
-import PageLogger from "@/ui/components/observability/PageLogger";
+import PageLogger from "@/web/ui/features/observability/PageLogger";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],

@@ -1,21 +1,21 @@
 
 
 import { PureSmallArrow } from "@/ui/components/Icons";
-import ButtonForm from "@/ui/styles/Search/Search";
+import ButtonForm from "@/web/ui/styles/Search/Search";
 import {
   CloseButton,
   CloseRow,
-} from "@/ui/features/ToggleFormButton";
-import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToggleFormButton";
+} from "@/web/ui/features/ToggleFormButton";
+import { ToggleFormButton, ToggleProvider } from "@/web/ui/features/ToggleFormButton";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
-import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
-import CityCombobox from "@/ui/features/Inputs/CityCombobox";
-import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import GuestInput from "@/web/ui/features/Inputs/GuestInput/GuestInput";
+import CityCombobox from "@/web/ui/features/Inputs/CityCombobox";
+import SearchFiltersForm from "@/web/ui/features/Forms/SearchFiltersForm";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import SearchSummary from "./SearchSummary";
 import { Suspense } from "react";
-import SearchFormSkeleton from "@/ui/features/Skeleton/SearchFormSkeleton";
-import Inputs from "@/ui/styles/shares/Inputs/Inputs";
+import SearchFormSkeleton from "@/web/ui/features/Skeleton/SearchFormSkeleton";
+import Inputs from "@/web/ui/styles/shares/Inputs/Inputs";
 
 
 async function SearchButton() {

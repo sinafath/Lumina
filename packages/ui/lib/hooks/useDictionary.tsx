@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { Dictionary, Locale } from "../i18n/dictionaries";
+import type { Dictionary, Locale } from "@/shared/i18n/dictionaries";
 
 const DictionaryContext = createContext<{ locale: Locale; dictionary: Dictionary } | null>(null);
 

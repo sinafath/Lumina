@@ -1,5 +1,5 @@
 import { cn } from "@/ui/lib/utils";
-import {ExperienceSection} from "@/ui/styles/Experience/Experinece";
+import {ExperienceSection} from "@/web/ui/styles/Experience/Experinece";
 import type { ComponentProps } from "react";
 
 function CheckoutExperience({

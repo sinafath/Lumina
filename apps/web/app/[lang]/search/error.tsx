@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { useDictionary } from "@/ui/lib/i18n/use-dictionary"
+import { useDictionary } from "@/ui/lib/hooks/useDictionary"
 import { Button } from "@/ui/components/Buttons"
 import {
   ErrorDescription,
@@ -9,7 +9,7 @@ import {
   ErrorPage,
   ErrorPanel,
   ErrorTitle,
-} from "@/ui/styles/shares/Errors/Errors"
+} from "@/web/ui/styles/shares/Errors/Errors"
 
 type SearchErrorProps = {
   error: Error & { digest?: string }

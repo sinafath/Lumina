@@ -2,8 +2,8 @@ import "server-only";
 
 import { Currency } from "@/database/generated/prisma/client";
 import { getExperienceCardData } from "@/database/repositories/experience/experience-by-slug";
-import { Locale } from "@/ui/lib/i18n/locales";
-import formatCurrency from "@/ui/lib/localization/formatCurrency";
+import { Locale } from "@/shared/i18n/locales";
+import formatCurrency from "@/shared/localization/formatCurrency";
 
 async function getExperienceCardDataBySlug(
   locale: Locale,

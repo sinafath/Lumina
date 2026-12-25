@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -20,15 +24,18 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
-      "@/database": ["../../packages/database"],
-      "@/database/*": ["../../packages/database/*"],
-      "@/ui/pages": ["./ui/pages"],
-      "@/ui/pages/*": ["./ui/pages/*"],
-      "@/ui/styles": ["./ui/styles"],
-      "@/ui/styles/*": ["./ui/styles/*"],
-      "@/ui": ["../../packages/ui"],
-      "@/ui/*": ["../../packages/ui/*"]
+      "@/web/*": [
+        "./*"
+      ],
+      "@/database/*": [
+        "../../packages/database/*"
+      ],
+      "@/ui/*": [
+        "../../packages/ui/*"
+      ],
+      "@/shared/*": [
+        "../../packages/shared/*"
+      ],
     }
   },
   "include": [
@@ -39,5 +46,7 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

@@ -5,7 +5,7 @@ import { verifyPassword, hashPassword } from "@/database/lib/password";
 import { createUserSession } from "@/database/lib/sessions/user-session";
 import { getUserByEmail } from "@/database/repositories";
 import { createUser } from "../user-service";
-import { Locale } from "@/ui/lib/i18n/dictionaries";
+import { Locale } from "@/shared/i18n/dictionaries";
 import {
   isPrismaUniqueConstraintError,
   emailTakenError,
@@ -13,7 +13,7 @@ import {
   invalidCredentials,
 } from "../../lib/error";
 import AppError from "@/database/lib/error/AppError";
-import { ActionResult } from "@/ui/components/Form/FormAction";
+import { ActionResult } from "@/types";
 
 import {
   createUser as createUserRepository,

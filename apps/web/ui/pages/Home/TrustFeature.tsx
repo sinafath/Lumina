@@ -6,10 +6,10 @@ import {
     Description,
     FeatureCard,
     FeatureSection,
-} from "@/ui/features/TrustFeatures";
+} from "@/web/ui/features/TrustFeatures";
 import H3 from "@/ui/components/Titles/H3";
-import Pagination from "@/ui/features/Pagination/Pagination";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import Pagination from "@/web/ui/features/Pagination/Pagination";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import { CheckIcon, HandWritingIcon, HeartIcon, KeyIcon } from "@/ui/components/Icons";
 
 async function TrustFeature() {

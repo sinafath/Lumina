@@ -1,5 +1,5 @@
 import { Link } from "@/ui/components/Buttons";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 
 export default async function ExperienceNotFound() {
     const {

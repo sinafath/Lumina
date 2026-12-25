@@ -1,16 +1,16 @@
 import {
   CarouselContent,
-} from "@/ui/features/Comments/index";
+} from "@/web/ui/features/Comments/index";
 import {
   Carousel,
   CarouselProviderServer,
 } from "@/ui/components/Carousel";
 import H3 from "@/ui/components/Titles/H3";
 import MoreLink from "@/ui/components/Links/MoreLink";
-import { Cards } from "@/ui/styles/Experience/Comments";
-import SectionHeader from "@/ui/styles/shares/SectionHeader/SectionHeader";
-import Pagination from "@/ui/features/Pagination/Pagination";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { Cards } from "@/web/ui/styles/Experience/Comments";
+import SectionHeader from "@/web/ui/styles/shares/SectionHeader/SectionHeader";
+import Pagination from "@/web/ui/features/Pagination/Pagination";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import type { ReactNode } from "react";
 
 async function Comments({

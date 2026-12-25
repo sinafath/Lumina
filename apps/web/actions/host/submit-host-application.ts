@@ -1,7 +1,7 @@
 "use server";
 
 import { createHostApplication } from "@/database/repositories/host-applications";
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { hostSchema } from "@/database/lib/schema/hostSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import {  schemaErrorAction, unexpectedErrorAction } from "@/database/lib/error";
@@ -12,7 +12,7 @@ async function submitHostApplicationAction(values: {
   email: string;
   description: string;
 }): Promise<ActionResult> {
-  const { dictionary,locale } = await getCurrentActionDictionary();
+  const { dictionary,locale } = await getCurrentCookieDictionary();
   const result = (await hostSchema(dictionary)).safeParse(values);
   if (!result.success) {
     return schemaErrorAction(result.error, locale);

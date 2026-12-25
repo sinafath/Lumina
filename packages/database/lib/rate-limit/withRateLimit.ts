@@ -1,13 +1,13 @@
 
-import type { ActionResult } from "@/ui/components/Form/FormAction";
+import type { ActionResult } from "@/types";
 import checkUserRateLimit from "@/database/lib/rate-limit/services/user";
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { tooManyAttemptsErrorAction } from "../error";
 import { checkIpRateLimit } from "@/database/lib/rate-limit";
 
 
 type Locale = Awaited<
-  ReturnType<typeof getCurrentActionDictionary>
+  ReturnType<typeof getCurrentCookieDictionary>
 >["locale"];
 
 type RateLimitPolicy = Parameters<typeof checkUserRateLimit>[0];
@@ -82,7 +82,7 @@ function withIpRateLimit<Args extends unknown[]>({
   action,
 }: WithIpRateLimitOptions<Args>) {
   return async (...args: Args): Promise<ActionResult> => {
-    const { locale } = await getCurrentActionDictionary();
+    const { locale } = await getCurrentCookieDictionary();
 
     const { ok } = await checkIpRateLimit(policy);
 

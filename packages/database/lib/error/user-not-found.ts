@@ -1,4 +1,4 @@
-import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
+import { getDictionary, Locale } from "@/shared/i18n/dictionary";
 import AppError from "./AppError";
 
 async function userNotFoundError(locale: Locale): Promise<never> {

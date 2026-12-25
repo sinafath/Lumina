@@ -2,10 +2,10 @@
 import { Inputs } from "@/ui/components/Input";
 import { Button } from "@/ui/components/Buttons";
 import RangeDatePicker from "@/ui/components/Date/RangeDatePicker";
-import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
-import CityCombobox from "@/ui/features/Inputs/CityCombobox";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import HomeSearchForm from "@/ui/features/Forms/HomeSearchForm";
+import GuestInput from "@/web/ui/features/Inputs/GuestInput/GuestInput";
+import CityCombobox from "@/web/ui/features/Inputs/CityCombobox";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
+import HomeSearchForm from "@/web/ui/features/Forms/HomeSearchForm";
 import Submit from "@/ui/components/Form/Submit";
 
 async function FormSearch() {

@@ -1,6 +1,6 @@
 "use server"
 
-import { getCurrentLocale } from "@/ui/lib/i18n/dictionaries"
+import { getCurrentLocale } from "@/shared/i18n/dictionaries"
 import CarouselProvider from "./CarouselContext"
 
 async function CarouselProviderServer({ children }: { children: React.ReactNode }) {

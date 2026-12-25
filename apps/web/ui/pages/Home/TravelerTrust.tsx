@@ -1,6 +1,6 @@
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import { Count, Message } from "@/ui/styles/Home/TravelerTrust";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { Count, Message } from "@/web/ui/styles/Home/TravelerTrust";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 
 async function TravelerTrustMessage() {
     const {

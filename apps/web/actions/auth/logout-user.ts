@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { deleteUserSession } from "@/database/lib/sessions/user-session";
 import { checkIpRateLimit, RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import { tooManyAttemptsErrorAction, unexpectedErrorAction } from "@/database/lib/error";
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { ActionResult } from "@/ui/components/Form/FormAction";
 
 async function logoutUserAction(): Promise<ActionResult> {
@@ -16,7 +16,7 @@ async function logoutUserAction(): Promise<ActionResult> {
       },
     },
     locale,
-  } = await getCurrentActionDictionary();
+  } = await getCurrentCookieDictionary();
   try {
     const { logoutIp } = RATE_LIMIT_POLICIES;
     const { ok } = await checkIpRateLimit(

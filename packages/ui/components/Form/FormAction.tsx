@@ -21,23 +21,7 @@ import { FormAppProvider } from "./FormAppContext";
 import { toast } from "sonner";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 
-type ErrorResult = {
-    success: false;
-    code?: code;
-    error: string;
-    fieldErrors?: Record<string, string[]>;
-};
-type code =
-    | "RATE_LIMITED"
-    | "EMAIL_TAKEN"
-    | "INVALID_INPUT"
-    | "UNEXPECTED"
-    | "INVALID_CREDENTIALS" | "USER_NOT_FOUND"
-type ActionResult<TData = unknown> =
-    | { success: true; data?: TData, message?: string }
-    | ErrorResult;
-type ActionResultPromise = Promise<ActionResult>;
-type ErrorPromise = Promise<ErrorResult>;
+import type { ActionResult, ActionResultPromise, ErrorPromise, ErrorResult, code } from "@/types";
 
 function FormAction<
     TSchema extends z.ZodType<any, any, any>,

@@ -1,6 +1,6 @@
-import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
+import { getDictionary, Locale } from "@/shared/i18n/dictionary";
 import z from "zod";
-import { ErrorPromise } from "@/ui/components/Form/FormAction";
+import { ErrorPromise } from "@/types";
 
 
 export function getFieldErrors<T>(

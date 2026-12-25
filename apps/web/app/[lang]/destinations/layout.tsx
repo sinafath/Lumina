@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { Suspense} from "react";
-import { Aside, Footer, HostForm, Links } from "@/ui/components/Layout";
-import DestinationFiltersForm from "@/ui/features/Forms/DestinationFiltersForm";
-import { RegionInput, WhereInput } from "@/ui/pages/Destinations";
-import DestinationsLayoutContainer from "@/ui/styles/Destinations";
-import { getCurrentDictionary, getCurrentLocale } from "@/ui/lib/i18n/dictionaries";
+import { Aside, Footer, Links } from "@/web/ui/Layout";
+import HostForm from "@/web/ui/Layout/Footer/HostForm";
+import DestinationFiltersForm from "@/web/ui/features/Forms/DestinationFiltersForm";
+import { RegionInput, WhereInput } from "@/web/ui/pages/Destinations";
+import DestinationsLayoutContainer from "@/web/ui/styles/Destinations";
+import { getCurrentDictionary, getCurrentLocale } from "@/shared/i18n/dictionaries";
 import { listDestinationRegions } from "@/database/services";
-import { Section } from "@/ui/pages/Checkout";
+import { Section } from "@/web/ui/pages/Checkout";
 import { Skeleton } from "@/ui/components/Base/skeleton";
 import { hasChildren } from "@/ui/lib/type";
 

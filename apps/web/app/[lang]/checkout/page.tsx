@@ -12,15 +12,15 @@ import {
     CheckoutExperience,
     CheckoutImageViewport,
     Section,
-} from "@/ui/pages/Checkout";
-import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+} from "@/web/ui/pages/Checkout";
+import { getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import { getLocalTimeZone } from "@internationalized/date";
 import { notFound } from "next/navigation";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import Image from "@/ui/components/Image/Image";
-import CheckoutReviewSkeleton from "@/ui/features/Skeleton/Checkout/CheckoutReviewSkeleton";
+import CheckoutReviewSkeleton from "@/web/ui/features/Skeleton/Checkout/CheckoutReviewSkeleton";
 import type { Metadata } from "next";
-import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
+import getCheckoutSummaryFromSearchParams from "@/web/lib/adapters/getCheckoutSummaryFromSearchParams";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/checkout">): Promise<Metadata> {
     const { lang } = await params;

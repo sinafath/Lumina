@@ -1,7 +1,7 @@
 import { Carousel, CarouselProviderServer } from "@/ui/components/Carousel";
 import { CarouselContent } from "@/ui/components/Base/carousel";
 import { Cards } from "@/ui/components/Card";
-import Pagination from "@/ui/features/Pagination/Pagination";
+import Pagination from "@/web/ui/features/Pagination/Pagination";
 import { ReactNode } from "react";
 
 type ExperienceSectionProps = {

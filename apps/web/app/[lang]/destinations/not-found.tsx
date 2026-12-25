@@ -1,11 +1,11 @@
 import { Link } from "@/ui/components/Buttons";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import {
     ErrorEyebrow,
     ErrorPage,
     ErrorPanel,
     ErrorTitle,
-} from "@/ui/styles/shares/Errors/Errors";
+} from "@/web/ui/styles/shares/Errors/Errors";
 
 export default async function DestinationsNotFound() {
     const {

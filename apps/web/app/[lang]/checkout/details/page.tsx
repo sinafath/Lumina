@@ -9,20 +9,20 @@ import {
   CheckoutExperience,
   CheckoutImageViewport,
   Section,
-} from "@/ui/pages/Checkout";
-import AsideDetails from "@/ui/pages/Checkout/AsideDetails";
-import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+} from "@/web/ui/pages/Checkout";
+import AsideDetails from "@/web/ui/pages/Checkout/AsideDetails";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { Button } from "@/ui/components/Buttons";
 import Input from "@/ui/components/Input/Input";
 import { Textarea } from "@/ui/components/Input";
-import CheckoutDetailsForm from "@/ui/features/Forms/CheckoutDetailsForm";
+import CheckoutDetailsForm from "@/web/ui/features/Forms/CheckoutDetailsForm";
 import Image from "@/ui/components/Image/Image";
-import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
-import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
+import AsideDetailsSkeleton from "@/web/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
+import DetailsContentSkeleton from "@/web/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
 import type { Metadata } from "next";
-import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
+import getCheckoutSummaryFromSearchParams from "@/web/lib/adapters/getCheckoutSummaryFromSearchParams";
 import { getCheckoutGuestDetails } from "@/database/services/checkout/get-checkout-details";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/details">): Promise<Metadata> {

@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -13,13 +17,33 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./*"],
-      "@/ui": ["./packages/ui"],
-      "@/ui/*": ["./packages/ui/*"],
-      "@/database": ["./packages/database"],
-      "@/database/*": ["./packages/database/*"]
+      "@/*": [
+        "./*"
+      ],
+      "@/ui": [
+        "./packages/ui"
+      ],
+      "@/ui/*": [
+        "./packages/ui/*"
+      ],
+      "@/database": [
+        "./packages/database"
+      ],
+      "@/database/*": [
+        "./packages/database/*"
+      ],
+      "@/i18n": [
+        "./packages/shared/i18n"
+      ],
+      "@/i18n/*": [
+        "./packages/shared/i18n/*"
+      ]
     }
   },
-  "include": ["packages/ui/components/Layout/Header/SignOutButton.tsx"],
-  "exclude": ["node_modules"]
+  "include": [
+    "packages/ui/components/Layout/Header/SignOutButton.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

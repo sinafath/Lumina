@@ -1,6 +1,6 @@
 "use server";
 
-import getCurrentLocale, { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import getCurrentLocale, { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { createCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { checkoutDetailsSchema } from "@/database/lib/schema/checkoutDetailsSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
@@ -18,7 +18,7 @@ export async function submitCheckoutDetailsAction(
     specialRequests: string;
   },
 ): Promise<ActionResult> {
-  const result = checkoutDetailsSchema((await getCurrentActionDictionary()).dictionary)
+  const result = checkoutDetailsSchema((await getCurrentCookieDictionary()).dictionary)
     .safeParse(values);
 
   if (!result.success) {

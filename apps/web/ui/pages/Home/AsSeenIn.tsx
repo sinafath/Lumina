@@ -1,9 +1,9 @@
 import CarouselPagination from "@/ui/components/Carousel/CarouselPagination";
-import { ContainerAsSeenIn, Heading, Logo, } from "@/ui/styles/Home/AsSeenIn";
+import { ContainerAsSeenIn, Heading, Logo, } from "@/web/ui/styles/Home/AsSeenIn";
 import { CarouselContent, CarouselItem } from "@/ui/components/Base/carousel";
 import { cn } from "cn";
 import { Carousel, CarouselPaginationContainer, CarouselProviderServer } from "@/ui/components/Carousel";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 
 async function AsSeenIn() {
     const {

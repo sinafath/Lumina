@@ -1,11 +1,11 @@
 
 
 import { PureSmallArrow } from "@/ui/components/Icons";
-import { ToggleFormButton, ToggleProvider } from "@/ui/features/ToggleFormButton";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { ToggleFormButton, ToggleProvider } from "@/web/ui/features/ToggleFormButton";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import FormOptions from "../Experience/FormOptions";
 import { Suspense } from "react";
-import FormOptionsSkeleton from "@/ui/features/Skeleton/FormOptionsSkeleton";
+import FormOptionsSkeleton from "@/web/ui/features/Skeleton/FormOptionsSkeleton";
 
 async function OptionsButton() {
     const {

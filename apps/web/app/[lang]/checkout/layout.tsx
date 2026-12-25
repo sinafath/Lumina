@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import CheckoutProgressSteps from "@/ui/pages/Checkout/CheckoutProgressSteps";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import { Footer, HostForm, Links } from "@/ui/components/Layout";
+import CheckoutProgressSteps from "@/web/ui/pages/Checkout/CheckoutProgressSteps";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
+import { Footer, Links } from "@/web/ui/Layout";
+import HostForm from "@/web/ui/Layout/Footer/HostForm";
 
 interface LayoutProps {
   children: ReactNode;

@@ -1,11 +1,11 @@
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries"
 import {
   ErrorDescription,
   ErrorEyebrow,
   ErrorPage,
   ErrorPanel,
   ErrorTitle,
-} from "@/ui/styles/shares/Errors/Errors"
+} from "@/web/ui/styles/shares/Errors/Errors"
 
 export default async function SearchNotFound() {
   const {

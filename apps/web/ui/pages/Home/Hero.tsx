@@ -1,6 +1,6 @@
 import {  Link } from "@/ui/components/Buttons";
-import { Container, HeroTextContent, ContentColumn, ParagraphBig, H1 } from "@/ui/styles/Home/Hero";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { Container, HeroTextContent, ContentColumn, ParagraphBig, H1 } from "@/web/ui/styles/Home/Hero";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 
 async function Hero({ children, image }: { children?: React.ReactNode, image?: React.ReactNode }) {
     const {

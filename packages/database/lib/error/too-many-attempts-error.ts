@@ -1,6 +1,6 @@
-import { ErrorPromise } from "@/ui/components/Form/FormAction";
-import { getDictionary } from "@/ui/lib/i18n/dictionary";
-import { Locale } from "@/ui/lib/i18n/locales";
+import { ErrorPromise } from "@/types";
+import { getDictionary } from "@/shared/i18n/dictionary";
+import { Locale } from "@/shared/i18n/locales";
 
 async function tooManyAttemptsErrorAction(
     locale: Locale,

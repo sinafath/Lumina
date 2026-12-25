@@ -1,4 +1,4 @@
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import {
   Body,
   Label,
@@ -7,7 +7,7 @@ import {
   Table,
   Value,
   Cell,
-} from "@/ui/styles/Checkout/SummaryTable";
+} from "@/web/ui/styles/Checkout/SummaryTable";
 
 type CheckoutSummaryTableProps = {
   location?: string;

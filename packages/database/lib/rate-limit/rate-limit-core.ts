@@ -6,8 +6,8 @@ import {
 } from "rate-limiter-flexible";
 import type { RedisClientType } from "redis";
 import { getRedisClient, isRedisEnabled } from "../redis/redis-client";
-import { Dictionary, getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
-import { code } from "@/ui/components/Form/FormAction";
+import { Dictionary, getDictionary, Locale } from "@/shared/i18n/dictionary";
+import type { code } from "@/types";
 
 const KEY_PREFIX = "lumina:rate-limit";
 

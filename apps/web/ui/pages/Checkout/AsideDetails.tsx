@@ -1,5 +1,5 @@
 import { DetailsRow } from "@/ui/components/Card";
-import Inputs from "@/ui/styles/shares/Inputs/Inputs";
+import Inputs from "@/web/ui/styles/shares/Inputs/Inputs";
 import {
   CheckoutBookingButton,
   CheckoutSidebar as CheckoutSidebarContainer,
@@ -9,14 +9,14 @@ import {
   CheckoutTotalValue,
   CheckoutTotalValueContainer,
   CheckoutTotalWrapper,
-} from "@/ui/styles/Checkout/Sidebar";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import GuestInput from "@/ui/features/Inputs/GuestInput/GuestInput";
+} from "@/web/ui/styles/Checkout/Sidebar";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
+import GuestInput from "@/web/ui/features/Inputs/GuestInput/GuestInput";
 import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { notFound } from "next/navigation";
-import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
+import getCheckoutSummaryFromSearchParams from "@/lib/adapters/getCheckoutSummaryFromSearchParams";
 
 async function AsideDetails({
   searchParams,

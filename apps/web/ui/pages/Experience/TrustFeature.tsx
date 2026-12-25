@@ -4,8 +4,8 @@ import {
     CarouselFrame,
     CarouselItems,
     FeatureSection,
-} from "@/ui/features/TrustFeatures";
-import Pagination from "@/ui/features/Pagination/Pagination";
+} from "@/web/ui/featureseatureseatureseatureseatures/TrustFeatures";
+import Pagination from "@/web/ui/features/Pagination/Pagination";
 import type { ReactNode } from "react";
 
 async function TrustFeature({ children }: { children: ReactNode }) {

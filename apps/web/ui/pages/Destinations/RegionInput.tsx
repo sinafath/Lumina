@@ -1,7 +1,7 @@
 
 import Select from "@/ui/components/Select/Select";
 import InputWrapper from "./InputWrapper";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 
 type RegionInputProps = {
     items: { label: string; value: string }[];

@@ -2,8 +2,8 @@ import "server-only";
 
 import { Currency, Language } from "@/database/generated/prisma/client";
 import { getExperienceCardDataNotCached } from "@/database/repositories/experience/experience-by-slug";
-import formatCurrency from "@/ui/lib/localization/formatCurrency";
-import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
+import formatCurrency from "@/shared/localization/formatCurrency";
+import formatRelativeTime from "@/shared/localization/formatRelativeTime";
 
 async function getExperienceCardDataById(
   experienceId: number,

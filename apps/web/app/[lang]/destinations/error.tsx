@@ -2,13 +2,13 @@
 
 import { useEffect } from "react";
 import { Button } from "@/ui/components/Buttons";
-import { useDictionary } from "@/ui/lib/i18n/use-dictionary";
+import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 import {
     ErrorEyebrow,
     ErrorPage,
     ErrorPanel,
     ErrorTitle,
-} from "@/ui/styles/shares/Errors/Errors";
+} from "@/web/ui/styles/shares/Errors/Errors";
 
 type DestinationsErrorProps = {
     error: Error & { digest?: string };

@@ -8,11 +8,11 @@ import {
   createUser as createUserRepository,
 } from "@/database/repositories";
 import type { Prisma } from "@/database/generated/prisma/client";
-import type { Locale } from "@/ui/lib/i18n/locales";
+import type { Locale } from "@/shared/i18n/locales";
 import {
   emailTakenError,
 } from "../lib/error";
-import type { ActionResult } from "@/ui/components/Form/FormAction";
+import type { ActionResult } from "@/types";
 import userNotFoundError from "../lib/error/user-not-found";
 
 export async function getProfile(userId: number) {

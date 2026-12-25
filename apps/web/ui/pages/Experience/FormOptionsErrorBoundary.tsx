@@ -2,7 +2,7 @@
 
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { Button } from "@/ui/components/Buttons";
-import { useDictionary } from "@/ui/lib/i18n/use-dictionary";
+import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 
 type FormOptionsErrorBoundaryProps = {
   children: ReactNode;

@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import uploadImage from "@/actions/upload-image";
+import uploadImage from "@/web/actions/upload-image";
 import {
   Combobox,
   ComboboxContent,

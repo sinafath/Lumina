@@ -1,11 +1,11 @@
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import {
   Card,
   Date,
   Identity,
   Quote,
-} from "@/ui/features/Comments/index";
+} from "@/web/ui/features/Comments/index";
 
 type CommentProps = {
   firstName: string | null;

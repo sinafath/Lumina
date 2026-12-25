@@ -4,10 +4,11 @@ import {
     Aside,
     Sidebar,
     ExperienceMoreSection,
-} from "@/ui/pages/Experience";
-import ExperienceSidebarSkeleton from "@/ui/features/Skeleton/ExperienceSidebarSkeleton";
-import "@/ui/components/Layout/Footer/footer.css";
-import { Footer, HostForm, Links } from "@/ui/components/Layout";
+} from "@/web/ui/pages/Experience";
+import ExperienceSidebarSkeleton from "@/web/ui/features/Skeleton/ExperienceSidebarSkeleton";
+import "@/components/Layout/Footer/footer.css";
+import { Footer, Links } from "@/web/ui/Layout";
+import HostForm from "@/web/ui/Layout/Footer/HostForm";
 
 async function ExperienceLayout({
     children,

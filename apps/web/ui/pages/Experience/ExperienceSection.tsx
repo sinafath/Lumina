@@ -8,10 +8,10 @@ import { CardDetails, CardImage, Cards, CarouselCard, DetailsRow, Metadata, Rati
 import { H3 } from "@/ui/components/Titles";
 import MoreLink from "@/ui/components/Links/MoreLink";
 import { ParagraphSmall } from "@/ui/components/Paragraphs";
-import SectionHeader from "@/ui/styles/shares/SectionHeader/SectionHeader";
+import SectionHeader from "@/web/ui/styles/shares/SectionHeader/SectionHeader";
 import Empty from "@/ui/components/Empty";
-import Pagination from "@/ui/features/Pagination/Pagination";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import Pagination from "@/web/ui/features/Pagination/Pagination";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import { getSimilarExperiencesByCategory } from "@/database/services";
 
 async function ExperienceMoreSection({ slug }: { slug: string }) {

@@ -6,10 +6,10 @@ import {
   createPasswordResetToken,
   verifyPasswordResetToken,
 } from "@/database/lib/sessions/password-reset-token";
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { checkIpRateLimit, checkRateLimit } from "@/database/lib/rate-limit/rate-limit";
 import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit/policies";
-import { type Dictionary } from "@/ui/lib/i18n/dictionaries";
+import { type Dictionary } from "@/shared/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -27,7 +27,7 @@ export async function requestPasswordResetAction(formData: FormData) {
       },
       common: { tooManyAttempts },
     },
-  } = await getCurrentActionDictionary();
+  } = await getCurrentCookieDictionary();
 
   const ipRateLimit = await checkIpRateLimit(
     RATE_LIMIT_POLICIES.resetRequestIp,
@@ -120,7 +120,7 @@ export async function resetPasswordAction(formData: FormData) {
       },
       common: { tooManyAttempts: commonTooManyAttempts },
     },
-  } = await getCurrentActionDictionary();
+  } = await getCurrentCookieDictionary();
 
   const tooManyAttempts = authTooManyAttempts ?? commonTooManyAttempts;
 

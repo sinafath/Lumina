@@ -1,9 +1,9 @@
 
-import { Aside } from "@/ui/components/Layout";
+import { Aside } from "@/components/Layout";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
 import  { Link } from "@/ui/components/Buttons";
-import CheckoutForm from "@/ui/features/Forms/CheckoutForm";
+import CheckoutForm from "@/web/ui/features/Forms/CheckoutForm";
 
 function CheckoutSidebar({
     className = "",

@@ -9,7 +9,7 @@ import {
     DetailSectionContainer,
     GalleryContainer,
     ImageFrame,
-} from "@/ui/features/DetailSection";
+} from "@/web/ui/features/DetailSection";
 import {
     CarouselContent,
     CarouselPagination,
@@ -17,8 +17,8 @@ import {
     CarouselViewport,
     Next,
     Previous,
-} from "@/ui/styles/Experience/DetailSection";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+} from "@/web/ui/styles/Experience/DetailSection";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import Image from "@/ui/components/Image/Image";
 
 type DetailSectionProps = {

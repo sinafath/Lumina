@@ -7,9 +7,9 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/ui/components/Base/pagination"
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries"
-import type { listExperiencesFilter } from "@/database/repositories"
-import toPersianNumerals from "@/ui/lib/localization/toPersianNumerals"
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries"
+import type { listExperiencesFilter } from "@/database/services"
+import toPersianNumerals from "@/shared/localization/toPersianNumerals"
 
 type PaginationProps = {
   pagination: Awaited<ReturnType<typeof listExperiencesFilter>>["pagination"]

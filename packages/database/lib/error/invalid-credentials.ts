@@ -1,5 +1,5 @@
-import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary"
-import { ErrorPromise } from "@/ui/components/Form/FormAction";
+import { getDictionary, Locale } from "@/shared/i18n/dictionary"
+import { ErrorPromise } from "@/types";
 import AppError from "./AppError";
 
 async function invalidCredentialsAction(locale:Locale):ErrorPromise{

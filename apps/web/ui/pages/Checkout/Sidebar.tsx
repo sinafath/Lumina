@@ -8,8 +8,8 @@ import {
   CheckoutTotalValue,
   CheckoutTotalValueContainer,
   CheckoutTotalWrapper,
-} from "@/ui/styles/Checkout/Sidebar";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+} from "@/web/ui/styles/Checkout/Sidebar";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 import { cn } from "cn";
 
 type CheckoutSidebarProps = {

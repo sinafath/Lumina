@@ -8,17 +8,15 @@ import {
     FormTitle,
     RememberRow,
     SocialRow,
-} from "@/ui/styles/Auth/login";
+} from "@/web/ui/styles/Auth/login";
 import Input from "@/ui/components/Input/Input";
-import PasswordInput from "@/ui/features/Inputs/PasswordInput";
-import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import PasswordInput from "@/web/ui/features/Inputs/PasswordInput";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Checkbox from "@/ui/components/Checkbox/Checkbox";
-import { TransparentButton } from "@/ui/components/Buttons";
-import { PiPhoneThin } from "@/ui/components/Icons";
-import GoogleButton from "@/ui/components/Buttons/GoogleButton";
-import LoginForm from "@/ui/features/Forms/LoginForm";
+import GoogleButton from "@/web/ui/features/GoogleButton";
+import LoginForm from "@/web/ui/features/Forms/LoginForm";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/login">): Promise<Metadata> {
     const { lang } = await params;
@@ -28,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/login">): 
 }
 
 async function LoginPage() {
-    const {  dictionary:
+    const { dictionary:
         { auth:
             { login:
                 { title, email, password, rememberMe, forgotPassword,
@@ -50,10 +48,6 @@ async function LoginPage() {
             </LoginForm>
             <SocialRow>
                 <GoogleButton label={google} />
-                <TransparentButton className="gap-2">
-                    <PiPhoneThin className="text-2xl" />
-                    {phoneNumber}
-                </TransparentButton>
             </SocialRow>
             <FooterText>
                 {noAccount}

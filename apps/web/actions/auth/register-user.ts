@@ -2,7 +2,7 @@
 
 import { registerUser } from "@/database/services";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import checkUserRateLimit from "@/database/lib/rate-limit/services/user";
 import {
@@ -21,7 +21,7 @@ async function registerUserAction(values: {
   confirmPassword: string;
 }): Promise<ActionResult> {
   const { dictionary, locale } =
-    await getCurrentActionDictionary()
+    await getCurrentCookieDictionary()
   const { auth: { success: { register } } } = dictionary
   try {
     const result = (await signUpSchema(dictionary)).safeParse(values);

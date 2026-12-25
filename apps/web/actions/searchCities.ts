@@ -1,6 +1,6 @@
 "use server";
 
-import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
+import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { getCities } from "@/database/repositories";
 import z from "zod";
  const searchItemsInputSchema = z.object({
@@ -14,7 +14,7 @@ type SearchItemsResult =
 export async function searchCities(
   query = "",
 ): Promise<SearchItemsResult> {
-  const { locale, dictionary } = await getCurrentActionDictionary();
+  const { locale, dictionary } = await getCurrentCookieDictionary();
   try {
     const { data, success } = searchItemsInputSchema.shape.query.safeParse(query);
     if (!success) {

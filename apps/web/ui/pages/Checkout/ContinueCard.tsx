@@ -9,8 +9,8 @@ import {
   TotalRow,
   TotalValue,
   TotalValueContainer,
-} from "@/ui/styles/Checkout/ContinueCard";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+} from "@/web/ui/styles/Checkout/ContinueCard";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 
 type ContinueCardProps = {
   subtotal: string;

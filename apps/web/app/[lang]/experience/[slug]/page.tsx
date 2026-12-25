@@ -7,15 +7,15 @@ import {
     Comment,
     TimelineItem,
     FeatureItem,
-} from "@/ui/pages/Experience";
-import "@/ui/components/Layout/Footer/footer.css";
+} from "@/web/ui/pages/Experience";
+import "@/components/Layout/Footer/footer.css";
 import { PiIcons } from "@/ui/components/Icons";
 import { notFound } from "next/navigation";
 import {
     listExperienceSlugs,
     getExperiencePageDataBySlug,
 } from "@/database/services";
-import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentLocale, getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import type { Metadata } from "next";
 
 function isPiIcon(icon: string | null): icon is keyof typeof PiIcons {

@@ -1,0 +1,40 @@
+import { listExperiencesFilter, ListExperiencesFilterArgs } from "@/database/services";
+import { getLocalTimeZone } from "@internationalized/date";
+import { getCurrentLocale } from "@/shared/i18n/dictionaries";
+import  searchParamsToValues  from "@/shared/search-params";
+import { searchSchema } from "@/database/lib/schema/searchSchema";
+import z from "zod";
+import { NextSearchParams } from "./NextSearchParams";
+
+
+export async function searchValuesToExperienceFilters(
+  values: z.output<typeof searchSchema>,
+): Promise<ListExperiencesFilterArgs> {
+  const {
+    dateRange: { start, end },
+    guests: { adults, children },
+    where,
+    category,
+    price,
+    page,
+  } = values;
+  const timeZone = getLocalTimeZone();
+  return {
+    pagination: { page: page ?? 1 },
+    spotCount: children + adults,
+    cities: where,
+    category,
+    price,
+    language: await getCurrentLocale(),
+    startDate: start?.toDate(timeZone),
+    endDate: end?.toDate(timeZone),
+  };
+}
+
+export async function listExperiencesFromSearchParams(
+  searchParams: URLSearchParams | NextSearchParams,
+) {
+  return listExperiencesFilter(await searchValuesToExperienceFilters(searchParamsToValues(searchParams,
+     searchSchema)));
+     
+}

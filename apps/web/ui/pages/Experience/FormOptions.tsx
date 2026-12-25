@@ -1,9 +1,9 @@
-import { CloseButton, CloseRow } from "@/ui/features/ToggleFormButton";
+import { CloseButton, CloseRow } from "@/web/ui/features/ToggleFormButton";
 import Select from "@/ui/components/Select/Select";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import SearchFiltersForm from "@/ui/features/Forms/SearchFiltersForm";
-import CategorySelect from "@/ui/features/Inputs/CategorySelect";
-import Inputs from "@/ui/styles/shares/Inputs/Inputs";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
+import SearchFiltersForm from "@/web/ui/features/Forms/SearchFiltersForm";
+import CategorySelect from "@/web/ui/features/Inputs/CategorySelect";
+import Inputs from "@/web/ui/styles/shares/Inputs/Inputs";
 
 async function FormOptions() {
   const {

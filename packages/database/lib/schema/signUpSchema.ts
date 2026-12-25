@@ -1,4 +1,4 @@
-import type { Dictionary } from "@/ui/lib/i18n/dictionary";
+import type { Dictionary } from "@/shared/i18n/dictionary";
 import { z } from "zod";
 
 function signUpSchema(dictionary: Dictionary) {

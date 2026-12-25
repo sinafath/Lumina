@@ -3,9 +3,9 @@ import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titles";
 import { notFound } from "next/navigation";
 import { Pagination } from "@/ui/components/Pagination";
-import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import type { Metadata } from "next";
-import { listDestinationsFromSearchParams } from "@/ui/lib/adapter/listDestinationsFromSearchParams";
+import { listDestinationsFromSearchParams } from "@/web/lib/adapters/listDestinationsFromSearchParams";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/destinations">): Promise<Metadata> {
     const { lang } = await params;

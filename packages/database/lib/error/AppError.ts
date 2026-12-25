@@ -1,4 +1,4 @@
-import { code } from "@/ui/components/Form/FormAction";
+import type { code } from "@/types";
 
  class AppError extends Error {
   constructor(

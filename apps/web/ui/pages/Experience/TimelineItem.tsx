@@ -1,6 +1,6 @@
 import { H3 } from "@/ui/components/Titles";
-import { Description } from "@/ui/features/TrustFeatures";
-import { TimeLineCard } from "@/ui/styles/Experience/Timeline";
+import { Description } from "@/web/ui/featureseatureseatures/TrustFeatures";
+import { TimeLineCard } from "@/web/ui/styles/Experience/Timeline";
 
 type TimelineItemProps = {
   time: string;

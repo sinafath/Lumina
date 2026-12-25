@@ -3,8 +3,8 @@ import { CarouselContent } from "@/ui/components/Base/carousel";
 import {
     CardsFrame,
     FeatureSection,
-} from "@/ui/features/TrustFeatures";
-import Pagination from "@/ui/features/Pagination/Pagination";
+} from "@/web/ui/features/TrustFeatures";
+import Pagination from "@/web/ui/features/Pagination/Pagination";
 import type { ReactNode } from "react";
 
 type TimelineProps = {

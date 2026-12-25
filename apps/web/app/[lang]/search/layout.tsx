@@ -1,5 +1,5 @@
-import { Aside, Footer, HostForm, Links } from "@/ui/components/Layout";
-import { OptionsButton, SearchButton, Main, Column } from "@/ui/pages/Search";
+import { Aside, Footer, HostForm, Links } from "@/web/ui/Layout";
+import { OptionsButton, SearchButton, Main, Column } from "@/web/ui/pages/Search";
 
 export default async function Layout({ children }: LayoutProps<"/[lang]/search">) {
 

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Locale } from "@/ui/lib/i18n/types";
+import type { Locale } from "@/shared/i18n/types";
 import type SetState from "@/ui/lib/type";
 import { createContext, useContext, type ReactNode } from "react";
 

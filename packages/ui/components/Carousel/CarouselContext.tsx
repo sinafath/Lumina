@@ -1,5 +1,5 @@
 "use client";
-import { Locale } from "@/ui/lib/i18n/types";
+import { Locale } from "@/shared/i18n/types";
 import type SetState from "@/ui/lib/type";
 import { CarouselApi } from "@/ui/components/Base/carousel";
 import { createContext, useCallback, useContext, useState, useSyncExternalStore } from "react";

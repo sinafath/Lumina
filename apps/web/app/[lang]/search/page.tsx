@@ -1,15 +1,15 @@
 import { CardDetails, CardImage, WrapperImage, DetailsRow, Rating } from "@/ui/components/Card";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titles";
-import "@/ui/components/Layout/Footer/footer.css";
+import "@/components/Layout/Footer/footer.css";
 import { Pagination } from "@/ui/components/Pagination";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, Locale } from "@/ui/lib/i18n/dictionaries";
-import Link from "@/ui/pages/Search/Link";
+import { getDictionary, hasLocale, Locale } from "@/shared/i18n/dictionaries";
+import Link from "@/web/ui/pages/Search/Link";
 import type { Metadata } from "next";
 import tagExperienceCache from "@/database/lib/cache/experience";
-import { listExperiencesFromSearchParams } from "@/ui/lib/adapter/listExperiencesFromSearchParams";
-import { getExperienceCardDataByIdLocalized } from "@/ui/lib/localization/services/getExperienceCardDataByIdLocalized";
+import { listExperiencesFromSearchParams } from "@/web/lib/adapters/listExperiencesFromSearchParams";
+import { getExperienceCardDataByIdLocalized } from "@/database/services/localization/getExperienceCardDataByIdLocalized";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
   const { lang } = await params;

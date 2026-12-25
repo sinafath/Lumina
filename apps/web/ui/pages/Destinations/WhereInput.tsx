@@ -1,7 +1,7 @@
 
 import Input from "@/ui/components/Input";
 import InputWrapper from "./InputWrapper";
-import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
+import { getCurrentDictionary } from "@/shared/i18n/dictionaries";
 
 async function WhereInput() {
     const {

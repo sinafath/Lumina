@@ -2,7 +2,7 @@
 import { match } from '@formatjs/intl-localematcher'
 import Negotiator from 'negotiator'
 import { NextRequest, NextResponse } from 'next/server'
-import { locales, defaultLocale } from '@/ui/lib/i18n/locales'
+import { locales, defaultLocale } from '@/shared/i18n/locales'
 import { checkRateLimit, getClientIpFromHeaders } from '@/database/lib/rate-limit/rate-limit-core'
 import { RATE_LIMIT_POLICIES } from '@/database/lib/rate-limit/policies'
 
