@@ -1,6 +1,9 @@
 # Lumina
 
-Lumina is a travel experience booking web app. Users can browse, search, and book experiences. Hosts can apply to list their own experiences. The app supports English and Persian (with RTL layout).
+Travel experience booking web app. Users can browse, search, and book experiences. Hosts can apply to list their own experiences. The app supports English and Persian (with RTL layout).
+
+- Website: https://lumina-chi-umber-63.vercel.app
+- Figma: https://www.figma.com/design/VvZuRhq3fgd1ZNNacGy5aG/Untitled?node-id=11-241&t=Pus2WgCOqWMvZWLB-1
 
 ## Tech stack
 
@@ -12,7 +15,7 @@ Lumina is a travel experience booking web app. Users can browse, search, and boo
 - Storage: S3-compatible object storage (AWS SDK)
 - Email: Nodemailer
 - i18n: English and Persian, with locale-based routing
-- Testing: Vitest (integration tests)
+- Testing: Vitest (unit, component, integration)
 
 ## Prerequisites
 
@@ -26,35 +29,35 @@ Lumina is a travel experience booking web app. Users can browse, search, and boo
 
 1. Install dependencies:
 
-```bash
-pnpm install
-```
+   ```bash
+   pnpm install
+   ```
 
 2. Copy the environment template and fill in values:
 
-```bash
-cp .env.example .env
-```
+   ```bash
+   cp .env.example .env
+   ```
 
 3. Set `DATABASE_URL` in `.env` to a PostgreSQL connection string.
 
 4. Push the database schema:
 
-```bash
-pnpm db:push
-```
+   ```bash
+   pnpm db:push
+   ```
 
 5. (Optional) Seed the database:
 
-```bash
-pnpm tsx packages/database/scripts/seed/seed.ts
-```
+   ```bash
+   pnpm tsx packages/database/scripts/seed/seed.ts
+   ```
 
 6. Start the dev server:
 
-```bash
-pnpm dev
-```
+   ```bash
+   pnpm dev:web
+   ```
 
 Open http://localhost:3000.
 
@@ -74,14 +77,16 @@ Open http://localhost:3000.
 | `GOOGLE_CLIENT_ID` | Google OAuth client ID |
 | `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
 | `SESSION_SECRET` | Secret used to sign session JWTs |
-| `REDIS_URL` | Redis connection string used by the rate limiter and next.js |
+| `REDIS_URL` | Redis connection string used by the rate limiter and Next.js |
 
 ## Scripts
 
 | Script | Description |
 | --- | --- |
-| `pnpm dev` | Start the development server |
-| `pnpm build` | Generate Prisma client and build for production |
+| `pnpm dev:web` | Start the web development server |
+| `pnpm dev:admin` | Start the admin development server |
+| `pnpm build:web` | Generate Prisma client and build the web app |
+| `pnpm build:admin` | Build the admin app |
 | `pnpm start` | Start the production server |
 | `pnpm lint` | Run ESLint |
 | `pnpm db:generate` | Regenerate the Prisma client |
@@ -89,6 +94,8 @@ Open http://localhost:3000.
 | `pnpm db:push:test` | Push the schema to the test database |
 | `pnpm db:test` | Test the database connection |
 | `pnpm db:studio` | Open Prisma Studio |
+| `pnpm test:unit` | Run unit tests |
+| `pnpm test:component` | Run component tests |
 | `pnpm test:integration` | Run integration tests |
 
 ## Database
@@ -124,7 +131,19 @@ public/         Static assets
 - Image upload for experiences
 - Multi-language support (English, Persian) with RTL
 
+## Roadmap / To-Do
+
+- [ ] Finish reset password flow (email link, token validation, new password)
+- [ ] Complete booking flow (availability, payment, confirmation)
+- [ ] Add login with mobile (phone number + OTP)
+- [ ] Increase test coverage (unit, component, integration, E2E)
+- [ ] CI/CD
+
+## Trade-offs
+
+- **Redis is optional.** The app supports Redis for caching and rate limiting, but it is disabled by default. The reason is budget: there is no VPS to host a Redis server.
+- **Cost vs. speed.** With Redis (without VPS), some requests are slower. That is why Redis was removed in favor of Next.js runtime caching.
+
 ## Notes
 
-- Integration tests are currently disabled (commented out). They use `TEST_DATABASE_URL` from `.env.test`.
 - The app runs on `http://localhost:3000` by default.
