@@ -1,0 +1,30 @@
+{
+  "name": "@lumina/database",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "types": "index.ts",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1157.0",
+    "@internationalized/date": "^3.12.4",
+    "@node-rs/argon2": "^2.2.2",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.85.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.303.0",
+    "@opentelemetry/resources": "^3.2.0",
+    "@opentelemetry/sdk-node": "^0.303.0",
+    "@opentelemetry/semantic-conventions": "^1.45.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "arctic": "^3.7.0",
+    "jose": "^6.2.14",
+    "next": "16.3.3",
+    "nodemailer": "^10.3.1",
+    "pino": "^10.4.0",
+    "qs": "^6.17.1",
+    "rate-limiter-flexible": "^11.7.1",
+    "redis": "^6.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {}
+}

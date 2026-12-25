@@ -5,6 +5,7 @@ pnpm-lock.yaml
 
 # dependencies
 /node_modules
+**/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -18,7 +19,9 @@ pnpm-lock.yaml
 
 # next.js
 /.next/
+**/.next/
 /out/
+**/out/
 .history
 # production
 /build

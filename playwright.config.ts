@@ -25,7 +25,7 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: "pnpm start -- --hostname 127.0.0.1 --port 4387",
+    command: "pnpm --filter web start -- --hostname 127.0.0.1 --port 4387",
     url: "http://127.0.0.1:4387",
     reuseExistingServer: false,
     timeout: 120_000,

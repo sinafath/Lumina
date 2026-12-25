@@ -1,0 +1,135 @@
+import { Suspense } from "react";
+import {
+  CarouselFrame,
+  DetailArticle,
+  DetailSectionContainer,
+  GalleryContainer,
+  ImageFrame,
+  H2,
+  CheckoutExperience,
+  CheckoutImageViewport,
+  Section,
+} from "@/ui/pages/Checkout";
+import AsideDetails from "@/ui/pages/Checkout/AsideDetails";
+import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import { notFound } from "next/navigation";
+import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
+import { Button } from "@/ui/components/Buttons";
+import Input from "@/ui/components/Input/Input";
+import { Textarea } from "@/ui/components/Input";
+import CheckoutDetailsForm from "@/ui/features/Forms/CheckoutDetailsForm";
+import Image from "@/ui/components/Image/Image";
+import AsideDetailsSkeleton from "@/ui/features/Skeleton/Checkout/AsideDetailsSkeleton";
+import DetailsContentSkeleton from "@/ui/features/Skeleton/Checkout/DetailsContentSkeleton";
+import type { Metadata } from "next";
+import getCheckoutSummaryFromSearchParams from "@/ui/lib/adapter/getCheckoutSummaryFromSearchParams";
+import { getCheckoutGuestDetails } from "@/database/services/checkout/get-checkout-details";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/checkout/details">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { metadata: { pages: { checkoutDetails } } } = await getDictionary(lang);
+  return checkoutDetails;
+}
+
+async function DetailsContent({
+  searchParams,
+}: Pick<PageProps<"/[lang]/checkout/details">, "searchParams">) {
+  const query = await searchParams;
+
+  const {
+    dictionary: {
+      common: { submit, firstName: firstNameLabel, lastName: lastNameLabel },
+      checkout: {
+        guestInformation,
+        phoneNumber: phoneNumberLabel,
+        specialRequests: specialRequestsLabel,
+      },
+    },
+  } = await getCurrentDictionary();
+  const summary = await getCheckoutSummaryFromSearchParams(query);
+  if (!summary) notFound();
+  const {coverImage} = summary;
+  const userDetails =
+    await getCheckoutGuestDetails();
+  const {
+    firstName,
+    lastName,
+    phoneNumber,
+  } = userDetails;
+  return (
+    <Section className="lg:gap-0">
+      <DetailSectionContainer>
+        <GalleryContainer borderBottom={false}>
+          <CarouselFrame>
+            <CheckoutImageViewport>
+              <ImageFrame>
+                <Image
+                  src={coverImage?.url}
+                  fill
+                  sizes="(min-width: 1280px) 66vw, 100vw"
+                  objectFit="cover"
+                  alt={coverImage?.alt ?? ""}
+                />
+              </ImageFrame>
+            </CheckoutImageViewport>
+          </CarouselFrame>
+        </GalleryContainer>
+        <DetailArticle gap={3}>
+          <H2>{guestInformation}</H2>
+          <CheckoutDetailsForm
+            searchUrl={buildFormUrl("/checkout/payment", query).url}
+            initialValues={userDetails}
+          >
+            <Input
+              name="firstName"
+              placeholder={firstNameLabel}
+              aria-label={firstNameLabel}
+              disabled={firstName !== undefined}
+              required
+            />
+            <Input
+              name="lastName"
+              placeholder={lastNameLabel}
+              aria-label={lastNameLabel}
+              disabled={lastName !== undefined}
+              required
+            />
+            <Input
+              name="phoneNumber"
+              type="tel"
+              placeholder={phoneNumberLabel}
+              aria-label={phoneNumberLabel}
+              disabled={phoneNumber !== ""}
+            />
+            <Textarea
+              name="specialRequests"
+              placeholder={specialRequestsLabel}
+              aria-label={specialRequestsLabel}
+            />
+            <Button type="submit" hasArrowIcon>
+              {submit}
+            </Button>
+          </CheckoutDetailsForm>
+        </DetailArticle>
+      </DetailSectionContainer>
+    </Section>
+  );
+}
+
+function DetailPage({
+  searchParams,
+}: PageProps<"/[lang]/checkout/details">) {
+  return (
+    <CheckoutExperience>
+      <Suspense fallback={<DetailsContentSkeleton />}>
+        <DetailsContent searchParams={searchParams} />
+      </Suspense>
+      <Suspense fallback={<AsideDetailsSkeleton />}>
+        <AsideDetails searchParams={searchParams} />
+      </Suspense>
+    </CheckoutExperience>
+  );
+}
+
+export default DetailPage;

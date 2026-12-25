@@ -47,7 +47,7 @@ pnpm db:push
 5. (Optional) Seed the database:
 
 ```bash
-pnpm tsx database/scripts/seed/seed.ts
+pnpm tsx packages/database/scripts/seed/seed.ts
 ```
 
 6. Start the dev server:
