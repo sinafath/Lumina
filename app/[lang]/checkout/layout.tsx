@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import CheckoutProgressSteps from "@/ui/sections/Checkout/CheckoutProgressSteps";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
-import "@/ui/components/Layout/Footer/footer.css";
-import "./style.css";
+import { Footer, HostForm, Links } from "@/ui/components/Layout";
 
 interface LayoutProps {
   children: ReactNode;
@@ -21,9 +20,15 @@ export default async function Layout({ children }: LayoutProps) {
   ];
 
   return (
-    <main className="w-full">
-      <CheckoutProgressSteps steps={checkoutSteps} />
-      {children}
-    </main>
+    <>
+      <main className="w-full">
+        <CheckoutProgressSteps steps={checkoutSteps} />
+        {children}
+      </main>
+      <Footer className="xl:mt-0 mt-4 xl:[&>*:first-child]:[grid-area:1/3/2/4] xl:[&>*:last-child]:[grid-area:1/1/2/3]">
+        <HostForm className="invisible hidden xl:flex" />
+        <Links />
+      </Footer>
+    </>
   );
 }

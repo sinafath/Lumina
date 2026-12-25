@@ -1,20 +1,39 @@
-import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
-import { z } from "zod";
+import type { Dictionary } from "@/ui/lib/i18n/dictionary";
+import z from "zod";
 
-async function hostSchema(locale:Locale) {
-    const { host: { error: {
-      requiredField,invalidEmail
-    } } } = await getDictionary(locale)
+function hostSchema(dictionary: Dictionary) {
+  const {
+    host: {
+      error: { requiredField, invalidEmail },
+    },
+  } = dictionary;
+
   return z.object({
-    name: z.string({ error: requiredField }).trim().min(1, requiredField).max(100, requiredField),
-    type: z.string({ error: requiredField }).trim().min(1, requiredField).max(100, requiredField),
+    name: z
+      .string({ error: requiredField })
+      .trim()
+      .min(1, requiredField)
+      .max(100, invalidEmail),
+
+    type: z
+      .string({ error: requiredField })
+      .trim()
+      .min(1, requiredField)
+      .max(100, invalidEmail),
+
     email: z
       .string({ error: requiredField })
       .trim()
       .min(1, requiredField)
       .max(254, invalidEmail)
-      .email({ message: invalidEmail }).toLowerCase(),
-    description: z.string({ error: requiredField }).trim().min(1, requiredField).max(1000, requiredField),
+      .email({ message: invalidEmail })
+      .toLowerCase(),
+
+    description: z
+      .string({ error: requiredField })
+      .trim()
+      .min(1, requiredField)
+      .max(1000),
   });
 }
 

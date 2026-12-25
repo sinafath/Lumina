@@ -1,7 +1,7 @@
 import { cn } from "@/ui/lib/utils";
 
 type MetadataProps = {
-    children: string;
+    children?: string;
     className?: string;
 };
 

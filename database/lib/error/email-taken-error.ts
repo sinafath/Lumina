@@ -1,8 +1,9 @@
 import { getDictionary } from "@/ui/lib/i18n/dictionary";
 import { Locale } from "@/ui/lib/i18n/locales";
-import ErrorPromise from "./type";
+import { ErrorPromise } from "@/ui/components/Form/FormAction";
+import AppError from "./AppError";
 
-async function emailTakenError(
+async function emailTakenErrorAction(
   locale: Locale
 ):ErrorPromise {
   const { auth: { error: { emailTaken } } } = await getDictionary(locale)
@@ -14,4 +15,17 @@ async function emailTakenError(
   };
 }
 
+async function emailTakenError(locale: Locale): Promise<never> {
+  const {
+    auth: {
+      error: { emailTaken },
+    },
+  } = await getDictionary(locale);
+
+  throw new AppError("EMAIL_TAKEN", emailTaken, {
+    email: [emailTaken],
+  });
+}
+
+export {emailTakenErrorAction}
 export default emailTakenError

@@ -38,26 +38,26 @@ async function ExperienceMoreSection({ slug }: { slug: string }) {
                     </SectionHeader>
                     <Carousel>
                         <CarouselContent className="lg:grid lg:border-s-gray-400 lg:border-s lg:grid-cols-2 lg:w-full">
-                            {experiences.map((exp) => (
-                                <CarouselCard className="lg:border-s-0" key={exp.id}>
-                                    <Link href={`/experience/${exp.slug}`}>
+                            {experiences.map(({cityName,coverImage,id,review:{averageRating,count},slug,title}) => (
+                                <CarouselCard className="lg:border-s-0" key={id}>
+                                    <Link href={`/experience/${slug}`}>
                                         <WrapperImage className="border-t-0">
                                             <CardImage
                                                 className="lg:h-90"
-                                                src={exp.image}
-                                                alt={exp.title}
+                                                src={coverImage?.url}
+                                                alt={title}
                                                 sizes="(min-width: 1280px) 33vw, (min-width: 1024px) 50vw, 100vw"
                                             />
                                         </WrapperImage>
                                         <CardDetails className="pt-0 lg:pt-0">
-                                            <H3>{exp.title}</H3>
+                                            <H3>{title}</H3>
                                             <DetailsRow>
-                                                <Metadata>{exp.details}</Metadata>
-                                                {exp.review && (
+                                                <Metadata>{cityName}</Metadata>
+            
                                                     <Rating className="text-white">
-                                                        ★ {exp.review.averageRating.toFixed(1)} ({exp.review.count})
+                                                        ★ {averageRating} ({count})
                                                     </Rating>
-                                                )}
+                                             
                                             </DetailsRow>
                                         </CardDetails>
                                     </Link>

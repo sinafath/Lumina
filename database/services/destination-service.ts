@@ -2,7 +2,6 @@ import "server-only";
 
 import { z } from "zod";
 import { Language } from "@/database/generated/prisma/client";
-import { RATE_LIMIT_POLICIES, enforceIpRateLimit } from "@/database/lib/rate-limit";
 import {
   listDestinationsFilter as listDestinationsFilterRepository,
   listDestinationRegions as listDestinationRegionsRepository,
@@ -31,7 +30,6 @@ export { destinationFilterSchema };
 export type ListDestinationsFilterArgs = z.input<typeof destinationFilterSchema>;
 
 export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationsFilter);
   const { cities, experienceCountByCity, page, pageSize,
     totalItems } = await listDestinationsFilterRepository(
       destinationFilterSchema.parse(args),
@@ -66,7 +64,6 @@ export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
 }
 
 export async function listDestinationRegions(language: Language) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listDestinationRegions);
   const regions = await listDestinationRegionsRepository(language);
   return regions.flatMap(({ translations: [{ name }], slug }) => [{ slug, name }]);
 }

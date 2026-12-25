@@ -1,4 +1,4 @@
-import { Main } from "@/ui/components/Layout";
+import { Footer, HostForm, Links, Main } from "@/ui/components/Layout";
 import {
     AsSeenIn, ExperienceItem, ExperienceSection,
     FeaturedCategoryItem, FeaturedCategorySection, Hero,
@@ -10,6 +10,7 @@ import { getFeaturedCategories, getLatestExperiences } from "@/database/services
 import { getCurrentLocale, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
     const { lang } = await params;
@@ -23,29 +24,35 @@ async function HomePage() {
     const experiences = await getLatestExperiences(locale);
     const featuredCategories = await getFeaturedCategories(locale);
     return (
-        <Main>
-            <section className="col w-full">
-                <Hero image={<VideoHero />}>
-                    <FormSearch />
-                </Hero>
-                <AsSeenIn />
-                <TravelerTrustMessage />
-            </section>
-            <ExperienceSection>
-                {experiences.map((experience, key) => (
-                    <ExperienceItem key={key} {...experience} />
-                ))}
-            </ExperienceSection>
-            <FeaturedCategorySection>
-                {featuredCategories.map((category) => (
-                    <FeaturedCategoryItem key={category.id} {...category} />
-                ))}
-            </FeaturedCategorySection>
-            <div className="w-full flex flex-col lg:flex-row gap-5">
-                <Testimonial />
-                <TrustFeature />
-            </div>
-        </Main>
+        <>
+            <Main>
+                <section className="col w-full">
+                    <Hero image={<VideoHero />}>
+                        <FormSearch />
+                    </Hero>
+                    <AsSeenIn />
+                    <TravelerTrustMessage />
+                </section>
+                <ExperienceSection>
+                    {experiences.map((experience, key) => (
+                        <ExperienceItem key={key} {...experience} />
+                    ))}
+                </ExperienceSection>
+                <FeaturedCategorySection>
+                    {featuredCategories.map((category) => (
+                        <FeaturedCategoryItem key={category.id} {...category} />
+                    ))}
+                </FeaturedCategorySection>
+                <div className="w-full flex flex-col lg:flex-row gap-5">
+                    <Testimonial />
+                    <TrustFeature />
+                </div>
+            </Main>
+            <Footer>
+                <HostForm />
+                <Links />
+            </Footer>
+        </>
     );
 }
 

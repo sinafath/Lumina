@@ -19,9 +19,9 @@ async function SideBar({ slug }: { slug: string }) {
             },
         },
     } = await getCurrentDictionary();
-    const experience = await getExperienceCardDataBySlug(slug, locale);
-    if (!experience || !experience.translation || !experience.translation.title) notFound();
-    const { formattedPrice, review, translation } = experience;
+    const experience = await getExperienceCardDataBySlug(locale, slug);
+    if (!experience || !experience.title) notFound();
+    const { price: formattedPrice, review, title: translationTitle } = experience;
     const numberFormatter = new Intl.NumberFormat(locale);
     const ratingFormatter = new Intl.NumberFormat(locale, {
         minimumFractionDigits: 1,
@@ -36,12 +36,12 @@ async function SideBar({ slug }: { slug: string }) {
             className={"xl:flex-col border-t gap-4 flex bg-transparent xl:gap-5 lg:flex-col"}>
             <div className="flex flex-col gap-1">
                 <h2 className="text-2xl text-white truncate">{
-                    translation.title}</h2>
+                    translationTitle}</h2>
                 <DetailsRow>
                     {review && (
                         <Rating>★
                             {`${ratingFormatter.format(
-                                review.averageRating)} (${numberFormatter.
+                                review.averageRating ?? 0)} (${numberFormatter.
                                     format(review.count)})`
                             }
                         </Rating>

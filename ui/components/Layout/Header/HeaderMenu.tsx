@@ -12,7 +12,8 @@ async function HeaderMenu() {
   const {
     dictionary: { header, auth: { login: { signIn }, signUp: { createAccount } } },
   } = await getCurrentDictionary()
-  const { email } = await verifyUserSession()
+  const user = await verifyUserSession()
+  const {email} = user ?? {}
   return (
     <PopoverTrigger>
       <Button

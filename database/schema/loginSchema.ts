@@ -1,12 +1,12 @@
-import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
-import { z } from "zod";
+import type { Dictionary } from "@/ui/lib/i18n/dictionary";
+import z from "zod";
 
-async function loginSchema(locale: Locale) {
+function loginSchema(dictionary: Dictionary) {
   const {
-    auth: {
-      error: { emailRequired, passwordRequired, invalidEmail },
-    },
-  } = await getDictionary(locale);
+    emailRequired,
+    invalidEmail,
+    passwordRequired,
+  } = dictionary.auth.error;
 
   return z.object({
     email: z

@@ -1,10 +1,13 @@
-import { getDictionary, Locale, } from "@/ui/lib/i18n/dictionary";
-import { z } from "zod";
+import z from "zod";
+import type { Dictionary } from "@/ui/lib/i18n/dictionary";
 
-async function checkoutDetailsSchema(locale: Locale = "en") {
-  const { host: { error: {
-    requiredField
-  } } } = await getDictionary(locale)
+function checkoutDetailsSchema(dictionary: Dictionary) {
+  const {
+    host: {
+      error: { requiredField },
+    },
+  } = dictionary;
+
   return z.object({
     firstName: z.string().trim().min(1, requiredField).max(100),
     lastName: z.string().trim().min(1, requiredField).max(100),

@@ -1,7 +1,6 @@
 import "server-only";
 
 import { Currency } from "@/database/generated/prisma/client";
-import { enforceIpRateLimit, RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import { getExperienceCardData } from "@/database/repositories/experience/experience-by-slug";
 import { Locale } from "@/ui/lib/i18n/locales";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
@@ -11,7 +10,6 @@ async function getExperienceCardDataBySlug(
   slug: string,
   currency: Currency = Currency.USD,
 ) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.experienceCardBySlug);
   const experience = await getExperienceCardData(
     { slug },
     locale, currency

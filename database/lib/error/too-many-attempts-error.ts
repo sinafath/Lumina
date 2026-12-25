@@ -1,8 +1,8 @@
+import { ErrorPromise } from "@/ui/components/Form/FormAction";
 import { getDictionary } from "@/ui/lib/i18n/dictionary";
 import { Locale } from "@/ui/lib/i18n/locales";
-import ErrorPromise from "./type";
 
-async function tooManyAttemptsError(
+async function tooManyAttemptsErrorAction(
     locale: Locale,
 ) :ErrorPromise{
     const { auth: { error: { tooManyAttempts } } } = await getDictionary(locale)
@@ -13,4 +13,4 @@ async function tooManyAttemptsError(
     };
 }
 
-export default tooManyAttemptsError
+export default tooManyAttemptsErrorAction

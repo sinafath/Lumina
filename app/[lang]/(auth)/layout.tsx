@@ -1,10 +1,10 @@
 import { AuthPage, ImageViewport, ImagePanel } from "@/ui/styles/Auth/login";
-import "./style.css";
 import Image from "next/image";
+import { Footer, HostForm, Links } from "@/ui/components/Layout";
 
 export default function Layout({ children }: LayoutProps<"/[lang]">) {
     return (
-        <AuthPage>
+        <><AuthPage>
             <ImagePanel>
                 <ImageViewport>
                     <Image
@@ -19,5 +19,7 @@ export default function Layout({ children }: LayoutProps<"/[lang]">) {
             </ImagePanel>
             {children}
         </AuthPage>
+        </>
+
     );
 }

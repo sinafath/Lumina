@@ -1,6 +1,6 @@
 import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
 import z from "zod";
-import ErrorPromise from "./type";
+import { ErrorPromise } from "@/ui/components/Form/FormAction";
 
 
 export function getFieldErrors<T>(
@@ -16,7 +16,7 @@ export function getFieldErrors<T>(
   return fieldErrors;
 }
 
-async function schemaError<TOutput extends z.ZodType>(
+async function schemaErrorAction<TOutput extends z.ZodType>(
     error: z.ZodError<z.output<TOutput>>,
     locale: Locale,
 ):ErrorPromise {
@@ -31,4 +31,4 @@ async function schemaError<TOutput extends z.ZodType>(
       fieldErrors: getFieldErrors(error),
     }
 }
-export default schemaError
+export default schemaErrorAction

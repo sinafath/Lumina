@@ -2,8 +2,9 @@ import { H2 } from "@/ui/components/Titles";
 import { getCurrentDictionary } from "@/ui/lib/i18n/dictionaries";
 import HostFormComponent from "@/ui/features/Forms/HostForm";
 import Input, { Textarea } from "../../Input";
+import { cn } from "cn";
 
-async function HostForm() {
+async function  HostForm({className}:{className?:string}) {
   const {
     dictionary: {
 
@@ -15,7 +16,7 @@ async function HostForm() {
   } = await getCurrentDictionary();
 
   return (
-    <section className="host-form w-full flex flex-col border border-gray-400 p-3 ">
+    <section className={cn("w-full flex flex-col border border-gray-400 p-3 ",className)}>
       <H2>{title}</H2>
       <HostFormComponent>
         <div className="flex gap-5 xl:gap-2 flex-col xl:flex-row">

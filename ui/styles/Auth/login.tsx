@@ -8,7 +8,7 @@ function AuthPage({
     return (
         <div
             className={cn(
-                "relative flex h-full w-full flex-col items-center justify-center border border-[#AAA] border-t-0 sm:flex-row sm:justify-center sm:overflow-hidden sm:p-4",
+                "relative auth-layout flex h-full w-full flex-col items-center justify-center border border-[#AAA] border-t-0 sm:flex-row sm:justify-center sm:overflow-hidden sm:p-4",
                 className,
             )}
             {...props}

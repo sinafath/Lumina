@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/ui/lib/utils";
-import { Footer, Header, HostForm, Links } from "@/ui/components/Layout";
-import { getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
+import {  Header} from "@/ui/components/Layout";
+import {getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";
 import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
-import  CalendarProvider  from "@/ui/components/Date/CalendarProvider";
+import CalendarProvider from "@/ui/components/Date/CalendarProvider";
 import { locales } from "@/ui/lib/i18n/locales";
 import { Toaster } from "@/ui/components/Base/sonner";
+import { DictionaryProvider } from "@/ui/lib/hooks/useDictionary";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -48,27 +49,26 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
+const dictionary = await getDictionary(lang);
   return (
     <html
       lang={lang}
       dir={lang === "fa" ? "rtl" : "ltr"}
-      className={cn("h-full", lang === "fa" ? sahel.variable : googleSans.variable, "antialiased")}
+      className={cn("h-full", lang === "fa" ? sahel.variable : googleSans.variable, "antialiased",
+        "has-[.auth-layout]:sm:h-full")}
       suppressHydrationWarning
     >
 
-      <body className="flex w-full layout flex-col items-start bg-black px-4 py-6 xl:px-22.5 xl:py-12.5">
-        <CalendarProvider locale={lang}>
-          <ThemeProvider>
-                    <Toaster />
-
-            <Header />
-            {children}
-            <Footer>
-              <HostForm />
-              <Links />
-            </Footer>
-          </ThemeProvider>
-        </CalendarProvider>
+      <body className="flex w-full flex-col items-start bg-black px-4 py-6 xl:px-22.5 xl:py-12.5 has-[.auth-layout]:sm:h-full">
+        <DictionaryProvider value={{ locale:lang, dictionary }}>
+          <CalendarProvider locale={lang}>
+            <ThemeProvider>
+              <Toaster />
+              <Header />
+              {children}
+            </ThemeProvider>
+          </CalendarProvider>
+        </DictionaryProvider>
 
       </body>
     </html>

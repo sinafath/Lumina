@@ -8,6 +8,5 @@ export type { Experience } from "./ExperienceItem";
 export { default as TravelerTrustMessage } from "./TravelerTrust";
 export { default as FeaturedCategorySection } from "./FeaturedCategorySection";
 export { default as FeaturedCategoryItem } from "./FeaturedCategoryItem";
-export type { FeaturedCategory } from "./FeaturedCategoryItem";
 export { default as Testimonial } from "./Testimonial";
 export { default as TrustFeature } from "./TrustFeature";

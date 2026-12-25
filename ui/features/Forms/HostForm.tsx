@@ -5,26 +5,23 @@ import { FormAction } from "@/ui/components/Form/FormAction";
 import Submit from "@/ui/components/Form/Submit";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 import submitHostApplicationAction from "@/actions/host/submit-host-application";
-import { hostSchema } from "../../../database/schema/hostSchema";
+import hostSchema from "@/database/schema/hostSchema";
 
 function HostForm({children}: {children: React.ReactNode}) {
   const {
-    dictionary: {
+    dictionary,
+  } = useDictionary();
+  const {
       host: {
         success,
-        error: { requiredField, invalidEmail },
       },
       common: { submit },
-    },
-  } = useDictionary();
-
+    } = dictionary
   const [isSent, setIsSent] = useState(false);
-
-  const schema = useMemo(
-    () => hostSchema({ requiredField, invalidEmail }),
-    [requiredField, invalidEmail],
+    const schema = useMemo(
+    () => hostSchema(dictionary),
+    [dictionary],
   );
-
   return (
     <FormAction
       schema={schema}

@@ -19,6 +19,9 @@ const cacheHandlerPath = path.join(
 );
 
 const nextConfig: NextConfig = {
+  experimental: {
+    globalNotFound: true,
+  },
   cacheComponents: true,
   cacheHandlers: {
     remote: cacheHandlerPath,

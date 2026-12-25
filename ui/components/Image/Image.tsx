@@ -1,4 +1,4 @@
-import imageLoader from "@/ui/lib/image-loder";
+import imageLoader from "@/ui/lib/image-loader";
 import NextImage from "next/image";
 import type { ComponentProps } from "react";
 import { Lumina } from "@/ui/components/Icons";

@@ -7,10 +7,9 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, Locale } from "@/ui/lib/i18n/dictionaries";
 import Link from "@/ui/sections/Search/Link";
 import type { Metadata } from "next";
-import tagExperienceCache from "@/database/lib/cache/experiene";
+import tagExperienceCache from "@/database/lib/cache/experience";
 import { listExperiencesFromSearchParams } from "@/ui/lib/adapter/listExperiencesFromSearchParams";
 import { getExperienceCardDataByIdLocalized } from "@/ui/lib/localization/services/getExperienceCardDataByIdLocalized";
-import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/search">): Promise<Metadata> {
   const { lang } = await params;
@@ -24,11 +23,11 @@ type ExperienceProps = {
   locale: Locale
 };
 
-async function Experience({ id }: ExperienceProps) {
+async function Experience({ id,locale }: ExperienceProps) {
   "use cache"
   tagExperienceCache(id)
   const experienceCardData =
-    await getExperienceCardDataByIdLocalized(id)
+    await getExperienceCardDataByIdLocalized(id,"USD")
   if (!experienceCardData) return null;
   const { city: { name }, coverImage, price,
     review: { averageRating, count }, title, slug, createdAt } = experienceCardData

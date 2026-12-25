@@ -1,13 +1,8 @@
 import "server-only";
 import prisma from "../../prisma/prisma";
-import { cacheTag, revalidateTag } from "next/cache";
-import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
-import { getExperienceCardData } from "./experience-by-slug";
-import {
-  REPOSITORY_CACHE_TAGS,
-  revalidateRepositoryCache,
-} from "../../lib/cache/cache-tags";
-import tagExperienceCache, { revalidateExperienceCache, tagExperiencesCache } from "@/database/lib/cache/experiene";
+import { type Language, type Prisma } from "@/database/generated/prisma/client";
+
+import { revalidateExperienceCache, tagExperiencesCache } from "@/database/lib/cache/experience";
 export { listExperiencesFilter } from "./experience-filters";
 
 type ListExperiencesArgs = Pick<

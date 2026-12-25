@@ -1,12 +1,12 @@
 "use client";
 
-import { use, type ReactNode } from "react";
+import {  useMemo, type ReactNode } from "react";
 import type { DefaultValues } from "react-hook-form";
 import type { z } from "zod";
 import { FormAction } from "@/ui/components/Form/FormAction";
 import { submitCheckoutDetailsAction } from "@/actions/checkout/submit-checkout-details";
-import { checkoutDetailsSchema } from "../../../database/schema/checkoutDetailsSchema";
-import { useLocale } from "@/ui/lib/hooks/useLocale";
+import { useDictionary } from "@/ui/lib/hooks/useDictionary";
+import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
 
 type CheckoutDetailsValues = z.infer<ReturnType<typeof checkoutDetailsSchema>>;
 
@@ -19,8 +19,11 @@ function CheckoutDetailsForm({
   searchUrl: string;
   initialValues?: DefaultValues<CheckoutDetailsValues>;
 }) {
-  const locale =useLocale()
-  const schema = use(checkoutDetailsSchema(locale))
+  const { dictionary } = useDictionary()
+  const schema = useMemo(
+    () => checkoutDetailsSchema(dictionary),
+    [dictionary],
+  );
   return (
     <FormAction
       schema={schema}

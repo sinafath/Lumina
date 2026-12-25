@@ -1,7 +1,6 @@
 import { CardDetails, CardImage, DetailsRow, Rating, WrapperImage } from "@/ui/components/Card";
 import { ParagraphGray } from "@/ui/components/Paragraphs";
 import { H3 } from "@/ui/components/Titles";
-import "@/ui/components/Layout/Footer/footer.css";
 import { notFound } from "next/navigation";
 import { Pagination } from "@/ui/components/Pagination";
 import { getCurrentDictionary, getDictionary, hasLocale } from "@/ui/lib/i18n/dictionaries";

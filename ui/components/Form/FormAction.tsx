@@ -21,22 +21,25 @@ import { FormAppProvider } from "./FormAppContext";
 import { toast } from "sonner";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 
-type code = 
-        | "RATE_LIMITED"
-        | "EMAIL_TAKEN"
-        | "INVALID_INPUT"
-        | "UNEXPECTED"
-        | "INVALID_CREDENTIALS"
- type ActionResult<TData = unknown> =
-    | { success: true; data?: TData }
-    | {
-        success: false;
-        code?:code;
-        error: string;
-        fieldErrors?: Record<string, string[]>;
-    };
+type ErrorResult = {
+    success: false;
+    code?: code;
+    error: string;
+    fieldErrors?: Record<string, string[]>;
+};
+type code =
+    | "RATE_LIMITED"
+    | "EMAIL_TAKEN"
+    | "INVALID_INPUT"
+    | "UNEXPECTED"
+    | "INVALID_CREDENTIALS" | "USER_NOT_FOUND"
+type ActionResult<TData = unknown> =
+    | { success: true; data?: TData, message?: string }
+    | ErrorResult;
+type ActionResultPromise = Promise<ActionResult>;
+type ErrorPromise = Promise<ErrorResult>;
 
- function FormAction<
+function FormAction<
     TSchema extends z.ZodType<any, any, any>,
     TData = unknown
 >({
@@ -62,7 +65,11 @@ type code =
         mode: "onBlur",
         reValidateMode: "onChange"
     });
-    useDictionary()
+    const { dictionary: { common: { tooManyAttempts },
+        auth: { error: {
+            unexpected,
+            invalidCredentials
+        } } } } = useDictionary()
 
     const [isPending, startTransition] = useTransition();
     const [serverError, setServerError] = useState<string | null>(null);
@@ -94,14 +101,21 @@ type code =
                             }
                         }
                     }
-                    if(result.code === "RATE_LIMITED"){
-                        toast()
+                    if (result.code === "RATE_LIMITED") {
+                        toast.error(tooManyAttempts)
+                    }
+                    if (result.code === "UNEXPECTED") {
+                        toast.error(unexpected)
+                    }
+                    if (result.code === "INVALID_CREDENTIALS") {
+                        toast.error(invalidCredentials)
                     }
                     return;
                 }
+                if (result.message) toast.success(result.message)
                 onSuccess?.(result.data, form);
             } catch (err) {
-                
+
                 setServerError(
                     err instanceof Error ? err.message : "Something went wrong"
                 );
@@ -126,4 +140,4 @@ type code =
 }
 
 
-export  {type ActionResult,type code, FormAction}
+export { type ActionResult, type code, FormAction, type ActionResultPromise, type ErrorResult, type ErrorPromise }

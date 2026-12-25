@@ -9,8 +9,6 @@ vi.mock("next/cache", () => ({
 
 import {
   REPOSITORY_CACHE_TAGS,
-  cacheExperiencesById,
-  revalidateExperiencesById,
   revalidateRepositoryCache,
 } from "@/database/lib/cache/cache-tags";
 
@@ -27,17 +25,6 @@ describe("cache tags behavior", () => {
     });
   });
 
-  it("creates an experience cache tag by id", () => {
-    cacheExperiencesById(42);
-
-    expect(mockCacheTag).toHaveBeenCalledWith("experiences-42");
-  });
-
-  it("revalidates an experience cache tag by id", () => {
-    revalidateExperiencesById(42);
-
-    expect(mockRevalidateTag).toHaveBeenCalledWith("experiences-42", "max");
-  });
 
   it("revalidates every requested repository tag", () => {
     revalidateRepositoryCache("experiences", "categories");

@@ -120,6 +120,7 @@ export const messages = {
         invalidEmail: "Invalid email format",
         passwordRequired: "Password is required",
         invalidInput: "Invalid input data",
+        userNotFound: "User not found",
         invalidCredentials: "Invalid credentials",
         passwordMin: "Password must be at least 8 characters long",
         passwordUppercase: "Password must contain at least one uppercase letter (A-Z)",
@@ -139,6 +140,9 @@ export const messages = {
       success: {
         register: "Registration successful",
         resetEmailSent: "If that email is registered, instructions have been sent to your inbox.",
+        login: "login successful",
+  logout: "Logout successful",
+
       },
     },
     common: {
@@ -397,6 +401,8 @@ export const messages = {
         invalidEmail: "فرمت ایمیل نامعتبر است",
         passwordRequired: "رمز عبور الزامی است",
         invalidInput: "اطلاعات ورودی نامعتبر است",
+        userNotFound: "کاربر یافت نشد",
+
         invalidCredentials: "اطلاعات ورود نامعتبر است",
         passwordMin: "رمز عبور باید حداقل ۸ کاراکتر باشد",
         passwordUppercase: "رمز عبور باید حداقل شامل یک حرف بزرگ انگلیسی (A-Z) باشد",
@@ -416,6 +422,10 @@ export const messages = {
       success: {
         register: "ثبت‌نام با موفقیت انجام شد",
         resetEmailSent: "در صورت ثبت بودن این ایمیل، دستورالعمل به صندوق ورودی شما ارسال شد.",
+        login: "ورود با موفقیت انجام شد", 
+         logout: "خروج با موفقیت انجام شد",
+
+
       },
     },
     common: {

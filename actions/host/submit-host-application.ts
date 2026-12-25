@@ -1,10 +1,10 @@
 "use server";
 
 import { createHostApplication } from "@/database/repositories/host-applications";
-import getCurrentLocale from "@/database/lib/action-dictionaries";
+import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { hostSchema } from "@/database/schema/hostSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
-import {  schemaError, unexpectedError } from "@/database/lib/error";
+import {  schemaErrorAction, unexpectedErrorAction } from "@/database/lib/error";
 
 async function submitHostApplicationAction(values: {
   name: string;
@@ -12,10 +12,10 @@ async function submitHostApplicationAction(values: {
   email: string;
   description: string;
 }): Promise<ActionResult> {
-  const locale = await getCurrentLocale();
-  const result = (await hostSchema(locale)).safeParse(values);
+  const { dictionary,locale } = await getCurrentActionDictionary();
+  const result = (await hostSchema(dictionary)).safeParse(values);
   if (!result.success) {
-    return schemaError(result.error, locale);
+    return schemaErrorAction(result.error, locale);
   }
   const { data: { description, email, name, type } } = result
   try {
@@ -26,8 +26,7 @@ async function submitHostApplicationAction(values: {
       description,
     });
   } catch (caughtError) {
-    console.error("submitHostApplicationAction failed", caughtError);
-    return unexpectedError(locale);
+    return unexpectedErrorAction(locale);
   }
   return { success: true };
 }

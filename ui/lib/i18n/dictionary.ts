@@ -24,5 +24,6 @@ export const getDictionary = async (locale: Locale): Promise<Dictionary> => {
   return dictionaries[locale]();
 };
 
+
 export type { Dictionary, Locale };
 export default dictionaries;

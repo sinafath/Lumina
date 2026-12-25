@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Lumina, PiPinterestLogoThin, PiLinkedinLogoThin, PiTwitterLogoThin } from "@/ui/components/Icons";
 import { getCurrentDictionary, type Dictionary } from "@/ui/lib/i18n/dictionaries";
 import { ModeToggle } from "../../DarkMode/DarkMode";
+import { cn } from "cn";
 
 type FooterKey = keyof Dictionary["footer"];
 
@@ -19,13 +20,13 @@ const linksGroups: FooterKey[][] = [
   ["support", "helpCenter", "safetyTrust", "privacyPolicy", "terms"],
 ];
 
-async function Links() {
+async function Links({className}:{className?:string}) {
   const {
     dictionary: { footer },
   } = await getCurrentDictionary();
 
   return (
-    <div className="min-w-0 xl:col-span-2 border border-gray-400 p-3 lg:p-4">
+    <div className={cn("min-w-0 xl:col-span-2 border border-gray-400 p-3 lg:p-4",className)}>
         <div className="mb-4">
           <Lumina />
           <p className="mt-2 lg:mt-3 text-white">{footer.tagline}</p>

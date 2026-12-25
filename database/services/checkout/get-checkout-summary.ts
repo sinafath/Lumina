@@ -1,8 +1,6 @@
-import { enforceIpRateLimit, RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import { searchSchema } from "@/database/schema/searchSchema";
 import formatCurrency from "../../../ui/lib/localization/formatCurrency";
 import formatNumber from "../../../ui/lib/localization/formatNumber";
-import { getExperienceCardDataBySlugLocalized } from "../../../ui/lib/localization/services/getExperienceCardDataBySlugLocalized";
 import z from "zod";
 import { getExperienceCardDataBySlug } from "../experience/get-experience-card-data-by-slug";
 import { Locale } from "@/ui/lib/i18n/locales";
@@ -15,7 +13,6 @@ async function getCheckoutSummary(
   }: z.output<typeof searchSchema>,
   locale:Locale
 ) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.checkoutSummary);
 
   if (!slug) return null;
   

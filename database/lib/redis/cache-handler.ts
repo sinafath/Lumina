@@ -1,5 +1,5 @@
 import type { RedisClientType } from "redis";
-import { getRedisClient } from "./redis-client";
+import { getRedisClient } from "./redis-client.ts";
 
 const ENTRY_PREFIX = "lumina:next-cache:entry:";
 const TAGS_KEY = "lumina:next-cache:tags";

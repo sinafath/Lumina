@@ -1,7 +1,6 @@
 import "server-only";
 
 import { Currency, Language } from "@/database/generated/prisma/client";
-import { enforceIpRateLimit, RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import { getExperienceCardDataNotCached } from "@/database/repositories/experience/experience-by-slug";
 import formatCurrency from "@/ui/lib/localization/formatCurrency";
 import formatRelativeTime from "@/ui/lib/localization/formatRelativeTime";
@@ -11,7 +10,6 @@ async function getExperienceCardDataById(
   currency: Currency = Currency.USD,
   locale: Language
 ) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.ExperienceCardById);
   const experience = await getExperienceCardDataNotCached(
     { id: experienceId }, locale, currency,
   );

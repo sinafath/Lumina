@@ -1,9 +1,13 @@
 "use server";
 
 import getCurrentLocale, { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
-import { submitCheckoutDetails } from "@/database/services/checkout/get-checkout-details";
+import { createCheckoutSession } from "@/database/lib/sessions/checkout-session";
+import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { redirect } from "next/navigation";
+import z from "zod";
+
+
 
 export async function submitCheckoutDetailsAction(
   searchUrl: string,
@@ -14,17 +18,26 @@ export async function submitCheckoutDetailsAction(
     specialRequests: string;
   },
 ): Promise<ActionResult> {
-  const locale = await getCurrentLocale()
-  const result = await submitCheckoutDetails(values,locale);
+  const result = checkoutDetailsSchema((await getCurrentActionDictionary()).dictionary)
+    .safeParse(values);
+
   if (!result.success) {
-    return result;
+    return {
+      success: false,
+      error: z.treeifyError(result.error).errors[0],
+      fieldErrors: result.error.flatten().fieldErrors,
+    };
   }
+
+  await createCheckoutSession(result.data);
 
   const safeUrl =
     typeof searchUrl === "string" &&
-    searchUrl.startsWith("/") &&
-    !searchUrl.startsWith("//")
+      searchUrl.startsWith("/") &&
+      !searchUrl.startsWith("//")
       ? searchUrl
       : "/checkout/payment";
+
   redirect(safeUrl);
+
 }

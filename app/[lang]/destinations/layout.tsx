@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Suspense} from "react";
-import { Aside } from "@/ui/components/Layout";
+import { Aside, Footer, HostForm, Links } from "@/ui/components/Layout";
 import DestinationFiltersForm from "@/ui/features/Forms/DestinationFiltersForm";
 import { RegionInput, WhereInput } from "@/ui/sections/Destinations";
 import DestinationsLayoutContainer from "@/ui/styles/Destinations";
@@ -76,6 +76,7 @@ export default function DestinationsPageLayout({
     children,
 }: hasChildren) {
     return (
+                    <>
         <main className="w-full">
             <DestinationHero />
             <DestinationsLayoutContainer>
@@ -87,5 +88,10 @@ export default function DestinationsPageLayout({
                 </Section>
             </DestinationsLayoutContainer>
         </main>
+             <Footer className="xl:mt-0 mt-4">
+                <HostForm className="invisible hidden xl:flex" />
+                <Links />
+            </Footer>
+</>
     );
 }

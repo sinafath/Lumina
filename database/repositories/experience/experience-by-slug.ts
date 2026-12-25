@@ -1,7 +1,7 @@
 import "server-only";
 import prisma from "../../prisma/prisma";
 import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
-import tagExperienceCache from "@/database/lib/cache/experiene";
+import tagExperienceCache from "@/database/lib/cache/experience";
 
 export async function getExperienceCardDataNotCached(
   where: Prisma.ExperienceWhereUniqueInput,
@@ -90,7 +90,7 @@ export async function getExperiencePageDataBySlug(
   slug: string,
   language: Language,
 ) {
-  "use cache";
+    "use cache";
 
   const experience = await prisma.experience.findUnique({
     where: { slug },

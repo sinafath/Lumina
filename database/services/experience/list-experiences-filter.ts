@@ -1,7 +1,6 @@
 import "server-only";
 
 import { z } from "zod";
-import { enforceIpRateLimit, RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import { listExperiencesFilter as listExperiencesFilterRepository } from "@/database/repositories";
 import { listExperiencesFilterSchema } from "@/database/schema/experienceFilter";
 import {
@@ -19,7 +18,6 @@ type ListExperiencesFilterArgs = z.input<
 async function listExperiencesFilter(
   args: ListExperiencesFilterArgs,
 ) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.listExperiencesFilter);
   const data = listExperiencesFilterSchema.parse(args)
   const {
     pagination: { page, pageSize },

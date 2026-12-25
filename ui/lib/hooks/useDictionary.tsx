@@ -1,19 +1,22 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import { messages } from "../i18n/dictionary-data";
-import { defaultLocale, isLocale, type Locale } from "../i18n/locales";
+import { createContext, useContext, type ReactNode } from "react";
+import type { Dictionary, Locale } from "../i18n/dictionaries";
 
-export function useDictionary(): {
-  locale: Locale;
-  dictionary: (typeof messages)[Locale];
-} {
-  const { lang } = useParams<{ lang?: string }>();
-  const locale =
-    typeof lang === "string" && isLocale(lang) ? lang : defaultLocale;
+const DictionaryContext = createContext<{ locale: Locale; dictionary: Dictionary } | null>(null);
 
-  return {
-    locale,
-    dictionary: messages[locale],
-  };
+export function DictionaryProvider({
+  value,
+  children,
+}: {
+  value: { locale: Locale; dictionary: Dictionary };
+  children: ReactNode;
+}) {
+  return <DictionaryContext.Provider value={value}>{children}</DictionaryContext.Provider>;
+}
+
+export function useDictionary() {
+  const value = useContext(DictionaryContext);
+  if (!value) throw new Error("useDictionary must be used inside DictionaryProvider");
+  return value;
 }

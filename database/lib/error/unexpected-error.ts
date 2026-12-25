@@ -1,9 +1,10 @@
-import {  getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
-import ErrorPromise from "./type";
+import { ErrorPromise } from "@/ui/components/Form/FormAction";
+import { getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
+import AppError from "./AppError";
 
-async function unexpectedError(
+async function unexpectedErrorAction(
   locale: Locale,
-):ErrorPromise {
+): ErrorPromise {
   const { auth: { error: {
     unexpected,
   } } } = await getDictionary(locale)
@@ -13,5 +14,15 @@ async function unexpectedError(
     error: unexpected,
   };
 }
+async function unexpectedError(locale: Locale): Promise<never> {
+  const {
+    auth: {
+      error: { unexpected },
+    },
+  } = await getDictionary(locale);
 
+  throw new AppError("UNEXPECTED", unexpected);
+}
+
+export { unexpectedErrorAction };
 export default unexpectedError

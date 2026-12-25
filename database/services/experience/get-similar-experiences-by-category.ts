@@ -1,14 +1,12 @@
 import "server-only";
 
 import { Language } from "@/database/generated/prisma/client";
-import { enforceIpRateLimit, RATE_LIMIT_POLICIES } from "@/database/lib/rate-limit";
 import { getSimilarExperiencesByCategory as getSimilarExperiencesByCategoryRepository } from "@/database/repositories";
 
 async function getSimilarExperiencesByCategory(
   slug: string,
   language: Language,
 ) {
-  await enforceIpRateLimit(RATE_LIMIT_POLICIES.similarExperiencesByCategory);
   const experiences = await getSimilarExperiencesByCategoryRepository(
     slug,
     language,

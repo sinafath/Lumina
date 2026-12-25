@@ -5,7 +5,7 @@ import { H3 } from "@/ui/components/Titles";
 export type Experience = {
     title: string;
     slug: string;
-    details: string;
+    details?: string;
     rating?: string;
     image?: string;
 };

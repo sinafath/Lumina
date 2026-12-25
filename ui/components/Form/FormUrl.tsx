@@ -72,7 +72,13 @@ interface FormUrlProps<
 
     const form = useForm<TValues>({
         resolver: zodResolver(schema) as unknown as Resolver<TValues>,
-        defaultValues: searchParamsToValues(searchParams, schema) as DefaultValues<TValues>,
+        defaultValues: (() => {
+            try {
+                return searchParamsToValues(searchParams, schema) as DefaultValues<TValues>;
+            } catch {
+                return {} as DefaultValues<TValues>;
+            }
+        })(),
         mode: "onBlur",
     });
 
@@ -139,7 +145,12 @@ interface FormUrlProps<
     useEffect(() => {
         const currentQuery = searchParams.toString();
         if (currentQuery === lastSyncedQueryRef.current) return;
-        const currentUrlValues = searchParamsToValues<TSchema, TValues>(searchParams, schema);
+        let currentUrlValues: TValues;
+        try {
+            currentUrlValues = searchParamsToValues<TSchema, TValues>(searchParams, schema);
+        } catch {
+            return;
+        }
         form.reset(currentUrlValues  as DefaultValues<TValues>, {
             keepDirtyValues: true,
             keepErrors: true,

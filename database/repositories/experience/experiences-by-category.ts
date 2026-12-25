@@ -1,7 +1,7 @@
 import "server-only";
 import prisma from "../../prisma/prisma";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
-import tagExperienceCache from "@/database/lib/cache/experiene";
+import tagExperienceCache from "@/database/lib/cache/experience";
 
 export async function getSimilarExperiencesByCategory(
   slug: string,

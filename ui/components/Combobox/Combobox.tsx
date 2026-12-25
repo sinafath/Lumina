@@ -24,7 +24,7 @@ const themeStyles = {
   black: `border-gray-800 text-black placeholder:text-gray-900`,
 };
 
-async function ComboboxMultiple({
+ function ComboboxMultiple({
   placeholder,
   name,
   color = "white",

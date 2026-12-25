@@ -2,7 +2,7 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 import { useControllerForm } from "../../Form/FormAppContext";
-import type { SearchItemsResult } from "./acctionType";
+import type { SearchItemsResult } from "./actionType";
 import { useAsyncList } from "react-aria-components/useAsyncList";
 
 export type ComboboxItemData = {

@@ -1,14 +1,14 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { FormAction } from "@/ui/components/Form/FormAction";
 import { useAppFormContext } from "@/ui/components/Form/FormAppContext";
 import { useLocale } from "@/ui/lib/hooks/useLocale";
 import registerUserAction from "@/actions/auth/register-user";
-import { signUpSchema } from "../../../database/schema/signUpSchema";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 import SubmitBase from "@/ui/components/Form/Submit";
+import {signUpSchema} from "@/database/schema/signUpSchema";
 
 function Submit({ label }: { label: string }) {
   return (
@@ -26,22 +26,25 @@ function ServerError() {
   return <p className="text-sm text-red-500">{serverError}</p>;
 }
 
-function SignUpForm({
-  children,
-}: {
-  children: ReactNode;
-}) {
+function SignUpForm({ children }: { children: ReactNode }) {
   const router = useRouter();
   const locale = useLocale();
+  const { dictionary } = useDictionary();
+
   const {
-    dictionary: {
-      auth: { error, signUp: { createAccount } },
+    auth: {
+      signUp: { createAccount },
     },
-  } = useDictionary();
+  } = dictionary;
+
+  const schema = useMemo(
+    () => signUpSchema(dictionary),
+    [dictionary],
+  );
 
   return (
     <FormAction
-      schema={signUpSchema(error)}
+      schema={schema}
       action={registerUserAction}
       className="flex w-full flex-col items-start gap-3 sm:gap-4"
       onSuccess={() => router.push(`/${locale}/login`)}

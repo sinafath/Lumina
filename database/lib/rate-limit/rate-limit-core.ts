@@ -5,7 +5,7 @@ import {
   type RateLimiterRes,
 } from "rate-limiter-flexible";
 import type { RedisClientType } from "redis";
-import { getRedisClient } from "../redis/redis-client";
+import { getRedisClient, isRedisEnabled } from "../redis/redis-client";
 import { Dictionary, getDictionary, Locale } from "@/ui/lib/i18n/dictionary";
 import { code } from "@/ui/components/Form/FormAction";
 
@@ -24,7 +24,7 @@ async function getLimiter(
   limit: number,
   durationSeconds: number,
 ): Promise<RateLimiterAbstract> {
-  const cacheKey = `${limit}:${durationSeconds}`;
+  const cacheKey = `${limit}:${durationSeconds}:${isRedisEnabled() ? "redis" : "memory"}`;
   const existing = limiters.get(cacheKey);
   if (existing) return existing;
 
