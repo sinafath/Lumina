@@ -11,7 +11,7 @@ import {
   tooManyAttemptsErrorAction,
   unexpectedErrorAction,
 } from "@/database/lib/error";
-import { loginSchema } from "@/database/schema/loginSchema";
+import { loginSchema } from "@/database/lib/schema/loginSchema";
 import AppError from "@/database/lib/error/AppError";
 
 async function loginUserAction(values: {

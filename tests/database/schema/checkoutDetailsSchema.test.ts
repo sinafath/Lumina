@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
+import { checkoutDetailsSchema } from "@/database/lib/schema/checkoutDetailsSchema";
 
 describe("schema vulnerabilities 6-8: checkoutDetailsSchema", () => {
   it("rejects an overly long first name", () => {

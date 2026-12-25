@@ -2,7 +2,7 @@ import "server-only";
 
 import { z } from "zod";
 import { listExperiencesFilter as listExperiencesFilterRepository } from "@/database/repositories";
-import { listExperiencesFilterSchema } from "@/database/schema/experienceFilter";
+import { listExperiencesFilterSchema } from "@/database/lib/schema/experienceFilter";
 import {
   buildAvailabilityFilter,
   buildCategoryFilter,

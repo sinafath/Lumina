@@ -1,5 +1,5 @@
 import searchParamsToValues from "@/database/lib/searchParamsToValues";
-import { searchSchema } from "@/database/schema/searchSchema";
+import { searchSchema } from "@/database/lib/schema/searchSchema";
 import getCheckoutSummary from "@/database/services/checkout/get-checkout-summary";
 import { getCurrentLocale } from "../i18n/dictionaries";
 

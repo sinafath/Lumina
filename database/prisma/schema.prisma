@@ -334,6 +334,26 @@ model Payment {
   bookingId   Int?          @unique
 }
 
+model ObservabilityEvent {
+  id        String   @id @default(cuid())
+  level     String
+  message   String
+  module    String?
+  operation String?
+  userId    String?
+  route     String?
+  duration  Int?
+  traceId   String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([level, createdAt])
+  @@index([module, createdAt])
+  @@index([userId, createdAt])
+  @@index([traceId])
+}
+
 // Enums
 enum Language {
   en

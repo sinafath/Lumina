@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { searchSchema, experienceSchema, searchOutputSchema } from "@/database/schema/searchSchema";
+import { searchSchema, experienceSchema, searchOutputSchema } from "@/database/lib/schema/searchSchema";
 import { CalendarDate } from "@internationalized/date";
 
 describe("schema vulnerabilities 13-15: searchSchema", () => {

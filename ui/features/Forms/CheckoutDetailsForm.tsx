@@ -6,7 +6,7 @@ import type { z } from "zod";
 import { FormAction } from "@/ui/components/Form/FormAction";
 import { submitCheckoutDetailsAction } from "@/actions/checkout/submit-checkout-details";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
-import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
+import { checkoutDetailsSchema } from "@/database/lib/schema/checkoutDetailsSchema";
 
 type CheckoutDetailsValues = z.infer<ReturnType<typeof checkoutDetailsSchema>>;
 

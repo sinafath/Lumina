@@ -6,7 +6,7 @@ import { useOptionalToggle } from "../ToggleFormButton/ToggleContext";
 import {
     experienceSchema,
     searchOutputSchema,
-} from "../../../database/schema/searchSchema";
+} from "../../../database/lib/schema/searchSchema";
 import { ComponentProps, useMemo } from "react";
 import { homePageFormStyle } from "./HomeSearchForm";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";

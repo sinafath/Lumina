@@ -10,7 +10,7 @@ import {
   tooManyAttemptsErrorAction,
   unexpectedErrorAction,
 } from "@/database/lib/error";
-import { signUpSchema } from "@/database/schema/signUpSchema";
+import { signUpSchema } from "@/database/lib/schema/signUpSchema";
 import AppError from "@/database/lib/error/AppError";
 
 async function registerUserAction(values: {

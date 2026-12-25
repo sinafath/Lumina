@@ -8,7 +8,7 @@ import { useLocale } from "@/ui/lib/hooks/useLocale";
 import registerUserAction from "@/actions/auth/register-user";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 import SubmitBase from "@/ui/components/Form/Submit";
-import {signUpSchema} from "@/database/schema/signUpSchema";
+import {signUpSchema} from "@/database/lib/schema/signUpSchema";
 
 function Submit({ label }: { label: string }) {
   return (

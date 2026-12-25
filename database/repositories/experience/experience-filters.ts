@@ -2,7 +2,7 @@ import "server-only";
 
 import prisma from "../../prisma/prisma";
 import { Language, Prisma } from "@/database/generated/prisma/client";
-import { priceRangeType } from "@/database/schema/experienceFilter";
+import { priceRangeType } from "@/database/lib/schema/experienceFilter";
 import { ExperienceWhereInput } from "@/database/generated/prisma/models";
 
 function buildAvailabilityFilter({

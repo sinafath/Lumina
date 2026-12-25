@@ -2,7 +2,7 @@
 
 import { createHostApplication } from "@/database/repositories/host-applications";
 import { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
-import { hostSchema } from "@/database/schema/hostSchema";
+import { hostSchema } from "@/database/lib/schema/hostSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import {  schemaErrorAction, unexpectedErrorAction } from "@/database/lib/error";
 

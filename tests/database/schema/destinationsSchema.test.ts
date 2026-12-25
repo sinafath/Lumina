@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import destinationsSchema from "@/database/schema/destinationsSchema";
+import destinationsSchema from "@/database/lib/schema/destinationsSchema";
 
 describe("schema vulnerabilities 11-12: destinationsSchema", () => {
   it("rejects an overly long where filter", () => {

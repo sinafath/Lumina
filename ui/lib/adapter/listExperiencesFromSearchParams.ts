@@ -2,7 +2,7 @@ import searchParamsToValues from "@/database/lib/searchParamsToValues";
 import { listExperiencesFilter, ListExperiencesFilterArgs } from "@/database/services";
 import { getLocalTimeZone } from "@internationalized/date";
 import { getCurrentLocale } from "../i18n/dictionaries";
-import { searchSchema } from "@/database/schema/searchSchema";
+import { searchSchema } from "@/database/lib/schema/searchSchema";
 import z from "zod";
 import { NextSearchParams } from "./NextSearchParams";
 

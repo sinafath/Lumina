@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { signUpSchema } from "@/database/schema/signUpSchema";
+import { signUpSchema } from "@/database/lib/schema/signUpSchema";
 
 const authMessages = {
   emailRequired: "Email is required",

@@ -6,7 +6,7 @@ import { FormAction } from "@/ui/components/Form/FormAction";
 import { useAppFormContext } from "@/ui/components/Form/FormAppContext";
 import { useLocale } from "@/ui/lib/hooks/useLocale";
 import loginUserAction from "@/actions/auth/login-user";
-import {loginSchema} from "@/database/schema/loginSchema";
+import {loginSchema} from "@/database/lib/schema/loginSchema";
 import { useDictionary } from "@/ui/lib/hooks/useDictionary";
 import SubmitBase from "@/ui/components/Form/Submit";
 

@@ -11,6 +11,7 @@ import CalendarProvider from "@/ui/components/Date/CalendarProvider";
 import { locales } from "@/ui/lib/i18n/locales";
 import { Toaster } from "@/ui/components/Base/sonner";
 import { DictionaryProvider } from "@/ui/lib/hooks/useDictionary";
+import PageLogger from "@/ui/components/observability/PageLogger";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],
@@ -60,7 +61,9 @@ const dictionary = await getDictionary(lang);
     >
 
       <body className="flex w-full flex-col items-start bg-black px-4 py-6 xl:px-22.5 xl:py-12.5 has-[.auth-layout]:sm:h-full">
-        <DictionaryProvider value={{ locale:lang, dictionary }}>
+       
+         <PageLogger />
+ <DictionaryProvider value={{ locale:lang, dictionary }}>
           <CalendarProvider locale={lang}>
             <ThemeProvider>
               <Toaster />

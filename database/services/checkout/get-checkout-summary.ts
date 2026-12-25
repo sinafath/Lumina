@@ -1,4 +1,4 @@
-import { searchSchema } from "@/database/schema/searchSchema";
+import { searchSchema } from "@/database/lib/schema/searchSchema";
 import formatCurrency from "../../../ui/lib/localization/formatCurrency";
 import formatNumber from "../../../ui/lib/localization/formatNumber";
 import z from "zod";

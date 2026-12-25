@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import FormUrlBase from "@/ui/components/Form/FormUrl";
 import { useOptionalToggle } from "../ToggleFormButton/ToggleContext";
-import { searchOutputSchema, searchSchema } from "../../../database/schema/searchSchema";
+import { searchOutputSchema, searchSchema } from "../../../database/lib/schema/searchSchema";
 import { ComponentProps } from "react";
 import { homePageFormStyle } from "./HomeSearchForm";
 type FormUrldProps = Omit<

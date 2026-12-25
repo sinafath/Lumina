@@ -2,7 +2,7 @@
 
 import getCurrentLocale, { getCurrentActionDictionary } from "@/database/lib/action-dictionaries";
 import { createCheckoutSession } from "@/database/lib/sessions/checkout-session";
-import { checkoutDetailsSchema } from "@/database/schema/checkoutDetailsSchema";
+import { checkoutDetailsSchema } from "@/database/lib/schema/checkoutDetailsSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { redirect } from "next/navigation";
 import z from "zod";
