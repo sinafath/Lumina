@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../lib/observability/with-observability";
 
 import prisma from "@/database/prisma/prisma";
 import type { Prisma } from "@/database/generated/prisma/client";
@@ -95,7 +96,7 @@ function buildEventWhere(
   return where;
 }
 
-export async function listObservabilityEvents(
+async function listObservabilityEventsImpl (
   filters: ObservabilityEventFilters = {},
 ) {
   const { page, pageSize, skip } = normalizePagination(
@@ -127,7 +128,7 @@ export async function listObservabilityEvents(
   };
 }
 
-export async function getObservabilityOverview() {
+async function getObservabilityOverviewImpl () {
   const [
     totalEvents,
     errorEvents,
@@ -191,7 +192,7 @@ export async function getObservabilityOverview() {
   };
 }
 
-export async function getPageViewStats() {
+async function getPageViewStatsImpl () {
   const groups = await prisma.observabilityEvent.groupBy({
     by: ["route"],
     where: {
@@ -217,7 +218,7 @@ export async function getPageViewStats() {
   };
 }
 
-export async function listPageViews(limit = 20) {
+async function listPageViewsImpl (limit = 20) {
   const events = await prisma.observabilityEvent.findMany({
     where: { operation: "page_view" },
     orderBy: { createdAt: "desc" },
@@ -227,7 +228,7 @@ export async function listPageViews(limit = 20) {
   return events as ObservabilityEventRecord[];
 }
 
-export async function listTraces(limit = 50) {
+async function listTracesImpl (limit = 50) {
   const groups = await prisma.observabilityEvent.groupBy({
     by: ["traceId"],
     where: { traceId: { not: null } },
@@ -252,7 +253,7 @@ export async function listTraces(limit = 50) {
     .slice(0, limit);
 }
 
-export async function listTraceEvents(traceId: string) {
+async function listTraceEventsImpl (traceId: string) {
   const events = await prisma.observabilityEvent.findMany({
     where: { traceId },
     orderBy: { createdAt: "asc" },
@@ -260,3 +261,34 @@ export async function listTraceEvents(traceId: string) {
 
   return events as ObservabilityEventRecord[];
 }
+
+export const listObservabilityEvents = withObservability(
+  { module: "observability", operation: "listObservabilityEvents", layer: "repository" },
+  listObservabilityEventsImpl,
+);
+
+export const getObservabilityOverview = withObservability(
+  { module: "observability", operation: "getObservabilityOverview", layer: "repository" },
+  getObservabilityOverviewImpl,
+);
+
+export const getPageViewStats = withObservability(
+  { module: "observability", operation: "getPageViewStats", layer: "repository" },
+  getPageViewStatsImpl,
+);
+
+export const listPageViews = withObservability(
+  { module: "observability", operation: "listPageViews", layer: "repository" },
+  listPageViewsImpl,
+);
+
+export const listTraces = withObservability(
+  { module: "observability", operation: "listTraces", layer: "repository" },
+  listTracesImpl,
+);
+
+export const listTraceEvents = withObservability(
+  { module: "observability", operation: "listTraceEvents", layer: "repository" },
+  listTraceEventsImpl,
+);
+

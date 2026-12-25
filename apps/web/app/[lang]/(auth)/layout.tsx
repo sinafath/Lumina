@@ -1,7 +1,5 @@
 import { AuthPage, ImageViewport, ImagePanel } from "@/web/ui/styles/Auth/login";
 import Image from "next/image";
-import { Footer, Links } from "@/components/Layout";
-import HostForm from "@/components/Layout/Footer/HostForm";
 
 export default function Layout({ children }: LayoutProps<"/[lang]">) {
     return (

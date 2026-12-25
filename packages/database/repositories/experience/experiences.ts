@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 import prisma from "../../prisma/prisma";
 import { type Language, type Prisma } from "@/database/generated/prisma/client";
 
@@ -14,7 +15,7 @@ type ListExperiencesArgs = Pick<
   requireAvailability?: boolean;
 };
 
-export async function listExperiences({
+async function listExperiencesImpl ({
   language,
   take,
   skip,
@@ -41,14 +42,14 @@ export async function listExperiences({
   });
 }
 
-export async function getExperienceById(id: number, language: Language) {
+async function getExperienceByIdImpl (id: number, language: Language) {
   return prisma.experience.findUnique({
     where: { id, translations: { some: { language } } },
     include: { translations: { where: { language } } },
   });
 }
 
-export async function getReviewByExperienceId(
+async function getReviewByExperienceIdImpl (
   experienceId: number,
   language: Language,
 ) {
@@ -58,7 +59,7 @@ export async function getReviewByExperienceId(
   });
 }
 
-export async function getLatestExperiences(
+async function getLatestExperiencesImpl (
   language: Language,
   take: number = 4,
 ) {
@@ -130,7 +131,7 @@ export async function getLatestExperiences(
   }));
 }
 
-export async function listExperienceSlugs() {
+async function listExperienceSlugsImpl () {
   "use cache";
   tagExperiencesCache();
   const experiences = await prisma.experience.findMany({
@@ -140,7 +141,7 @@ export async function listExperienceSlugs() {
   return experiences;
 }
 
-export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]) {
+async function createExperienceImpl (data: Prisma.ExperienceCreateArgs["data"]) {
   const experience = await prisma.experience.create({
     data,
   });
@@ -149,7 +150,7 @@ export async function createExperience(data: Prisma.ExperienceCreateArgs["data"]
   return experience;
 }
 
-export async function updateExperience(id: number, data: Prisma.ExperienceUpdateArgs["data"]) {
+async function updateExperienceImpl (id: number, data: Prisma.ExperienceUpdateArgs["data"]) {
   const experience = await prisma.experience.update({
     where: { id },
     data,
@@ -158,8 +159,49 @@ export async function updateExperience(id: number, data: Prisma.ExperienceUpdate
   return experience;
 }
 
-export async function deleteExperience(id: number) {
+async function deleteExperienceImpl (id: number) {
   const experience = await prisma.experience.delete({ where: { id } });
   revalidateExperienceCache(id)
   return experience;
 }
+
+export const listExperiences = withObservability(
+  { module: "experiences", operation: "listExperiences", layer: "repository" },
+  listExperiencesImpl,
+);
+
+export const getExperienceById = withObservability(
+  { module: "experiences", operation: "getExperienceById", layer: "repository" },
+  getExperienceByIdImpl,
+);
+
+export const getReviewByExperienceId = withObservability(
+  { module: "experiences", operation: "getReviewByExperienceId", layer: "repository" },
+  getReviewByExperienceIdImpl,
+);
+
+export const getLatestExperiences = withObservability(
+  { module: "experiences", operation: "getLatestExperiences", layer: "repository" },
+  getLatestExperiencesImpl,
+);
+
+export const listExperienceSlugs = withObservability(
+  { module: "experiences", operation: "listExperienceSlugs", layer: "repository" },
+  listExperienceSlugsImpl,
+);
+
+export const createExperience = withObservability(
+  { module: "experiences", operation: "createExperience", layer: "repository" },
+  createExperienceImpl,
+);
+
+export const updateExperience = withObservability(
+  { module: "experiences", operation: "updateExperience", layer: "repository" },
+  updateExperienceImpl,
+);
+
+export const deleteExperience = withObservability(
+  { module: "experiences", operation: "deleteExperience", layer: "repository" },
+  deleteExperienceImpl,
+);
+

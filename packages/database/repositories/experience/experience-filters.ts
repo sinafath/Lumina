@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 
 import prisma from "../../prisma/prisma";
 import { Language, Prisma } from "@/database/generated/prisma/client";
@@ -97,7 +98,7 @@ function buildPriceFilter(
   return { prices: { some: { amountCents } } };
 }
 
-export async function listExperiencesFilter(
+async function listExperiencesFilterImpl (
   filtersArgs: (ExperienceWhereInput | undefined)[],
   skip:number,
   take:number
@@ -126,3 +127,9 @@ export async function listExperiencesFilter(
 }
 
 export {buildPriceFilter,buildLanguageFilter,buildCityFilter,buildAvailabilityFilter,buildCategoryFilter}
+
+export const listExperiencesFilter = withObservability(
+  { module: "experience-filters", operation: "listExperiencesFilter", layer: "repository" },
+  listExperiencesFilterImpl,
+);
+

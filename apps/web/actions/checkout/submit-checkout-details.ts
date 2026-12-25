@@ -1,5 +1,7 @@
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import getCurrentLocale, { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { createCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { checkoutDetailsSchema } from "@/database/lib/schema/checkoutDetailsSchema";
@@ -9,7 +11,7 @@ import z from "zod";
 
 
 
-export async function submitCheckoutDetailsAction(
+export async function submitCheckoutDetailsActionImpl(
   searchUrl: string,
   values: {
     firstName: string;
@@ -41,3 +43,9 @@ export async function submitCheckoutDetailsAction(
   redirect(safeUrl);
 
 }
+
+export const submitCheckoutDetailsAction = withObservability(
+  { module: "submit-checkout-details", operation: "submitCheckoutDetailsAction", layer: "action" },
+  submitCheckoutDetailsActionImpl,
+);
+

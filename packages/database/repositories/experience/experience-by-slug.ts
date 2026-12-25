@@ -1,9 +1,10 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 import prisma from "../../prisma/prisma";
 import { Currency, type Language, type Prisma } from "@/database/generated/prisma/client";
 import tagExperienceCache from "@/database/lib/cache/experience";
 
-export async function getExperienceCardDataNotCached(
+async function getExperienceCardDataNotCachedImpl (
   where: Prisma.ExperienceWhereUniqueInput,
   language: Language,
   currency: Currency = Currency.USD,
@@ -78,7 +79,7 @@ export async function getExperienceCardDataNotCached(
 type GetExperienceCardDataArgs = Parameters<
   typeof getExperienceCardDataNotCached
 >
-export async function getExperienceCardData(...args: GetExperienceCardDataArgs) {
+async function getExperienceCardDataImpl (...args: GetExperienceCardDataArgs) {
   "use cache";
   const experience = await getExperienceCardDataNotCached(...args)
   if (!experience) return null;
@@ -86,7 +87,7 @@ export async function getExperienceCardData(...args: GetExperienceCardDataArgs) 
   return experience
 }
 
-export async function getExperiencePageDataBySlug(
+async function getExperiencePageDataBySlugImpl (
   slug: string,
   language: Language,
 ) {
@@ -219,4 +220,19 @@ export async function getExperiencePageDataBySlug(
 
   return experience;
 }
+
+export const getExperienceCardDataNotCached = withObservability(
+  { module: "experience-by-slug", operation: "getExperienceCardDataNotCached", layer: "repository" },
+  getExperienceCardDataNotCachedImpl,
+);
+
+export const getExperienceCardData = withObservability(
+  { module: "experience-by-slug", operation: "getExperienceCardData", layer: "repository" },
+  getExperienceCardDataImpl,
+);
+
+export const getExperiencePageDataBySlug = withObservability(
+  { module: "experience-by-slug", operation: "getExperiencePageDataBySlug", layer: "repository" },
+  getExperiencePageDataBySlugImpl,
+);
 

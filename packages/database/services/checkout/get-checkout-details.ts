@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 
 import { verifyCheckoutSession } from "@/database/lib/sessions/checkout-session";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
@@ -6,7 +7,7 @@ import { verifyUserSession } from "@/database/lib/sessions/user-session";
 
 
 
-export async function getCheckoutGuestDetails() {
+async function getCheckoutGuestDetailsImpl () {
   const [userSession, checkoutSession] = await Promise.all([
     verifyUserSession(),
     verifyCheckoutSession(),
@@ -16,3 +17,9 @@ export async function getCheckoutGuestDetails() {
     ...checkoutSession
   };
 }
+
+export const getCheckoutGuestDetails = withObservability(
+  { module: "get-checkout-details", operation: "getCheckoutGuestDetails", layer: "service" },
+  getCheckoutGuestDetailsImpl,
+);
+

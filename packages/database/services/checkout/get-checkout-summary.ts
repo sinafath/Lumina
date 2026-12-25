@@ -1,3 +1,4 @@
+import { withObservability } from "../../lib/observability/with-observability";
 import { searchSchema } from "@/database/lib/schema/searchSchema";
 import formatCurrency from "@/shared/localization/formatCurrency";
 import formatNumber from "@/shared/localization/formatNumber";
@@ -5,7 +6,7 @@ import z from "zod";
 import { getExperienceCardDataBySlug } from "../experience/get-experience-card-data-by-slug";
 import { Locale } from "@/shared/i18n/locales";
 
-async function getCheckoutSummary(
+async function getCheckoutSummaryImpl(
   {
     experience: slug,
     guests: { adults, children },
@@ -40,5 +41,9 @@ async function getCheckoutSummary(
   };
 }
 
-export { getCheckoutSummary };
+export const getCheckoutSummary = withObservability(
+  { module: "get-checkout-summary", operation: "getCheckoutSummary", layer: "service" },
+  getCheckoutSummaryImpl,
+);
+
 export default getCheckoutSummary;

@@ -11,7 +11,7 @@ export default function Layout({ children }: LayoutProps<"/[lang]">) {
                             fill
                             sizes="100vw"
                             objectFit="cover"
-                            src="/bart-ros-4rrexf-JVWY-unsplash.jpg"
+                            src="/garrhet-sampson-bd6OIhXW0ns-unsplash.jpg"
                             className="h-full w-full shrink-0"
                             alt="Login background"
                         />

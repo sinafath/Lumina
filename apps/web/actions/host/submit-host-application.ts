@@ -1,12 +1,14 @@
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import { createHostApplication } from "@/database/repositories/host-applications";
 import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { hostSchema } from "@/database/lib/schema/hostSchema";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import {  schemaErrorAction, unexpectedErrorAction } from "@/database/lib/error";
 
-async function submitHostApplicationAction(values: {
+async function submitHostApplicationActionImpl(values: {
   name: string;
   type: string;
   email: string;
@@ -30,5 +32,10 @@ async function submitHostApplicationAction(values: {
   }
   return { success: true };
 }
+
+export const submitHostApplicationAction = withObservability(
+  { module: "submit-host-application", operation: "submitHostApplicationAction", layer: "action" },
+  submitHostApplicationActionImpl,
+);
 
 export default submitHostApplicationAction;

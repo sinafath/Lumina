@@ -5,6 +5,7 @@ import type {
   ObservabilityEventInput,
 } from "./types";
 import prisma from "@/database/prisma/prisma";
+import { trace } from "@opentelemetry/api";
 
 export async function recordEvent(
   event: ObservabilityEventInput
@@ -19,7 +20,10 @@ export async function recordEvent(
         userId: event.userId,
         route: event.route,
         duration: event.duration,
-        traceId: event.traceId,
+        traceId:
+          event.traceId ??
+          trace.getActiveSpan()?.spanContext().traceId ??
+          null,
         metadata: event.metadata,
       },
     });

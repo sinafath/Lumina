@@ -1,6 +1,8 @@
 
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import { z } from "zod";
 
 import { recordEvent } from
@@ -15,7 +17,7 @@ const pageViewSchema = z.object({
         .startsWith("/"),
 });
 
-export async function trackPageView(
+export async function trackPageViewImpl(
     input: unknown
 ) {
     const parsed = pageViewSchema.safeParse(input);
@@ -50,3 +52,9 @@ export async function trackPageView(
         return { success: false };
     }
 }
+
+export const trackPageView = withObservability(
+  { module: "track-page-view", operation: "trackPageView", layer: "action" },
+  trackPageViewImpl,
+);
+

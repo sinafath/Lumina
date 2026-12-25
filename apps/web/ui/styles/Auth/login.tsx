@@ -8,7 +8,7 @@ function AuthPage({
     return (
         <div
             className={cn(
-                "relative auth-layout flex h-full w-full flex-col items-center justify-center border border-[#AAA] border-t-0 sm:flex-row sm:justify-center sm:overflow-hidden sm:p-4",
+                "relative auth-layout flex h-full w-full flex-col items-center justify-center border border-gray-400 border-t-0 sm:flex-row sm:justify-center sm:overflow-hidden sm:p-4",
                 className,
             )}
             {...props}
@@ -53,7 +53,7 @@ function FormCard({
     return (
         <div
             className={cn(
-                "z-10 flex w-full shrink-0 flex-col items-start gap-4  border-t border-t-[#AAA] bg-[#000] p-3 sm:w-95 sm:border sm:border-[#AAA] sm:p-4",
+                "z-10 flex w-full shrink-0 flex-col items-start gap-4  border-t border-t-gray-400 bg-black p-3 sm:w-95 sm:border sm:border-gray-400 sm:p-4",
                 className,
             )}
             {...props}
@@ -116,7 +116,7 @@ function RememberText({
 }: ComponentProps<"p">) {
     return (
         <p
-            className={cn(" text-[#EBEBEA] ", className)}
+            className={cn(" text-gray-200 ", className)}
             {...props}
         />
     );
@@ -128,7 +128,7 @@ function ForgotPassword({
 }: ComponentProps<"p">) {
     return (
         <p
-            className={cn("w-full text-end  text-[#F3C95E] ", className)}
+            className={cn("w-full text-end  text-primary-200 ", className)}
             {...props}
         />
     );
@@ -154,7 +154,7 @@ function SocialButton({
         <button
             type="button"
             className={cn(
-                "flex w-full text-[#EBEBEA]  cursor-pointer items-center justify-center border border-[#666] p-3 text-nowrap",
+                "flex w-full text-gray-200  cursor-pointer items-center justify-center border border-gray-700 p-3 text-nowrap",
                 className,
             )}
             {...props}
@@ -168,7 +168,7 @@ function FooterText({
 }: ComponentProps<"p">) {
     return (
         <p
-            className={cn("w-fit flex gap-1  text-[#EBEBEA]", className)}
+            className={cn("w-fit flex gap-1  text-gray-200", className)}
             {...props}
         />
     );
@@ -180,7 +180,7 @@ function FooterLink({
 }: ComponentProps<"span">) {
     return (
         <span
-            className={cn("inline text-base text-[#F3C95E] ", className)}
+            className={cn("inline text-base text-primary-200 ", className)}
             {...props}
         />
     );

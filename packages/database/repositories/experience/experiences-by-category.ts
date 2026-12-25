@@ -1,9 +1,10 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 import prisma from "../../prisma/prisma";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
 import tagExperienceCache from "@/database/lib/cache/experience";
 
-export async function getSimilarExperiencesByCategory(
+async function getSimilarExperiencesByCategoryImpl (
   slug: string,
   language: Language,
   take: number = 2,
@@ -113,3 +114,9 @@ export async function getSimilarExperiencesByCategory(
     averageRating: averageRatings.get(experience.id) ?? null,
   }));
 }
+
+export const getSimilarExperiencesByCategory = withObservability(
+  { module: "experiences-by-category", operation: "getSimilarExperiencesByCategory", layer: "repository" },
+  getSimilarExperiencesByCategoryImpl,
+);
+

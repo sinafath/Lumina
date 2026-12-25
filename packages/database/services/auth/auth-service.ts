@@ -1,5 +1,6 @@
 
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 
 import { verifyPassword, hashPassword } from "@/database/lib/password";
 import { createUserSession } from "@/database/lib/sessions/user-session";
@@ -19,7 +20,7 @@ import {
   createUser as createUserRepository,
 } from "@/database/repositories";
 
-export async function loginUser<data>(
+async function loginUserImpl<data> (
   values: { email: string; password: string },
   locale: Locale,
 ): Promise<ActionResult<data> | undefined> {
@@ -55,7 +56,7 @@ export async function loginUser<data>(
     await unexpectedError(locale);
   }
 }
-export async function registerUser(
+async function registerUserImpl (
   data: {
     firstName: string;
     lastName: string;
@@ -95,3 +96,14 @@ export async function registerUser(
     await unexpectedError(locale);
   }
 }
+
+export const loginUser = withObservability(
+  { module: "auth-service", operation: "loginUser", layer: "service" },
+  loginUserImpl,
+);
+
+export const registerUser = withObservability(
+  { module: "auth-service", operation: "registerUser", layer: "service" },
+  registerUserImpl,
+);
+

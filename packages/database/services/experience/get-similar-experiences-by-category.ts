@@ -1,9 +1,10 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 
 import { Language } from "@/database/generated/prisma/client";
 import { getSimilarExperiencesByCategory as getSimilarExperiencesByCategoryRepository } from "@/database/repositories";
 
-async function getSimilarExperiencesByCategory(
+async function getSimilarExperiencesByCategoryImpl(
   slug: string,
   language: Language,
 ) {
@@ -27,5 +28,9 @@ async function getSimilarExperiencesByCategory(
   })
 }
 
-export { getSimilarExperiencesByCategory };
+export const getSimilarExperiencesByCategory = withObservability(
+  { module: "get-similar-experiences-by-category", operation: "getSimilarExperiencesByCategory", layer: "service" },
+  getSimilarExperiencesByCategoryImpl,
+);
+
 export default getSimilarExperiencesByCategory;

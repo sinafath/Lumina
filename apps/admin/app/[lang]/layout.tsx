@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { locales } from "@/shared/i18n/locales";
 import { getDictionary, hasLocale } from "@/shared/i18n/dictionaries";
 import { DictionaryProvider } from "@/ui/lib/hooks/useDictionary";
+import { ThemeProvider } from "@/ui/components/DarkMode/ThemeProvider";
+import Header from "@/admin/ui/Layout/Header/Header";
 
 import { Google_Sans } from "next/font/google";
 import localFont from "next/font/local";
@@ -43,10 +45,12 @@ export default async function AdminRootLayout({
     <html lang={lang} 
       dir={lang === "fa" ? "rtl" : "ltr"}
       className={cn("h-full", lang === "fa" ? sahel.variable : googleSans.variable, "antialiased")}>
-      <body className="min-h-screen bg-black p-4 text-white antialiased">
+      <body className="min-h-screen  xl:px-22.5 xl:py-12.5 has-[.auth-layout]:sm:h-full bg-black p-4 text-white antialiased">
         <DictionaryProvider value={{ locale: lang, dictionary }}>
-
-          {children}
+          <ThemeProvider>
+            <Header />
+            {children}
+          </ThemeProvider>
         </DictionaryProvider>
 
       </body>

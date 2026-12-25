@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../lib/observability/with-observability";
 import prisma from "../prisma/prisma";
 import { cacheTag } from "next/cache";
 import { Language, type Prisma } from "@/database/generated/prisma/client";
@@ -60,7 +61,7 @@ function buildDestinationWhere(
   return { AND: filters };
 }
 
-export async function listDestinationsFilter(args: DestinationFilterArgs) {
+async function listDestinationsFilterImpl (args: DestinationFilterArgs) {
   const {
     pagination: { page, pageSize },
     language,
@@ -161,7 +162,7 @@ export async function listDestinationsFilter(args: DestinationFilterArgs) {
   };
 }
 
-export async function listDestinationRegions(language: Language) {
+async function listDestinationRegionsImpl (language: Language) {
   const regions = await prisma.region.findMany({
     where: {
       cityMemberships: { some: {} },
@@ -181,7 +182,7 @@ export async function listDestinationRegions(language: Language) {
   return regions;
 }
 
-export async function listLocations({ language, where, ...args }: ListLocationsArgs = {}) {
+async function listLocationsImpl ({ language, where, ...args }: ListLocationsArgs = {}) {
   return prisma.location.findMany({
     ...args,
     where: language
@@ -193,7 +194,7 @@ export async function listLocations({ language, where, ...args }: ListLocationsA
   });
 }
 
-export async function getLocationById(id: number, language?: Language) {
+async function getLocationByIdImpl (id: number, language?: Language) {
   return prisma.location.findUnique({
     where: {
       id,
@@ -205,7 +206,7 @@ export async function getLocationById(id: number, language?: Language) {
   });
 }
 
-export async function getCities(query: string, language: Language) {
+async function getCitiesImpl (query: string, language: Language) {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.cities);
   return prisma.city.findMany({
@@ -223,7 +224,7 @@ export async function getCities(query: string, language: Language) {
   });
 }
 
-export async function createLocation(data: Prisma.LocationCreateArgs["data"]) {
+async function createLocationImpl (data: Prisma.LocationCreateArgs["data"]) {
   const location = await prisma.location.create({ data });
   revalidateRepositoryCache(
     REPOSITORY_CACHE_TAGS.cities,
@@ -232,7 +233,7 @@ export async function createLocation(data: Prisma.LocationCreateArgs["data"]) {
   return location;
 }
 
-export async function updateLocation(id: number, data: Prisma.LocationUpdateArgs["data"]) {
+async function updateLocationImpl (id: number, data: Prisma.LocationUpdateArgs["data"]) {
   const location = await prisma.location.update({ where: { id }, data });
   revalidateRepositoryCache(
     REPOSITORY_CACHE_TAGS.cities,
@@ -241,7 +242,7 @@ export async function updateLocation(id: number, data: Prisma.LocationUpdateArgs
   return location;
 }
 
-export async function deleteLocation(id: number) {
+async function deleteLocationImpl (id: number) {
   const location = await prisma.location.delete({ where: { id } });
   revalidateRepositoryCache(
     REPOSITORY_CACHE_TAGS.cities,
@@ -249,3 +250,44 @@ export async function deleteLocation(id: number) {
   );
   return location;
 }
+
+export const listDestinationsFilter = withObservability(
+  { module: "locations", operation: "listDestinationsFilter", layer: "repository" },
+  listDestinationsFilterImpl,
+);
+
+export const listDestinationRegions = withObservability(
+  { module: "locations", operation: "listDestinationRegions", layer: "repository" },
+  listDestinationRegionsImpl,
+);
+
+export const listLocations = withObservability(
+  { module: "locations", operation: "listLocations", layer: "repository" },
+  listLocationsImpl,
+);
+
+export const getLocationById = withObservability(
+  { module: "locations", operation: "getLocationById", layer: "repository" },
+  getLocationByIdImpl,
+);
+
+export const getCities = withObservability(
+  { module: "locations", operation: "getCities", layer: "repository" },
+  getCitiesImpl,
+);
+
+export const createLocation = withObservability(
+  { module: "locations", operation: "createLocation", layer: "repository" },
+  createLocationImpl,
+);
+
+export const updateLocation = withObservability(
+  { module: "locations", operation: "updateLocation", layer: "repository" },
+  updateLocationImpl,
+);
+
+export const deleteLocation = withObservability(
+  { module: "locations", operation: "deleteLocation", layer: "repository" },
+  deleteLocationImpl,
+);
+

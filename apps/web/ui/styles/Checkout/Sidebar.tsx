@@ -1,5 +1,5 @@
 
-import { Aside } from "@/components/Layout";
+import { Aside } from "@/web/ui/Layout";
 import { cn } from "@/ui/lib/utils";
 import type { ComponentProps } from "react";
 import  { Link } from "@/ui/components/Buttons";

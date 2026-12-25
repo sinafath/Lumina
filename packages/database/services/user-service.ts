@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../lib/observability/with-observability";
 
 import {
   getProfileByUserId,
@@ -15,7 +16,7 @@ import {
 import type { ActionResult } from "@/types";
 import userNotFoundError from "../lib/error/user-not-found";
 
-export async function getProfile(userId: number) {
+async function getProfileImpl (userId: number) {
   if (!Number.isInteger(userId) || userId <= 0) {
     return null;
   }
@@ -31,7 +32,7 @@ export async function getProfile(userId: number) {
   return { firstName, lastName };
 }
 
-export async function deleteUserAccount(userId: number, locale: Locale) {
+async function deleteUserAccountImpl (userId: number, locale: Locale) {
   if (!Number.isInteger(userId) || userId <= 0) {
     throw new Error("Invalid user id");
   }
@@ -42,7 +43,7 @@ export async function deleteUserAccount(userId: number, locale: Locale) {
   return deleteUser(userId);
 }
 
-export async function createUser(
+async function createUserImpl (
   data: Prisma.UserCreateArgs["data"],
   locale: Locale,
 ):  Promise<ActionResult<Awaited<ReturnType<typeof createUserRepository>>>> {
@@ -61,3 +62,19 @@ export async function createUser(
     data: user,
   };
 }
+
+export const getProfile = withObservability(
+  { module: "user-service", operation: "getProfile", layer: "service" },
+  getProfileImpl,
+);
+
+export const deleteUserAccount = withObservability(
+  { module: "user-service", operation: "deleteUserAccount", layer: "service" },
+  deleteUserAccountImpl,
+);
+
+export const createUser = withObservability(
+  { module: "user-service", operation: "createUser", layer: "service" },
+  createUserImpl,
+);
+

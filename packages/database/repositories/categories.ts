@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../lib/observability/with-observability";
 import prisma from "../prisma/prisma";
 import { cacheTag } from "next/cache";
 import type { Language, Prisma } from "@/database/generated/prisma/client";
@@ -12,7 +13,7 @@ type ListCategoriesArgs = Omit<Prisma.CategoryFindManyArgs, "where"> & {
   where?: Prisma.CategoryWhereInput;
 };
 
-export async function listCategories({ language, where, ...args }: ListCategoriesArgs = {}) {
+async function listCategoriesImpl ({ language, where, ...args }: ListCategoriesArgs = {}) {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.categories);
   return prisma.category.findMany({
@@ -28,7 +29,7 @@ export async function listCategories({ language, where, ...args }: ListCategorie
   });
 }
 
-export async function getFeaturedCategories(language: Language, take: number = 4) {
+async function getFeaturedCategoriesImpl (language: Language, take: number = 4) {
   "use cache";
   cacheTag(REPOSITORY_CACHE_TAGS.categories);
   const categories = await prisma.category.findMany({
@@ -56,7 +57,7 @@ export async function getFeaturedCategories(language: Language, take: number = 4
   return categories;
 }
 
-export async function getCategoryById(id: number, language?: Language) {
+async function getCategoryByIdImpl (id: number, language?: Language) {
   return prisma.category.findUnique({
     where: {
       id,
@@ -68,7 +69,7 @@ export async function getCategoryById(id: number, language?: Language) {
   });
 }
 
-export async function createCategory(data: Prisma.CategoryCreateArgs["data"]) {
+async function createCategoryImpl (data: Prisma.CategoryCreateArgs["data"]) {
   const category = await prisma.category.create({ data });
   revalidateRepositoryCache(
     REPOSITORY_CACHE_TAGS.categories,
@@ -77,7 +78,7 @@ export async function createCategory(data: Prisma.CategoryCreateArgs["data"]) {
   return category;
 }
 
-export async function updateCategory(id: number, data: Prisma.CategoryUpdateArgs["data"]) {
+async function updateCategoryImpl (id: number, data: Prisma.CategoryUpdateArgs["data"]) {
   const category = await prisma.category.update({ where: { id }, data });
   revalidateRepositoryCache(
     REPOSITORY_CACHE_TAGS.categories,
@@ -86,7 +87,7 @@ export async function updateCategory(id: number, data: Prisma.CategoryUpdateArgs
   return category;
 }
 
-export async function deleteCategory(id: number) {
+async function deleteCategoryImpl (id: number) {
   const category = await prisma.category.delete({ where: { id } });
   revalidateRepositoryCache(
     REPOSITORY_CACHE_TAGS.categories,
@@ -94,3 +95,34 @@ export async function deleteCategory(id: number) {
   );
   return category;
 }
+
+export const listCategories = withObservability(
+  { module: "categories", operation: "listCategories", layer: "repository" },
+  listCategoriesImpl,
+);
+
+export const getFeaturedCategories = withObservability(
+  { module: "categories", operation: "getFeaturedCategories", layer: "repository" },
+  getFeaturedCategoriesImpl,
+);
+
+export const getCategoryById = withObservability(
+  { module: "categories", operation: "getCategoryById", layer: "repository" },
+  getCategoryByIdImpl,
+);
+
+export const createCategory = withObservability(
+  { module: "categories", operation: "createCategory", layer: "repository" },
+  createCategoryImpl,
+);
+
+export const updateCategory = withObservability(
+  { module: "categories", operation: "updateCategory", layer: "repository" },
+  updateCategoryImpl,
+);
+
+export const deleteCategory = withObservability(
+  { module: "categories", operation: "deleteCategory", layer: "repository" },
+  deleteCategoryImpl,
+);
+

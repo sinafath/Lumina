@@ -1,5 +1,7 @@
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 // use it for uploading images to S3 and generating thumbnails and resized versions
 // it is not used in the frontend. you should create assignUploadedImage and use that to assign the uploaded image to an experience or category
 
@@ -13,7 +15,7 @@ const TARGET_WIDTHS = [384, 640, 1080, 1920];
 const THUMBNAIL_WIDTH = 320;
 const MAX_UPLOAD_SIZE_BYTES = 19_000_000;
 
-async function uploadImage(file: File) {
+async function uploadImageImpl(file: File) {
   await requireAuth();
   if (!file) throw new Error("No file provided");
   if (file.size > MAX_UPLOAD_SIZE_BYTES) {
@@ -65,5 +67,10 @@ async function uploadImage(file: File) {
     thumbnailUrl: `${storageKey}/thumbnail.avif`,
   };
 }
+
+export const uploadImage = withObservability(
+  { module: "upload-image", operation: "uploadImage", layer: "action" },
+  uploadImageImpl,
+);
 
 export default uploadImage;

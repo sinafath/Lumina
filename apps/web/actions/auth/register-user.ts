@@ -1,5 +1,7 @@
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import { registerUser } from "@/database/services";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
@@ -13,7 +15,7 @@ import {
 import { signUpSchema } from "@/database/lib/schema/signUpSchema";
 import AppError from "@/database/lib/error/AppError";
 
-async function registerUserAction(values: {
+async function registerUserActionImpl(values: {
   firstName: string;
   lastName: string;
   email: string;
@@ -58,5 +60,10 @@ async function registerUserAction(values: {
     return unexpectedErrorAction(locale);
   }
 }
+
+export const registerUserAction = withObservability(
+  { module: "register-user", operation: "registerUserAction", layer: "action" },
+  registerUserActionImpl,
+);
 
 export default registerUserAction;

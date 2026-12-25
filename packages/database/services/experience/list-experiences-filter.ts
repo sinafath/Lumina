@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 
 import { z } from "zod";
 import { listExperiencesFilter as listExperiencesFilterRepository } from "@/database/repositories";
@@ -15,7 +16,7 @@ type ListExperiencesFilterArgs = z.input<
   typeof listExperiencesFilterSchema
 >;
 
-async function listExperiencesFilter(
+async function listExperiencesFilterImpl(
   args: ListExperiencesFilterArgs,
 ) {
   const data = listExperiencesFilterSchema.parse(args)
@@ -58,5 +59,10 @@ async function listExperiencesFilter(
   };
 }
 
-export { listExperiencesFilter, type ListExperiencesFilterArgs };
+export { type ListExperiencesFilterArgs };
+export const listExperiencesFilter = withObservability(
+  { module: "list-experiences-filter", operation: "listExperiencesFilter", layer: "service" },
+  listExperiencesFilterImpl,
+);
+
 export default listExperiencesFilter;

@@ -1,5 +1,7 @@
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import { hashPassword } from "@/database/lib/password";
 import { sendPasswordResetEmail } from "@/database/lib/email";
 import {
@@ -18,7 +20,7 @@ const createRequestResetSchema = (invalidEmailMessage: string) =>
     email: z.string().email({ message: invalidEmailMessage }),
   });
 
-export async function requestPasswordResetAction(formData: FormData) {
+export async function requestPasswordResetActionImpl(formData: FormData) {
   const {
     dictionary: {
       auth: {
@@ -105,7 +107,7 @@ const createResetPasswordSchema = ({
       path: ["confirmPassword"],
     });
 
-export async function resetPasswordAction(formData: FormData) {
+export async function resetPasswordActionImpl(formData: FormData) {
   const {
     dictionary: {
       auth: {
@@ -170,5 +172,15 @@ export async function resetPasswordAction(formData: FormData) {
 
   redirect("/login?reset=success");
 }
+
+export const requestPasswordResetAction = withObservability(
+  { module: "reset-password", operation: "requestPasswordResetAction", layer: "action" },
+  requestPasswordResetActionImpl,
+);
+
+export const resetPasswordAction = withObservability(
+  { module: "reset-password", operation: "resetPasswordAction", layer: "action" },
+  resetPasswordActionImpl,
+);
 
 export default resetPasswordAction;

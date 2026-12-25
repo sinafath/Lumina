@@ -1,6 +1,8 @@
 
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import { loginUser } from "@/database/services";
 import type { ActionResult } from "@/ui/components/Form/FormAction";
 import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
@@ -14,7 +16,7 @@ import {
 import { loginSchema } from "@/database/lib/schema/loginSchema";
 import AppError from "@/database/lib/error/AppError";
 
-async function loginUserAction(values: {
+async function loginUserActionImpl(values: {
   email: string;
   password: string;
 }): Promise<ActionResult> {
@@ -66,5 +68,10 @@ async function loginUserAction(values: {
     return unexpectedErrorAction(locale);
   }
 }
+
+export const loginUserAction = withObservability(
+  { module: "login-user", operation: "loginUserAction", layer: "action" },
+  loginUserActionImpl,
+);
 
 export default loginUserAction;

@@ -1,4 +1,5 @@
 import "server-only";
+import { withObservability } from "../lib/observability/with-observability";
 
 import { z } from "zod";
 import { Language } from "@/database/generated/prisma/client";
@@ -29,7 +30,7 @@ export { destinationFilterSchema };
 
 export type ListDestinationsFilterArgs = z.input<typeof destinationFilterSchema>;
 
-export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
+async function listDestinationsFilterImpl (args: ListDestinationsFilterArgs) {
   const { cities, experienceCountByCity, page, pageSize,
     totalItems } = await listDestinationsFilterRepository(
       destinationFilterSchema.parse(args),
@@ -63,11 +64,21 @@ export async function listDestinationsFilter(args: ListDestinationsFilterArgs) {
   }
 }
 
-export async function listDestinationRegions(language: Language) {
+async function listDestinationRegionsImpl (language: Language) {
   const regions = await listDestinationRegionsRepository(language);
   return regions.flatMap(({ translations: [{ name }], slug }) => [{ slug, name }]);
 }
 
 
+
+export const listDestinationsFilter = withObservability(
+  { module: "destination-service", operation: "listDestinationsFilter", layer: "service" },
+  listDestinationsFilterImpl,
+);
+
+export const listDestinationRegions = withObservability(
+  { module: "destination-service", operation: "listDestinationRegions", layer: "service" },
+  listDestinationRegionsImpl,
+);
 
 export default listDestinationsFilter;

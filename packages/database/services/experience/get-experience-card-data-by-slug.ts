@@ -1,11 +1,12 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 
 import { Currency } from "@/database/generated/prisma/client";
 import { getExperienceCardData } from "@/database/repositories/experience/experience-by-slug";
 import { Locale } from "@/shared/i18n/locales";
 import formatCurrency from "@/shared/localization/formatCurrency";
 
-async function getExperienceCardDataBySlug(
+async function getExperienceCardDataBySlugImpl(
   locale: Locale,
   slug: string,
   currency: Currency = Currency.USD,
@@ -36,5 +37,9 @@ async function getExperienceCardDataBySlug(
   };
 }
 
-export { getExperienceCardDataBySlug };
+export const getExperienceCardDataBySlug = withObservability(
+  { module: "get-experience-card-data-by-slug", operation: "getExperienceCardDataBySlug", layer: "service" },
+  getExperienceCardDataBySlugImpl,
+);
+
 export default getExperienceCardDataBySlug;

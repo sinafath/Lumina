@@ -1,5 +1,5 @@
 import { Language } from "@/database/generated/prisma/enums";
-import searchParamsToValues from "@/search-params";
+import searchParamsToValues from "@/shared/search-params";
 import { listDestinationsFilter } from "@/database/services";
 import { NextSearchParams } from "./NextSearchParams";
 import destinationsSchema from "@/database/lib/schema/destinationsSchema";

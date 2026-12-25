@@ -1,11 +1,12 @@
 import "server-only";
+import { withObservability } from "../../lib/observability/with-observability";
 
 import { Currency, Language } from "@/database/generated/prisma/client";
 import { getExperienceCardDataNotCached } from "@/database/repositories/experience/experience-by-slug";
 import formatCurrency from "@/shared/localization/formatCurrency";
 import formatRelativeTime from "@/shared/localization/formatRelativeTime";
 
-async function getExperienceCardDataById(
+async function getExperienceCardDataByIdImpl(
   experienceId: number,
   currency: Currency = Currency.USD,
   locale: Language
@@ -42,5 +43,9 @@ async function getExperienceCardDataById(
   };
 }
 
-export { getExperienceCardDataById };
+export const getExperienceCardDataById = withObservability(
+  { module: "get-experience-card-data-by-id", operation: "getExperienceCardDataById", layer: "service" },
+  getExperienceCardDataByIdImpl,
+);
+
 export default getExperienceCardDataById;

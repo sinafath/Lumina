@@ -16,7 +16,7 @@ import DatePickerRange from "@/ui/components/Date/RangeDatePicker";
 import { verifyUserSession } from "@/database/lib/sessions/user-session";
 import { buildFormUrl } from "@/ui/components/Form/buildFormUrl";
 import { notFound } from "next/navigation";
-import getCheckoutSummaryFromSearchParams from "@/lib/adapters/getCheckoutSummaryFromSearchParams";
+import getCheckoutSummaryFromSearchParams from "@/web/lib/adapters/getCheckoutSummaryFromSearchParams";
 
 async function AsideDetails({
   searchParams,

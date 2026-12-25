@@ -5,6 +5,7 @@ import {
 } from "@opentelemetry/api";
 
 import logger from "../logger";
+import { recordEvent } from "./events";
 
 type LogContext = {
   module: string;
@@ -77,6 +78,14 @@ export function withObservability<
             );
           }
 
+          await recordEvent({
+            level: "info",
+            message: "Operation completed",
+            module: context.module,
+            operation: context.operation,
+            duration,
+          });
+
           return result;
         } catch (error) {
           const duration = Math.round(
@@ -104,6 +113,17 @@ export function withObservability<
               "Operation failed",
             );
           }
+
+          await recordEvent({
+            level: "error",
+            message:
+              error instanceof Error
+                ? error.message
+                : String(error),
+            module: context.module,
+            operation: context.operation,
+            duration,
+          });
 
           throw error;
         } finally {

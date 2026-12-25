@@ -1,12 +1,14 @@
 // app/actions/auth.ts
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import google from "@/database/lib/google";
 import { generateState, generateCodeVerifier } from "arctic";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-export async function signInWithGoogleAction() {
+export async function signInWithGoogleActionImpl() {
   const state = generateState();
   const codeVerifier = generateCodeVerifier();
 
@@ -30,5 +32,10 @@ export async function signInWithGoogleAction() {
 
   redirect(url.toString());
 }
+
+export const signInWithGoogleAction = withObservability(
+  { module: "google-auth", operation: "signInWithGoogleAction", layer: "action" },
+  signInWithGoogleActionImpl,
+);
 
 export default signInWithGoogleAction;

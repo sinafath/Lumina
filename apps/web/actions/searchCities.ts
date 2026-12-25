@@ -1,5 +1,7 @@
 "use server";
 
+import { withObservability } from "@/database/lib/observability/with-observability";
+
 import { getCurrentCookieDictionary } from "@/shared/cookie-dictionary";
 import { getCities } from "@/database/repositories";
 import z from "zod";
@@ -11,7 +13,7 @@ type SearchItemsResult =
   | { ok: true; items: { value: string; label: string }[] }
   | { ok: false; error: string };
 
-export async function searchCities(
+export async function searchCitiesImpl(
   query = "",
 ): Promise<SearchItemsResult> {
   const { locale, dictionary } = await getCurrentCookieDictionary();
@@ -46,3 +48,9 @@ export async function searchCities(
     return { ok: false, error: dictionary.common.citySearchFailure };
   }
 }
+
+export const searchCities = withObservability(
+  { module: "searchCities", operation: "searchCities", layer: "action" },
+  searchCitiesImpl,
+);
+

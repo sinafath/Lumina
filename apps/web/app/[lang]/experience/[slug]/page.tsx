@@ -8,7 +8,6 @@ import {
     TimelineItem,
     FeatureItem,
 } from "@/web/ui/pages/Experience";
-import "@/components/Layout/Footer/footer.css";
 import { PiIcons } from "@/ui/components/Icons";
 import { notFound } from "next/navigation";
 import {

@@ -4,7 +4,7 @@ import {
     CarouselFrame,
     CarouselItems,
     FeatureSection,
-} from "@/web/ui/featureseatureseatureseatureseatures/TrustFeatures";
+} from "@/web/ui/features/TrustFeatures";
 import Pagination from "@/web/ui/features/Pagination/Pagination";
 import type { ReactNode } from "react";
 

@@ -6,7 +6,6 @@ import {
     ExperienceMoreSection,
 } from "@/web/ui/pages/Experience";
 import ExperienceSidebarSkeleton from "@/web/ui/features/Skeleton/ExperienceSidebarSkeleton";
-import "@/components/Layout/Footer/footer.css";
 import { Footer, Links } from "@/web/ui/Layout";
 import HostForm from "@/web/ui/Layout/Footer/HostForm";
 

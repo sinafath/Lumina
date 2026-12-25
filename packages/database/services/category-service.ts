@@ -1,9 +1,10 @@
 import "server-only";
+import { withObservability } from "../lib/observability/with-observability";
 
 import type { Language } from "@/database/generated/prisma/client";
 import { getFeaturedCategories as getFeaturedCategoriesRepository } from "@/database/repositories";
 
-export async function getFeaturedCategories(
+async function getFeaturedCategoriesImpl (
   language: Language,
   take: number = 4,
 ) {
@@ -18,5 +19,10 @@ export async function getFeaturedCategories(
   }
   ))
 }
+
+export const getFeaturedCategories = withObservability(
+  { module: "category-service", operation: "getFeaturedCategories", layer: "service" },
+  getFeaturedCategoriesImpl,
+);
 
 export default getFeaturedCategories;
