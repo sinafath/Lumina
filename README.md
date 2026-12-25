@@ -3,7 +3,7 @@
 Travel experience booking web app. Users can browse, search, and book experiences. Hosts can apply to list their own experiences. The app supports English and Persian (with RTL layout).
 
 - Website: https://lumina-chi-umber-63.vercel.app
-- Figma: https://www.figma.com/design/VvZuRhq3fgd1ZNNacGy5aG/Untitled?node-id=11-241&t=Pus2WgCOqWMvZWLB-1
+- Figma: https://www.figma.com/design/VvZuRhq3fgd1ZNNacGy5aG/Untitled?node-id=11-241&t=Pus2WgCOqWMvZWLB-1 (I design it myself)
 
 ## Tech stack
 
