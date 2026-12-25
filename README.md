@@ -130,6 +130,7 @@ public/         Static assets
 - Host application form
 - Image upload for experiences
 - Multi-language support (English, Persian) with RTL
+- Mobile-first responsive layout
 
 ## Roadmap / To-Do
 
